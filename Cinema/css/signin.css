@@ -9,6 +9,9 @@
 
 /*page layout*/
 .signin .page {
+    display: flex;
+    align-items: center;
+    min-height: calc(100vh - var(--header-h));
      max-width: 1000px;
      margin: 0 auto;
 }
@@ -18,7 +21,7 @@
 }
 
 .signin .form_wrapper {
-    max-width: 420px;
+    max-width: 550px;
     margin: 0 auto;
 }
 
@@ -138,6 +141,16 @@
     gap: 8px;
 }
 
+/*password field + show button side by side*/
+.signin .password_box {
+    display: flex;
+    gap: 8px;
+}
+
+.signin .password_box .input {
+    flex: 1;    /*the input takes the space the button does not need*/
+}
+
 .signin .show_pass {
     padding: 0 14px;
     color: var(--text);
@@ -155,7 +168,18 @@
     color: var(--red);
 }
 
-.signin .space_between {
+.signin .check_row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.signin .check_row label {
+    margin: 0;
+}
+
+.signin .row_between {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -163,13 +187,85 @@
     font-size: 0.9rem;
 }
 
-
-
-/*for bigger screens (media q)*/
-.signin .form_side {
+/*buttons, links*/
+.signin .buttons {
     display: flex;
-    align-items: center;
-    width: 50%;
-    padding: 40px;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.signin .button {
+    flex: 1;
+    padding: 14px;
+    font-size: 1rem;
+    font-weight: bold;
+    color: var(--gold-ink);
+    background-color: var(--gold);
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+.signin .button:hover {
+    opacity: 0.80;
+}
+
+/*Back button*/
+.signin .button.back {
+    flex: none;
+    padding: 14px 22px;
+    color: var(--text);
+    background: none;
+    border: 1px solid var(--line);
+}
+
+.signin a {
+    color: var(--gold-text);
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.signin a:hover {
+    text-decoration: underline;
+}
+
+.signin .switch-text {
+    margin: 20px 0 0;
+    text-align: center;
+    color: var(--muted);
+}
+
+.signin .done {
+    display: none;
+    padding: center;
+    text-align: center;
+}
+
+.signin .done_icon {
+    margin: 0;
+    font-size: 3rem;
+    color: var(--gold);
+}
+
+/*for bigger screens*/
+@media (min-width: 900px) {
+    .signin .page {
+        display: flex;
+        min-height: 600px;
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        overflow: hidden;
+    }
+
+    .signin .form_side {
+        display: flex;
+        align-items: center;
+        width: 100%;
+        padding: 40px;
+    }
+
+    .signin .form_wrapper {
+        width: 100%;
+    }
 }
 

@@ -71,57 +71,73 @@
                 <div class="form_wrapper">
 
                     <h1>Create your account</h1>
-                    <p>It takes just 3 quick steps.</p>
+                    <p class="subtitle">It takes just 3 quick steps.</p>
 
-                    <!--Numbered circle-->
-                    <div class="steps">
+                    <div class="box">
+                        <!--Numbered circle-->
+                        <div class="steps">
                             <div class="step_item"><div class="circle active" id="circle1">1</div><p>Contact</p></div>
                             <div class="step_item"><div class="circle" id="circle2">2</div><p>Password</p></div>
                             <div class="step_item"><div class="circle" id="circle3">3</div><p>Profile</p></div>
-                    </div>
-
-                    <!--progress bar-->
-                    <div class="progress"><div class="progress_fill" id="progress"></div></div>
-
-                    <!--step 1-->
-                    <div class="step active" id="step1">
-                        <label for="email">Email <span class="required">*</span></label>
-                        <input class="input" type="email" placeholder="name@example.com">
-                        <p class="error"></p>
-
-                        <label for="phone">Phone Number <span class="required">*</span></label>
-                        <input class="input" type="tel" placeholder="0123456789">
-                        <p class="error"></p>
-                    </div>
-
-                    <!--step 2-->
-                    <div class="step" id="step2">
-                        <label for="password">Password <span class="required">*</span></label>
-                        <div class="password">
-                            <input class="input" type="password">
-                            <button class="show_pass" type="button">Show</button>
                         </div>
 
-                        <label>Comform Password <span class="required">*</span></label>
-                    </div>
+                        <!--progress bar-->
+                        <div class="progress"><div class="progress_fill" id="progress"></div></div>
 
-                    <!--step 3-->
-                    <div class="step" id="step3">
-                        <label for="username">Username <span class="required">*</span></label>
-                        <input class="input" type="text" placeholder="Username">
-                        <p class="error"></p>
+                        <!--step 1-->
+                        <div class="step active" id="step1">
+                            <label for="email">Email <span class="required">*</span></label>
+                            <input class="input" type="email" placeholder="name@example.com">
+                            <p class="error" id="emailError"></p>
 
-                        <label for="dob">Date of Birth <span class="required">*</span></label>
-                        <input class="input" type="date" placeholder="dd/mm/yyyy">
-                        <p class="error"></p>
-
-                        <div>
-                            <input type="checkbox">
-                            <label for="terms">I agree to the Terms &amp; Services</label>
+                            <label for="phone">Phone Number <span class="required">*</span></label>
+                            <input class="input" type="tel" placeholder="0123456789">
+                            <p class="error" id="phoneError"></p>
                         </div>
+
+                        <!--step 2-->
+                        <div class="step" id="step2">
+                            <label for="password">Password <span class="required">*</span></label>
+                            <div class="password">
+                                <input class="input" type="password">
+                                <button type="button" class="show_pass" id="showPassword">Show</button>
+                                <p class="error" id="passwordError"></p>
+                            </div>
+
+                            <label>Comform Password <span class="required">*</span></label>
+                            <div class="password_box">
+                                <input class="input" type="password">
+                                <button type="button" class="show_pass" id="showComfirm">Show</button>
+                                <p class="error" id="comfirmError"></p>
+                            </div>
+                        </div>
+
+                        <!--step 3-->
+                        <div class="step" id="step3">
+                            <label for="username">Username <span class="required">*</span></label>
+                            <input class="input" type="text" id="username" placeholder="Username">
+                            <p class="error" id="userError"></p>
+
+                            <label for="dob">Date of Birth <span class="required">*</span></label>
+                            <input class="input" type="date" id="dob" placeholder="dd/mm/yyyy">
+                            <p class="error" id="dobError"></p>
+
+                            <div class="check_row">
+                                <label for="terms">I agree to the Terms &amp; Services</label>
+                                <input type="checkbox" id="terms">
+                            </div>
+                            <p class="error" id="termsError"></p>
+                        </div>
+
+                        <!--Buttons: back button is hidden in step 1-->
+                            <div class="buttons">
+                                <button type="button" class="button back" id="backBtn" style="display: none;">Back</button>
+                                <button type="button" class="button" id="nextBtn">Continue</button>
+                            </div>
                     </div>
                 </div>
             </div>
+        </div>
     </main>
 
                 

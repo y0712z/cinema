@@ -3,6 +3,8 @@ var currentStep = 1;
 var totalSteps = 3;
 
 var progressFill = document.getElementById("progress");
+var backButton = document.getElementById("nextBtn");
+var nextButton = document.getElementById("nextBtn");
 
 function showStep(number) {
     for (var i = 1; i <= totalSteps; i++) {
@@ -25,9 +27,23 @@ function showStep(number) {
             circle.textContent = i;
         }
     }
-    // Progress bar
-    progressFill.style.width = (number / totalSteps) * 100 + "%";
+    //back button hidden in step 1
+    if (number === 1) {
+        backButton.style.display = "none";
+    }
+    else {
+        backButton.style.display = "block";
+    }
+
+    //last step button say finish
+    if (number === totalSteps) {
+        nextButton.textContent = "Finish";
+    }
+    else {
+        nextButton.textContent = "Continue"
+    }
 }
+
 
 
 showStep(1);

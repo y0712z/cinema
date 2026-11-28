@@ -44,6 +44,25 @@ function showStep(number) {
     }
 }
 
+//saved users: stores signin input
+function getUsers () {
+    var saved = localStorage.getItem("users")
+    if (saved === null) {
+        return [];
+    }
+    return JSON.parse(saved);
+}
+
+function emailAlreadyUsed(email) {
+    var users = getUsers();
+    for (var i = 0; i < users.length; i++) {
+        if (users[i].email === email) {
+            return true;
+        }
+    }
+    return false;
+}
+
 
 
 showStep(1);

@@ -88,3 +88,22 @@ function setupHorizontalScroll() {
 
 setupHorizontalScroll();
 });
+
+// Sign up icon change to profile icon
+function updateAccountButton() {
+    var accountLink = document.getElementById("accountLink");
+    var currentUser = localStorage.getItem("currentUser");
+
+    if (accountLink && currentUser) {
+        accountLink.innerHTML = '<img src = "../Images/Logo and Icon/profile_icon.svg" alt="Profile">';
+        accountLink.href = "profile.html";
+        accountLink.classList.add("profile-icon");
+    }
+}
+
+updateAccountButton();
+
+function logout() {
+    localStorage.removeItem("currentUser");
+    window.location.href = "home.html";
+}

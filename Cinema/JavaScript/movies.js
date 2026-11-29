@@ -1,3 +1,29 @@
+//filter halls
+var hallMovies = {
+    Dolby: [
+        "Mikael: Pemburu Dua Alam", "Clayface", "Dear You", "Hi, Mom", "My Love", "Sunshine Women's Choir", "Obsession"
+    ],
+    Junior: [
+        "Inside Out 2", "Minions & Monsters", "Moana 2", "Toy Story 5"
+    ],
+    IMAX: [
+        "Spider-Man: Brand New Day", "Avengers: Infinity War", "The Shadow's Edge"
+    ],
+    ScreenX: [
+        "Resident Evil", "Mission: Impossible-Dead Reckoning"
+    ]
+};
+
+var currentHall = "All";
+
+function inHall(movie) {
+    if (currentHall == "All") {
+        return true;
+    } else {
+        return hallMovies[currentHall].indexOf(movie.name) != -1;
+    }
+}
+
 // Now Showing Movies
 // Movie List
 var nowshowing = [
@@ -26,7 +52,7 @@ function showNowshowing(type) {
     for (var i = 0; i < nowshowing.length; i++) {
         var m = nowshowing [i];
 
-        if(type == "all" || m.type.toLowerCase() == type) {
+        if ((type == "all" || m.type.toLowerCase() == type) && inHall(m)) {
             html += '<div class="movie">' +
                     '<div class="poster"><img src="' + m.image + '" alt="' + m.name + '"></div>' +
                     '<h5>' + m.name + '</h5>' +
@@ -99,7 +125,7 @@ function showComingsoon(type) {
     for (var i = 0; i < comingsoon.length; i++) {
         var m = comingsoon [i];
 
-        if(type === "all" || m.type.toLowerCase() === type) {
+        if(type == "all" || m.type.toLowerCase() == type) {
             html += '<div class="movie">' +
                     '<div class="poster"><img src="' + m.image + '" alt="' + m.name + '"></div>' +
                     '<h5>' + m.name + '</h5>' +
@@ -586,4 +612,31 @@ if (searchInput) {
         searchKeyword = searchInput.value.toLowerCase().trim();
         refreshMovies();
     });
+}
+//choose hall
+function chooseHall(hall, button) {
+    currentHall = hall;
+
+    var buttons = document.querySelectorAll(".halls-card");
+
+    buttons.forEach(function (btn) {
+        btn.classList.remove("selected");
+    });
+
+    button.classList.add("selected");
+
+    // show only the movies for this hall
+    showNowshowing("all");
+    showComingsoon("all");
+}
+
+// open page with hall already chosen from halls.html page
+var hallParam = new URLSearchParams(window.location.search).get("hall");
+
+if (hallParam == "Dolby" || hallParam == "Junior" || hallParam == "IMAX" || hallParam == "ScreenX") {
+    var hallButton = document.querySelector('[data-hall="' + hallParam + '"]');
+    chooseHall(hallParam, hallButton);
+} else {
+    // show all halls
+    chooseHall("All", document.querySelector('[data-hall="All"]'));
 }

@@ -65,4 +65,4 @@ function emailAlreadyUsed(email) {
 
 
 
-showStep(1);
+showStep(3);

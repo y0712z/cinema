@@ -3,7 +3,8 @@ footer {
 }
 
 body {
-    margin: 0;
+    max-width: 1600px;
+    margin: 0 auto;
     font-family: Arial, sans-serif;
 }
 
@@ -227,11 +228,15 @@ body {
 }
 
 .halls-card:hover {
-        border: 1px solid var(--gold); 
+        border: 2.5px solid var(--gold); 
 }
 
 .halls-card:active {
-        border: 2px solid var(--gold); 
+        border: 2.5px solid var(--gold); 
+}
+
+.halls-card.selected {
+    border: 2.5px solid var(--gold);
 }
 
 .halls-card img {

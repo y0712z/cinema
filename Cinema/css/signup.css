@@ -232,50 +232,6 @@
     color: var(--muted);
 }
 
-/*popup message success*/
-.signin .popup {
-    display: none;
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-color: rgba(0, 0, 0, 0.7);
-    z-index: 20000;
-}
-
-.signin .popup.show {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-/*the box in the middle*/
-.signin .popup_box {
-    width: 90%;
-    max-width: 360px;
-    padding: 30px;
-    background-color: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 16px;
-    text-align: center;
-}
-
-.signin .popup_icon {
-    margin: 0;
-    font-size: 3rem;
-    color: var(--gold);
-}
-
-.signin .popup_box h2 {
-    margin: 10px 0;
-}
-
-.signin .popup_box p {
-    margin: 0;
-    color: var(--muted);
-}
-
 /*for bigger screens*/
 @media (min-width: 900px) {
     .signin .page {

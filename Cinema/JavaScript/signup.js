@@ -170,14 +170,12 @@ function finish () {
     localStorage.setItem("users", JSON.stringify(users));
 
     //show popup
-    document.getElementById("successPopup").className = "popup show"
-    nextButton.disable = true;
-
-    //wait 2 seconds then redirect user to home page
-    setTimeout(function() {
-        window.location.href = "home.html";
-    }, 2000)
-    
+    showPopup(
+        "Success!",
+        "Your account has been created.",
+        "../Images/Logo and Icon/success_icon.svg",
+        "success",
+    );
 }
 
 //button clicks

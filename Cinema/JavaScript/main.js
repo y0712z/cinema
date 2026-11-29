@@ -2,6 +2,7 @@
 const menuToggle = document.getElementById("menu-toggle");
 const sidebar = document.getElementById("sidebar");
 
+if (menuToggle && sidebar) {
 menuToggle.addEventListener("click", function(){
     sidebar.classList.toggle("open");
         
@@ -10,6 +11,7 @@ menuToggle.addEventListener("click", function(){
         sidebar.classList.contains("open")
     );
 });
+}
 
 // switch the theme between dark and light mode
 document.addEventListener("DOMContentLoaded", function () {
@@ -41,9 +43,16 @@ function showPopup(title, message, icon, iconClass="", movie_name="") {
 }
 
 function closePopup() {
+    var popup = document.getElementById("customPopup");
 
-    document.getElementById("customPopup").style.display = "none";
+    if (popup) {
+        popup.style.display = "none";
+    }
 
+        // Redirect only when the user is on the signup page
+    if (window.location.pathname.includes("signup.html")) {
+        window.location.href = "home.html";
+    }
 }
 
 // horizontal scroll button (left and right)

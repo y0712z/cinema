@@ -8,58 +8,12 @@
         <link rel="stylesheet" href="../css/main.css">
         <link rel="stylesheet" href="../css/signup.css">
 
-        <script src="..//JavaScript/theme.js"></script>
         <script src="..//JavaScript/main.js" defer></script>
         <script src="..//JavaScript/signup.js" defer></script>
         
     </head>
 
     <body>
-        <header>
-        <!-- menu button for mobile -->
-        <button id="menu-toggle" type="button" 
-                aria-label="Toggle menu"
-                aria-controls="sidebar"
-                aria-expanded="false">
-            <span class="hamburger"></span>
-        </button>
-
-        <!-- theme toggle for desktop -->
-        <button class = "theme-toggle header-theme-toggle" type="button"
-            aria-label="Toggle dark/light mode"></button>
-
-        <a href="contact.html" class="signupbox signup">SIGN UP</a>
-    </header>
-
-    <!--menu navigation-->
-    <nav class="sidebar" id="sidebar">
-        <ul>
-            <li><a href="home.html">HOME</a></li>
-            <li><a href="movies.html">MOVIES</a></li>
-            <li><a href="halls.html">OUR HALLS</a></li> 
-            <li><a href="food.html">FOOD & DRINKS</a></li>
-            <li><a href="cart.html">CART</a></li>
-            <li><a href="team.html">OUR TEAM</a></li>
-            <div class="theme-container">
-                <li><p class="theme-label">THEME: </p></li>
-                <li><button class="theme-toggle" type="button" 
-                aria-label="Toggle dark/light mode"></button></li>
-            </div>
-        </ul> 
-    </nav>
-    
-    <!--navigation bar-->
-     <nav class="navbar">
-        <ul>
-            <li><a href="home.html">HOME</a></li>
-            <li><a href="movies.html">MOVIES</a></li>
-            <li><a href="halls.html">OUR HALLS</a></li> 
-            <li><a href="food.html">FOOD & DRINKS</a></li>
-            <li class="add-nav"><a href="cart.html">CART</a></li>
-            <li class="add-nav"><a href="team.html">OUR TEAM</a></li>
-        </ul> 
-    </nav>
-
 
     <main class="signin">
         <div class="page">
@@ -133,74 +87,29 @@
                                 <button type="button" class="button" id="nextBtn">Continue</button>
                             </div>
 
-                        <!--success message-->
-                       <div class="popup" id="successPopup">
-                        <div class="popup_box">
-                            <p class="popup_icon">✓</p>
-                            <h2>Success!</h2>
-                            <p>Your account has been created.</p>
-                        </div>
-                       </div>
+                            <!--success message--> 
+                            <div id="customPopup" class="popup-overlay">
+
+                             <div class="popup-box">
+                                <div class="popup-icon">
+                                    <img id="popupIcon" src="" alt="Popup icon" >
+                                </div>
+                                <h3 id="popupTitle"></h3>
+                                <p id="popupMessage"></p>
+                                <p span id="movie_popup" class="popup_name"></span></p>
+
+                            <button onclick="closePopup()"><b>Got it!</b></button>
+                            <div id="finish"></div>
+                            </div>
+                            </div>
+
+
+    
                 </div>
             </div>
         </div>
     </main>
 
-                
-
-    <!--footer-->
-    <footer>
-        <div class="footer-links">
-        <ul>
-            <li><a href="home.html">HOME</a></li>
-            <li><a href="movies.html">MOVIES</a></li>
-            <li><a href="halls.html">OUR HALLS</a></li>
-            <li><a href="food.html">FOOD & DRINKS</a></li>
-            <li><a href="cart.html">CART</a></li>
-            <li><a href="team.html">OUR TEAM</a></li>
-        </ul>
-        </div>
-
-        <div class="footer-location">
-            <h4>OUR LOCATIONS</h4>
-
-        <div class="location-list">
-            <div class="location">
-                <h4>📍Sunway Pyramid</h4>
-                <p>F1.01, Level 1, Sunway Pyramid, 
-                <br> 3, Jalan PJS11/15, Bandar Sunway, 
-                <br> 46150 Petaling Jaya, Selangor, Malaysia
-                </p>
-                
-                <h4>🕒Opening Hours</h4>
-                <p>10 AM - 3 AM</p>
-                <a href="https://maps.app.goo.gl/gASpTRt8vBQXxhzL9"
-                target="_blank">
-                View on Google Maps</a>
-            </div>
-
-            <div class="location">
-                <h4>📍Sunway Square</h4>
-                <p>L1.01, Level 1, Sunway SQ Mall, 
-                <br>Jalan Lagoon Selatan, Bandar Sunway, 
-                <br>47500 Petaling Jaya, Selangor, Malaysia
-                </p>
-                
-                <h4>🕒Opening Hours</h4>
-                <p>10 AM - 3 AM</p>
-                <a href="https://maps.app.goo.gl/UenbkBaVTPTdUcnP8"
-                target="_blank">
-                View on Google Maps</a>
-            </div>    
-        </div>
-        </div>
-
-        <hr>
-        
-         <p class="copyright">
-            &copy; 2026 Lumière Cinema. All rights reserved.
-        </p>
-    </footer>
 
     </body>
 </html>

@@ -169,6 +169,9 @@ function finish () {
     users.push(newUser);
     localStorage.setItem("users", JSON.stringify(users));
 
+    //save current logged-in user
+    localStorage.setItem("currentUser", newUser.email);
+
     //show popup
     showPopup(
         "Success!",

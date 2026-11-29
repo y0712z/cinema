@@ -240,6 +240,20 @@ header {
     display: none;
 }
 
+.profile-icon img {
+    margin-top: 10px;
+    margin-right: 10px;
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+}
+
+a.profile-icon {
+    background: none;
+    padding: 0;
+    box-shadow: none;
+}
+
 /*
     3. Mobile Menu (hamburger + sidebar)
 

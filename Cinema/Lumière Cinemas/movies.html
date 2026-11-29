@@ -3,13 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Book Showtimes · Lumière Cinema</title>
+    <title>Lumière Cinema</title>
     <link rel="stylesheet" href="../css/main.css">
-    <link rel="stylesheet" href="../css/movies.css">
     <link rel="stylesheet" href="../css/home.css">
+    <link rel="stylesheet" href="../css/movies.css">
     <script src="..//JavaScript/main.js" defer></script>
-    <script src="..//JavaScript/movies.js" defer></script>
+    <script src="..//JavaScript/home.js" defer></script>
     <script src="..//JavaScript/halls.js" defer></script>
+    <script src="..//JavaScript/movies.js" defer></script>
 </head>
 <body>
    <header>
@@ -25,10 +26,9 @@
         <button class = "theme-toggle header-theme-toggle" type="button"
             aria-label="Toggle dark/light mode"></button>
 
-               <a href="contact.html" class="signupbox signup">SIGN UP</a>
-    </header>
-
-    <!--menu navigation-->
+        <a href="signup.html" class="signupbox signup">SIGN UP</a>
+   </header>
+        <!--menu navigation-->
     <nav class="sidebar" id="sidebar">
         <ul>
             <li><a href="home.html">HOME</a></li>
@@ -56,85 +56,111 @@
         </ul> 
     </nav>
 
-    <hr>
-
-
+     <hr>
         <!-- search bar-->
         <div class="search-row">
-            <input id="search" type="search" placeholder="Search movies">
-            <button id="filter-button" onclick="toggleFilterPanel()"></button>
+            <input id="search" type="search" 
+            placeholder="Search movies or genres">
+
+            <button class="filter-button" onclick="toogleFilter()">
+                <img src="../Images/Logo and Icon/white_filter.svg" alt="Filter" class="filter-icon">
+            </button>
         </div>         
-        
+
         <!-- filter box -->
         <div id="filter-panel" class="panel">
+            <div class="filter-content">
 
     <h4>LANGUAGE</h4>
     <div class="filter-options">
-        <button class="filter-btn" onclick="toggleChoice('language', 'English', this)">English</button>
-        <button class="filter-btn" onclick="toggleChoice('language', 'Malay', this)">Malay</button>
-        <button class="filter-btn" onclick="toggleChoice('language', 'Mandarin', this)">Mandarin</button>
-        <button class="filter-btn" onclick="toggleChoice('language', 'Tamil', this)">Tamil</button>
-        <button class="filter-btn" onclick="toggleChoice('language', 'Japanese', this)">Japanese</button>
+        <button onclick="chooseLanguage('All', this)" class="active">All</button>
+        <button onclick="chooseLanguage('English', this)">English</button>
+        <button onclick="chooseLanguage('Malay', this)">Malay</button>
+        <button onclick="chooseLanguage('Mandarin', this)">Mandarin</button>
     </div>
 
     <h4>AGE RATING</h4>
     <div class="filter-options">
-        <button class="filter-btn" onclick="toggleChoice('age', 'U', this)">U</button>
-        <button class="filter-btn" onclick="toggleChoice('age', 'P13', this)">P13</button>
-        <button class="filter-btn" onclick="toggleChoice('age', '18', this)">18</button>
+        <button onclick="chooseAge('All', this)" class="active">All ratings</button>
+        <button onclick="chooseAge('U', 'U', this)">U</button>
+        <button onclick="chooseAge('P13', 'P13', this)">P13</button>
+        <button onclick="chooseAge('18', '18', this)">18</button>
     </div>
 
     <h4>SORT BY</h4>
     <div class="filter-options">
-        <button id="sort-rating" class="filter-btn selected" onclick="chooseSort('rating')">Top rated</button>
+        <button id="sort-rating" class="filter-btn active" onclick="chooseSort('rating')">Top rated</button>
         <button id="sort-az" class="filter-btn" onclick="chooseSort('az')">A to Z</button>
     </div>
 
-    <div class="panel-bottom">
-        <span>U all ages · P13 parental guidance · 18 adults only</span>
-        <button class="clear-btn" onclick="clearFilters()">Clear all</button>
+    <div class="filter-actions">
+        <button onclick="resetFilter()">Reset</button>
+        <button class="gold-button" onclick="applyFilter()">Apply filters</button>
     </div>
 
 </div>
-
-        <!--navigation bar-->
-        <div class="container">
-                    <a class="halls_choice" href="#" data-filter="dolby">
-                        <img src = "../Images/Logo and Icon/dolby_logo.svg" 
-                        alt = "Dolby Logo">
-                    </a>
-                    <a class="halls_choice" href="#" data-filter="junior">
-                        <img src = "../Images/Logo and Icon/junior_logo.svg" 
-                        alt = "Junior logo">
-                    </a>
-                    <a class="halls_choice" href="#" data-filter="imax">
-                        <img src = "../Images/Logo and Icon/imax_logo.svg" 
-                        alt = "IMAX Logo">
-                    </a>
-                    <a class="halls_choice" href="#" data-filter="screenx">
-                        <img src = "../Images/Logo and Icon/screenx_logo.svg" 
-                        alt = "SCREEN X Logo">
-                    </a>
-                
-        </div>
-=
-
-    
-
-        <div class="now_soon">
-        <button class="active" data-movie="showingnow">Showing Now</button>
-        <button class="active" data-movie="comingsoon">Coming Soon</button>
-        </div>
-
-        
-
-        
-        <!-- movie gallery-->
-        <div id="grid"></div>
-
-        <div id="grid_soon"></div>
-
     </div>
+
+        <!-- hall type selection-->
+         <section class="hall-section">
+        <div class="hall-list" id="hallList">
+                    <button class="halls-card selected" 
+                        onclick="chooseHall('All', this)">
+                        <b>All Halls</b>
+                    </button>
+
+                    <button class="halls-card" 
+                        onclick="chooseHall('Dolby', this)">
+                        <div class="hall-logo dolby-logo">
+                            <img src = "../Images/Logo and Icon/dolby_logo.svg" alt="Dolby Logo">
+                        </div>
+                    </button>
+                   
+                    <button class="halls-card" 
+                        onclick="chooseHall('Junior', this)">
+                        <div class="hall-logo junior-logo">
+                            <img src = "../Images/Logo and Icon/junior_logo.svg" alt="Junior Logo">
+                        </div>
+                    </button>
+                    
+                    <button class="halls-card" 
+                        onclick="chooseHall('IMAX', this)">
+                        <div class="hall-logo imax-logo">
+                            <img src = "../Images/Logo and Icon/imax_logo.svg" alt="IMAX Logo">
+                        </div>
+                    </button>
+                    
+                    <button class="halls-card" 
+                        onclick="chooseHall('ScreenX', this )">
+                        <div class="hall-logo screenx-logo">
+                            <img src = "../Images/Logo and Icon/screenx_logo.svg" alt="SCREEN X Logo">
+                        </div>
+                    </button>
+        
+        </div>
+</section>
+
+<!-- Movie category selection-->
+    <section class="movie-section">
+        <div class="movie-tabs"> 
+
+            <button class="movie-tab active" 
+                onclick="chooseMovieTab('now', this)">
+                Now Showing
+            </button>
+            
+            <button class="movie-tab" 
+                onclick="chooseMovieTab('coming', this)">
+                Coming Soon
+            </button>
+        </div>
+    
+        
+<!-- Movie listing-->
+        <div class="movie-gallery" id="movie-list"></div>
+
+        <div class="movie-gallery" id="soon-list"></div>
+</section>
 
 
     <footer>

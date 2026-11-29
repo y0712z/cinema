@@ -1,3 +1,11 @@
+var currentMovieTab = "now";
+var currentMovieType = "all";
+var selectedLanguages = [];
+var selectedAges = [];
+var selectedGenres = [];
+var filterSort = "rating";
+var searchKeyword = "";
+
 //filter halls
 var hallMovies = {
     Dolby: [
@@ -32,7 +40,7 @@ function inHall(movie) {
 // Now Showing Movies
 // Movie List
 var nowshowing = [
-    { name: "Spider-Man: Brand New Day", type: "Action", duration: "2h 25m", rating:"5.0", language:"English", age:"../Images/Logo and Icon/age_p13.png", ageRating: "P13", image:"../Images/Movies/now_showing/spiderman_poster.jpg"},
+    { name: "Spider-Man: Brand New Day", type: "Action", duration: "2h 25m", rating:"5.0", language:"English", age:"../Images/Logo and Icon/age_p13.png", ageRating: "P13", image:"../Images/Movies/now_showing/spiderman_poster.jpg", synopsis: "Peter Parker faces his toughest challenges yet as new enemies emerge, putting his life and the city he loves at risk."},
     { name: "Avengers: Infinity War", type: "Action", duration: "2h 45m", rating:"4.7", language:"English", age:"../Images/Logo and Icon/age_p13.png", ageRating: "P13", image:"../Images/Movies/now_showing/avengers.jpg"},
     { name: "Mikael: Pemburu Dua Alam", type: "Action", duration: "2h", rating:"4.5", language:"Malay", age:"../Images/Logo and Icon/age_p13.png", ageRating: "P13", image:"../Images/Movies/now_showing/mikael.jpg"},
     { name: "Mission: Impossible-Dead Reckoning", type: "Action", duration: "2h 43m", language:"English", age:"../Images/Logo and Icon/age_p13.png", ageRating: "P13", rating:"4.9", image:"../Images/Movies/now_showing/mission_impossible_poster.jpg"},
@@ -188,7 +196,9 @@ function chooseMovieTab(tab, button) {
         tabs[i].classList.remove("active");
     }
 
-    button.classList.add("active");
+    if(button) {
+        button.classList.add("active");
+    }
 
     // Get movies for the selected tab
     filteredMovies = getFilteredMovies();
@@ -213,14 +223,13 @@ function chooseMovieTab(tab, button) {
     updateMovieCount();
 }
 
-var currentMovieTab = "now";
-var currentMovieType = "all";
-var selectedLanguages = [];
-var selectedAges = [];
-var selectedGenres = [];
-var filterSort = "rating";
-var searchKeyword = "";
+var tabParam = new URLSearchParams(window.location.search).get("tab");
 
+if (tabParam === "coming") {
+    currentMovieTab = "coming";
+} else {
+    currentMovieTab = "now";
+}
 
 // Show the showing now movies
 function displayMoviePage(type) {
@@ -655,7 +664,16 @@ if (homeSoonList){
 
 
 if (movieList && soonList){
-    refreshMovies();
+    var tabs = document.querySelectorAll(".movie-tab");
+    var selectedButton = null;
+
+    for (var i = 0; i < tabs.length; i++) {
+        if (tabs[i].textContent.trim().toLowerCase().includes(currentMovieTab)) {
+            selectedButton = tabs[i];
+        }
+    }
+
+    chooseMovieTab(currentMovieTab, selectedButton);
 
 }
 
@@ -690,9 +708,19 @@ function chooseHall(hall, button) {
 // open page with hall already chosen from halls.html page
 var hallParam = new URLSearchParams(window.location.search).get("hall");
 
-if (hallParam == "Dolby" || hallParam == "Junior" || hallParam == "IMAX" || hallParam == "ScreenX") {
+if (hallParam && hallMovies[hallParam]) {
     var hallButton = document.querySelector('[data-hall="' + hallParam + '"]');
     chooseHall(hallParam, hallButton);
+
+    // Automatically scroll to the selected hall
+    if (hallButton) {
+        hallButton.scrollIntoView({
+            behavior: "smooth",
+            block: "nearest",
+            inline: "center",
+        });
+    }
+
 } else {
     // show all halls
     chooseHall("All", document.querySelector('[data-hall="All"]'));

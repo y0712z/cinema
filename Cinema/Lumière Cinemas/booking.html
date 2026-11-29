@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumière Cinema</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/home.css">
+    <link rel="stylesheet" href="../css/booking.css">
+    <script src="..//JavaScript/main.js" defer></script>
+    <script src="..//JavaScript/movies.js" defer></script>
+    <script src="..//JavaScript/booking.js" defer></script>
+</head>
+<body>
+   <header>
+        <!-- menu button for mobile -->
+        <button id="menu-toggle" type="button" 
+                aria-label="Toggle menu"
+                aria-controls="sidebar"
+                aria-expanded="false">
+            <span class="hamburger"></span>
+        </button>
+
+        <!-- theme toggle for desktop -->
+        <button class = "theme-toggle header-theme-toggle" type="button"
+            aria-label="Toggle dark/light mode"></button>
+
+        <a href="signup.html" class="signupbox signup" id="accountLink">SIGN UP</a>
+    </header>
+
+    <!--menu navigation-->
+    <nav class="sidebar" id="sidebar">
+        <ul>
+            <li><a href="home.html">HOME</a></li>
+            <li><a href="movies.html">MOVIES</a></li>
+            <li><a href="halls.html">OUR HALLS</a></li> 
+            <li><a href="food.html">FOOD & DRINKS</a></li>
+            <li><a href="team.html">OUR TEAM</a></li>
+            <li><a href="orders.html">YOUR ORDERS</a></li>
+            <div class="theme-container">
+                <li><p class="theme-label">THEME: </p></li>
+                <li><button class="theme-toggle" type="button" 
+                aria-label="Toggle dark/light mode"></button></li>
+            </div>
+        </ul> 
+    </nav>
+    
+    <!--navigation bar-->
+     <nav class="navbar">
+        <ul>
+            <li><a href="home.html">HOME</a></li>
+            <li><a href="movies.html">MOVIES</a></li>
+            <li><a href="halls.html">OUR HALLS</a></li> 
+            <li><a href="food.html">FOOD & DRINKS</a></li>
+            <li class="add-nav"><a href="team.html">OUR TEAM</a></li>
+        </ul> 
+    </nav>
+
+     <hr>
+
+    <main>
+        <!-- Section 1 : Movie Information -->
+         <section id ="movie-info">
+            <div class="movie-details">
+                <div class="movie-poster">
+                    <img id="movie-image" src="" alt="Movie Poster">
+                </div>
+
+                <div class="movie-text">
+                    <div class="movie-title">
+                        <h1 id="movie-name"></h1>
+                        <div class="movie-rating">
+                        <span id="movie-rating"></span>
+                        </div>
+                    </div>
+
+                    <div class="movie-info">
+                        <img id="movie-age" src="" alt="Age Rating">
+                        <span id="movie-genre"></span>
+                        <span id="movie-duration"></span>
+                        <span id="movie-language"></span>
+                    </div>
+
+                    <div id="synopsis">
+                      <p id="movie-synopsis"></p>
+                    </div>
+
+                </div>
+
+            </div>
+
+         </section>
+    
+         <!-- Section 2 : Movie Reviews -->
+         <section id ="movie-reviews">
+
+            
+         </section>
+    
+         <!-- Section 3 : Date Selection -->
+         <section id ="date-selection">
+
+            
+         </section>
+
+         <!-- Section 4 : Cinema Selection -->
+         <section id ="cinema-selection">
+
+            
+         </section>
+
+           <!-- Section 5: Hall and Showtime -->
+        <section id="showtime-selection">
+            
+        </section>
+
+
+        <!-- Section 6: Booking Summary -->
+        <section id="booking-summary">
+            
+        </section>
+
+    </main>
+        
+    <footer>
+
+        <hr>
+        
+         <p class="copyright">
+            &copy; 2026 Lumière Cinema. All rights reserved.
+        </p>
+    </footer>
+
+</body> 
+</html>

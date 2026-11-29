@@ -104,39 +104,33 @@
         <!-- hall type selection-->
          <section class="hall-section">
         <div class="hall-list" id="hallList">
-                    <button class="halls-card selected" 
-                        onclick="chooseHall('All', this)">
-                        <b>All Halls</b>
-                    </button>
+            <button class="halls-card selected" data-hall="All" onclick="chooseHall('All', this)">
+                    <b>All Halls</b>
+            </button>
 
-                    <button class="halls-card" 
-                        onclick="chooseHall('Dolby', this)">
-                        <div class="hall-logo dolby-logo">
-                            <img src = "../Images/Logo and Icon/dolby_logo.svg" alt="Dolby Logo">
-                        </div>
-                    </button>
+            <button class="halls-card" data-hall="Dolby" onclick="chooseHall('Dolby', this)">
+                <div class="hall-logo dolby-logo">
+                      <img src = "../Images/Logo and Icon/dolby_logo.svg" alt="Dolby Logo">
+                </div>
+            </button>
                    
-                    <button class="halls-card" 
-                        onclick="chooseHall('Junior', this)">
-                        <div class="hall-logo junior-logo">
-                            <img src = "../Images/Logo and Icon/junior_logo.svg" alt="Junior Logo">
-                        </div>
-                    </button>
+            <button class="halls-card" data-hall="Junior" onclick="chooseHall('Junior', this)">
+                <div class="hall-logo junior-logo">
+                        <img src = "../Images/Logo and Icon/junior_logo.svg" alt="Junior Logo">
+                </div>
+            </button>
                     
-                    <button class="halls-card" 
-                        onclick="chooseHall('IMAX', this)">
-                        <div class="hall-logo imax-logo">
-                            <img src = "../Images/Logo and Icon/imax_logo.svg" alt="IMAX Logo">
-                        </div>
-                    </button>
+            <button class="halls-card" data-hall="IMAX" onclick="chooseHall('IMAX', this)">
+                <div class="hall-logo imax-logo">
+                    <img src = "../Images/Logo and Icon/imax_logo.svg" alt="IMAX Logo">
+                </div>
+            </button>
                     
-                    <button class="halls-card" 
-                        onclick="chooseHall('ScreenX', this )">
-                        <div class="hall-logo screenx-logo">
-                            <img src = "../Images/Logo and Icon/screenx_logo.svg" alt="SCREEN X Logo">
-                        </div>
-                    </button>
-        
+            <button class="halls-card" data-hall="ScreenX" onclick="chooseHall('ScreenX', this )">
+                <div class="hall-logo screenx-logo">
+                    <img src = "../Images/Logo and Icon/screenx_logo.svg" alt="SCREEN X Logo">
+                </div>
+            </button>
         </div>
 </section>
 
@@ -144,13 +138,11 @@
     <section class="movie-section">
         <div class="movie-tabs"> 
 
-            <button class="movie-tab active" 
-                onclick="chooseMovieTab('now', this)">
+            <button class="movie-tab active" onclick="chooseMovieTab('now', this)">
                 Now Showing
             </button>
             
-            <button class="movie-tab" 
-                onclick="chooseMovieTab('coming', this)">
+            <button class="movie-tab" onclick="chooseMovieTab('coming', this)">
                 Coming Soon
             </button>
         </div>

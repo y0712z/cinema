@@ -2,7 +2,6 @@ footer {
     background-image: none;
 }
 
-
 body {
     margin: 0;
     font-family: Arial, sans-serif;
@@ -28,6 +27,7 @@ body {
 }
 
 .filter-button {
+    position: relative;
     width: 46px;
     height: 46px;
     flex-shrink: 0;
@@ -39,11 +39,35 @@ body {
     cursor: pointer;
 }
 
+.filter-button:active {
+    border: 1px solid var(--gold);
+}
+
 .filter-icon {
     width: 23px;
     height: 23px;
     display: block;
     margin: auto;
+}
+
+.filter-count {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    background: var(--gold);
+    color: var(--gold-ink);
+    font-size: 11px;
+    font-weight: bold;
+    min-width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.filter-count[hidden]{
+    display:none;
 }
 
 .panel {
@@ -68,10 +92,11 @@ body {
 }
 
 .filter-content h4 {
-    margin: 20px 0 12px;
+    margin: 30px 0 16px;
     color: var(--text);
     font-size: 14px;
     letter-spacing: 1px;
+    font-weight: bold;
 }
 
 .filter-content h4:first-child {
@@ -81,37 +106,91 @@ body {
 .filter-options {
     display: flex;
     flex-wrap: wrap;
-    gap: 10px;
+    gap: 15px;
 }
 
 .filter-options button {
-    padding: 10px 15px;
+    padding: 10px 25px;
     border: 1px solid var(--line);
-    border-radius: 8px;
-    background: var(--bg);
+    border-radius: 15px;
+    background: var(--surfaces);
     color: var(--text);
     cursor: pointer;
     transition: 0.2s;
 }
 
+.filter-options button.selected,
 .filter-options button.active {
     background: var(--gold);
     color: var(--gold-ink);
     border-color: var(--gold);
+    font-weight: bold;
 }
 
-.filter-actions  button {
-    padding: 11px 18px;
-    border: 1px solid var(--line);
-    border-radius: 9px;
-    background: var(--surface);
-    color: var(--text);
+.filter-actions {
+    margin-top: 30px;
+    border-top: 1px solid var(--line);
 }
 
-.filter-actions .gold-button {
+.reset {
+    margin-top: 30px;
+    margin-bottom: -10px;
+    color: var(--muted);
+    background-color: var(--surface);
+    font-size: 14px;
+    font-weight: bold;
+    border: none;
+    border-bottom: 1px solid var(--muted);
+
+}
+
+.gold-button {
+    display: block;
+    margin-left: auto;
+    margin-top: -30px;
+    padding: 15px 30px;
     background: var(--gold);
+    border-radius: 9px;
+    font-weight: bold;
+    font-size: 14px;
     color: var(--gold-ink);
     border: none;
+}
+
+#selected-filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 20px;
+}
+
+.filter-chip {
+    display: inline-flex;
+    align-items: center;
+    background: var(--bg);
+    border: 1px solid var(--muted);
+    border-radius: 20px;
+    padding: 8px 13px;
+    color: var(--text);
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.filter-chip:hover {
+    border-color: var(--gold);
+}
+
+.clear-filters {
+    background: none;
+    border: none;
+    margin-left: 10px;
+    color: var(--muted);
+    font-weight: bold;
+    border-bottom: 1px solid var(--muted);
+    cursor: pointer;
+    font-size: 13px;
 }
 
 .hall-section {
@@ -124,7 +203,7 @@ body {
     gap: 12px;
     overflow-x: auto;
     scroll-behavior: smooth;
-    scrollbar-width: none;
+    scrollbar-width: thin;
     padding-bottom: 5px;
 }
 
@@ -170,19 +249,18 @@ body {
 }
 
 .movie-section {
-    padding: 25px 30px;
+    padding: 10px 5px;
 }
 
 /* Tab container */
 .movie-tabs {
     display: flex;
     justify-content: center;
-    gap: 30px;
-    border-bottom: 1px solid var(--line);
+    gap: 50px;
 }
 
 .movie-tab {
-    padding: 12px 5px;
+    padding: 12px 10px;
     border: none;
     border-bottom: 3px solid transparent;
     background: none;
@@ -202,16 +280,35 @@ body {
     display: grid;
     grid-template-columns: repeat(2,1fr);
     gap: 25px;
-    padding: 30px 0;
+    width: 100%;
+    max-width: 700px;
+    padding: 30px 15px;
+    margin: 0 auto;
+    box-sizing: border-box;
+
+}
+
+#moviepage{
+    width: 100%;
+    min-width: 0;
 }
 
 #soon-list.movie-gallery {
     display: none;
 }
 
+.poster img.age_icon {
+    position: absolute;
+    top: 5px;
+    left: 5px;
+    width: 25px;
+    height: 25px;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    object-fit: contain;
+}
 
 
-    
 
 /* small screens: 2 per row so logos stay readable */
 @media (max-width:700px){

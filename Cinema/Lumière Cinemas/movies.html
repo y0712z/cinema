@@ -8,8 +8,6 @@
     <link rel="stylesheet" href="../css/home.css">
     <link rel="stylesheet" href="../css/movies.css">
     <script src="..//JavaScript/main.js" defer></script>
-    <script src="..//JavaScript/home.js" defer></script>
-    <script src="..//JavaScript/halls.js" defer></script>
     <script src="..//JavaScript/movies.js" defer></script>
 </head>
 <body>
@@ -62,8 +60,9 @@
             <input id="search" type="search" 
             placeholder="Search movies or genres">
 
-            <button class="filter-button" onclick="toogleFilter()">
-                <img src="../Images/Logo and Icon/white_filter.svg" alt="Filter" class="filter-icon">
+            <button class="filter-button" onclick="toogleFilterPanel()">
+                <img class="filter-icon" src="../Images/Logo and Icon/white_filter.svg" alt="Filter">
+                <span class="filter-count" id="filterCount" hidden>0</span>
             </button>
         </div>         
 
@@ -73,7 +72,6 @@
 
     <h4>LANGUAGE</h4>
     <div class="filter-options">
-        <button onclick="chooseLanguage('All', this)" class="active">All</button>
         <button onclick="chooseLanguage('English', this)">English</button>
         <button onclick="chooseLanguage('Malay', this)">Malay</button>
         <button onclick="chooseLanguage('Mandarin', this)">Mandarin</button>
@@ -81,25 +79,36 @@
 
     <h4>AGE RATING</h4>
     <div class="filter-options">
-        <button onclick="chooseAge('All', this)" class="active">All ratings</button>
-        <button onclick="chooseAge('U', 'U', this)">U</button>
-        <button onclick="chooseAge('P13', 'P13', this)">P13</button>
-        <button onclick="chooseAge('18', '18', this)">18</button>
+        <button onclick="chooseAge('U', this)">U</button>
+        <button onclick="chooseAge('P13', this)">P13</button>
+        <button onclick="chooseAge('18', this)">18</button>
+    </div>
+
+    <h4>GENRE</h4>
+    <div class="filter-options">
+        <button onclick="chooseGenre('Action', this)">Action</button>
+        <button onclick="chooseGenre('Animation', this)">Animation</button>
+        <button onclick="chooseGenre('Drama', this)">Drama</button>
+        <button onclick="chooseGenre('Thriller', this)">Thriller</button>
+        <button onclick="chooseGenre('Romance', this)">Romance</button>
+        <button onclick="chooseGenre('Comedy', this)">Comedy</button>
+        <button onclick="chooseGenre('Horror', this)">Horror</button>
+        <button onclick="chooseGenre('Sci-Fi', this)">Sci-Fi</button>
     </div>
 
     <h4>SORT BY</h4>
     <div class="filter-options">
-        <button id="sort-rating" class="filter-btn active" onclick="chooseSort('rating')">Top rated</button>
-        <button id="sort-az" class="filter-btn" onclick="chooseSort('az')">A to Z</button>
+        <button id="sort-rating" class="filter-btn active" onclick="chooseSort('rating', this)">Top rated</button>
+        <button id="sort-az" class="filter-btn" onclick="chooseSort('az', this)">A to Z</button>
     </div>
 
     <div class="filter-actions">
-        <button onclick="resetFilter()">Reset</button>
-        <button class="gold-button" onclick="applyFilter()">Apply filters</button>
+        <button class="reset" onclick="resetFilter()">Reset all</button>
+        <button id="apply-filter-button" class="gold-button" onclick="applyFilter()">Show movies</button>
     </div>
 
 </div>
-    </div>
+</div>
 
         <!-- hall type selection-->
          <section class="hall-section">
@@ -155,10 +164,11 @@
             </button>
         </div>
     
-        
+<!-- Selected filters will display here -->
+<div id="selected-filters"></div>
+
 <!-- Movie listing-->
         <div class="movie-gallery" id="movie-list"></div>
-
         <div class="movie-gallery" id="soon-list"></div>
 </section>
 

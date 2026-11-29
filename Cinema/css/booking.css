@@ -1,0 +1,137 @@
+footer {
+    background-image: none;
+}
+
+#movie-info {
+    box-sizing: border-box;
+    width: 95%;
+    max-width: 1100px;
+    position: relative;
+    top: -5px;
+    left: -23px;
+    margin: 20px auto 50px;
+    padding: 0;
+    min-height: auto;
+    font-family: Arial, sans-serif;
+}
+
+.movie-details {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    align-items: center;
+    gap: 10px;
+}
+
+.movie-poster img {
+    width: 100%;
+    max-width: 200px;
+    aspect-ratio: 2/3;
+    object-fit: cover;
+    border-radius: 12px;
+    display: block;
+}
+
+.movie-text {
+    min-width: 0;
+}
+
+.movie-title {
+    display: flex;
+    align-items: center;
+    margin: -10px -30px 14px -5px;
+}
+
+#movie-name {
+    font-size: 18.5px;
+    line-height: 1.2;
+    margin: 0;
+    min-width: 0;
+    flex: 1;
+    text-wrap: balance;
+}
+
+#movie-age {
+    position: relative;
+    bottom: 5px;
+    right: 3px;
+    width: auto;
+    height: 26px;
+    flex-shrink: 0;
+}
+
+.movie-info {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 15px;
+    margin-bottom: 10px;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 300;
+}
+
+.movie-info span {
+    white-space: nowrap;
+    margin: 0 -5px;
+}
+
+.movie-rating {
+    display: inline-flex;
+    align-items: center;
+    position: relative;
+    top: 5px;
+    right: -15px;
+    margin-bottom: 18px;
+    padding: 6px 14px;
+    border: 2px solid var(--line);
+    background: var(--bg);
+    color: var(--gold);
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 15px;
+}
+
+.movie-details #synopsis {
+    width: 100%;
+    box-sizing: border-box;
+    margin-top: 10px;
+    padding-right: 0;
+}
+
+.movie-details #synopsis p {
+    width: 100%;
+    max-width: none;
+    box-sizing: border-box;
+    font-size: 14px;
+    line-height: 1.4;
+    margin: 0;
+    color: var(--muted);
+    font-weight: 300;
+}
+
+/* Responsive Layout */
+@media screen and (max-width: 600px) {
+
+    #movie-info {
+        width: 90%;
+        margin: 30px auto;
+    }
+
+    .movie-details {
+        grid-template-columns: minmax(110px, 38%) 1fr;
+        gap: 20px;
+    }
+
+    .movie-poster img {
+        width: 100%;
+    }
+
+    .movie-text h1 {
+        font-size: clamp(22px, 5vw, 28px);
+    }
+
+    .movie-info {
+        gap: 8px 12px;
+        font-size: 14px;
+    }
+
+}

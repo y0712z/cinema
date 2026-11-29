@@ -14,7 +14,7 @@
 
 */
 html {
-    zoom: 0.94;
+    zoom: 0.93;
 }
 
 /* Dark Theme (Default) */
@@ -558,10 +558,12 @@ footer hr {
 
 .scroll-btn.prev {
     left: -10px;
+    opacity: 80%;
 }
 
 .scroll-btn.next {
     right: -10px;
+    opacity: 80%;
 }
 
 .horizontal-scroll {

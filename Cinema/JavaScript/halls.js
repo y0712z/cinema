@@ -90,15 +90,20 @@ function showHalls(type) {
     document.getElementById("halls-list").innerHTML = html;
 }
 
-showHalls("all");
+// Only run on pages that have the halls list
+if (document.getElementById("halls-list")) {
 
-// filter type of hall
-function chooseHall(hall,button){
-    let buttons = document.querySelectorAll(".halls-card");
+    showHalls("all");
 
-    buttons.forEach(btn => {
-        btn.classList.remove("Selected");
+    // Hall book button
+    document.getElementById("halls-list").addEventListener("click", function (e) {
+        var btn = e.target.closest("button");
+        if (!btn) return;
+
+        var hall = halls[btn.dataset.index];
+
+        if (btn.classList.contains("book")) {
+            window.location.href = "booking.html?hall=" + encodeURIComponent(hall.name);
+        };
     });
-
-    button.classList.add("Selected");
 }

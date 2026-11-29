@@ -1,0 +1,27 @@
+.terms {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 20px 0;
+    color: var(--text);
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+}
+
+.terms .h1 {
+    margin-bottom: 4px;
+}
+
+.terms h2 {
+    margin-top: 28px;
+    color: var(--gold);
+    font-size: 1.2rem;
+}
+
+.terms .updated {
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.terms a {
+    color: var(--gold-text);
+}

@@ -36,7 +36,6 @@
     color: var(--muted);
 }
 
-
 /*Box around the form*/
 .signin .box {
     background-color: var(--surface);
@@ -231,6 +230,33 @@
     color: var(--muted);
 }
 
+/*cancel button*/
+.signin .close_btn {
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    font-size: 1.5rem;
+    color: var(--text);
+    text-decoration: none;
+}
+
+.signin .close_btn:hover {
+    color: var(--gold-text);
+    text-decoration: none;
+}
+
+/*longer box for phone*/
+@media (max-width: 600px) {
+    .signin .box {
+        min-height: 75vh;
+        padding: 30px 22px;
+    }
+
+    .signin .button {
+        margin-top: 40px;
+    }
+}
+
 /*for bigger screens*/
 @media (min-width: 900px) {
     .signin .page {
@@ -252,9 +278,4 @@
     }
 }
 
-@media (min-width: 1220px) {
-    .signin {
-        margin-top: var(--header-h);
-    }
-}
 

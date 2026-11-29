@@ -26,6 +26,8 @@
                     <p class="subtitle">It takes just 3 quick steps.</p>
 
                     <div class="box">
+                        <a href="home.html" class="close_btn" id="close_btn" aria-label="Cancel sign up">&#10005</a>
+
                         <!--Numbered circle-->
                         <div class="steps">
                             <div class="step_item"><div class="circle active" id="circle1">1</div><p>Contact</p></div>
@@ -76,14 +78,15 @@
 
                             <div class="check_row">
                                 <input type="checkbox" id="terms">
-                                <label for="terms">I agree to the Terms &amp; Services</label>
+                                <label for="terms">I agree to the <a href=terms.html target="_blank" rel="noopener">
+                                Terms &amp; Service</a></label>
                             </div>
                             <p class="error" id="termsError"></p>
                         </div>
 
                         <!--buttons: back button is hidden in step 1-->
                             <div class="buttons">
-                                <button type="button" class="button back" id="backBtn" style="display: none;">Back</button>
+                                <button type="button" class="button back" id="backBtn">Back</button>
                                 <button type="button" class="button" id="nextBtn">Continue</button>
                             </div>
 

@@ -15,6 +15,11 @@ var hallMovies = {
 };
 
 var currentHall = "All";
+var hallParam = new URLSearchParams(window.location.search).get("hall");
+
+if (hallParam && hallMovies[hallParam]) {
+    currentHall = hallParam;
+}
 
 function inHall(movie) {
     if (currentHall == "All") {
@@ -242,7 +247,11 @@ function displayMoviePage(type) {
         }
     }
 
-    document.getElementById("movie-list").innerHTML = html;
+    document.getElementById("movie-list");
+
+    if(movieList) {
+        movieList.innerHTML = html;
+    }
 }
 
 // Show the coming soon movies
@@ -268,7 +277,11 @@ function displayComingSoon(type) {
         }
     }
 
-    document.getElementById("soon-list").innerHTML = html;
+    document.getElementById("soon-list");
+
+    if(soonList) {
+        soonList.innerHTML = html;
+    }
 }
 
 // Movie page - Click Now Showing Movie Card
@@ -363,7 +376,7 @@ function chooseSort(sort) {
 function getFilteredMovies() {
 
     var result = [];
-
+    
     var movies;
 
     if(currentMovieTab === "now") {
@@ -393,8 +406,9 @@ function getFilteredMovies() {
 
         var matchGenre = selectedGenres.length === 0 ||
                         selectedGenres.includes(movie.type);
+        var matchHall = inHall(movie);
 
-        if (matchLanguage && matchAge && matchGenre && matchSearch) {
+        if (matchLanguage && matchAge && matchGenre && matchHall && matchSearch) {
             result.push(movie);
         }
     }
@@ -460,6 +474,10 @@ function displaySelectedFilters() {
 
     var selected = document.getElementById("selected-filters");
 
+    if (!selected) {
+    return;
+    }
+
     selected.innerHTML = "";
 
    // Add language chips
@@ -477,9 +495,13 @@ function displaySelectedFilters() {
         createFilterChip(selectedGenres[i], "genre");
     }
 
+    if (currentHall !== "All"){
+        createFilterChip(currentHall, "hall");
+    }
+
     // Add Clear all button
     if (selectedLanguages.length + selectedAges.length +
-        selectedGenres.length > 0) {
+        selectedGenres.length > 0 || currentHall !== "All") {
              
         var clearButton = document.createElement("button");
 
@@ -488,6 +510,8 @@ function displaySelectedFilters() {
         clearButton.onclick = resetFilter;
 
         selected.appendChild(clearButton);
+        } else {
+        // No filters selected
         }
     }
 
@@ -518,14 +542,30 @@ function removeFilter(value, type) {
         array = selectedLanguages;
     } else if (type === "age") {
         array = selectedAges;
-    } else {
+    } else if (type === "genre") {
         array = selectedGenres;
+    } else if (type === "hall"){
+        currentHall = "All";
+
+        var hallButtons = document.querySelectorAll(".halls-card");
+
+        hallButtons.forEach(function(btn) {
+            btn.classList.remove("selected");
+        });
+
+         var allHallButton = document.querySelector('[data-hall="All"]');
+
+        if (allHallButton) {
+        allHallButton.classList.add("selected");
+        }
     }
 
-    var index = array.indexOf(value);
+    if (type !== "hall") {
+        var index = array.indexOf(value);
 
-    if (index !== -1) {
-        array.splice(index, 1);
+        if (index !== -1) {
+            array.splice(index, 1);
+        }
     }
 
     // Remove selected appearance from its button
@@ -557,12 +597,27 @@ function resetFilter() {
     selectedAges = [];
     selectedGenres = [];
     filterSort = "rating";
+    currentHall = "All";
 
     var buttons = document.querySelectorAll("#filter-panel .filter-options button");
 
     for (var i = 0; i < buttons.length; i++) {
         buttons[i].classList.remove("selected");
     }
+
+  // Reset all hall buttons
+var hallButtons = document.querySelectorAll(".halls-card");
+
+hallButtons.forEach(function(btn) {
+    btn.classList.remove("selected");
+});
+
+// Highlight only All Hall
+var allHallButton = document.querySelector('[data-hall="All"]');
+
+if (allHallButton) {
+    allHallButton.classList.add("selected");
+}
 
     // Restore default sorting
     document.getElementById("sort-rating").classList.add("active");
@@ -613,6 +668,7 @@ if (searchInput) {
         refreshMovies();
     });
 }
+
 //choose hall
 function chooseHall(hall, button) {
     currentHall = hall;
@@ -623,11 +679,12 @@ function chooseHall(hall, button) {
         btn.classList.remove("selected");
     });
 
-    button.classList.add("selected");
+    if (button) {
+        button.classList.add("selected");
+    }
 
     // show only the movies for this hall
-    showNowshowing("all");
-    showComingsoon("all");
+    refreshMovies();
 }
 
 // open page with hall already chosen from halls.html page

@@ -142,3 +142,64 @@ document.getElementById("soon-list").addEventListener("click", function (e) {
         );
     }
 });
+
+// Open and Close Filter Box 
+function toogleFilter(){
+    let panel = document.getElementById("filter-panel");
+
+    if (panel.style.display === "flex") {
+        panel.style.display = "none";
+    } else {
+        panel.style.display = "flex";
+    }
+}
+
+// Choose movie category
+function chooseMovieTab(status, button) {
+    let tabs = document.querySelectorAll(".movie-tab");
+
+    tabs.forEach(function(tab) {
+        tab.classList.remove("active");
+    });
+
+    // Activate clicked tab
+    button.classList.add("active");
+
+    // Display selected movie array
+    if (status === "now") {
+       document.getElementById("movie-list").style.display = "grid";
+       document.getElementById("soon-list").style.display = "none";
+
+       showNowshowing("all");
+    }
+    else {
+        document.getElementById("movie-list").style.display = "none";
+       document.getElementById("soon-list").style.display = "grid";
+         showNowshowing("all")
+    }
+}
+
+// Filter movie 
+function chooseLanguage(language,button) {
+    filterLanguage = language;
+
+    var buttons = document.querySelectorAll(".filter-options button");
+
+    for (var i = 0; i<buttons.length; i++){
+        buttons[i].classList.remove("active");
+    }
+
+    button.classList.add("active");
+}
+
+function chooseAge(age ,button) {
+    filterAge = age;
+
+    var buttons = document.querySelectorAll(".filter-options button");
+
+    for (var i = 0; i<buttons.length; i++){
+        buttons[i].classList.remove("active");
+    }
+
+    button.classList.add("active");
+}

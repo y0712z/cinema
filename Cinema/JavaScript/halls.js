@@ -91,3 +91,14 @@ function showHalls(type) {
 }
 
 showHalls("all");
+
+// filter type of hall
+function chooseHall(hall,button){
+    let buttons = document.querySelectorAll(".halls-card");
+
+    buttons.forEach(btn => {
+        btn.classList.remove("Selected");
+    });
+
+    button.classList.add("Selected");
+}

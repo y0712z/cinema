@@ -10,7 +10,7 @@
 
         <script src="..//JavaScript/theme.js"></script>
         <script src="..//JavaScript/main.js" defer></script>
-        <script src="..//JavaScript/signin.js" defer></script>
+        <script src="..//JavaScript/signup.js" defer></script>
         
     </head>
 
@@ -64,10 +64,7 @@
     <main class="signin">
         <div class="page">
 
-            <!--left side: picture panel-->
-
-
-            <!--right side: form-->
+            <!--Form-->
             <div class="form_side">
                 <div class="form_wrapper">
 
@@ -88,11 +85,11 @@
                         <!--step 1-->
                         <div class="step active" id="step1">
                             <label for="email">Email <span class="required">*</span></label>
-                            <input class="input" type="email" placeholder="name@example.com">
+                            <input class="input" type="email" id="email" placeholder="name@example.com">
                             <p class="error" id="emailError"></p>
 
                             <label for="phone">Phone Number <span class="required">*</span></label>
-                            <input class="input" type="tel" placeholder="0123456789">
+                            <input class="input" type="tel" id="phone" placeholder="0123456789">
                             <p class="error" id="phoneError"></p>
                         </div>
 
@@ -100,52 +97,56 @@
                         <div class="step" id="step2">
                             <label for="password">Password <span class="required">*</span></label>
                             <div class="password">
-                                <input class="input" type="password">
+                                <input class="input" type="password" id="password">
                                 <button type="button" class="show_pass" id="showPassword">Show</button>
-                                <p class="error" id="passwordError"></p>
                             </div>
+                             <p class="error" id="passwordError"></p>
 
-                            <label>Comform Password <span class="required">*</span></label>
-                            <div class="password_box">
-                                <input class="input" type="password">
+                            <label for="comfirm">Comfirm Password <span class="required">*</span></label>
+                            <div class="password">
+                                <input class="input" type="password" id="comfirm">
                                 <button type="button" class="show_pass" id="showComfirm">Show</button>
-                                <p class="error" id="comfirmError"></p>
                             </div>
+                            <p class="error" id="comfirmError"></p>
                         </div>
 
                         <!--step 3-->
                         <div class="step" id="step3">
                             <label for="username">Username <span class="required">*</span></label>
                             <input class="input" type="text" id="username" placeholder="Username">
-                            <p class="error" id="userError"></p>
+                            <p class="error" id="usernameError"></p>
 
                             <label for="dob">Date of Birth <span class="required">*</span></label>
-                            <input class="input" type="date" id="dob" placeholder="dd/mm/yyyy">
+                            <input class="input" type="date" id="dob">
                             <p class="error" id="dobError"></p>
 
                             <div class="check_row">
-                                <label for="terms">I agree to the Terms &amp; Services</label>
                                 <input type="checkbox" id="terms">
+                                <label for="terms">I agree to the Terms &amp; Services</label>
                             </div>
                             <p class="error" id="termsError"></p>
                         </div>
 
-                        <!--Buttons: back button is hidden in step 1-->
+                        <!--buttons: back button is hidden in step 1-->
                             <div class="buttons">
                                 <button type="button" class="button back" id="backBtn" style="display: none;">Back</button>
                                 <button type="button" class="button" id="nextBtn">Continue</button>
                             </div>
-                    </div>
+
+                        <!--success message-->
+                       <div class="popup" id="successPopup">
+                        <div class="popup_box">
+                            <p class="popup_icon">✓</p>
+                            <h2>Success!</h2>
+                            <p>Your account has been created.</p>
+                        </div>
+                       </div>
                 </div>
             </div>
         </div>
     </main>
 
                 
-
-   
-
-
 
     <!--footer-->
     <footer>

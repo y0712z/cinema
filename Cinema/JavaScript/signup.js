@@ -3,9 +3,10 @@ var currentStep = 1;
 var totalSteps = 3;
 
 var progressFill = document.getElementById("progress");
-var backButton = document.getElementById("nextBtn");
+var backButton = document.getElementById("backBtn");
 var nextButton = document.getElementById("nextBtn");
 
+//depending on which step will show the circle
 function showStep(number) {
     for (var i = 1; i <= totalSteps; i++) {
         var step = document.getElementById("step" + i);
@@ -18,8 +19,8 @@ function showStep(number) {
         }
         else if (i < number) {
             step.className = "step";
-            circle.className = "circle done";
-            circle.textContent = "✔";
+            circle.className = "circle complete";
+            circle.textContent = i;
         }
         else {
             step.className = "step";
@@ -27,6 +28,10 @@ function showStep(number) {
             circle.textContent = i;
         }
     }
+
+    //progress bar
+    progressFill.style.width = (number / totalSteps) * 100 + "%"
+
     //back button hidden in step 1
     if (number === 1) {
         backButton.style.display = "none";
@@ -40,7 +45,7 @@ function showStep(number) {
         nextButton.textContent = "Finish";
     }
     else {
-        nextButton.textContent = "Continue"
+        nextButton.textContent = "Continue";
     }
 }
 
@@ -63,6 +68,181 @@ function emailAlreadyUsed(email) {
     return false;
 }
 
+//checking what user typed and error checking
+function showError (fieldName, message) {
+    document.getElementById(fieldName + "Error").textContent = message;
+}
+
+//check step 1 input (email and phone no.)
+function checkStep1() {
+    var allGood = true;
+    var email = document.getElementById("email").value.trim().toLowerCase();
+    var phone = document.getElementById("phone").value.trim();
+    
+    phone = phone.replaceAll(" ", "").replaceAll("-", ""); //ignore spaces and dash
+
+    showError("email", "");
+    showError("phone", "");
+
+    if (email.indexOf("@") === -1 || email.indexOf(".") === -1) {
+        showError("email", "Enter a valid email, like name@example.com");
+        allGood = false;
+    }
+
+    else if (emailAlreadyUsed(email)) {
+        showError("email", "An account with this email already exists");
+        allGood = false;
+    }
+
+    if (isNaN(phone) || phone.length < 9) {
+        showError("phone", "Enter a valid phone number (digits only, at least 9)");
+        allGood = false;
+    }
+
+    return allGood;
+}
+
+//check step 2 (password and comfirm pass)
+function checkStep2() {
+    var allGood = true;
+    var password = document.getElementById("password").value;
+    var comfirm = document.getElementById("comfirm").value;
+
+    showError("password", "");
+    showError("comfirm", "");
+
+    if (password.length < 8) {
+        showError("password", "Use at least 8 characters");
+        allGood = false;
+    }
+
+    if (comfirm !== password || comfirm === "") {
+        showError("comfirm", "Passwords do not match");
+        allGood = false;
+    }
+
+    return allGood;
+}
+
+//check step 3 (username and dob and terms)
+function checkStep3() {
+    var allGood = true;
+    var username = document.getElementById("username").value.trim();
+    var dob = document.getElementById("dob").value;
+    var termsTicked = document.getElementById("terms").checked;
+
+    showError("username", "");
+    showError("dob", "");
+    showError("terms", "");
+
+    if (username.length < 3) {
+        showError("username", "Username must be at least 3 characters");
+        allGood = false;
+    }
+
+    if (dob === "") {
+        showError("dob", "Select your date of birth");
+        allGood = false;
+    }
+
+    if (termsTicked === false) {
+        showError("terms", "Accept the Terms & Service to continue");
+        allGood = false;
+    }
+
+    return allGood;
+
+}
+
+//finishing: success message
+function finish () {
+    var newUser = {
+        email: document.getElementById("email").value.trim().toLowerCase(),
+        phone: document.getElementById("phone").value.trim(),
+        password: document.getElementById("password").value,
+        username: document.getElementById("username").value.trim(),
+        dob: document.getElementById("dob").value
+    };
+
+    //add to saved list and save list again
+    var users = getUsers();
+    users.push(newUser);
+    localStorage.setItem("users", JSON.stringify(users));
+
+    //show popup
+    document.getElementById("successPopup").className = "popup show"
+    nextButton.disable = true;
+
+    //wait 2 seconds then redirect user to home page
+    setTimeout(function() {
+        window.location.href = "home.html";
+    }, 2000)
+    
+}
+
+//button clicks
+nextButton.addEventListener("click", function() {
+    var isValid = false;
+
+    //check which step currently on
+    if (currentStep === 1) {
+        isValid = checkStep1();
+    }
+
+    else if (currentStep === 2) {
+        isValid = checkStep2();
+    }
+
+    else {
+        isValid = checkStep3();
+    }
+
+    //if theres error user must fix first
+    if (isValid === false) {
+        return;
+    }
+
+    if (currentStep < totalSteps) {
+        currentStep = currentStep + 1;
+        showStep(currentStep);
+    }
+
+    else {
+        finish();
+    }
+});
+
+backButton.addEventListener("click", function() {
+    if (currentStep > 1) {
+        currentStep = currentStep -1;
+        showStep(currentStep);
+    }
+});
+
+//show/ hide password
+function togglePassword(inputID, buttonID) {
+    var input = document.getElementById(inputID);
+    var button = document.getElementById(buttonID);
+
+    if (input.type === "password") {
+        input.type = "text";
+        button.textContent = "Hide";
+    }
+
+    else {
+        input.type = "password";
+        button.textContent = "Show";
+    }
+}
+
+document.getElementById("showPassword").addEventListener("click", function() {
+    togglePassword("password", "showPassword");
+});
+
+document.getElementById("showComfirm").addEventListener("click", function() {
+    togglePassword("comfirm", "showComfirm");
+});
 
 
-showStep(3);
+
+showStep(1);

@@ -6,6 +6,34 @@ var progressFill = document.getElementById("progress");
 var backButton = document.getElementById("backBtn");
 var nextButton = document.getElementById("nextBtn");
 
+// Choose Sign Up or Login
+function chooseAuthTab(tab,button){
+
+    // Get all tabs
+    var tabs = document.querySelectorAll(".auth-tab");
+
+    // Remove active class from all tabs
+    for (var i = 0; i < tabs.length; i++) {
+        tabs[i].classList.remove("active");
+    }
+
+    // Activate selected tab
+    button.classList.add("active");
+
+      // Display the selected form
+    if (tab === "signup") {
+
+        document.getElementById("signup").style.display = "block";
+        document.getElementById("login").style.display = "none";
+
+    } else {
+
+        document.getElementById("signup").style.display = "none";
+        document.getElementById("login").style.display = "block";
+
+    }
+}
+
 //depending on which step will show the circle
 function showStep(number) {
     for (var i = 1; i <= totalSteps; i++) {
@@ -247,3 +275,6 @@ document.getElementById("showComfirm").addEventListener("click", function() {
 
 
 showStep(1);
+
+
+

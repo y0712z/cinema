@@ -15,10 +15,27 @@
 
     <body>
 
-    <main class="signin">
-        <div class="page">
+        <img src = "../Images/Logo and Icon/dark_logo.svg" alt="Logo"
+>
 
-            <!--Form-->
+        <!-- Sign Up / Login Tab Selection-->
+        <div class="auth-tabs"> 
+
+            <button class="auth-tab active" 
+                onclick="chooseAuthTab('signup', this)">
+                Sign Up
+            </button>
+            
+            <button class="auth-tab" 
+                onclick="chooseAuthTab('login', this)">
+                Login
+            </button>
+        </div>
+
+ <section class="signin" id="signup">
+            <div class="page">
+
+            <!-- Sign Up Form-->
             <div class="form_side">
                 <div class="form_wrapper">
 
@@ -111,7 +128,8 @@
                 </div>
             </div>
         </div>
-    </main>
+    </section>
+    
 
 
     </body>

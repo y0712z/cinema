@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="../css/main.css">
     <link rel="stylesheet" href="../css/food.css">
     <script src="..//JavaScript/main.js" defer></script>
+    <script src="..//JavaScript/food.js" defer></script>
 </head>
 <body>
     <header>
@@ -62,23 +63,23 @@
 
             <div class="tabs">
                 <a href="#combos" class="tab active">Combos</a>
-                <a href="#popcorn" class="tab">Popcorn</a>
-                <a href="#nugget" class="tab">Nugget</a>
-                <a href="#drinks" class="tab">Drinks</a>
+                <a href="#popcorn" class="tab active">Popcorn</a>
+                <a href="#nugget" class="tab active">Nugget</a>
+                <a href="#drinks" class="tab active">Drinks</a>
             </div>
 
             <!-- COMBOS -->
-            <h2 class="category" id="combos">Combos</h2><br>
-            <div class="food-items">
+            <h2 class="category" id="combos">Combos</h2>
+            <div class="food_items">
 
                 <div class="item" data-name="Combo 1" data-price="35.00">
                     <div class="photo" style="background-image: url('../Images/Food and Drinks/Combo1.png');"></div>
                         <h2>Combo 1</h2>
                         <p class="description">Cheese Popcorn (L) *1 + Iced Coke (M) *2</p>
-                        <div class="item-bottom">
+                        <div class="item_bottom">
                             <span class="price">RM 35.00</span>
                                 <div class="cart_button">
-                                    <button class="cart" type="button">
+                                    <button class="cart">
                                         <span class="text"><b>Add to Cart</b></span>
                                     <span class="icon">
                                         <img src="../Images/Logo and Icon/cart_icon.svg" alt="cart button">
@@ -93,7 +94,7 @@
                     <div class="photo" style="background-image: url('../Images/Food and Drinks/Combo2.png');"></div>
                         <h2>Combo 2</h2>
                         <p class="description">Caramel Popcorn (M) *1 + Iced Coke (M) *1</p>
-                        <div class="item-bottom">
+                        <div class="item_bottom">
                             <span class="price">RM 20.00</span>
                             <div class="cart_button">
                                     <button class="cart" type="button">
@@ -109,11 +110,11 @@
                 <div class="item" data-name="Combo 3" data-price="22.00">
                     <div class="photo" style="background-image: url('../Images/Food and Drinks/Combo3.png');"></div>
                         <h2>Combo 3</h2>
-                        <p class="description">Caramel Popcorn (M)*1 + Nanchos *1</p>
-                        <div class="item-bottom">
+                        <p class="description">Caramel Popcorn (M)*1 + Nachos *1</p>
+                        <div class="item_bottom">
                             <span class="price">RM 22.00</span>
                             <div class="cart_button">
-                                    <button class="cart" type="button">
+                                    <button class="cart">
                                         <span class="text"><b>Add to Cart</b></span>
                                     <span class="icon">
                                         <img src="../Images/Logo and Icon/cart_icon.svg" alt="cart button">
@@ -126,11 +127,11 @@
                 <div class="item" data-name="Combo 4" data-price="32.00">
                     <div class="photo" style="background-image: url('../Images/Food and Drinks/Combo4.png');"></div>
                         <h2>Combo 4</h2>
-                        <p class="description">Caramel Popcorn (L)*1 + Nanchos *1</p>
-                        <div class="item-bottom">
+                        <p class="description">Caramel Popcorn (L)*1 + Nachos *1</p>
+                        <div class="item_bottom">
                             <span class="price">RM 32.00</span>
                            <div class="cart_button">
-                                    <button class="cart" type="button">
+                                    <button class="cart">
                                         <span class="text"><b>Add to Cart</b></span>
                                     <span class="icon">
                                         <img src="../Images/Logo and Icon/cart_icon.svg" alt="cart button">
@@ -143,11 +144,11 @@
                  <div class="item" data-name="Combo 5" data-price="45.00">
                     <div class="photo" style="background-image: url('../Images/Food and Drinks/Combo5.png');"></div>
                         <h2>Combo 5</h2>
-                        <p class="description">Caramel Popcorn (M) *1 + Nanchos *1 + Iced Coke (M) *2</p>
-                        <div class="item-bottom">
+                        <p class="description">Caramel Popcorn (M) *1 + Nachos *1 + Iced Coke (M) *2</p>
+                        <div class="item_bottom">
                             <span class="price">RM 45.00</span>
                             <div class="cart_button">
-                                    <button class="cart" type="button">
+                                    <button class="cart">
                                         <span class="text"><b>Add to Cart</b></span>
                                     <span class="icon">
                                         <img src="../Images/Logo and Icon/cart_icon.svg" alt="cart button">
@@ -160,11 +161,11 @@
                 <div class="item" data-name="Family Combo 1" data-price="125.00">
                     <div class="photo" style="background-image: url('../Images/Food and Drinks/FamilyCombo1.png');"></div>
                         <h2>Family Combo 1</h2>
-                        <p class="description">Caramel Popcorn (L) *2 + Nanchos *2 + Iced Coke (M) *4</p>
-                        <div class="item-bottom">
+                        <p class="description">Caramel Popcorn (L) *2 + Nachos *2 + Iced Coke (M) *4</p>
+                        <div class="item_bottom">
                             <span class="price">RM 125.00</span>
                             <div class="cart_button">
-                                    <button class="cart" type="button">
+                                    <button class="cart">
                                         <span class="text"><b>Add to Cart</b></span>
                                     <span class="icon">
                                         <img src="../Images/Logo and Icon/cart_icon.svg" alt="cart button">
@@ -177,11 +178,11 @@
                 <div class="item" data-name="Family Combo 2" data-price="175.00">
                     <div class="photo" style="background-image: url('../Images/Food and Drinks/FamilyCombo2.png');"></div>
                         <h2>Family Combo 2</h2>
-                        <p class="description">Caramel Popcorn (L) *3 + Nanchos *3 + Iced Coke (M) *6</p>
-                        <div class="item-bottom">
+                        <p class="description">Caramel Popcorn (L) *3 + Nachos *3 + Iced Coke (M) *6</p>
+                        <div class="item_bottom">
                             <span class="price">RM 175.00</span>
                             <div class="cart_button">
-                                    <button class="cart" type="button">
+                                    <button class="cart">
                                         <span class="text"><b>Add to Cart</b></span>
                                     <span class="icon">
                                         <img src="../Images/Logo and Icon/cart_icon.svg" alt="cart button">
@@ -195,8 +196,8 @@
 
             <!-- POPCORN -->
             <br>
-            <h2 class="category" id="popcorn">Popcorn</h2><br>
-            <div class="food-items">
+            <h2 class="category" id="popcorn">Popcorn</h2>
+            <div class="food_items">
 
                  <div class="item" data-name="Large Popcorn" data-price="25.00">
                     <div class="photo" style="background-image: url('../Images/Food and Drinks/PopcornLarge.png');"></div>
@@ -209,10 +210,10 @@
                                 <option value="Caramel">Caramel</option>
                             </select>
                         </label>
-                        <div class="item-bottom">
+                        <div class="item_bottom">
                             <span class="price">RM 25.00</span>
                             <div class="cart_button">
-                                    <button class="cart" type="button">
+                                    <button class="cart">
                                         <span class="text"><b>Add to Cart</b></span>
                                     <span class="icon">
                                         <img src="../Images/Logo and Icon/cart_icon.svg" alt="cart button">
@@ -233,10 +234,10 @@
                                 <option value="Caramel">Caramel</option>
                             </select>
                         </label>
-                        <div class="item-bottom">
+                        <div class="item_bottom">
                             <span class="price">RM 15.00</span>
                             <div class="cart_button">
-                                    <button class="cart" type="button">
+                                    <button class="cart">
                                         <span class="text"><b>Add to Cart</b></span>
                                     <span class="icon">
                                         <img src="../Images/Logo and Icon/cart_icon.svg" alt="cart button">
@@ -266,10 +267,10 @@
                             </select>
                         </label>
 
-                        <div class="item-bottom">
+                        <div class="item_bottom">
                             <span class="price">RM 20.00</span>
                             <div class="cart_button">
-                                    <button class="cart" type="button">
+                                    <button class="cart">
                                         <span class="text"><b>Add to Cart</b></span>
                                     <span class="icon">
                                         <img src="../Images/Logo and Icon/cart_icon.svg" alt="cart button">
@@ -282,8 +283,8 @@
             </div>
 
             <!-- NUGGET -->
-            <br><h2 class="category" id="nugget">Nugget</h2><br>
-            <div class="food-items">
+            <br><h2 class="category" id="nugget">Nugget</h2>
+            <div class="food_items">
 
                 <div class="item" data-name="Nugget Set" data-price="15.00">
                     <div class="photo" style="background-image: url('../Images/Food and Drinks/NuggetSet.png');"></div>
@@ -293,15 +294,15 @@
                          <label class="option">Flavour
                             <select>
                                 <option value="Chili">Chili</option>
-                                <option value="Cheese">Tomato</option>
-                                <option value="Caramel">Cheese</option>
+                                <option value="Tomato">Tomato</option>
+                                <option value="Cheese">Cheese</option>
                                 <option value="Cream Onion">Cream Onion</option>
                             </select>
                         </label>
-                        <div class="item-bottom">
+                        <div class="item_bottom">
                             <span class="price">RM 15.00</span>
                             <div class="cart_button">
-                                    <button class="cart" type="button">
+                                    <button class="cart">
                                         <span class="text"><b>Add to Cart</b></span>
                                     <span class="icon">
                                         <img src="../Images/Logo and Icon/cart_icon.svg" alt="cart button">
@@ -318,15 +319,15 @@
                         <label class="option">Flavour
                             <select>
                                 <option value="Chili">Chili</option>
-                                <option value="Cheese">Tomato</option>
-                                <option value="Caramel">Cheese</option>
+                                <option value="Tomato">Tomato</option>
+                                <option value="Cheese">Cheese</option>
                                 <option value="Cream Onion">Cream Onion</option>
                             </select>
                         </label>
-                        <div class="item-bottom">
+                        <div class="item_bottom">
                             <span class="price">RM 10.00</span>
                             <div class="cart_button">
-                                    <button class="cart" type="button">
+                                    <button class="cart">
                                         <span class="text"><b>Add to Cart</b></span>
                                     <span class="icon">
                                         <img src="../Images/Logo and Icon/cart_icon.svg" alt="cart button">
@@ -339,8 +340,8 @@
             </div>
 
             <!-- DRINKS -->
-            <br><h2 class="category" id="drinks">Drinks</h2><br>
-            <div class="food-items">
+            <br><h2 class="category" id="drinks">Drinks</h2>
+            <div class="food_items">
 
                 <div class="item" data-name="Iced Coke" data-price="7.00">
                     <div class="photo" style="background-image: url('../Images/Food and Drinks/CocaCola.png');"></div>
@@ -352,10 +353,10 @@
                                 <option value="Large" data-price="10.00">Large</option>
                             </select>
                         </label>
-                        <div class="item-bottom">
+                        <div class="item_bottom">
                             <span class="price">RM 7.00</span>
                            <div class="cart_button">
-                                    <button class="cart" type="button">
+                                    <button class="cart">
                                         <span class="text"><b>Add to Cart</b></span>
                                     <span class="icon">
                                         <img src="../Images/Logo and Icon/cart_icon.svg" alt="cart button">
@@ -375,18 +376,18 @@
                                 <option value="Large" data-price="10.00">Large</option>
                             </select>
                         </label>
-                        <div class="item-bottom">
+                        <div class="item_bottom">
                             <span class="price">RM 7.00</span>
                            <div class="cart_button">
-                                    <button class="cart" type="button">
+                                    <button class="cart">
                                         <span class="text"><b>Add to Cart</b></span>
                                     <span class="icon">
                                         <img src="../Images/Logo and Icon/cart_icon.svg" alt="cart button">
                                     </span> 
                                     </button>    
-                                </div>
+                            </div>
                         </div>
-                    </div>
+                </div>
 
                 <div class="item" data-name="Iced A&W" data-price="7.00">
                     <div class="photo" style="background-image: url('../Images/Food and Drinks/AW.png');"></div>
@@ -398,10 +399,10 @@
                                 <option value="Large" data-price="10.00">Large</option>
                             </select>
                         </label>
-                        <div class="item-bottom">
+                        <div class="item_bottom">
                             <span class="price">RM 7.00</span>
                             <div class="cart_button">
-                                    <button class="cart" type="button">
+                                    <button class="cart">
                                         <span class="text"><b>Add to Cart</b></span>
                                     <span class="icon">
                                         <img src="../Images/Logo and Icon/cart_icon.svg" alt="cart button">
@@ -421,32 +422,32 @@
                                 <option value="Large" data-price="10.00">Large</option>
                             </select>
                         </label>
-                        <div class="item-bottom">
+                        <div class="item_bottom">
                             <span class="price">RM 7.00</span>
                             <div class="cart_button">
-                                    <button class="cart" type="button">
-                                        <span class="text"><b>Add to Cart</b></span>
+                                <button class="cart">
+                                    <span class="text"><b>Add to Cart</b></span>
                                     <span class="icon">
                                         <img src="../Images/Logo and Icon/cart_icon.svg" alt="cart button">
                                     </span> 
-                                    </button>    
-                                </div>
+                                </button>    
+                            </div>
                         </div>
                     </div>
 
                 <div class="item" data-name="Mineral Water" data-price="4.00">
                     <div class="photo" style="background-image: url('../Images/Food and Drinks/MineralWater.png');"></div>
                         <h2>Mineral Water</h2>
-                        <div class="item-bottom">
+                        <div class="item_bottom">
                             <span class="price">RM 4.00</span>
                             <div class="cart_button">
-                                    <button class="cart" type="button">
-                                        <span class="text"><b>Add to Cart</b></span>
+                                <button class="cart">
+                                    <span class="text"><b>Add to Cart</b></span>
                                     <span class="icon">
                                         <img src="../Images/Logo and Icon/cart_icon.svg" alt="cart button">
                                     </span> 
-                                    </button>    
-                                </div>
+                                </button>    
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -455,19 +456,23 @@
 
         <!-- Right side, Order Summary -->
         <aside class="order">
-            <div>
-                <h2>Your Order</h2>
-                <p class="movie-name" id="movie-name"></p>
-
-                <div id="ticket-items"></div>
-                <div id="order-items"></div>
-
-                <div class="subtotal">
-                    <span>Subtotal</span>
-                    <span class="price" id="subtotal">RM 0.00</span>
-                </div>
+            <h2>Your Order</h2>
+            <p class="movie_name" id="movie-name"></p>
+            
+            <div class="order_lists">
+                <div id="ticket_items"></div>
+                <div id="order_items"></div>
             </div>
-                <a href="payment.html" class="yellowbox">Continue to Payment</a>
+
+            <div class="subtotal">
+                <span>Subtotal</span>
+                <span class="price" id="subtotal">RM 0.00</span>
+            </div>
+
+            <a href="payment.html" class="yellowbox">
+                <span class="text">Continue to Payment</span>
+                <span class="icon">💰</span>
+            </a>
         </aside>
     </main>
 

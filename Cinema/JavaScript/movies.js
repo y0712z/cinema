@@ -9,16 +9,18 @@ var searchKeyword = "";
 //filter halls
 var hallMovies = {
     Dolby: [
-        "Mikael: Pemburu Dua Alam", "Clayface", "Dear You", "Hi, Mom", "My Love", "Sunshine Women's Choir", "Obsession"
+        "Mikael: Pemburu Dua Alam", "Clayface", "Dear You", "Hi, Mom", "My Love", "Sunshine Women's Choir", "Obsession", "Toy Story 5"
+        ,"Moana 2", "Inside Out 2", "Minions & Monsters",  "Spider-Man: Brand New Day", "Avengers: Infinity War", "Resident Evil", "Mission: Impossible-Dead Reckoning"
+        ,"Annabelle", "The Odyssey"
     ],
     Junior: [
         "Inside Out 2", "Minions & Monsters", "Moana 2", "Toy Story 5"
     ],
     IMAX: [
-        "Spider-Man: Brand New Day", "Avengers: Infinity War", "The Shadow's Edge"
+        "Spider-Man: Brand New Day", "Avengers: Infinity War", "The Shadow's Edge", "Obsession", "Clayface","Moana 2", "Annabelle", "The Odyssey"
     ],
     ScreenX: [
-        "Resident Evil", "Mission: Impossible-Dead Reckoning"
+        "Resident Evil", "Mission: Impossible-Dead Reckoning", "Obsession", "Clayface","Moana 2", "The Shadow's Edge", "Annabelle", "The Odyssey", "Spider-Man: Brand New Day"
     ]
 };
 
@@ -40,22 +42,22 @@ function inHall(movie) {
 // Now Showing Movies
 // Movie List
 var nowshowing = [
-    { name: "Spider-Man: Brand New Day", type: "Action", duration: "2h 25m", rating:"5.0", language:"English", age:"../Images/Logo and Icon/age_p13.png", ageRating: "P13", image:"../Images/Movies/now_showing/spiderman_poster.jpg", synopsis: "Peter Parker faces his toughest challenges yet as new enemies emerge, putting his life and the city he loves at risk."},
-    { name: "Avengers: Infinity War", type: "Action", duration: "2h 45m", rating:"4.7", language:"English", age:"../Images/Logo and Icon/age_p13.png", ageRating: "P13", image:"../Images/Movies/now_showing/avengers.jpg"},
-    { name: "Mikael: Pemburu Dua Alam", type: "Action", duration: "2h", rating:"4.5", language:"Malay", age:"../Images/Logo and Icon/age_p13.png", ageRating: "P13", image:"../Images/Movies/now_showing/mikael.jpg"},
-    { name: "Mission: Impossible-Dead Reckoning", type: "Action", duration: "2h 43m", language:"English", age:"../Images/Logo and Icon/age_p13.png", ageRating: "P13", rating:"4.9", image:"../Images/Movies/now_showing/mission_impossible_poster.jpg"},
-    { name: "Inside Out 2", type: "Animation", duration: "1h 36m", rating:"4.6", language:"English", age:"../Images/Logo and Icon/age_u.png", ageRating: "U", image:"../Images/Movies/now_showing/inside_out.jpg"},
-    { name: "Minions & Monsters", type: "Animation", duration: "1h 29m", rating:"4.5", language:"English", age:"../Images/Logo and Icon/age_u.png", ageRating: "U", image:"../Images/Movies/now_showing/minions.jpg"},
-    { name: "Moana 2", type: "Animation", duration: "1h 40m", rating:"5.0", language:"English", age:"../Images/Logo and Icon/age_u.png", ageRating: "U", image:"../Images/Movies/now_showing/moana.jpg"},
-    { name: "Toy Story 5", type: "Animation", duration: "1h 42m", rating:"4.5", language:"English", age:"../Images/Logo and Icon/age_u.png", ageRating: "U", image:"../Images/Movies/now_showing/toy_story_poster.jpg"},
-    { name: "Dear You", type: "Drama", duration: "1h 58m", rating:"4.2", language:"Mandarin", age:"../Images/Logo and Icon/age_u.png", ageRating: "U", image:"../Images/Movies/now_showing/dear_you.jpg"},
-    { name: "Hi, Mom", type: "Drama", duration: "2h 8m", rating:"4.4", language:"Mandarin", age:"../Images/Logo and Icon/age_p13.png", ageRating: "P13", image:"../Images/Movies/now_showing/hi_mom.webp"},
-    { name: "My Love", type: "Drama", duration: "2h 25m", rating:"4.6", language:"Mandarin", age:"../Images/Logo and Icon/age_p13.png", ageRating: "P13", image:"../Images/Movies/now_showing/my_love.webp"},
-    { name: "Sunshine Women's Choir", type: "Drama", duration: "2h 14m", rating:"5.0", language:"Mandarin", age:"../Images/Logo and Icon/age_p13.png", ageRating: "P13", image:"../Images/Movies/now_showing/sunshine_women_choir.jpg"},
-    { name: "Clayface", type: "Thriller", duration: "1h 50m", rating:"4.8", language:"English", age:"../Images/Logo and Icon/age_18.png", ageRating: "18", image:"../Images/Movies/now_showing/clayface.webp"},
-    { name: "Obsession", type: "Thriller", duration: "1h 48m", rating:"4.7", language:"English", age:"../Images/Logo and Icon/age_18.png", ageRating: "18", image:"../Images/Movies/now_showing/obsession.jpg"},
-    { name: "The Shadow's Edge", type: "Thriller", duration: "2h 21m", rating:"5.0", language:"Mandarin", age:"../Images/Logo and Icon/age_p13.png", ageRating: "P13", image:"../Images/Movies/now_showing/shadow_edge.jpg"},
-    { name: "Resident Evil", type: "Thriller", duration: "1h 34m", rating:"4.6", language:"English", age:"../Images/Logo and Icon/age_18.png", ageRating: "18", image:"../Images/Movies/now_showing/resident_evil_poster.jpg"},
+    { name: "Spider-Man: Brand New Day", type: "Action", duration: "2h 25m", rating:"5.0", language:"English", age:"../Images/Logo and Icon/age_p13.png", ageRating: "P13", image:"../Images/Movies/now_showing/spiderman_poster.jpg", synopsis: "Peter Parker faces new enemies while fighting to protect the city he loves.", status:"nowshowing"},
+    { name: "Avengers: Infinity War", type: "Action", duration: "2h 45m", rating:"4.7", language:"English", age:"../Images/Logo and Icon/age_p13.png", ageRating: "P13", image:"../Images/Movies/now_showing/avengers.jpg", synopsis: "The Avengers unite to stop Thanos from destroying the universe and must risk everything to defeat him.", status:"nowshowing"},
+    { name: "Mikael: Pemburu Dua Alam", type: "Action", duration: "2h", rating:"4.5", language:"Malay", age:"../Images/Logo and Icon/age_p13.png", ageRating: "P13", image:"../Images/Movies/now_showing/mikael.jpg", synopsis: "Mikael investigates a mysterious murder and battles supernatural forces to protect the human world.", status:"nowshowing"},
+    { name: "Mission: Impossible-Dead Reckoning", type: "Action", duration: "2h 43m", language:"English", age:"../Images/Logo and Icon/age_p13.png", ageRating: "P13", rating:"4.9", image:"../Images/Movies/now_showing/mission_impossible_poster.jpg", synopsis: "Ethan Hunt races against time to stop a powerful AI from threatening humanity.", status:"nowshowing"},
+    { name: "The Shadow's Edge", type: "Thriller", duration: "2h 21m", rating:"5.0", language:"Mandarin", age:"../Images/Logo and Icon/age_p13.png", ageRating: "P13", image:"../Images/Movies/now_showing/shadow_edge.jpg", synopsis:"A skilled detective teams up with a retired tracker to hunt down a dangerous criminal gang using advanced technology and deception.", status:"nowshowing"},
+    { name: "Resident Evil", type: "Thriller", duration: "1h 34m", rating:"4.6", language:"English", age:"../Images/Logo and Icon/age_18.png", ageRating: "18", image:"../Images/Movies/now_showing/resident_evil_poster.jpg", synopsis:"A deadly virus outbreak unleashes terrifying creatures, forcing survivors to fight for their lives against a dangerous biological threat.", status:"nowshowing"},
+    { name: "Inside Out 2", type: "Animation", duration: "1h 36m", rating:"4.6", language:"English", age:"../Images/Logo and Icon/age_u.png", ageRating: "U", image:"../Images/Movies/now_showing/inside_out.jpg", synopsis:"Joy and the other emotions face new challenges as Riley experiences unexpected changes during her teenage years.", status:"nowshowing"},
+    { name: "Minions & Monsters", type: "Animation", duration: "1h 29m", rating:"4.5", language:"English", age:"../Images/Logo and Icon/age_u.png", ageRating: "U", image:"../Images/Movies/now_showing/minions.jpg", synopsis:"The Minions become Hollywood stars but accidentally unleash monsters, forcing them to work together to save the world.", status:"nowshowing"},
+    { name: "Moana 2", type: "Animation", duration: "1h 40m", rating:"5.0", language:"English", age:"../Images/Logo and Icon/age_u.png", ageRating: "U", image:"../Images/Movies/now_showing/moana.jpg", synopsis: "Moana sets sail on a new adventure across the ocean to reunite the people of the sea.", status:"nowshowing"},
+    { name: "Toy Story 5", type: "Animation", duration: "1h 42m", rating:"4.5", language:"English", age:"../Images/Logo and Icon/age_u.png", ageRating: "U", image:"../Images/Movies/now_showing/toy_story_poster.jpg", synopsis: "Woody and Buzz team up to rescue a lost toy and discover the true meaning of friendship.", status:"nowshowing"},
+    { name: "Dear You", type: "Drama", duration: "1h 58m", rating:"4.2", language:"Mandarin", age:"../Images/Logo and Icon/age_u.png", ageRating: "U", image:"../Images/Movies/now_showing/dear_you.jpg", synopsis: "A touching story of love and loss in modern China.", status:"nowshowing"},
+    { name: "Hi, Mom", type: "Drama", duration: "2h 8m", rating:"4.4", language:"Mandarin", age:"../Images/Logo and Icon/age_p13.png", ageRating: "P13", image:"../Images/Movies/now_showing/hi_mom.webp", synopsis: "A heartwarming tale of a daughter's journey to understand her mother's sacrifices.", status:"nowshowing"},
+    { name: "My Love", type: "Drama", duration: "2h 25m", rating:"4.6", language:"Mandarin", age:"../Images/Logo and Icon/age_p13.png", ageRating: "P13", image:"../Images/Movies/now_showing/my_love.webp", synopsis: "A passionate love story set against the backdrop of a bustling city.", status:"nowshowing"},
+    { name: "Sunshine Women's Choir", type: "Drama", duration: "2h 14m", rating:"5.0", language:"Mandarin", age:"../Images/Logo and Icon/age_p13.png", ageRating: "P13", image:"../Images/Movies/now_showing/sunshine_women_choir.jpg", synopsis: "The inspiring story of a women's choir that brings hope and unity to their community.", status:"nowshowing"},
+    { name: "Clayface", type: "Thriller", duration: "1h 50m", rating:"4.8", language:"English", age:"../Images/Logo and Icon/age_18.png", ageRating: "18", image:"../Images/Movies/now_showing/clayface.webp", synopsis: "A detective investigates a series of gruesome murders linked to a mysterious figure known as Clayface.", status:"nowshowing"},
+    { name: "Obsession", type: "Thriller", duration: "1h 48m", rating:"4.7", language:"English", age:"../Images/Logo and Icon/age_18.png", ageRating: "18", image:"../Images/Movies/now_showing/obsession.jpg", synopsis:"A psychological thriller that delves into the dark depths of human desire and obsession.", status:"nowshowing"},
 ];
 
 // Show the movies based on type
@@ -123,11 +125,11 @@ if (homeMovieList){
 // Coming Soon Movies
 // Movie List
 var comingsoon = [
-    { name: "All In", type: "Comedy", date: "12 Dec", language:"Mandarin", age:"../Images/Logo and Icon/age_p13.png", ageRating: "P13", image:"../Images/Movies/coming_soon/all_in.jpg"},
-    { name: "Annabelle", type: "Horror", date: "19 Dec", language:"English", age:"../Images/Logo and Icon/age_18.png", ageRating: "18", image:"../Images/Movies/coming_soon/annabelle.jpg"},
-    { name: "The Backrooms", type: "Sci-Fi", date: "26 Dec", language:"English", age:"../Images/Logo and Icon/age_p13.png", ageRating: "P13", image:"../Images/Movies/coming_soon/backrooms.jpg"},
-    { name: "La La Land", type: "Romance", date: "28 Dec", language:"English", age:"../Images/Logo and Icon/age_p13.png", ageRating: "P13", image:"../Images/Movies/coming_soon/lalaland.jpg"},
-    { name: "The Odyssey", type: "Action", date: "30 Dec", language:"English", age:"../Images/Logo and Icon/age_p13.png", ageRating: "P13", image:"../Images/Movies/coming_soon/odyssey.jpg"},
+    { name: "All In", type: "Comedy", date: "12 Dec", language:"Mandarin", age:"../Images/Logo and Icon/age_p13.png", ageRating: "P13", image:"../Images/Movies/coming_soon/all_in.jpg", synopsis:"A poker champion accidentally transfers his special ability to a beginner, forcing them to team up against a powerful rival.", status:"comingsoon"},
+    { name: "Annabelle", type: "Horror", date: "19 Dec", language:"English", age:"../Images/Logo and Icon/age_18.png", ageRating: "18", image:"../Images/Movies/coming_soon/annabelle.jpg", synopsis:"A supernatural horror film about a young girl who becomes the target of a malevolent spirit.", status:"prebook"},
+    { name: "The Backrooms", type: "Sci-Fi", date: "26 Dec", language:"English", age:"../Images/Logo and Icon/age_p13.png", ageRating: "P13", image:"../Images/Movies/coming_soon/backrooms.jpg", synopsis:"A mind-bending sci-fi thriller set in an endless maze of yellow rooms and fluorescent lights.", status:"comingsoon"},
+    { name: "La La Land", type: "Romance", date: "28 Dec", language:"English", age:"../Images/Logo and Icon/age_p13.png", ageRating: "P13", image:"../Images/Movies/coming_soon/lalaland.jpg", synopsis:"A modern-day musical about a jazz pianist and an aspiring actress who fall in love in Los Angeles.", status:"comingsoon"},
+    { name: "The Odyssey", type: "Action", date: "30 Dec", language:"English", age:"../Images/Logo and Icon/age_p13.png", ageRating: "P13", image:"../Images/Movies/coming_soon/odyssey.jpg", synopsis:"An epic adventure film following the journey of a hero as he navigates the treacherous seas in search of his homeland.", status:"prebook"}
    
 ];
 
@@ -304,7 +306,7 @@ if (movieList) {
 
         var movie = nowshowing[card.dataset.index];
 
-        window.location.href = "booking.html?movie=" + encodeURIComponent(movie.name);
+        window.location.href = "booking.html?movie=" + encodeURIComponent(movie.name) + "&tab=now";
     });
 }
 
@@ -319,7 +321,7 @@ if (soonList) {
 
         var movie = comingsoon[card.dataset.index];
 
-        window.location.href = "comingsoon.html?movie=" + encodeURIComponent(movie.name);
+        window.location.href = "booking.html?movie=" + encodeURIComponent(movie.name) + "&tab=coming";
     });
 }
 
@@ -724,4 +726,625 @@ if (hallParam && hallMovies[hallParam]) {
 } else {
     // show all halls
     chooseHall("All", document.querySelector('[data-hall="All"]'));
+}
+
+// Display hall types according to selected movie
+function displayAvailableHalls(movieName) {
+
+    var hallGroups = document.querySelectorAll(".hall-group");
+
+    for (var i = 0; i < hallGroups.length; i++) {
+
+        var hallType = hallGroups[i].dataset.hall;
+
+        // Get movies belonging to this hall
+        var movies = hallMovies[hallType];
+
+        // Check whether the selected movie belongs to this hall
+        if (movies && movies.includes(movieName)) {
+
+            hallGroups[i].style.display = "block";
+
+        } else {
+
+            hallGroups[i].style.display = "none";
+
+        }
+
+    }
+
+}
+
+var standardTimes = [
+    { time: "10:30 AM", status: "available" },
+    { time: "1:00 PM", status: "available" },
+    { time: "3:45 PM", status: "selling" },
+    { time: "6:15 PM", status: "available" },
+    { time: "9:00 PM", status: "available" },
+    { time: "11:30 PM", status: "sold-out" },
+    { time: "1:00 AM", status: "selling" }
+];
+
+var juniorTimes = [
+    { time: "10:00 AM", status: "available" },
+    { time: "12:30 PM", status: "available" },
+    { time: "3:00 AM", status: "selling" },
+    { time: "5:30 PM", status: "available" }
+];
+
+// Different showtimes for 2 Dec
+var specialTimes = [
+    { time: "11:00 AM", status: "available" },
+    { time: "2:00 PM", status: "sold-out" },
+    { time: "5:00 PM", status: "selling" },
+    { time: "8:30 PM", status: "available" }
+];
+
+function createDates(day1, day2, day3) {
+
+    return {
+        "1 Dec": day1,
+        "2 Dec": day2,
+        "3 Dec": day3
+    };
+
+}
+
+// Create showtimes for each movie
+function createMovieShowtimes(pyramid, square) {
+    return {
+        "Sunway Pyramid": pyramid,
+        "Sunway Square": square
+    };
+}
+
+// Now Showing & Prebook
+var showtimeData = {
+
+    "Spider-Man: Brand New Day": createMovieShowtimes(
+        
+        // Sunway Pyramid
+       createDates(
+            {
+            "IMAX": standardTimes,
+            "Dolby": specialTimes
+             },
+
+             {
+            "Screen X": specialTimes,
+            "IMAX": standardTimes
+             },
+
+            {
+            "Dolby": standardTimes,
+            "Screen X": specialTimes,
+            "IMAX": specialTimes
+             },
+        ),
+
+       createDates(
+            {
+            "Dolby": standardTimes,
+            "Screen X": specialTimes
+            },
+
+            {
+             "IMAX": specialTimes,
+             "Dolby": standardTimes,
+             "Screen X": specialTimes       
+            },
+
+            {
+             "Dolby": specialTimes
+            },
+        )
+    ),
+
+    "Mikael: Pemburu Dua Alam": createMovieShowtimes(
+        createDates(
+            {
+            "Dolby": specialTimes
+             },
+
+             {
+            "Dolby": standardTimes
+             },
+
+            {
+            "Dolby": standardTimes,
+             },
+        ),
+
+        createDates(
+            {
+            "Dolby": standardTimes,
+            },
+
+            {
+            },
+
+            {
+             "Dolby": specialTimes,
+            },
+        )
+    ),
+
+    "Moana 2": createMovieShowtimes(
+        createDates(
+            {
+            "Dolby": specialTimes,
+            "Junior": standardTimes,
+            "Screen X": specialTimes
+             },
+
+             {
+            "Junior": standardTimes,
+            "Dolby": standardTimes
+             },
+
+            {
+            "IMAX": specialTimes,
+            "Junior": standardTimes,
+            "Dolby": standardTimes
+             },
+        ),
+
+        createDates(
+            {
+            "Junior": standardTimes,
+             "Dolby": specialTimes
+            },
+
+            {
+            "Junior": standardTimes,
+            "IMAX": specialTimes,
+             "Dolby": specialTimes,
+             "Screen X": specialTimes
+            },
+
+            {
+            "Junior": standardTimes, 
+             "Dolby": specialTimes,
+             "Screen X": specialTimes
+            },
+        )
+    ),
+
+    "Inside Out 2": createMovieShowtimes(
+        createDates(
+            {
+            "Dolby": specialTimes,
+            "Junior": standardTimes
+             },
+
+             {
+            "Junior": standardTimes,
+            "Dolby": standardTimes
+             },
+
+            {
+            "Junior": standardTimes,
+            "Dolby": specialTimes
+             },
+        ),
+
+        createDates(
+            {
+            "Junior": standardTimes,
+             "Dolby": specialTimes
+            },
+
+            {
+            "Junior": standardTimes,
+             "Dolby": standardTimes
+            },
+
+            {
+            "Junior": standardTimes, 
+             "Dolby": specialTimes
+            },
+        )
+    ),
+
+  "The Shadow's Edge": createMovieShowtimes(
+        createDates(
+            {
+            "IMAX": specialTimes,
+            "Screen X": standardTimes,
+             },
+
+             {
+            "IMAX": standardTimes,
+             },
+
+            {
+            "Screen X": standardTimes,
+            "IMAX": specialTimes
+             },
+        )
+    ),
+
+    "Clayface": createMovieShowtimes(
+        createDates(
+            {
+            "Dolby": specialTimes,
+            "Screen X": standardTimes
+             },
+
+             {
+            "IMAX": specialTimes,
+            "Screen X": standardTimes
+             },
+
+            {
+            "Dolby": standardTimes
+             },
+        ),
+
+           createDates(
+            {
+             "Dolby": specialTimes,
+              "IMAX": standardTimes
+            },
+
+            {
+             "IMAX": standardTimes
+            },
+
+            {
+            "Screen X": standardTimes, 
+             "IMAX": standardTimes
+            },
+        )
+    ),
+
+   "Sunshine Women's Choir": createMovieShowtimes(
+       createDates(
+            {
+            "Dolby": standardTimes,
+            "Dolby": specialTimes
+             },
+
+             {
+            "Dolby": standardTimes
+             },
+
+            {
+            "Dolby": standardTimes
+             },
+        ),
+    ),
+       "Mission: Impossible-Dead Reckoning": createMovieShowtimes(
+        createDates(
+            {
+            "Dolby": specialTimes,
+            "Screen X": standardTimes
+             },
+
+             {
+            "Screen X": standardTimes,
+            "Screen X": specialTimes
+             },
+
+            {
+            "Dolby": standardTimes
+             },
+        ),
+
+           createDates(
+            {
+             "Dolby": specialTimes
+            },
+
+            {
+             "Screen X": standardTimes
+            },
+
+            {
+            "Screen X": standardTimes
+            },
+        )
+    ),
+
+     "Avengers: Infinity War": createMovieShowtimes(
+        createDates(
+            {
+            "Dolby": specialTimes,
+            "IMAX": standardTimes
+             },
+
+             {
+            "IMAX": standardTimes,
+            "IMAX": specialTimes
+             },
+
+            {
+            "Dolby": standardTimes
+             },
+        ),
+
+           createDates(
+            {
+             "Dolby": specialTimes
+            },
+
+            {
+             "IMAX": standardTimes,
+             "Dolby": specialTimes
+            },
+
+            {
+            "IMAX": standardTimes, 
+            "Dolby": specialTimes
+            },
+        )
+    ),
+
+    "Obsession": createMovieShowtimes(
+        createDates(
+            {
+            "Dolby": specialTimes,
+            "IMAX": standardTimes,
+            "Screen X": specialTimes
+             },
+
+             {
+            "IMAX": standardTimes,
+            "IMAX": specialTimes
+             },
+
+            {
+            "IMAX": specialTimes,
+            "Screen X": standardTimes
+             },
+        ),
+
+        createDates(
+            {
+             "Dolby": specialTimes,
+             "Screen X": standardTimes
+            },
+
+            {
+             "IMAX": standardTimes,
+             "Dolby": specialTimes,
+             "Screen X": standardTimes
+            },
+
+            {
+            "IMAX": standardTimes, 
+            "Dolby": specialTimes
+            },
+        )
+    ),
+
+    "Resident Evil": createMovieShowtimes(
+        createDates(
+            {
+            "Dolby": specialTimes,
+            "Dolby": standardTimes,
+            "Screen X": specialTimes
+             },
+
+             {
+            "Dolby": specialTimes,
+            "Dolby": standardTimes
+             },
+
+            {
+            "Screen X": standardTimes
+             },
+        )
+
+    ),
+
+      "My Love": createMovieShowtimes(
+        createDates(
+        ),
+
+        createDates(
+            {
+             "Dolby": specialTimes,
+             "Dolby": standardTimes
+            },
+
+            {
+             "Dolby": specialTimes
+            },
+
+            {
+            "Dolby": standardTimes
+            },
+        )
+    ),
+
+      "Minions & Monsters": createMovieShowtimes(
+        createDates(
+            {
+            "Dolby": specialTimes,
+            "Junior": standardTimes
+             },
+
+             {
+            "Junior": standardTimes,
+            "Junior": specialTimes
+             },
+
+            {
+            "Dolby": specialTimes,
+            "Junior": standardTimes
+             },
+        ),
+
+        createDates(
+            {
+             "Dolby": specialTimes
+            },
+
+            {
+             "Junior": standardTimes,
+             "Dolby": specialTimes
+            },
+
+            {
+            "Junior": standardTimes
+            },
+        )
+    ),
+
+      "Toy Story 5": createMovieShowtimes(
+        createDates(
+            {
+            "Dolby": specialTimes,
+            "Junior": standardTimes,
+             },
+
+             {
+            "Junior": standardTimes,
+            "Junior": specialTimes
+             },
+
+            {
+            "Junior": standardTimes,
+            "Dolby": specialTimes
+             },
+        ),
+
+        createDates(
+        )
+    ),
+
+         "Hi, Mom": createMovieShowtimes(
+        createDates(
+            {
+            "Dolby": specialTimes,
+             },
+
+             {
+            "Dolby": standardTimes,
+            "Dolby": specialTimes
+             },
+
+            {
+            "Dolby": specialTimes,
+            "Dolby": standardTimes
+             },
+        ),
+
+        createDates(
+            {
+             "Dolby": specialTimes
+            },
+
+            {
+             "Dolby": specialTimes
+            },
+
+            {
+            "Dolby": standardTimes
+            },
+        )
+    ),
+
+
+         "Dear You": createMovieShowtimes(
+        createDates(
+        ),
+
+        createDates(
+            {
+             "Dolby": specialTimes,
+             "Dolby": standardTimes
+            },
+
+            {
+             "Dolby": standardTimes,
+             "Dolby": specialTimes
+            },
+
+            {
+            "Dolby": standardTimes
+            },
+        )
+    ),
+
+        "Annabelle": createMovieShowtimes(
+        createDates(
+            {
+            "IMAX": standardTimes,
+             "Dolby": specialTimes,
+             "Screen X": standardTimes
+            
+             },
+
+             {
+            "Dolby": standardTimes,
+           "Screen X": standardTimes
+             },
+
+            {
+            "Dolby": specialTimes,
+            "IMAX": standardTimes,
+            "Screen X": specialTimes
+             },
+        ),
+
+        createDates(
+            {
+             "Dolby": specialTimes,
+             "IMAX": standardTimes
+            },
+
+            {
+            "Screen X": standardTimes,
+            "IMAX": specialTimes 
+            },
+
+            {
+             "IMAX": standardTimes,
+             "Dolby": specialTimes,
+             "Screen X": standardTimes
+            },
+        )
+    ),
+
+      "Annabelle": createMovieShowtimes(
+        createDates(
+            {
+            "IMAX": specialTimes,
+             "Screen X": standardTimes
+            
+             },
+
+             {
+            "Dolby": standardTimes,
+           "Screen X": specialTimes
+             },
+
+            {
+            "Dolby": specialTimes,
+            "IMAX": standardTimes,
+            "Screen X": specialTimes
+             },
+        ),
+
+        createDates(
+            {
+             "Dolby": specialTimes,
+             "IMAX": specialTimes
+            },
+
+            {
+             "Dolby": specialTimes,
+            "Screen X": standardTimes,
+            "IMAX": specialTimes 
+            },
+
+            {
+             "IMAX": specialTimes,
+             "Dolby": specialTimes,
+             "Screen X": standardTimes
+            },
+        )
+    ),
 }

@@ -1,15 +1,53 @@
 footer {
     background-image: none;
+    margin-top: 20px;
+    margin-bottom: 100px;
 }
 
+.location-title {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    margin: -170px 0 15px 0;
+    font-size: 17px;
+}
+
+.location-title h3{
+    color: var(--gold);
+    font-size: 18px;
+}
+
+.location {
+    text-align: left;
+    padding: 20px;
+}
+
+.location a:visited{
+    color: var(--gold);
+}
+
+body {
+    font-family: Arial, sans-serif;
+}
+
+.back-button {
+    display: block;
+    position: relative;
+    z-index: 10;
+    margin: 65px 0 0 -10px;
+    padding: 10px 18px;
+    background-color: var(--surface);
+    color: var(--text);
+    padding: 10px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    cursor: pointer;
+}
 #movie-info {
-    box-sizing: border-box;
-    width: 95%;
+    width: 100%;
     max-width: 1100px;
     position: relative;
-    top: -5px;
-    left: -23px;
-    margin: 20px auto 50px;
+    margin: 25px 10px 50px -10px;
     padding: 0;
     min-height: auto;
     font-family: Arial, sans-serif;
@@ -17,15 +55,16 @@ footer {
 
 .movie-details {
     display: grid;
-    grid-template-columns: 200px 1fr;
-    align-items: center;
+    grid-template-columns: 110px minmax(0, 1fr);
+    align-items: start;
     gap: 10px;
 }
 
 .movie-poster img {
+    margin-top: 17px;
     width: 100%;
     max-width: 200px;
-    aspect-ratio: 2/3;
+    aspect-ratio: 4/6;
     object-fit: cover;
     border-radius: 12px;
     display: block;
@@ -38,11 +77,11 @@ footer {
 .movie-title {
     display: flex;
     align-items: center;
-    margin: -10px -30px 14px -5px;
+    margin: -5px 0 14px 10px;
 }
 
 #movie-name {
-    font-size: 18.5px;
+    font-size: 18px;
     line-height: 1.2;
     margin: 0;
     min-width: 0;
@@ -53,20 +92,22 @@ footer {
 #movie-age {
     position: relative;
     bottom: 5px;
-    right: 3px;
+    left: 10px;
     width: auto;
     height: 26px;
     flex-shrink: 0;
+    margin-right: 15px;
 }
 
 .movie-info {
     display: flex;
     flex-wrap: nowrap;
-    gap: 15px;
-    margin-bottom: 10px;
+    gap: 12px;
+    margin-top: -3px;
+    margin-bottom: 6px;
     color: var(--muted);
-    font-size: 12px;
-    font-weight: 300;
+    font-size: 14px;
+    font-weight: 500;
 }
 
 .movie-info span {
@@ -79,7 +120,7 @@ footer {
     align-items: center;
     position: relative;
     top: 5px;
-    right: -15px;
+    right: -17px;
     margin-bottom: 18px;
     padding: 6px 14px;
     border: 2px solid var(--line);
@@ -87,51 +128,356 @@ footer {
     color: var(--gold);
     border-radius: 20px;
     font-weight: bold;
-    font-size: 15px;
+    font-size: 14px;
 }
 
 .movie-details #synopsis {
     width: 100%;
-    box-sizing: border-box;
-    margin-top: 10px;
-    padding-right: 0;
+    min-width: 0;
+    margin-left: 10px;
+    margin-bottom: 10px;
 }
 
 .movie-details #synopsis p {
     width: 100%;
-    max-width: none;
+    max-width: 100%;
     box-sizing: border-box;
-    font-size: 14px;
-    line-height: 1.4;
+    font-size: 15px;
+    line-height: 1.3;
     margin: 0;
     color: var(--muted);
-    font-weight: 300;
+    font-weight: 500;
 }
 
-/* Responsive Layout */
-@media screen and (max-width: 600px) {
+.movie-book {
+    width: 100%;
+    padding: 0 10px;
+}
 
-    #movie-info {
-        width: 90%;
-        margin: 30px auto;
-    }
+.movie-book button {
+    width: 100%;
+    margin: 0;
+    box-sizing: border-box;
+    padding: 12px;
+    background-color: var(--gold);
+    color: var(--gold-ink);
+    border: none;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+}
 
-    .movie-details {
-        grid-template-columns: minmax(110px, 38%) 1fr;
-        gap: 20px;
-    }
+.movie-book button:hover,
+.booking-info button:hover {
+    opacity: 0.85;
+}
 
-    .movie-poster img {
-        width: 100%;
-    }
+.movie-book button:active,
+.booking-info button:active {
+    background-color: var(--green);
+}
 
-    .movie-text h1 {
-        font-size: clamp(22px, 5vw, 28px);
-    }
+#booking {
+    scroll-margin-top: 100px;
+}
 
-    .movie-info {
-        gap: 8px 12px;
-        font-size: 14px;
-    }
+/* Date Selection */
+#date-selection {
+    width: 100%;
+    margin-top: 20px;
+}
 
+.date-list {
+    display: flex;
+    gap: 15px;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.date {
+    min-width: 90px;
+    padding: 0 5px 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+
+    background: none;
+    border: none;
+    border-bottom: 3px solid transparent;
+    color: var(--muted);
+    cursor: pointer;
+}
+
+.date span {
+    font-size: 14px;
+}
+
+.date b {
+    color: var(--text);
+    font-size: 21px;
+}
+
+.date.active {
+    border-bottom-color: var(--gold);
+}
+
+.date.active span {
+    color: var(--text);
+}
+
+/* Cinema Selection */
+#cinema-selection {
+    margin-top: 32px;
+    width: 100%;
+}
+
+.location-label {
+    color: var(--muted);
+    font-size: 15px;
+    margin-bottom: 16px;
+    font-weight: bold;
+}
+
+.cinema-list {
+    display: flex;
+    gap: 20px;
+}
+
+.cinema-card {
+    flex: 0 0 100px;
+    min-height: 90px;
+    padding: 18px 13px;
+
+    text-align: left;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    color: var(--text);
+    cursor: pointer;
+    margin-bottom: 20px;
+    margin-left: -7px;
+}
+
+.cinema-card {
+    flex-shrink: 0;
+}
+
+.cinema-card.active {
+    border-color: var(--gold);
+}
+
+.cinema-card h3 {
+    margin: 0 0 7px;
+    font-size: 17.5px;
+    white-space: nowrap;
+}
+
+/* Showtime */
+#showtime-selection {
+    width: 100%;
+    margin-top: 24px;
+}
+
+/* Availability Legend */
+.legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 22px;
+    margin-bottom: 20px;
+}
+
+.legend span {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.legend i {
+    width: 14px;
+    height: 14px;
+    border-radius: 4px;
+}
+
+.legend .available {
+    color: #52d59a;
+}
+
+.legend .available i {
+    background: #52d59a;
+}
+
+.legend .selling {
+    color: #edb965;
+}
+
+.legend .selling i {
+    background: #edb965;
+}
+
+.legend .sold {
+    color: #e76b83;
+}
+
+.legend .sold i {
+    background: #e76b83;
+}
+
+/* Hall Groups */
+.hall-group {
+    position: relative;
+    width: 100%;
+    padding: 0 10px 30px;
+    margin-bottom: 20px;
+}
+
+.hall-group::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: -31px;
+    width: 118%;
+    height: 1px;
+    background: var(--line);
+}
+
+.hall-group img {
+    position: relative;
+    aspect-ratio: 16/9;
+    width: 65%;
+    height: auto;
+}
+
+.hall-description {
+    color: var(--muted);
+    font-size: 15px;
+    margin: -8px 0 18px;
+    font-weight: 500;
+}
+
+
+/* Showtime Grid */
+.showtime-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 110%;
+    gap: 10px;
+    margin-left: -18px;
+}
+
+.showtime {
+    min-width: 0;
+    width: 100%;
+    padding: 15px 10px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 8px;
+
+    border: none;
+    border-radius: 14px;
+    cursor: pointer;
+}
+
+.showtime b {
+    font-size: 19px;
+    white-space: nowrap;
+}
+
+.showtime span {
+    font-size: 14px;
+}
+
+
+/* Available */
+.showtime.available {
+    background: rgba(64, 170, 116, 0.20);
+    color: #52d59a;
+}
+
+/* Selling Fast */
+.showtime.selling {
+    background: rgba(237, 185, 101, 0.20);
+    color: #edb965;
+}
+
+/* Sold Out */
+.showtime.sold-out {
+    background: rgba(190, 75, 99, 0.20);
+    color: #e76b83;
+    cursor: not-allowed;
+}
+
+.showtime.sold-out b,
+.showtime.sold-out span {
+    text-decoration: line-through;
+    opacity: 0.75;
+}
+
+/* Selected Showtime Card */
+.selected-showtime {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    box-sizing: border-box;
+
+    background: var(--bg);
+    padding: 15px;
+    margin-top: 25px;
+    border-top: 1px solid var(--line);
+    color: var(--text);
+    z-index: 9999;
+    display: none;
+}
+
+.showtime.selected {
+    border: 3px solid var(--gold);
+}
+
+.booking-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+}
+
+.booking-info h4 {
+    font-size: 18px;
+    margin: 0 0 10px;
+    color: var(--text);
+}
+
+.booking-info p {
+    font-size: 15px;
+    color: var(--muted);
+    margin: 0;
+    font-weight: 500;
+    margin-bottom: 10px;
+}
+
+#clear-showtime {
+    background: none;
+    border: none;
+    color: var(--muted);
+    text-decoration: underline;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.choose-seats {
+    background: var(--gold);
+    color: var(--gold-ink);
+    border: none;
+    border-radius: 14px;
+    padding: 13px 27px;
+    margin-top: 13px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
 }

@@ -209,8 +209,6 @@ main h1 {
         height: 24px;
 }
 
-.cart:hover { background-color: var(--red);}
-
 .cart:hover .text, .order .yellowbox:hover .text {
         transform: translateY(-100%); /* text slides up and out */
 }

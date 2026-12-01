@@ -13,8 +13,16 @@
     1. Variables and base (mobile first)
 
 */
-html {
-    zoom: 0.93;
+
+html,
+body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+* {
+    box-sizing: border-box;
 }
 
 /* Dark Theme (Default) */
@@ -409,7 +417,7 @@ nav a:active,
 */
 
 .signupbox {
-    margin: 10px 30px 10px 0;
+    margin: 10px 20px 10px 0;
     padding: 15px 20px;
 
     background-color: var(--gold); 

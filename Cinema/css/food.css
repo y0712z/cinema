@@ -60,6 +60,12 @@ main h1 {
     border-color: var(--gold); 
 }
 
+.active, .active:hover {
+    background-color: var(--gold);
+    color: var(--gold-ink);
+    border-color: var(--gold);
+}
+
 /* food items */
 .category { scroll-margin-top: 220px; margin-bottom: 15px;}
 
@@ -262,7 +268,7 @@ main h1 {
 .movie_info .movie_name { font-size: 16px; color:var(--gold);}
 
 /* smaller button in front of each row */
-.remove { width: 22px; height: 22px; margin-right:6px; border:none; border-radius: 6px; background-color: var(--inline); color:var(--text);}
+.remove { width: 22px; height: 22px; margin-right:6px; border:none; border-radius: 6px; background-color: var(--line); color:var(--text);}
 
 .remove:hover { background-color: var(--red);}
 

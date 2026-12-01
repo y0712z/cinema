@@ -290,7 +290,7 @@ footer {
 }
 
 /* mobile version first */
-@media (max-width: 767px) {
+@media (max-width: 768px) {
     .food_items {
         grid-template-columns: 1fr;
         gap: 10px;
@@ -380,5 +380,6 @@ footer {
         top: 150px;
         align-self: start;
         max-height: calc(100vh - 110px);
+        overflow-y: auto;
     }
 }

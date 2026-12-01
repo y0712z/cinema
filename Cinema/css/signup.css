@@ -1,21 +1,24 @@
 img {
     display: block;
-    margin: 20px 10px 25px -5px;
-   width: 100%;
-   height: auto;
+    margin: 20px auto 25px;
+    width: 100%;
+    max-width: 600px;
+    height: auto;
 }
 .auth-tabs {
     display: flex;
     width: 100%;
+    max-width: 700px;
     padding: 4px;
     background: var(--surface);
     border: 1px solid var(--line);
     border-radius: 13px;
     gap: 4px;
-    margin: 40px 0 35px -5px;
+    margin: 40px auto 35px;
 }
 
 .auth-tab {
+    display: block;
     flex: 1;
     padding: 13px;
     border: none;
@@ -23,8 +26,15 @@ img {
     background: transparent;
     color: var(--muted);
     font-size: 14px;
+    text-align: center;
+    text-decoration: none;
     cursor: pointer;
     font-weight: bold;
+    font-family: arial, sans-serif;
+}
+
+.auth-tab:hover {
+    text-decoration: none;
 }
 
 .auth-tab.active {
@@ -32,47 +42,48 @@ img {
     color: var(--gold-ink);
 }
 
-.signin {
+.body {
     color: var(--text);
     font-family: Arial, sans-serif;
 }
 
-.signin * {
+ * {
   box-sizing: border-box;
 }
 
 /*page layout*/
-.signin .page {
+.page {
     display: flex;
     align-items: flex-start;
     max-width: 1000px;
     margin: 0 auto;
 }
 
-.signin .form_side {
+.form_side {
     width: 100%;
     min-width: 0;
     padding: 0;
+    font-family: Arial, sans-serif;
 }
 
-.signin .form_wrapper {
+.form_wrapper {
     max-width: 550px;
     margin: 0 auto;
 }
 
-.signin h1 {
+h1 {
     margin: 0;
     font-size: 26px;
     line-height: 1.3;
 }
 
-.signin .subtitle {
+.subtitle {
     margin: 4px 0 20px;
     color: var(--muted);
 }
 
 /*Box around the form*/
-.signin .box {
+.box {
     background-color: var(--surface);
     border: 1px solid var(--line);
     border-radius: 16px;
@@ -80,24 +91,24 @@ img {
 }
 
 /*circle numbering: steps*/
-.signin .steps {
+.steps {
   display: flex;
   justify-content: space-between;
   margin: 10px 0 10px;
 }
 
-.signin .step_item {
+.step_item {
   flex: 1;
   text-align: center;
   font-size: 0.8rem;
   color: var(--muted);
 }
 
-.signin .step_item p {
+.step_item p {
   margin: 6px 0 0;
 }
 
-.signin .circle {
+.circle {
   width: 32px;
   height: 32px;
   margin: 0 auto;
@@ -109,19 +120,19 @@ img {
 }
 
 /* js adds these classes to show where user is */
-.signin .circle.active {
+.circle.active {
   border-color: var(--gold);
   color: var(--gold-text);
 }
 
-.signin .circle.complete {
+.circle.complete {
   background-color: var(--gold);
   border-color: var(--gold);
   color: var(--gold-ink);
 }
 
 /*progress bar: grey*/
-.signin .progress {
+.progress {
     height: 8px;
     margin-bottom: 40px;
     background-color: var(--line);
@@ -130,7 +141,7 @@ img {
 }
 
 /*progress bar: fill*/
-.signin .progress_fill {
+.progress_fill {
     width: 33%;
     height: 100%;
     background-color: var(--gold);
@@ -138,25 +149,25 @@ img {
 }
 
 /*form inputs*/
-.signin .step {
+.step {
     display: none;
 }
 
-.signin .step.active {
+.step.active {
     display: block;
 }
 
-.signin label {
+label {
     display: block;
     margin: 14px 0 6px;
     font-size: 0.9rem;
 }
 
-.signin .required {
+.required {
     color: var(--red);
 }
 
-.signin .input {
+.input {
     width: 100%;
     padding: 12px;
     font-size: 1rem;
@@ -166,22 +177,22 @@ img {
     border-radius: 10px;
 }
 
-.signin .input:focus {
+.input:focus {
     outline: none;
     border-color: var(--gold);
 }
 
-.signin .password {
+.password {
     display: flex;
     gap: 8px;
 }
 
-.signin .password .input {
+.password .input {
     flex: 1;    /*the input takes the space the button does not need*/
     min-width: 0;
 }
 
-.signin .show_pass {
+.show_pass {
     padding: 0 14px;
     color: var(--text);
     background: none;
@@ -191,25 +202,25 @@ img {
 }
 
 /*Error message*/
-.signin .error {
+.error {
     min-height: 1.2em;
     margin: 4px 0 0;
     font-size: 0.85rem;
     color: var(--red);
 }
 
-.signin .check_row {
+.check_row {
     display: flex;
     align-items: center;
     gap: 10px;
 }
 
-.signin .check_row a {
+.check_row label {
     margin: 0;
     text-decoration: underline;
 }
 
-.signin .row_between {
+.row_between {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -218,13 +229,13 @@ img {
 }
 
 /*buttons, links, success message*/
-.signin .buttons {
+.buttons {
     display: flex;
     gap: 10px;
     margin: 10px 0;
 }
 
-.signin .button {
+.button {
     flex: 1;
     padding: 14px;
     font-size: 1rem;
@@ -236,12 +247,12 @@ img {
     cursor: pointer;
 }
 
-.signin .button:hover {
+.button:hover {
     opacity: 0.80;
 }
 
 /*Back button*/
-.signin .button.back {
+.button.back {
     flex: none;
     padding: 14px 22px;
     color: var(--text);
@@ -249,24 +260,24 @@ img {
     border: 1px solid var(--line);
 }
 
-.signin a {
+a {
     color: var(--gold-text);
     font-weight: bold;
     text-decoration: none;
 }
 
-.signin a:hover {
+a:hover {
     text-decoration: underline;
 }
 
-.signin .switch_text {
+.switch_text {
     margin: 20px 0 0;
     text-align: center;
     color: var(--muted);
 }
 
 /*cancel button*/
-.signin .close_btn {
+.close_btn {
     position: absolute;
     top: 12px;
     right: 16px;
@@ -276,8 +287,13 @@ img {
 }
 
 
-.signin .close_btn:hover {
+.close_btn:hover {
     color: var(--gold-text);
     text-decoration: none;
     border: none;
+}
+
+/*bottom text: alr have acc & dont have acc*/
+.account {
+    text-decoration: underline;
 }

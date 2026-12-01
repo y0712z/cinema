@@ -21,77 +21,70 @@
         <!-- Sign Up / Login Tab Selection-->
         <div class="auth-tabs"> 
 
-            <button class="auth-tab active" 
-                onclick="chooseAuthTab('signup', this)">
-                Sign Up
-            </button>
+            <a class="auth-tab active" href="signup.html">Sign Up</a>
+            <a class="auth-tab" href="login.html">Login</a>
             
-            <button class="auth-tab" 
-                onclick="chooseAuthTab('login', this)">
-                Login
-            </button>
         </div>
 
- <section class="signin" id="signup">
-            <div class="page">
+        <div class="page">
 
-            <!-- Sign Up Form-->
-            <div class="form_side">
-                <div class="form_wrapper">
+        <!-- Sign Up Form-->
+        <div class="form_side">
+            <div class="form_wrapper">
 
-                    <h1>Create your account</h1>
-                    <p class="subtitle">It takes just 3 quick steps.</p>
+                <h1>Create your account</h1>
+                <p class="subtitle">It takes just 3 quick steps.</p>
 
-                    <div class="box">
-                        <a href="home.html" class="close_btn" id="close_btn" aria-label="Cancel sign up">&#10005</a>
+                <div class="box">
+                    <a href="home.html" class="close_btn" id="close_btn" aria-label="Cancel sign up">&#10005</a>
 
-                        <!--Numbered circle-->
-                        <div class="steps">
-                            <div class="step_item"><div class="circle active" id="circle1">1</div><p>Contact</p></div>
-                            <div class="step_item"><div class="circle" id="circle2">2</div><p>Password</p></div>
-                            <div class="step_item"><div class="circle" id="circle3">3</div><p>Profile</p></div>
+                    <!--Numbered circle-->
+                    <div class="steps">
+                        <div class="step_item"><div class="circle active" id="circle1">1</div><p>Contact</p></div>
+                        <div class="step_item"><div class="circle" id="circle2">2</div><p>Password</p></div>
+                        <div class="step_item"><div class="circle" id="circle3">3</div><p>Profile</p></div>
+                    </div>
+
+                    <!--progress bar-->
+                    <div class="progress"><div class="progress_fill" id="progress"></div></div>
+
+                    <!--step 1-->
+                    <div class="step active" id="step1">
+                        <label for="email">Email <span class="required">*</span></label>
+                        <input class="input" type="email" id="email" placeholder="name@example.com">
+                        <p class="error" id="emailError"></p>
+
+                        <label for="phone">Phone Number <span class="required">*</span></label>
+                        <input class="input" type="tel" id="phone" placeholder="0123456789">
+                        <p class="error" id="phoneError"></p>
+                    </div>
+
+                    <!--step 2-->
+                    <div class="step" id="step2">
+                        <label for="password">Password <span class="required">*</span></label>
+                        <div class="password">
+                            <input class="input" type="password" id="password">
+                            <button type="button" class="show_pass" id="showPassword">Show</button>
                         </div>
+                            <p class="error" id="passwordError"></p>
 
-                        <!--progress bar-->
-                        <div class="progress"><div class="progress_fill" id="progress"></div></div>
-
-                        <!--step 1-->
-                        <div class="step active" id="step1">
-                            <label for="email">Email <span class="required">*</span></label>
-                            <input class="input" type="email" id="email" placeholder="name@example.com">
-                            <p class="error" id="emailError"></p>
-
-                            <label for="phone">Phone Number <span class="required">*</span></label>
-                            <input class="input" type="tel" id="phone" placeholder="0123456789">
-                            <p class="error" id="phoneError"></p>
+                        <label for="comfirm">Comfirm Password <span class="required">*</span></label>
+                        <div class="password">
+                            <input class="input" type="password" id="comfirm">
+                            <button type="button" class="show_pass" id="showComfirm">Show</button>
                         </div>
+                        <p class="error" id="comfirmError"></p>
+                    </div>
 
-                        <!--step 2-->
-                        <div class="step" id="step2">
-                            <label for="password">Password <span class="required">*</span></label>
-                            <div class="password">
-                                <input class="input" type="password" id="password">
-                                <button type="button" class="show_pass" id="showPassword">Show</button>
-                            </div>
-                             <p class="error" id="passwordError"></p>
+                    <!--step 3-->
+                    <div class="step" id="step3">
+                        <label for="username">Username <span class="required">*</span></label>
+                        <input class="input" type="text" id="username" placeholder="Username">
+                        <p class="error" id="usernameError"></p>
 
-                            <label for="comfirm">Comfirm Password <span class="required">*</span></label>
-                            <div class="password">
-                                <input class="input" type="password" id="comfirm">
-                                <button type="button" class="show_pass" id="showComfirm">Show</button>
-                            </div>
-                            <p class="error" id="comfirmError"></p>
-                        </div>
-
-                        <!--step 3-->
-                        <div class="step" id="step3">
-                            <label for="username">Username <span class="required">*</span></label>
-                            <input class="input" type="text" id="username" placeholder="Username">
-                            <p class="error" id="usernameError"></p>
-
-                            <label for="dob">Date of Birth <span class="required">*</span></label>
-                            <input class="input" type="date" id="dob">
-                            <p class="error" id="dobError"></p>
+                        <label for="dob">Date of Birth <span class="required">*</span></label>
+                        <input class="input" type="date" id="dob">
+                        <p class="error" id="dobError"></p>
 
                             <div class="check_row">
                                 <label for="terms"><a href=terms.html target="_blank" rel="noopener">
@@ -101,35 +94,32 @@
                         </div>
 
                         <!--buttons: back button is hidden in step 1-->
-                            <div class="buttons">
-                                <button type="button" class="button back" id="backBtn">Back</button>
-                                <button type="button" class="button" id="nextBtn">Continue</button>
+                        <div class="buttons">
+                            <button type="button" class="button back" id="backBtn">Back</button>
+                            <button type="button" class="button" id="nextBtn">Continue</button>
+                        </div>
+
+                        <p class="switch_text">Already have an account? <a class="account" href="login.html">Log In</a></p>
+
+                        <!--success message--> 
+                        <div id="customPopup" class="popup-overlay">
+
+                            <div class="popup-box">
+                            <div class="popup-icon">
+                                <img id="popupIcon" src="" alt="Popup icon" >
                             </div>
+                            <h3 id="popupTitle"></h3>
+                            <p id="popupMessage"></p>
+                            <p span id="movie_popup" class="popup_name"></span></p>
 
-                            <!--success message--> 
-                            <div id="customPopup" class="popup-overlay">
-
-                             <div class="popup-box">
-                                <div class="popup-icon">
-                                    <img id="popupIcon" src="" alt="Popup icon" >
-                                </div>
-                                <h3 id="popupTitle"></h3>
-                                <p id="popupMessage"></p>
-                                <p span id="movie_popup" class="popup_name"></span></p>
-
-                            <button onclick="closePopup()"><b>Got it!</b></button>
-                            <div id="finish"></div>
-                            </div>
-                            </div>
-
-
-    
+                        <button onclick="closePopup()"><b>Got it!</b></button>
+                        <div id="finish"></div>
+                        </div>
+                        </div>
+            
+                    </div>
                 </div>
             </div>
-        </div>
-    </section>
-    
-
-
+        </div> 
     </body>
 </html>

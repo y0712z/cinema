@@ -6,7 +6,7 @@ var progressFill = document.getElementById("progress");
 var backButton = document.getElementById("backBtn");
 var nextButton = document.getElementById("nextBtn");
 
-// Choose Sign Up or Login
+// Choose Sign Up or Login (delete..?)
 function chooseAuthTab(tab,button){
 
     // Get all tabs

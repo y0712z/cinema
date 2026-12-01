@@ -34,6 +34,14 @@ function chooseAuthTab(tab,button){
     }
 }
 
+// Start a new signup
+function startSignup() {
+    localStorage.removeItem("termsAccepted");
+}
+
+// Call when signup page starts
+startSignup();
+
 //depending on which step will show the circle
 function showStep(number) {
     for (var i = 1; i <= totalSteps; i++) {
@@ -180,11 +188,6 @@ function checkStep3() {
 
     return allGood;
 
-}
-
-// Start a new signup
-function startSignup() {
-    localStorage.removeItem("termsAccepted");
 }
 
 //finishing: success message

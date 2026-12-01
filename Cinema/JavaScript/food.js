@@ -1,1 +1,167 @@
-sauygy
+// ===== food.js =====
+// Page flow: movies.html -> tickets.html -> food.html (this page) -> payment.html
+// movies.html and tickets.html save the booking in localStorage under the key "booking".
+
+// ---------- 1. tabs: the clicked tab turns gold, the others go back to normal ----------
+const tabs = document.querySelectorAll('.tab'); // Combos, Popcorn, Snacks, Drinks
+const items = document.querySelectorAll('.item'); // all the food items in the menu
+const orderItems = document.getElementById('order_items'); // the food rows in the order summary
+
+// ---------- 2. Booking and Cart ----------
+// demo booking only, only used when no real booking has been saved yet (will delete it when the ticket.js is ready)
+const demoBooking = {
+    movie: {title: "阳光女子合唱团", poster: "../Images/Movies/now_showing/sunshine_women_chorus.jpg", date: '2026-11-15', time: '7:30PM', venue: "Lumiere Cinemas, Hall 3"},
+    tickets: [{ type: "Adult", qty: 2, price: 15.00 }],
+    seats: ["A1", "A2"]
+};
+
+// read the saved booking. If nothing is saved, use the demo booking first.
+let booking = JSON.parse(localStorage.getItem("booking"));
+if (booking === null) {
+    booking = demoBooking;
+    localStorage.setItem("booking", JSON.stringify(booking));
+}
+
+// read the saved cart. If nothing is saved, use an empty array first.
+let cart = JSON.parse(localStorage.getItem("foodCart"));
+if (cart === null) {
+    cart = [];
+    localStorage.setItem("foodCart", JSON.stringify(cart));
+}
+
+// ---------- 3. Small helper functions ----------
+// 7 -> "RM7.00"
+function money(number) {
+    return "RM" + number.toFixed(2);
+}
+
+// make one line for the order summary. Text is on the left and price is on the right.
+function row(left, right) {
+    return `<div class="order-row"><span>${left}</span><span>${right}</span></div>`;
+}
+
+// the price of a food box: use the price of the chosen option (e.g. Large).
+function getPrice(item) {
+    let price = Number(item.getAttribute("data-price")); // the default price
+    const selects = item.querySelectorAll("select"); // the chosen option
+    for (let i = 0; i < selects.length; i++) {
+        const chosen = selects[i].options[selects[i].selectedIndex];
+        const optionPrice = chosen.getAttribute("data-price");
+        if (optionPrice !== null) {
+            price = Number(optionPrice);
+        }
+    }   
+    return price;
+}
+
+// the name of a food box with the chosen options (e.g. "Medium Popcorn (Caramel)")
+function getName(item) {
+    let name = item.getAttribute("data-name"); // the default name
+    const selects = item.querySelectorAll("select"); // the chosen option
+    for (let i = 0; i < selects.length; i++) {
+        const chosen = selects[i].options[selects[i].selectedIndex];
+        name = name + " (" + chosen.textContent + ")";
+    }
+    return name;
+}
+
+// ---------- 4. Show the order summary on the right side ----------
+function showSummary() {
+    // movie info
+    document.getElementById("movie-poster").src = booking.movie.poster;
+    document.getElementById("movie-name").textContent = booking.movie.title;
+    document.getElementById("movie-date").textContent = booking.movie.date;
+    document.getElementById("movie-time").textContent = booking.movie.time;
+    document.getElementById("movie-venue").textContent = booking.movie.venue;
+
+    // tickets and seats
+    let ticketTotal = 0;
+    let ticketHtml = "";
+    for (let i = 0; i < booking.tickets.length; i++) {
+        const ticket = booking.tickets[i];
+        ticketTotal += ticket.price * ticket.qty;
+        ticketHtml +=row(ticket.type + " x " + ticket.qty, money(ticket.price * ticket.qty));
+    }
+    ticketHtml += row("Seats: " + booking.seats.join(", "), "");
+    document.getElementById("ticket_items").innerHTML = ticketHtml;
+
+    // food and drinks (every row has a "-" button to minus qty)
+    let foodTotal = 0;
+    let foodHtml = "";
+    for (let i = 0; i < cart.length; i++) {
+        const f = cart[i];
+        foodTotal += f.price * f.qty;
+           foodHtml = foodHtml + row('<button class="remove" data-index="' + i + '">-</button>' + f.name + "x" + f.qty, money(f.price * f.qty));
+    }
+    orderItems.innerHTML = foodHtml;
+
+    // subtotal = tickets + food
+    document.getElementById("subtotal").textContent = money(ticketTotal + foodTotal);
+
+    // save the cart, so the payment.html can read it
+    localStorage.setItem("foodCart", JSON.stringify(cart));
+}
+
+// ---------- 5. Add a food item to the cart ----------
+function addToCart(item) {
+    const name = getName(item);
+    const price = getPrice(item);
+
+    // already in the cart? If yes, then just increase the qty. If no, add a new row.
+    for (let i = 0; i < cart.length; i++) {
+        if (cart[i].name === name) {
+            cart[i].qty = cart[i].qty + 1;
+            showSummary();
+            return;
+        }
+    }
+
+    cart.push({name: name, price: price, qty: 1});
+    showSummary();
+}
+
+// go through every food box once
+for (let i = 0; i < items.length; i++) {
+    const item = items[i];
+    const priceText = item.querySelector(".price");
+    const selects = item.querySelectorAll("select");
+
+    // when the user changes the option (e.g. Medium -> Large), the price text changes)
+    for (let j = 0; j < selects.length; j++) {
+        selects[j].addEventListener("change", function() {
+            priceText.textContent = money(getPrice(item));
+        });
+    }
+
+    // when Add to Cart button is clicked by user, add the items
+    item.querySelector(".cart").addEventListener("click", function() {
+        addToCart(item);
+    });
+}
+
+// ---------- 6. Remove by clicking [-] button to minus qty of food in the order summary ----------
+orderItems.addEventListener("click", function(event) {
+    const button = event.target;                    // the thing that was clicked
+    if (button.className === "remove") {
+        const i = Number(button.getAttribute("data-index")); // in which row
+        cart[i].qty = cart[i].qty - 1; // minus 1
+        if (cart[i].qty === 0) {
+            cart.splice(i, 1); // remove the row if qty = 0
+        }
+        showSummary();
+    }
+});
+
+
+// ---------- 7. For the tabs, the clicked tabs gets the yellow colour background, the others lose it ----------
+for (let i = 0; i < tabs.length; i++) {
+    tabs[i].addEventListener("click", function() {
+        for (let j = 0; j < tabs.length; j++) {
+            tabs[j].classList.remove("active");
+        }
+        tabs[i].classList.add("active");
+    });
+}
+
+// ---------- 8. When the page loads/open, show the order summary ----------
+showSummary();

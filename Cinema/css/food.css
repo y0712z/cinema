@@ -201,14 +201,10 @@ main h1 {
 }
 
 .cart:hover .text, .order .yellowbox:hover .text {
-    background-color: var(--red);
-    color: white;
     transform: translateY(-100%); /* text slides up and out */
 }
 
 .cart:hover .icon, .order .yellowbox:hover .icon {
-    background-color: var(--red);
-    color: white;
     transform: translateY(0); /* icon slides in */
 }
 
@@ -258,6 +254,7 @@ main h1 {
 }
 
 .order .yellowbox .icon {transform:translateY(100%);}
+
 .order .yellowbox:hover {background-color: var(--red); color:var(--text);}
 
 /*movie pic on left and details on right side */

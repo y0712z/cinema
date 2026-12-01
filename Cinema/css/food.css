@@ -197,10 +197,14 @@ main h1 {
 }
 
 .cart:hover .text, .order .yellowbox:hover .text {
+    background-color: var(--red);
+    color: white;
     transform: translateY(-100%); /* text slides up and out */
 }
 
 .cart:hover .icon, .order .yellowbox:hover .icon {
+    background-color: var(--red);
+    color: white;
     transform: translateY(0); /* icon slides in */
 }
 
@@ -373,7 +377,7 @@ footer {
 
     .order {
         position: sticky;
-        top: 150px;
+        top: 140px;
         align-self: start;
         max-height: calc(100vh - 110px);
         overflow-y: auto;

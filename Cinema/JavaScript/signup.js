@@ -157,7 +157,7 @@ function checkStep3() {
     var allGood = true;
     var username = document.getElementById("username").value.trim();
     var dob = document.getElementById("dob").value;
-    var termsTicked = document.getElementById("terms").checked;
+    var termsTicked = localStorage.getItem("termsAccepted");
 
     showError("username", "");
     showError("dob", "");
@@ -173,13 +173,18 @@ function checkStep3() {
         allGood = false;
     }
 
-    if (termsTicked === false) {
-        showError("terms", "Accept the Terms & Service to continue");
-        allGood = false;
+    if (termsTicked !== "true") {
+    showError("terms", "Accept the Terms & Service to continue");
+    allGood = false;
     }
 
     return allGood;
 
+}
+
+// Start a new signup
+function startSignup() {
+    localStorage.removeItem("termsAccepted");
 }
 
 //finishing: success message

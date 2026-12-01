@@ -6,9 +6,11 @@
         <title>Terms &amp; Services | Lumière Cinema</title>
 
         <link rel="stylesheet" href="../css/main.css">
+        <link rel="stylesheet" href="../css/signup.css">
         <link rel="stylesheet" href="../css/terms.css">
 
         <script src="..//JavaScript/main.js" defer></script>
+        <script src="..//JavaScript/terms.js" defer></script>
 
     </head>
 
@@ -50,7 +52,19 @@
             <h2>8. Contact us</h2>
             <p>Questions about these terms? Visit our <a href="contact.html">contact page</a>.</p>
 
-            <p class="updated">You can close this tab to continue sign up</p>
+            <div class="check_row">
+                <input type="checkbox" id="terms">
+                <label for="terms">I agree to the 
+                    <span class="term-text">
+                    Terms &amp; Service</span>
+                </label>
+            </div>
+                <p class="error" id="termsError"></p>
+            
+            <button type="button" onclick="agreeTerms()">
+                Confirm
+            </button>
+
         </main>
 
 

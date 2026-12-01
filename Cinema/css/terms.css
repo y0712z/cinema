@@ -17,11 +17,32 @@
     font-size: 1.2rem;
 }
 
-.terms .updated {
-    color: var(--muted);
-    font-size: 0.9rem;
-}
-
 .terms a {
     color: var(--gold-text);
+}
+
+button {
+    background: var(--gold);
+    color: var(--gold-ink);
+    border: 1px solid var(--gold);
+    border-radius: 4px;
+    padding: 10px 20px;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.check_row {
+    margin-top: 25px;
+}
+
+.error {
+    color: var(--red);
+    margin: 10px 0;
+    font-size: 15px;
+}
+
+.term-text {
+    color: var(--gold);
+    font-weight: bold;
+    text-decoration: underline;
 }

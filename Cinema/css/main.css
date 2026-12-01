@@ -18,10 +18,7 @@ html,
 body {
     width: 100%;
     max-width: 100%;
-}
-
-body {
-    overflow-x: clip;
+    overflow-x: hidden;
 }
 
 * {

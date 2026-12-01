@@ -5,10 +5,13 @@ main {
     font-family: Arial, sans-serif;
     background-color: var(--bg); 
     color: var(--text);
-    margin-top: 30px; 
-    padding: 0 20px 100px 20px; 
+    padding: 30px 20px 100px 20px; 
     display: grid; 
     gap: 30px;
+}
+
+body {
+    overflow-x: clip;
 }
 
 main * {
@@ -36,11 +39,11 @@ main h1 {
 
 /* tabs */
 .tabs {
-    position:sticky;
-    top: 90px;
-    z-index: 8888;
+    position: sticky;
+    top: var(--header-h);
+    z-index: 9998;
     background-color: var(--bg);
-    padding-top: 10px;
+    padding: 10px 0;
 }
 
 .tab {
@@ -51,8 +54,9 @@ main h1 {
     border-radius: 30px;
     padding: 8px 22px;
     margin: 0 10px 15px 0; 
-    font-size: 14px; 
+    font-size: 16px; 
     justify-content: center; 
+    font-weight: bold;
     
 }
 
@@ -70,8 +74,13 @@ main h1 {
 
 /* food items */
 .category { 
+    margin-top: 30px;
     margin-bottom: 15px;
 }
+
+.food_category {
+    scroll-margin-top: 100px;
+} 
 
 .food_items {
     display: grid;
@@ -91,7 +100,7 @@ main h1 {
 .item h2 {
     font-size: 18px;
     text-align: center;
-    margin-bottom: 15px;
+    margin-bottom: 20px;
 }
 
 .item .description {
@@ -292,11 +301,11 @@ footer {
 /* mobile version first */
 @media (max-width: 768px) {
     .food_items {
-        grid-template-columns: 1fr;
-        gap: 10px;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
     }
     .item {
-        padding: 12px;
+        padding: 9px;
     }
     .photo {
         width: 90px;

@@ -3,7 +3,7 @@
 // movies.html and tickets.html save the booking in localStorage under the key "booking".
 
 // ---------- 1. tabs: the clicked tab turns gold, the others go back to normal ----------
-function chooseFoodTab(category, button) {
+function chooseFoodTab(category, button, shouldScroll = true) {
 
     // Update active tab
     var tabs = document.querySelectorAll(".tab");
@@ -14,7 +14,7 @@ function chooseFoodTab(category, button) {
 
     button.classList.add("active");
 
-    // Get all food categories
+    // Show selected category
     var foodCategories = document.querySelectorAll(".food-category");
 
     for (var i = 0; i < foodCategories.length; i++) {
@@ -24,7 +24,18 @@ function chooseFoodTab(category, button) {
         } else {
             foodCategories[i].style.display = "none";
         }
+    }
 
+    // Scroll only when requested
+    if (shouldScroll) {
+        var selectedCategory = document.querySelector(
+            '.food-category[data-category="' + category + '"]'
+        );
+
+        selectedCategory.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
     }
 }
 
@@ -33,7 +44,7 @@ document.addEventListener("DOMContentLoaded", function() {
 
     var firstTab = document.querySelector(".tab");
 
-    chooseFoodTab("combos", firstTab);
+    chooseFoodTab("combos", firstTab, false);
 
 });
 

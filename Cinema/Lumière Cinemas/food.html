@@ -62,10 +62,10 @@
             <p class="subtitle">Pre-order and skip the queue. Collect your food and drinks at the counter before your show.</p>
 
             <div class="tabs">
-                <a href="#combos" class="tab active">Combos</a>
-                <a href="#popcorn" class="tab active">Popcorn</a>
-                <a href="#nugget" class="tab active">Nugget</a>
-                <a href="#drinks" class="tab active">Drinks</a>
+                <a href="#combos" class="tab">Combos</a>
+                <a href="#popcorn" class="tab">Popcorn</a>
+                <a href="#nugget" class="tab">Nugget</a>
+                <a href="#drinks" class="tab">Drinks</a>
             </div>
 
             <!-- COMBOS -->
@@ -247,7 +247,7 @@
                         </div>
                     </div>
 
-                <div class="item" data-name="Mixed Popcorn" data-price="20.00">
+                <div class="item" data-name="Mixed Popcorn" data-price="30.00">
                     <div class="photo" style="background-image: url('../Images/Food and Drinks/PopcornMixed.png');"></div>
                         <h2>Mixed Popcorn</h2>
                         <p class="description">Choose 2 of Your Flavour</p>
@@ -268,7 +268,7 @@
                         </label>
 
                         <div class="item_bottom">
-                            <span class="price">RM 20.00</span>
+                            <span class="price">RM 30.00</span>
                             <div class="cart_button">
                                     <button class="cart">
                                         <span class="text"><b>Add to Cart</b></span>
@@ -457,12 +457,19 @@
         <!-- Right side, Order Summary -->
         <aside class="order">
             <h2>Your Order</h2>
-            <p class="movie_name" id="movie-name"></p>
-            
-            <div class="order_lists">
-                <div id="ticket_items"></div>
-                <div id="order_items"></div>
+
+            <div class="movie_box">
+                <img id="movie-poster" src="" alt="Movie Poster">
+                <div class="movie_info">
+                    <h3 class="movie_name" id="movie-name"></h3>
+                    <p id="movie-time"></p>
+                    <p id="movie-date"></p>
+                    <p id="movie-venue"></p>
+                </div>
             </div>
+
+            <div id="ticket_items"></div>
+            <div id="order_items"></div>
 
             <div class="subtotal">
                 <span>Subtotal</span>
@@ -482,5 +489,5 @@
             &copy; 2026 Lumière Cinema. All rights reserved.
     </p>
     </footer>
-
-    <script src="food.js"></script>
+</body>
+</html>

@@ -26,17 +26,17 @@ function chooseFoodTab(category, button, shouldScroll = true) {
         }
     }
 
-    // Scroll only when requested
-    if (shouldScroll) {
-        var selectedCategory = document.querySelector(
-            '.food-category[data-category="' + category + '"]'
-        );
+    // Scroll to selected category
+if (shouldScroll) {
+    var selectedCategory = document.querySelector(
+        '.food-category[data-category="' + category + '"]'
+    );
 
-        selectedCategory.scrollIntoView({
-            behavior: "smooth",
-            block: "start"
-        });
-    }
+    window.scrollTo({
+        top: selectedCategory.offsetTop - 210,
+        behavior: "smooth"
+    });
+}
 }
 
 // Automatically display Combo first

@@ -61,18 +61,30 @@
     <main>
         <section>
             <h1>Food & Drinks</h1>
-            <p class="subtitle">Pre-order and skip the queue. Collect your food and drinks at the counter before your show.</p>
+            <p class="subtitle">Pre-order and skip the queue.<br>Collect your food and drinks at the counter before your show.</p>
 
             <div class="tabs">
-                <a href="#combos" class="tab">Combos</a>
-                <a href="#popcorn" class="tab">Popcorn</a>
-                <a href="#nugget" class="tab">Nugget</a>
-                <a href="#drinks" class="tab">Drinks</a>
+                <button class="tab active" onclick="chooseFoodTab('combos', this)">
+                    Combos
+                </button>
+
+                <button class="tab" onclick="chooseFoodTab('popcorn', this)">
+                    Popcorn
+                </button>
+
+                <button class="tab" onclick="chooseFoodTab('nugget', this)">
+                    Nugget
+                </button>
+
+                <button class="tab" onclick="chooseFoodTab('drinks', this)">
+                    Drinks
+                </button>
             </div>
 
             <!-- COMBOS -->
-            <h2 class="category" id="combos">Combos</h2>
-            <div class="food_items">
+             <div class="food-category" data-category="combos">
+                <h2 class="category" id="combos">Combos</h2>
+                <div class="food_items">
 
                 <div class="item" data-name="Combo 1" data-price="35.00">
                     <div class="photo" style="background-image: url('../Images/Food and Drinks/Combo1.png');"></div>
@@ -89,7 +101,6 @@
                                     </button></div>   
                         </div>
                 </div>
-            
 
                 <div class="item" data-name="Combo 2" data-price="20.00">
                     <div class="photo" style="background-image: url('../Images/Food and Drinks/Combo2.png');"></div>
@@ -155,7 +166,9 @@
                                 </div>
                         </div>
                     </div>
-
+                </div>
+            <h2 class="category" id="combos">Family Combos</h2>
+            <div class="food_items">
                 <div class="item" data-name="Family Combo 1" data-price="125.00">
                     <div class="photo" style="background-image: url('../Images/Food and Drinks/FamilyCombo1.png');"></div>
                         <h2>Family Combo 1</h2>
@@ -191,9 +204,11 @@
                     </div>
                 </div>
             </div>
-
+            </div>
+        </div>
+            
             <!-- POPCORN -->
-            <br>
+            <div class="food-category" data-category="popcorn">
             <h2 class="category" id="popcorn">Popcorn</h2>
             <div class="food_items">
 
@@ -279,9 +294,11 @@
                     </div>
                 </div>
             </div>
+        </div>
 
             <!-- NUGGET -->
-            <br><h2 class="category" id="nugget">Nugget</h2>
+            <div class="food-category" data-category="nugget">
+            <h2 class="category" id="nugget">Nugget</h2>
             <div class="food_items">
 
                 <div class="item" data-name="Nugget Set" data-price="15.00">
@@ -336,9 +353,11 @@
                     </div>
                 </div>
             </div>
+        </div>
 
             <!-- DRINKS -->
-            <br><h2 class="category" id="drinks">Drinks</h2>
+        <div class="food-category" data-category="drinks">
+            <h2 class="category" id="drinks">Drinks</h2>
             <div class="food_items">
 
                 <div class="item" data-name="Iced Coke" data-price="7.00">
@@ -451,6 +470,7 @@
                 </div>
             </div>
         </section>
+        </div>
 
         <!-- Right side, Order Summary -->
         <aside class="order">

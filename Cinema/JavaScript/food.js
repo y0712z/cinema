@@ -3,7 +3,40 @@
 // movies.html and tickets.html save the booking in localStorage under the key "booking".
 
 // ---------- 1. tabs: the clicked tab turns gold, the others go back to normal ----------
-const tabs = document.querySelectorAll('.tab'); // Combos, Popcorn, Snacks, Drinks
+function chooseFoodTab(category, button) {
+
+    // Update active tab
+    var tabs = document.querySelectorAll(".tab");
+
+    for (var i = 0; i < tabs.length; i++) {
+        tabs[i].classList.remove("active");
+    }
+
+    button.classList.add("active");
+
+    // Get all food categories
+    var foodCategories = document.querySelectorAll(".food-category");
+
+    for (var i = 0; i < foodCategories.length; i++) {
+
+        if (foodCategories[i].dataset.category === category) {
+            foodCategories[i].style.display = "block";
+        } else {
+            foodCategories[i].style.display = "none";
+        }
+
+    }
+}
+
+// Automatically display Combo first
+document.addEventListener("DOMContentLoaded", function() {
+
+    var firstTab = document.querySelector(".tab");
+
+    chooseFoodTab("combos", firstTab);
+
+});
+
 const items = document.querySelectorAll('.item'); // all the food items in the menu
 const orderItems = document.getElementById('order_items'); // the food rows in the order summary
 
@@ -152,16 +185,5 @@ orderItems.addEventListener("click", function(event) {
     }
 });
 
-
-// ---------- 7. For the tabs, the clicked tabs gets the yellow colour background, the others lose it ----------
-for (let i = 0; i < tabs.length; i++) {
-    tabs[i].addEventListener("click", function() {
-        for (let j = 0; j < tabs.length; j++) {
-            tabs[j].classList.remove("active");
-        }
-        tabs[i].classList.add("active");
-    });
-}
-
-// ---------- 8. When the page loads/open, show the order summary ----------
+// ---------- 7. When the page loads/open, show the order summary ----------
 showSummary();

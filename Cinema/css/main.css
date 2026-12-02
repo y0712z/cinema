@@ -249,17 +249,23 @@ header {
 }
 
 .profile-icon img {
-    margin-top: 10px;
-    margin-right: 10px;
-    width: 40px;
-    height: 40px;
+    margin: 0;
+    width: 42px;
+    height: 42px;
     object-fit: contain;
 }
 
 a.profile-icon {
-    background: none;
+    width: 45px;
+    height: 45px;
+    background: var(--gold);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
     padding: 0;
     box-shadow: none;
+    overflow: hidden;
 }
 
 /*

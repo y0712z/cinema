@@ -20,7 +20,7 @@ main a { text-decoration: none; }
 .demo-note { /*demo setting */
     font-size: 14px;
     background-color: var(--red);
-    color: var(--muted);
+    color: var(--gold);
     padding: 10px 15px;
     margin-bottom: 10px;
     border-radius: 10px;
@@ -65,11 +65,11 @@ main a { text-decoration: none; }
 }
 
 .method input { margin-right: 10px; }
-.method_box {padding: 5px 15px 0 15px; margin-bottom: 10px;}
+.method-box {padding: 5px 15px 0 15px; margin-bottom: 10px;}
 .method:hover { border-color: var(--gold);}
 
 .hide {display: none;}
-#error { color:var(--red); font-size: 14px; margin: 10px 0;}
+#pay { color:var(--red); font-size: 14px; margin: 10px 0;} /* For the pay button */
 
 /* buttons */
 main .yellowbox { /* the yellowbox is from main.css */
@@ -92,7 +92,7 @@ main .yellowbox:hover {
     color:var(--red); color:var(--text);
 }
 
-#pay_button {margin-top:20px;}
+#pay-button {margin-top:20px;}
 
 .grey {
     background:none; 
@@ -135,7 +135,7 @@ main .yellowbox:hover {
     opacity: 0.7;
 }
 
-.popup_box {
+.popup-box {
     position: fixed;
     top: 12vh;
     left: 0;
@@ -151,8 +151,8 @@ main .yellowbox:hover {
     text-align: center;
 }
 
-.popup_box h2 { margin: 0 0 15px 0; color: var(--gold);}
-.popup_box p {color:var(--muted); margin-bottom: 15px;}
+.popup-box h2 { margin: 0 0 15px 0; color: var(--gold);}
+.popup-box p {color:var(--muted); margin-bottom: 15px;}
 .bank {
     display: block;
     background-color: var(--bg);
@@ -168,7 +168,41 @@ main .yellowbox:hover {
 .bank:hover {background-color: var(--gold); color: var(--gold);}
 
 /* order/payment summary */
+.order {
+    background-color: var(--surface);
+    padding: 15px;
+    border-radius:15px;
+    align-self: start;
+}
 
+.order h2 { margin: 0 0 20px 0; }
+
+.movie-box {display: flex; margin-bottom: 20px;} /* movie box */
+.movie-box img { width: 70px; height: auto; border: 8px; margin-right:12px;}
+.movie-info p { font-size: 13px; color:var(--muted); margin-bottom: 4px;}
+.movie-info .movie-name { font-size: 16px; font-weight: bold; color: var(--gold); margin-bottom: 8px;}
+
+.order-row {display: flex; justify-content: space-between; font-size: 14px; margin-bottom:20px;}
+
+#order-items {border-top: 1px solid var(--line); padding-top:20px;}
+
+.subtotal { 
+    display: flex; 
+    justify-content: space-between; 
+    font-weight:bold;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+}
+
+.subtotal .price { color: var(--gold);}
+
+/* remove the cinema logo from the footer */
+footer { background-image: none;}
+
+/* for computer: form on the left, summary on the right */
+@media (min-width: 1024px) {
+    main {padding: 5px 60px 40px 60px; grid-template-columns: 2fr 1fr; }
+}
 
 
 

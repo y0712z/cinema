@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewpoint" content="width=device-width, intitial-scale=1.0">
+        <title>Lumière Cinema - Payment</title>
+        <link rel="stylesheet" href="../css/main.css">
+        <link rel="stylesheet" href="../css/payment.css">
+        <script src="..//JavaScript/main.js" defer></script>
+        <script src="..//JavaScript/payment.js" defer></script>
+        <script src="..//JavaScript/booking.js" defer></script>
+        <script src="..//JavaScript/food.js" defer></script>
+        <script src="..//JavaScript/myorder.js" defer></script>
+    </head>
+</html>
+<body>
+    <header>
+        <!-- menu button for mobile -->
+        <button id="menu-toggle" type="button" 
+                aria-label="Toggle menu"
+                aria-controls="sidebar"
+                aria-expanded="false">
+            <span class="hamburger"></span>
+        </button>
+
+        <!-- theme toggle for desktop -->
+        <button class = "theme-toggle header-theme-toggle" type="button"
+            aria-label="Toggle dark/light mode"></button>
+
+        <a href="signup.html" class="signupbox signup" id="accountLink">SIGN UP</a>
+    </header>
+
+    <!--menu navigation-->
+    <nav class="sidebar" id="sidebar">
+        <ul>
+            <li><a href="home.html">HOME</a></li>
+            <li><a href="movies.html">MOVIES</a></li>
+            <li><a href="halls.html">OUR HALLS</a></li> 
+            <li><a href="food.html">FOOD & DRINKS</a></li>
+            <li><a href="team.html">OUR TEAM</a></li>
+            <li><a href="orders.html">YOUR ORDERS</a></li>
+            <div class="theme-container">
+                <li><p class="theme-label">THEME: </p></li>
+                <li><button class="theme-toggle" type="button" 
+                aria-label="Toggle dark/light mode"></button></li>
+            </div>
+        </ul> 
+    </nav>
+    
+    <!--navigation bar-->
+     <nav class="navbar">
+        <ul>
+            <li><a href="home.html">HOME</a></li>
+            <li><a href="movies.html">MOVIES</a></li>
+            <li><a href="halls.html">OUR HALLS</a></li> 
+            <li><a href="food.html">FOOD & DRINKS</a></li>
+            <li class="add-nav"><a href="team.html">OUR TEAM</a></li>
+        </ul> 
+    </nav>
+
+    <hr>
+
+    <!-- Left side: Details + payment method -->
+<main>
+    <section>
+        <h1>Payment</h1>
+        <p class="demo-note">DEMO ONLY: this page does not charge any real money.</p>
+
+        <!-- Fill personal details and choose payment method -->
+         <div id="step-pay">
+            <h2>Your details</h2>
+            <label class="field">Full name<input type="text" id="name" placeholder="(Same as Your NRIC Name)"></label>
+            <label class="field">Phone number<input type="text" id="phone" placeholder="01234567890"></label>
+            <label class="field">Email (send your e-ticket here)<input type="text" id="email" placeholder="example@gmail.com"></label>
+        
+            <h2>Payment method</h2>
+            <label class="method"><input type="radio" name="method" value="tng"checked>Touch' n Go eWallet</label>
+            <label class="method"><input type="radio" name="method" value="fpx"checked>Online Banking (FPX)</label>
+                <div id="fpx_box" class="method-box hide">
+                    Bank: <b id="bank-name"></b> <button id="change-bank" class="link">Change</button>
+                </div>
+
+            <label class="method"><input type="radio" name="method" value="card"checked>Credit Card</label>
+                <div id="card-box" class="method-box hide"></div>
+                <label class="field">Card number<input type="text" id="card-number" placeholder="1234 5678 9012 3456"></label>
+            <div class="two">
+                <label class="field">Expiry<input type="text" id="card-expiry" placeholder="MM/YY"></label>
+                <label class="field">CVV<input type="text" id="card-CVV" placeholder="123"></label>
+            </div>
+        </div>
+
+        <p id="pay"></p>
+        <button id="pay-button" class="yellowbox">Pay</button>
+
+        <!-- Payment gateway (TNG/BANK page)-->
+
+    <div id="step-gateway" class="panel hide">
+        <h2 id="gateway-title"></h2>
+        <p id="gateway-text"></p>
+        <p id="gateway-status"></p>
+        <button id="approve" class="yellowbox">Approve</button>
+        <button id="reject" class="yellowbox">Reject</button>
+        <button id="cancel" class="yellowbox">Cancel</button>
+    </div>
+    </section>
+
+    <!-- Right Side: Order Summary -->
+     <aside class="order">
+        <h2>Your Order</h2>
+        <div class="movie-box">
+            <img id="movie-poster" src="" alt="Movie Poster">
+            <div class="movie-info"></div>
+                <p class="movie-name" id="movie-name"></p>
+                <p id="movie-date"></p>
+                <p id="movie-time"></p>
+                <p id="movie-venue"></p>
+            </div>
+        </div>
+        
+        <div id="ticket-items"></div>
+        <div id="order-items"></div>
+        <div class="subtotal">
+            <span>Total</span>
+            <span class="price" id="total">RM0.00</span>
+        </div>
+     </aside>
+
+     <!-- Popup - Choose the bank (when 'online banking' is clicked by user)-->
+     <div id="bank_popup" class="hide">
+        <div class="backdrop"></div>
+        <div class="popup_box">
+            <h2>Choose Your Bank</h2>
+            <button class="bank">Maybank2U</button>
+            <button class="bank">Maybank2E</button>
+            <button class="bank">Public Bank</button>
+            <button class="bank">RHB Bank</button>
+            <button class="bank">CIMB Bank</button>
+            <button class="bank">Alliance Bank</button>
+            <button class="bank">Hong Leong Bank</button>
+            <button class="bank">AmBank</button>
+            <button class="bank">UOB Bank</button>
+            <button id="close_bank" class="grey">Close</button>
+        </div>
+     </div>
+
+     <!-- Popup - When payment successful, then will automatically goes to orders.html by itself (for the "Your Orders") -->
+     <div id="success-popup" class="hide">
+        <div class="backdrop"></div>
+        <div class="popup-box">
+            <p class="big">✔</p>
+            <h2>Payment Successful !</h2>
+            <p id="popup-text"></p>
+            <p>Taking you to My Orders...</p>
+            <button id="go-orders" class="yellowbox">Go to My Orders now</button>
+        </div>
+     </div>
+
+     <!-- Popup - When payment failed -->
+     <div id="failed-popup" class="hide">
+        <div class="backdrop"></div>
+        <div class="popup-box">
+            <p class="big red">✖</p>
+            <h2>Payment failed !</h2>
+            <p id="failed-text"></p>
+            <button id="try-again" class="yellowbox">Try again</button>
+        </div>
+    </div>
+
+</main>
+
+<!-- Footer -->
+ <footer>
+    <hr>
+     <p class="copyright">
+        &copy; 2026 Lumière Cinema. All rights reserved.
+    </p>
+    </footer>
+
+    <script src="payment.js"></script>
+</body>
+</html>
+
+

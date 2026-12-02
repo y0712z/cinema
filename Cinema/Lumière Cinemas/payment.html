@@ -2,17 +2,13 @@
 <html lang="en">
     <head>
         <meta charset="UTF-8">
-        <meta name="viewpoint" content="width=device-width, intitial-scale=1.0">
+        <meta name="viewport" content="width=device-width, intitial-scale=1.0">
         <title>Lumière Cinema - Payment</title>
         <link rel="stylesheet" href="../css/main.css">
         <link rel="stylesheet" href="../css/payment.css">
         <script src="..//JavaScript/main.js" defer></script>
         <script src="..//JavaScript/payment.js" defer></script>
-        <script src="..//JavaScript/booking.js" defer></script>
-        <script src="..//JavaScript/food.js" defer></script>
-        <script src="..//JavaScript/myorder.js" defer></script>
     </head>
-</html>
 <body>
     <header>
         <!-- menu button for mobile -->
@@ -75,22 +71,23 @@
         
             <h2>Payment method</h2>
             <label class="method"><input type="radio" name="method" value="tng"checked>Touch' n Go eWallet</label>
-            <label class="method"><input type="radio" name="method" value="fpx"checked>Online Banking (FPX)</label>
+            <label class="method"><input type="radio" name="method" value="fpx">Online Banking (FPX)</label>
                 <div id="fpx_box" class="method-box hide">
                     Bank: <b id="bank-name"></b> <button id="change-bank" class="link">Change</button>
                 </div>
 
-            <label class="method"><input type="radio" name="method" value="card"checked>Credit Card</label>
-                <div id="card-box" class="method-box hide"></div>
-                <label class="field">Card number<input type="text" id="card-number" placeholder="1234 5678 9012 3456"></label>
-            <div class="two">
-                <label class="field">Expiry<input type="text" id="card-expiry" placeholder="MM/YY"></label>
-                <label class="field">CVV<input type="text" id="card-CVV" placeholder="123"></label>
-            </div>
+            <label class="method"><input type="radio" name="method" value="card">Credit Card</label>
+                <div id="card-box" class="method-box hide">
+                    <label class="field">Card number<input type="text" id="card-number" placeholder="1234 5678 9012 3456"></label>
+                    <div class="two">
+                        <label class="field">Expiry<input type="text" id="card-expiry" placeholder="MM/YY"></label>
+                        <label class="field">CVV<input type="text" id="card-CVV" placeholder="123"></label>
+                </div>
+
+            <p id="error"></p>
+            <button id="pay-button" class="yellowbox">Pay</button>
         </div>
 
-        <p id="pay"></p>
-        <button id="pay-button" class="yellowbox">Pay</button>
 
         <!-- Payment gateway (TNG/BANK page)-->
 
@@ -109,7 +106,7 @@
         <h2>Your Order</h2>
         <div class="movie-box">
             <img id="movie-poster" src="" alt="Movie Poster">
-            <div class="movie-info"></div>
+            <div class="movie-info">
                 <p class="movie-name" id="movie-name"></p>
                 <p id="movie-date"></p>
                 <p id="movie-time"></p>
@@ -126,9 +123,9 @@
      </aside>
 
      <!-- Popup - Choose the bank (when 'online banking' is clicked by user)-->
-     <div id="bank_popup" class="hide">
+     <div id="bank-popup" class="hide">
         <div class="backdrop"></div>
-        <div class="popup_box">
+        <div class="popup-box">
             <h2>Choose Your Bank</h2>
             <button class="bank">Maybank2U</button>
             <button class="bank">Maybank2E</button>
@@ -176,7 +173,6 @@
     </p>
     </footer>
 
-    <script src="payment.js"></script>
 </body>
 </html>
 

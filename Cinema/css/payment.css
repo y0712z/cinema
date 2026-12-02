@@ -167,6 +167,9 @@ main .yellowbox:hover {
 
 .bank:hover {background-color: var(--gold); color: var(--gold);}
 
+.hide {
+    display:none;
+}
 /* order/payment summary */
 .order {
     background-color: var(--surface);

@@ -52,18 +52,13 @@ const items = document.querySelectorAll('.item'); // all the food items in the m
 const orderItems = document.getElementById('order_items'); // the food rows in the order summary
 
 // ---------- 2. Booking and Cart ----------
-// demo booking only, only used when no real booking has been saved yet (will delete it when the ticket.js is ready)
-const demoBooking = {
-    movie: {title: "阳光女子合唱团", poster: "../Images/Movies/now_showing/sunshine_women_chorus.jpg", date: '2026-11-15', time: '7:30PM', venue: "Lumiere Cinemas, Hall 3"},
-    tickets: [{ type: "Adult", qty: 2, price: 15.00 }],
-    seats: ["A1", "A2"]
-};
 
 // read the saved booking. If nothing is saved, use the demo booking first.
 let booking = JSON.parse(localStorage.getItem("booking"));
-if (booking === null) {
-    booking = demoBooking;
-    localStorage.setItem("booking", JSON.stringify(booking));
+
+if (!booking) {
+    alert("Please select your movie and tickets first.");
+    window.location.href = "movies.html";
 }
 
 // read the saved cart. If nothing is saved, use an empty array first.
@@ -137,7 +132,12 @@ function showSummary() {
         foodTotal += f.price * f.qty;
            foodHtml = foodHtml + row('<button class="remove" data-index="' + i + '">-</button>' + f.name + "x" + f.qty, money(f.price * f.qty));
     }
-    orderItems.innerHTML = foodHtml;
+    // Show food order
+    if(cart.length === 0){
+        orderItems.innerHTML = "<p>No food ordered</p>";
+    } else {
+        orderItems.innerHTML = foodHtml;
+    }
 
     // subtotal = tickets + food
     document.getElementById("subtotal").textContent = money(ticketTotal + foodTotal);
@@ -198,3 +198,4 @@ orderItems.addEventListener("click", function(event) {
 
 // ---------- 7. When the page loads/open, show the order summary ----------
 showSummary();
+localStorage.setItem("foodCart", JSON.stringify(cart));

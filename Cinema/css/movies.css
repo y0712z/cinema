@@ -324,8 +324,6 @@ body {
     object-fit: contain;
 }
 
-
-
 /* small screens: 2 per row so logos stay readable */
 @media (max-width:700px){
   .halls_tab{ grid-template-columns:repeat(2, 1fr); }

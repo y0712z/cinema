@@ -164,6 +164,8 @@ body {
 .popup-box p {
     color: var(--muted);
     margin-bottom: 20px;
+    font-size: 15px;
+    white-space: nowrap;
 }
 
 .popup-box .popup_name {
@@ -596,10 +598,13 @@ footer hr {
 
 .horizontal-scroll {
     display: flex;
+    align-items: stretch;
     gap: 20px;
     overflow-x: auto;
-    height: 400px;
+    overflow-y: hidden;
+    height: 455px;
     padding: 30px 10px 0 10px;
+    box-sizing: border-box;
     scroll-behavior: smooth;
     scrollbar-width: none;
 }

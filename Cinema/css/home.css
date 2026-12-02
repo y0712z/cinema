@@ -353,8 +353,8 @@ p.grey {
         color:#F7F4EF;
         position: relative;
         isolation: isolate;
-        width: 240px;
-        height: 350px;
+        width: 270px;
+        height: 380px;
         flex-shrink: 0;
         display: flex;
         flex-direction: column;
@@ -415,7 +415,7 @@ p.grey {
 .hall_facilities {
         display: flex;
         flex-wrap: wrap;
-        gap: 10px;
+        gap: 5px;
         margin-top: 50px;
         margin-left: 5px;
         margin-bottom: -55px;
@@ -423,7 +423,7 @@ p.grey {
 
 .hall_facilities h6 {
         margin: 0;
-        padding: 5px 10px;
+        padding: 5px 8px;
         border-radius: 12px;
         background: rgba(0, 0, 0, 0.6);
         color: #F7F4EF;
@@ -441,7 +441,7 @@ p.grey {
 
 .price h5 {
         position: relative;
-        top: 50px;
+        top:55px;
         left: 5px;
         font-size: 13px;
         font-weight: 500;
@@ -450,13 +450,14 @@ p.grey {
 
 .price h4 {
         position: relative;
-        top: 65px;
+        top: 68px;
         right: 70px;
         font-size: 21px;
 }
 
 .hall_button {
-        margin-left: 170px;
+        margin-left: 155px;
+        margin-bottom: 10px;
 }
 
 .hall_button .book:hover {

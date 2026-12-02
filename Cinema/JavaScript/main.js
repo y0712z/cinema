@@ -95,7 +95,7 @@ function updateAccountButton() {
     var currentUser = localStorage.getItem("currentUser");
 
     if (accountLink && currentUser) {
-        accountLink.innerHTML = '<img src = "../Images/Logo and Icon/profile_icon.svg" alt="Profile">';
+        accountLink.innerHTML = '<img src = "../Images/Logo and Icon/signup_icon.png" alt="Profile">';
         accountLink.href = "profile.html";
         accountLink.classList.add("profile-icon");
     }

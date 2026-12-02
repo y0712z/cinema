@@ -95,7 +95,7 @@ p.grey {
 .subscribe {
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 15px;
     background-color: var(--surface);
     border: 1px solid #2E2E3E	;
     border-radius: 15px;
@@ -214,12 +214,13 @@ p.grey {
         flex-direction: column;
         transition: transform 0.3s;
         font-family: Arial, sans-serif;
+        position: relative;
+        margin-top: 10px;
 }
 
 .movie h5 {
-        margin-top: 20px;
         font-size: 15px;
-        min-height: 2em;
+        min-height: 2.3em;
 }
 
 .duration_rating,
@@ -227,8 +228,7 @@ p.grey {
         display: flex;
         justify-content: space-between;
         align-items: center;
-        margin-top: -15px;
-        margin-right: 5px;
+        margin-top: -5px;
         font-size: 12px;
 }
 
@@ -263,14 +263,17 @@ p.grey {
 
 .movie_buttons {
         display: flex;
+        width: 100%;
         margin-top: auto;
-        margin-bottom: 40px;
+        margin-bottom: 80px;
 }
 
 .movie_buttons button {
         flex: 1;
         padding: 0;
         height: 40px;
+        min-width: 40px;
+        box-sizing: border-box;
         border: 1px solid var(--gold-ink);
         border-radius: 10px;
         cursor:pointer;
@@ -279,7 +282,8 @@ p.grey {
 }
 
 .book,
-.remind {
+.remind,
+.prebook {
         position: relative;
         overflow: hidden;
         height: 40px;
@@ -300,12 +304,14 @@ p.grey {
 .book:active,
 .remind:active,
 .promo-button:active,
-.subscribe button:active {
+.subscribe button:active,
+.prebook:active {
         background: var(--green);
 }
 
 .book span,
-.remind span {
+.remind span,
+.prebook span {
         position: absolute;
         inset: 0;
         display: flex;
@@ -316,12 +322,14 @@ p.grey {
 }
 
 .book .icon,
-.remind .icon {
+.remind .icon,
+.prebook .icon {
         transform: translateY(100%); /* waiting below the button */
 
 }
 
-.book .icon img {
+.book .icon img,
+.prebook .icon img {
         width: 30px;
         height: 30px;
 }
@@ -332,12 +340,14 @@ p.grey {
 }
 
 .book:hover .text,
-.remind:hover .text {
+.remind:hover .text,
+.prebook:hover .text {
         transform: translateY(-100%); /* text slides up and out */
 }
 
 .book:hover .icon,
-.remind:hover .icon {
+.remind:hover .icon,
+.prebook:hover .icon {
         transform: translateY(0); /* icon slides in */
 }
 
@@ -345,7 +355,7 @@ p.grey {
         display: flex;
         gap: 24px;
         overflow-x: auto;
-        padding: 20px 10px 25px 10px;
+        padding: 10px;
         scrollbar-width: none;
 }
 
@@ -353,8 +363,8 @@ p.grey {
         color:#F7F4EF;
         position: relative;
         isolation: isolate;
-        width: 270px;
-        height: 380px;
+        width: 290px;
+        height: 390px;
         flex-shrink: 0;
         display: flex;
         flex-direction: column;

@@ -12,33 +12,19 @@ function goBackToMovies() {
 
 }
 
-// Get the selected movie name from the URL
+// Get selected movie name from URL
 var movieParam = new URLSearchParams(window.location.search).get("movie");
 
-// Find the selected movie in the nowshowing array
-var selectedMovie = null;
-
-for (var i = 0; i < nowshowing.length; i++) {
-
-    if (nowshowing[i].name === movieParam) {
-        selectedMovie = nowshowing[i];
-        break;
-    }
-
-}
+// Find selected movie
+var selectedMovie = nowshowing.find(function(m) {
+    return m.name === movieParam;
+});
 
 // If not found, search in Coming Soon
 if (!selectedMovie) {
-
-    for (var i = 0; i < comingsoon.length; i++) {
-
-        if (comingsoon[i].name === movieParam) {
-            selectedMovie = comingsoon[i];
-            break;
-        }
-
-    }
-
+    selectedMovie = comingsoon.find(function(m) {
+        return m.name === movieParam;
+    });
 }
 
 var selectedCinema = "Sunway Pyramid";
@@ -66,28 +52,62 @@ if (selectedMovie) {
     document.getElementById("booking").style.display = "none";
     document.getElementById("rating").style.display = "none";
     document.getElementById("movie-duration").style.display = "none";
-    actionButton.textContent = "Set Reminder";
+    document.getElementById("coming-date").textContent = "🔔In cinemas on " + selectedMovie.date;
+    document.getElementById("timeline-release-date").textContent =
+    "Release Date: " + selectedMovie.date;
+    
+    actionButton.textContent = "Remind Me";
+
+    // Show Coming Soon sections
+    document.getElementById("countdown-section").style.display = "block";
+    document.getElementById("release").style.display = "grid";
+
+    console.log(selectedMovie.releaseDate);
+
+    // Start countdown
+    startCountdown(selectedMovie.releaseDate);
+    updateReleaseTimeline(selectedMovie);
+
 
     } else if (selectedMovie.status === "prebook") {
     actionButton.textContent = "Prebook";
     document.getElementById("rating").style.display = "none";
     document.getElementById("movie-duration").style.display = "none";
     document.getElementById("booking").style.display = "block";
+    document.getElementById("countdown-section").style.display = "block";
+    document.getElementById("release").style.display = "grid";
+    document.getElementById("coming-date").textContent = "🔔In cinemas on " + selectedMovie.date;
+    document.getElementById("timeline-release-date").textContent =
+    "Release Date: " + selectedMovie.date;
 
     displayShowtimes(
         selectedMovie.name,
         selectedCinema,
         selectedDate
     );
+
+    console.log(selectedMovie.releaseDate);
+
+      // Start countdown
+    startCountdown(selectedMovie.releaseDate);
+    updateReleaseTimeline(selectedMovie);
+
     } else {
          document.getElementById("booking").style.display = "block";
-         actionButton.textContent = "Book Tickets";
-      
+
+    document.getElementById("countdown-section").style.display = "none";
+    document.getElementById("release").style.display = "none";
+    actionButton.style.display = "block";
+    actionButton.textContent = "Book Tickets";
+
     displayShowtimes(
         selectedMovie.name,
         selectedCinema,
         selectedDate
     );
+
+     // Reset timeline
+    updateReleaseTimeline(selectedMovie);
 
     }
 
@@ -315,4 +335,77 @@ function clearShowtime() {
 function chooseSeats() {
 
     window.location.href = "seat-selection.html";
+}
+
+
+var countdownInterval;
+
+function startCountdown(releaseDate) {
+
+    clearInterval(countdownInterval);
+
+    var targetDate = new Date(releaseDate).getTime();
+
+    // Check whether the release date is valid
+    if (isNaN(targetDate)) {
+        console.log("Invalid release date:", releaseDate);
+        return;
+    }
+
+    function updateCountdown() {
+
+        var now = new Date().getTime();
+        var distance = targetDate - now;
+
+        if (distance <= 0) {
+
+            document.getElementById("days").textContent = "00";
+            document.getElementById("hours").textContent = "00";
+            document.getElementById("minutes").textContent = "00";
+            document.getElementById("seconds").textContent = "00";
+
+            document.getElementById("countdown-message").textContent =
+                "Now showing in cinemas!";
+
+            clearInterval(countdownInterval);
+            return;
+        }
+
+        var days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        var hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        var minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        var seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+        document.getElementById("days").textContent = String(days).padStart(2, "0");
+        document.getElementById("hours").textContent = String(hours).padStart(2, "0");
+        document.getElementById("minutes").textContent = String(minutes).padStart(2, "0");
+        document.getElementById("seconds").textContent = String(seconds).padStart(2, "0");
+    }
+
+    updateCountdown();
+
+    countdownInterval = setInterval(updateCountdown, 1000);
+}
+
+function updateReleaseTimeline(movie) {
+
+    var bookingItem = document.getElementById("advance-booking");
+    var bookingIcon = document.getElementById("booking-icon");
+    var bookingStatus = document.getElementById("booking-status");
+
+    if (movie.status === "prebook") {
+
+        bookingItem.classList.add("completed");
+
+        bookingIcon.textContent = "✓";
+        bookingStatus.textContent = "Advance Booking Available";
+
+    } else {
+
+        bookingItem.classList.remove("completed");
+
+        bookingIcon.textContent = "🎟";
+        bookingStatus.textContent = "Coming Soon";
+
+    }
 }

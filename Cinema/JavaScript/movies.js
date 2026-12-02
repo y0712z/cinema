@@ -105,7 +105,7 @@ for (var i = 0; i < tabs.length; i++) {
 }
 
 
-// Book and Cart buttons
+// Book buttons
 var homeMovieList = document.getElementById("home-movie-list");
 
 if (homeMovieList){
@@ -123,13 +123,12 @@ if (homeMovieList){
 }
 
 // Coming Soon Movies
-// Movie List
 var comingsoon = [
-    { name: "All In", type: "Comedy", date: "12 Dec", language:"Mandarin", age:"../Images/Logo and Icon/age_p13.png", ageRating: "P13", image:"../Images/Movies/coming_soon/all_in.jpg", synopsis:"A poker champion accidentally transfers his special ability to a beginner, forcing them to team up against a powerful rival.", status:"comingsoon"},
-    { name: "Annabelle", type: "Horror", date: "19 Dec", language:"English", age:"../Images/Logo and Icon/age_18.png", ageRating: "18", image:"../Images/Movies/coming_soon/annabelle.jpg", synopsis:"A supernatural horror film about a young girl who becomes the target of a malevolent spirit.", status:"prebook"},
-    { name: "The Backrooms", type: "Sci-Fi", date: "26 Dec", language:"English", age:"../Images/Logo and Icon/age_p13.png", ageRating: "P13", image:"../Images/Movies/coming_soon/backrooms.jpg", synopsis:"A mind-bending sci-fi thriller set in an endless maze of yellow rooms and fluorescent lights.", status:"comingsoon"},
-    { name: "La La Land", type: "Romance", date: "28 Dec", language:"English", age:"../Images/Logo and Icon/age_p13.png", ageRating: "P13", image:"../Images/Movies/coming_soon/lalaland.jpg", synopsis:"A modern-day musical about a jazz pianist and an aspiring actress who fall in love in Los Angeles.", status:"comingsoon"},
-    { name: "The Odyssey", type: "Action", date: "30 Dec", language:"English", age:"../Images/Logo and Icon/age_p13.png", ageRating: "P13", image:"../Images/Movies/coming_soon/odyssey.jpg", synopsis:"An epic adventure film following the journey of a hero as he navigates the treacherous seas in search of his homeland.", status:"prebook"}
+    { name: "All In", type: "Comedy", date: "15 Jan 2027", language:"Mandarin", age:"../Images/Logo and Icon/age_p13.png", ageRating: "P13", image:"../Images/Movies/coming_soon/all_in.jpg", synopsis:"A poker champion accidentally transfers his special ability to a beginner, forcing them to team up against a powerful rival.", status:"comingsoon", releaseDate: "2027-01-15T00:00:00+08:00"},
+    { name: "Annabelle", type: "Horror", date: "28 Jan 2027", language:"English", age:"../Images/Logo and Icon/age_18.png", ageRating: "18", image:"../Images/Movies/coming_soon/annabelle.jpg", synopsis:"A supernatural horror film about a young girl who becomes the target of a malevolent spirit.", status:"prebook", releaseDate: "2027-01-28T00:00:00+08:00"},
+    { name: "The Backrooms", type: "Sci-Fi", date: "5 Feb 2027", language:"English", age:"../Images/Logo and Icon/age_p13.png", ageRating: "P13", image:"../Images/Movies/coming_soon/backrooms.jpg", synopsis:"A mind-bending sci-fi thriller set in an endless maze of yellow rooms and fluorescent lights.", status:"comingsoon", releaseDate: "2027-02-05T00:00:00+08:00"},
+    { name: "La La Land", type: "Romance", date: "14 Feb 2027", language:"English", age:"../Images/Logo and Icon/age_p13.png", ageRating: "P13", image:"../Images/Movies/coming_soon/lalaland.jpg", synopsis:"A modern-day musical about a jazz pianist and an aspiring actress who fall in love in Los Angeles.", status:"comingsoon", releaseDate: "2027-02-14T00:00:00+08:00"},
+    { name: "The Odyssey", type: "Action", date: "26 Feb 2027", language:"English", age:"../Images/Logo and Icon/age_p13.png", ageRating: "P13", image:"../Images/Movies/coming_soon/odyssey.jpg", synopsis:"An epic adventure film following the journey of a hero as he navigates the treacherous seas in search of his homeland.", status:"prebook", releaseDate: "2027-02-26T00:00:00+08:00"}
    
 ];
 
@@ -139,43 +138,133 @@ function showComingsoon(type) {
 
     for (var i = 0; i < comingsoon.length; i++) {
         var m = comingsoon [i];
-
+        
         if(type == "all" || m.type.toLowerCase() == type) {
-            html += '<div class="movie">' +
+
+            var buttonHTML = "";
+
+            if (m.status == "comingsoon") {
+                buttonHTML =
+                    '<button class="remind" data-index="' + i + '">' +
+                        '<span class="text"><b>Remind me</b></span>' +
+                        '<span class="icon"><img src="../Images/Logo and Icon/reminder_icon.svg"></span>' +
+                    '</button>';
+            }
+            else if (m.status == "prebook") {
+                buttonHTML =
+                    '<button class="prebook" data-index="' + i + '">' +
+                        '<span class="text"><b>Prebook Now</b></span>' +
+                        '<span class="icon"><img src="../Images/Logo and Icon/ticket_icon.svg"></span>' +
+                    '</button>';
+            }
+
+            html +=
+                '<div class="movie">' +
                     '<div class="poster"><img src="' + m.image + '" alt="' + m.name + '"></div>' +
                     '<h5>' + m.name + '</h5>' +
-                     '<h6 class="type_date">' + 
-                        '<span class="type">' + m.type + '</span>'  + 
+                    '<h6 class="type_date">' +
+                        '<span class="type">' + m.type + '</span>' +
                         '<span class="date">🔔' + m.date + '</span>' +
-                        '</h6>' +            
-                    '<div class="movie_buttons">' + 
-                        '<button class="remind" data-index="' + i + '">' + 
-                            '<span class="text"><b>Remind me</b></span>' + 
-                            '<span class="icon"><img src="../Images/Logo and Icon/reminder_icon.svg"></span>' +
-                        '</button>' +
+                    '</h6>' +
+                    '<div class="movie_buttons">' +
+                        buttonHTML +
                     '</div>' +
-                    '</div>';
-
+                '</div>';
         }
     }
 
     document.getElementById("home-soon-list").innerHTML = html;
 }
 
-// Remind button
-var remind = [];
+// REMIND AND PREBOOK BUTTON
 
-var homeSoonList= document.getElementById("home-soon-list");
+var remind = JSON.parse(localStorage.getItem("remindMovies")) || [];
 
-if (homeSoonList){
+
+// ===================================
+// HOMEPAGE REMIND AND PREBOOK
+// ===================================
+
+var homeSoonList = document.getElementById("home-soon-list");
+
+if (homeSoonList) {
+
     homeSoonList.addEventListener("click", function (e) {
-    var btn = e.target.closest("button");
-    if (!btn) return;
 
-    var movie = comingsoon[btn.dataset.index];
+        var btn = e.target.closest("button");
+        if (!btn) return;
 
-    if (btn.classList.contains("remind")) {
+        var movie = comingsoon[btn.dataset.index];
+        if (!movie) return;
+
+        // Prebook button
+        if (btn.classList.contains("prebook")) {
+
+            window.location.href =
+                "booking.html?tab=coming&movie=" + encodeURIComponent(movie.name);
+        }
+
+        // Remind button
+        if (btn.classList.contains("remind")) {
+
+            setMovieReminder(movie);
+        }
+
+    });
+}
+
+
+// ===================================
+// BOOKING PAGE REMIND ME BUTTON
+// ===================================
+
+var actionButton = document.getElementById("button-action");
+
+if (actionButton) {
+
+    actionButton.addEventListener("click", function () {
+
+        if (selectedMovie && selectedMovie.status === "comingsoon") {
+
+            setMovieReminder(selectedMovie);
+
+        }
+
+    });
+
+}
+
+
+// ===================================
+// SHARED REMINDER FUNCTION
+// ===================================
+
+function setMovieReminder(movie) {
+
+    var remind = JSON.parse(localStorage.getItem("remindMovies")) || [];
+
+    // Check whether reminder already exists
+    var alreadyReminded = remind.some(function(m) {
+        return m.name === movie.name;
+    });
+
+    if (alreadyReminded) {
+
+        showPopup(
+            "Already Set!",
+            "You have already set a reminder for ",
+            "../Images/Logo and Icon/reminder_icon.svg",
+            "reminder",
+            movie.name + "!"
+        );
+
+    } else {
+
         remind.push(movie);
+
+        // Save reminders
+        localStorage.setItem("remindMovies", JSON.stringify(remind));
+
         showPopup(
             "Reminder Set!",
             "We'll remind you about ",
@@ -183,8 +272,9 @@ if (homeSoonList){
             "reminder",
             movie.name + "!"
         );
+
     }
-});
+
 }
 
 // Choose movie category
@@ -1308,7 +1398,7 @@ var showtimeData = {
         )
     ),
 
-      "Annabelle": createMovieShowtimes(
+      "The Odyssey": createMovieShowtimes(
         createDates(
             {
             "IMAX": specialTimes,

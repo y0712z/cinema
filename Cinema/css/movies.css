@@ -1,3 +1,17 @@
+/*show light mode icons in light mode*/
+:root[data-theme="light"] .hall-light {
+    display: block;
+}
+
+/*hide dark mode icons in light mode*/
+:root[data-theme="light"] .hall-dark {
+    display: none;
+}
+
+:root[data-theme="light"] .filter-icon {
+    background-image: url('../Images/Logo and Icon/dark_filter.svg');
+}
+
 footer {
     background-image: none;
 }
@@ -48,6 +62,10 @@ body {
     height: 23px;
     display: block;
     margin: auto;
+    background-image: url('../Images/Logo and Icon/white_filter.svg');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
 }
 
 .filter-count {
@@ -262,6 +280,10 @@ body {
         transform: scale(1.15);
         transition: transform 0.6s ease;
       
+}
+
+.halls-card img.hall-light {
+    display: none;
 }
 
 .movie-section {

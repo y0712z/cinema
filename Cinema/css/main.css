@@ -580,8 +580,8 @@ footer hr {
     height: 40px;
     border: 1.5px solid #2E2E3E;
     border-radius: 50%;
-    background: var(--gold-ink);
-    color: var(--text);
+    background: black;
+    color: #F7F4EF;
     font-size: 16px;
     cursor: pointer;
 }

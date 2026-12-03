@@ -28,7 +28,7 @@ if (!selectedMovie) {
 }
 
 var selectedCinema = "Sunway Pyramid";
-var selectedDate = "1 Dec";
+var selectedDate = "10 Jan";
 
 // Display the selected movie information
 var movieInfo = document.getElementById("movie-info");
@@ -308,7 +308,7 @@ function chooseShowtime(button) {
         cinema + " · " + hallName + " · " + date;
 
     // Show selected showtime card
-    document.getElementById("selected-showtime").style.display = "block";
+    document.getElementById("selected-showtime").style.display = "flex";
 
     // Highlight selected showtime button
     var allButtons = document.querySelectorAll(".showtime");

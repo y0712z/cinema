@@ -873,9 +873,9 @@ var specialTimes = [
 function createDates(day1, day2, day3) {
 
     return {
-        "1 Dec": day1,
-        "2 Dec": day2,
-        "3 Dec": day3
+        "10 Jan": day1,
+        "11 Jan": day2,
+        "12 Jan": day3
     };
 
 }

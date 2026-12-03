@@ -4,19 +4,23 @@
 
 // ---------- 1. Get saved booking and food cart ----------
 
-const booking = JSON.parse(localStorage.getItem("booking"));
+const booking = JSON.parse(localStorage.getItem("booking")) || {
+    movie: {},
+    tickets: [],
+    seats: [],
+};
+
 const cart = JSON.parse(localStorage.getItem("foodCart")) || [];
 
-// Check whether booking exists
-if (!booking || !booking.movie) {
-    alert("Please select your movie and tickets first.");
-    window.location.href = "movies.html";
-    throw new Error("Booking information is missing.");
-}
-
-// Get ticket and seat data safely
-const tickets = booking.tickets || [];
+const tickets = booking.tickets || []; // Get ticket and seat data safely
 const seats = booking.seats || [];
+
+// Check whether the booking/order is empty
+if (tickets.length === 0 && cart.length === 0) {
+    alert("Please select your movie and tickets or food and drinks first.");
+    window.location.href = "food.html";
+    throw new Error("Order is empty.");
+}
 
 // ---------- 2. Helper functions ----------
 
@@ -44,6 +48,7 @@ function hide(id) {
 }
 
 // ---------- 3. Display movie information ----------
+if(tickets.length > 0 && booking.movies){
 
 document.getElementById("movie-poster").src =
     booking.movie.poster || "";
@@ -60,6 +65,14 @@ document.getElementById("movie-time").textContent =
 document.getElementById("movie-venue").textContent =
     "Venue: " + (booking.movie.venue || "-");
 
+document.getElementById("movie-hall").textContent =
+    "Hall:" + (booking.movie.hall || "-");
+
+} else {
+
+    document.querySelector(".movie-box").classList.add("hide");
+
+}
 // ---------- 4. Display ticket details ----------
 
 let ticketTotal = 0;
@@ -86,10 +99,13 @@ if (tickets.length === 0) {
 
 }
 
+if (tickets.length > 0 && seats.length > 0){
+
 ticketHtml += row(
     "Seats: " + seats.join(", "),
     ""
 );
+}
 
 document.getElementById("ticket-items").innerHTML = ticketHtml;
 
@@ -142,6 +158,13 @@ const paymentMethods =
 paymentMethods.forEach(function(radio) {
 
     radio.addEventListener("change", function() {
+        var methods = document.querySelectorAll(".method");
+
+        for(var i = 0; i< methods.length; i++){
+            methods[i].classList.remove("selected");
+        }
+
+        radio.parentElement.classList.add("selected");
 
         hide("fpx_box");
         hide("card-box");
@@ -158,6 +181,7 @@ paymentMethods.forEach(function(radio) {
 
         if (radio.value === "card") {
             show("card-box");
+            document.getElementById("card-number").focus();
         }
 
     });
@@ -191,6 +215,50 @@ document.getElementById("close_bank").addEventListener("click", function() {
 });
 
 // ---------- 9. Pay button and form validation ----------
+// Card number formatting
+var cardNumber = document.getElementById("card-number");
+
+cardNumber.addEventListener("input", function(){
+
+    var number = this.value.replace(/\D/g, "");
+    number = number.slice(0, 16);
+
+    var result = "";
+    for (var i = 0; i < number.length; i++) {
+
+        if (i > 0 && i % 4 === 0){
+            result += " ";
+        }
+
+        result += number[i];
+    }
+
+    this.value = result;
+
+    if (number.length === 16){
+        document.getElementById("card-expiry").focus();
+    }
+});
+// Card expiry formatting
+var expiry = document.getElementById("card-expiry");
+
+expiry.addEventListener("input", function(){
+
+    var number = this.value.replace(/\D/g, "");
+    number = number.slice(0, 4);
+
+    if(number.length > 2){
+        this.value = number.slice(0, 2)+ "/" + number.slice(2);
+    }
+    else{
+        this.value = number;
+    }
+
+    if(number.length === 4){
+        document.getElementById("card-CVV").focus();
+    }
+
+});
 
 document.getElementById("pay-button").addEventListener("click", function() {
 
@@ -205,26 +273,47 @@ document.getElementById("pay-button").addEventListener("click", function() {
 
     error.textContent = "";
 
+    var phoneError = document.getElementById("phone-error");
+    var emailError = document.getElementById("email-error");
+
+    phoneError.textContent = "";
+    emailError.textContent = "";
+
+    var valid = true;
+
     // Check customer details
     if (!name || !phone || !email) {
+        alert("Please fill in your name, phone number and email.");
 
-        error.textContent =
-            "Please fill in your name, phone number and email.";
+        if(!name){
+            document.getElementById("name").focus();
+        }
+
+        else if(!phone){
+            document.getElementById("phone").focus();
+        }
+
+        else if(!email){
+            document.getElementById("email").focus();
+        }
 
         return;
     }
 
-    if (!/^\d{8,15}$/.test(phone)) {
+    var valid = true;
 
-        error.textContent = "Please enter a valid phone number.";
-
-        return;
+    if (!/^0\d{9,10}$/.test(phone)) { // Check phone number
+        phoneError.textContent = "Please enter a valid phone number.";
+        valid = false;
     }
 
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { // Check email
 
-        error.textContent = "Please enter a valid email address.";
+        emailError.textContent = "Please enter a valid email address.";
+        valid = false;
+    }
 
+    if (valid === false){
         return;
     }
 

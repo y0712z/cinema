@@ -122,7 +122,7 @@ function showSummary() {
         ticketHtml +=row(ticket.type + " x " + ticket.qty, money(ticket.price * ticket.qty));
     }
     ticketHtml += row("Seats: " + booking.seats.join(", "), "");
-    document.getElementById("ticket_items").innerHTML = ticketHtml;
+    document.getElementById("ticket-items").innerHTML = ticketHtml;
 
     // food and drinks (every row has a "-" button to minus qty)
     let foodTotal = 0;

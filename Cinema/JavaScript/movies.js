@@ -862,7 +862,7 @@ var juniorTimes = [
     { time: "5:30 PM", status: "available" }
 ];
 
-// Different showtimes for 2 Dec
+// Different showtimes
 var specialTimes = [
     { time: "11:00 AM", status: "available" },
     { time: "2:00 PM", status: "sold-out" },
@@ -912,6 +912,7 @@ var showtimeData = {
              },
         ),
 
+        // Sunway Square
        createDates(
             {
             "Dolby": standardTimes,

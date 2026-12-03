@@ -360,7 +360,9 @@ footer {
 
 /* Computer version 3 per row */
 @media (min-width: 1024px) {
-    main {padding: 5px 60px; grid-template-columns: 2fr 1fr;}
+    main {padding: 5px 60px; 
+        grid-template-columns: 2fr 1fr;
+        margin-top: 50px;}
 
     .food_items {
         grid-template-columns: 1fr 1fr 1fr;

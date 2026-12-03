@@ -1,3 +1,26 @@
+/*dark theme*/
+:root {
+    --available: #52d59a;
+    --selling: #edb965;
+    --sold: #e76b83;
+}
+
+:root[data-theme="light"] {
+    --available: #198051;
+    --selling: #c77a1c;
+    --sold: #b4213e;
+}
+
+/*show light mode icons in light mode*/
+:root[data-theme="light"] .hall-light {
+    display: block;
+}
+
+/*hide dark mode icons in light mode*/
+:root[data-theme="light"] .hall-dark {
+    display: none;
+}
+
 footer {
     background-image: none;
     margin-top: 20px;
@@ -324,27 +347,27 @@ body {
 }
 
 .legend .available {
-    color: #52d59a;
+    color: var(--available);
 }
 
 .legend .available i {
-    background: #52d59a;
+    background: var(--available);
 }
 
 .legend .selling {
-    color: #edb965;
+    color: var(--selling);
 }
 
 .legend .selling i {
-    background: #edb965;
+    background: var(--selling);
 }
 
 .legend .sold {
-    color: #e76b83;
+    color: var(--sold);
 }
 
 .legend .sold i {
-    background: #e76b83;
+    background: var(--sold);
 }
 
 /* Hall Groups */
@@ -381,6 +404,9 @@ body {
     font-weight: 500;
 }
 
+.hall-light {
+    display: none;
+}
 
 /* Showtime Grid */
 .showtime-grid {
@@ -428,20 +454,20 @@ body {
 
 /* Available */
 .showtime.available {
-    background: rgba(64, 170, 116, 0.20);
-    color: #52d59a;
+    background: color-mix(in srgb, var(--available) 30%, transparent);
+    color: var(--available);
 }
 
 /* Selling Fast */
 .showtime.selling {
-    background: rgba(237, 185, 101, 0.20);
-    color: #edb965;
+    background: color-mix(in srgb, var(--selling) 30%, transparent);
+    color: var(--selling);
 }
 
 /* Sold Out */
 .showtime.sold-out {
-    background: rgba(190, 75, 99, 0.20);
-    color: #e76b83;
+    background: color-mix(in srgb, var(--sold) 30%, transparent);
+    color: var(--sold);
     cursor: not-allowed;
 }
 

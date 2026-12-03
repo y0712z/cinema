@@ -17,21 +17,22 @@ main h1 { font-size: 30px; margin-bottom: 10px; }
 main h2 { font-size: 20px; margin:25px 0 10px 0; }
 main a { text-decoration: none; }
 
-.demo-note { /*demo setting */
+main .demo-note { /*demo setting */
     font-size: 14px;
     background-color: var(--red);
-    color: var(--gold);
+    color: white;
     padding: 10px 15px;
     margin-bottom: 10px;
     border-radius: 10px;
 }
 
-/* form field */
+/* form fields */
 .field {
     display: block;
     font-size: 14px;
     color: var(--muted);
     margin-bottom: 10px;
+    outline: var(--gold-ink)
 }
 
 .field input, .field select {
@@ -42,7 +43,7 @@ main a { text-decoration: none; }
     color: var(--text);
     padding: 12px;
     margin-top: 6px;
-    border: 1px solid var(--line);
+    outline: 1px solid var(--line);
     border-radius: 10px;
 }
 
@@ -50,26 +51,55 @@ main a { text-decoration: none; }
     display:flex;
     justify-content: space-between;
 }
+.field input:focus { border: 1px solid var(--gold)}
 
 .two .field {width: 48%}
 
-/* payment method choices (e.g. tng, online banking, credit card) */
-.method {
-    display: block;
-    font-size: 15px;
-    background-color: var(--surface);
-    padding: 15px;
-    margin-bottom: 10px;
-    border: 1px solid var(--line);
-    border-radius: 12px;
+main .field-error { /* for the incorrect value remind */
+    color:var(--red);
+    font-size: 12px;
+    margin: 0 0 10px 0;
 }
 
-.method input { margin-right: 10px; }
-.method-box {padding: 5px 15px 0 15px; margin-bottom: 10px;}
-.method:hover { border-color: var(--gold);}
+.field-error:empty{ display:none;}
 
-.hide {display: none;}
-#pay { color:var(--red); font-size: 14px; margin: 10px 0;} /* For the pay button */
+/* payment method choices (e.g. tng, online banking, credit card) */
+.payment-methods {
+    display:grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap:12px;
+    margin-bottom: 15px;
+}
+
+.method {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-size: 15px;
+    text-align: center;
+    background-color: var(--surface);
+    padding: 20px 8px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    gap: 8px;
+    cursor: pointer;
+}
+
+.method input { position: absolute; opacity: 0;}
+.method-box {padding: 15px; margin-bottom: 10px; border:1px solid var(--line); border-radius: 12px;}
+.method:hover, .method.selected { border-color: var(--gold);}
+
+.method.selected { background-color: var(--bg); color:var(--gold);}
+.method-icon { font-size: 26px; height: 26px;}
+.method-description { font-size: 12px; color:var(--muted);}
+
+main #error {
+    color: #e66b6b;
+    font-size: 14px;
+    margin: 10px 0;
+}
 
 /* buttons */
 main .yellowbox { /* the yellowbox is from main.css */
@@ -84,15 +114,16 @@ main .yellowbox { /* the yellowbox is from main.css */
     height: 50px;
     margin: 0;
     border: none;
-    border-radius:10px
+    border-radius:10px;
+    cursor: pointer;
 }
 
 main .yellowbox:hover {
     background-color: var(--red);
-    color:var(--red); color:var(--text);
+    color:var(--text);
 }
 
-#pay-button {margin-top:20px;}
+main #pay-button {margin-top:20px;}
 
 .grey {
     background:none; 
@@ -101,26 +132,28 @@ main .yellowbox:hover {
     width:100%; 
     height: 50px;
     margin-top:10px;
-    border: 1pxx solid var(--line);
+    border: 1px solid var(--line);
     border-radius: 15px;
+    cursor: pointer;
 }
 
-.grey:hover { border-color: var(--red);}
+.grey:hover { border-color: var(--gold);}
 
 /*gateway and receipt */
 .panel { background-color: var(--surface);
     padding: 25px;
-    text-align: 16px;
+    font-size:16px;
+    margin-top: 20px;
     border-radius: 15px;    
 }
 
 .panel h2 {margin-top: 0; color:var(--gold);}
 .panel p{ color: var(--muted); margin-bottom:20px;}
 
-.big {font-size:50px; color:var(--gold),}
+.big {font-size:50px; color:var(--gold);}
 .red {color:var(--red);}
 .link { background: none; border: none; color:var(--gold); font-size: 14px;
-    text-decoration: underline;
+    text-decoration: underline; cursor:pointer;
 }
 
 /* pop up msg: dark backdrop + box in the middle (position fixes) */
@@ -130,17 +163,17 @@ main .yellowbox:hover {
     right: 0;
     left: 0;
     bottom: 0;
-    z-index: 9998;
+    z-index: 20000;
     background-color: #000000;
     opacity: 0.7;
 }
 
 .popup-box {
     position: fixed;
-    top: 12vh;
+    top: 8vh;
     left: 0;
     right: 0;
-    z-index: 9999;
+    z-index: 20001;
     width:90%;
     max-width: 420px;
     background-color:var(--surface);
@@ -149,6 +182,8 @@ main .yellowbox:hover {
     border: 1px solid var(--gold);
     border-radius: 15px;
     text-align: center;
+    max-width: 420px;
+    overflow:auto;
 }
 
 .popup-box h2 { margin: 0 0 15px 0; color: var(--gold);}
@@ -163,13 +198,10 @@ main .yellowbox:hover {
     margin-bottom: 10px;
     border: 1px solid var(--gold);
     border-radius: 10px;
+    cursor: pointer;
 }
 
-.bank:hover {background-color: var(--gold); color: var(--gold);}
-
-.hide {
-    display:none;
-}
+.bank:hover {background-color: var(--gold); color: var(--gold-ink);}
 /* order/payment summary */
 .order {
     background-color: var(--surface);
@@ -181,13 +213,21 @@ main .yellowbox:hover {
 .order h2 { margin: 0 0 20px 0; }
 
 .movie-box {display: flex; margin-bottom: 20px;} /* movie box */
-.movie-box img { width: 70px; height: auto; border: 8px; margin-right:12px;}
+.movie-box img { width: 70px; height: auto; align-self:start; border: 8px; margin-right:12px;}
 .movie-info p { font-size: 13px; color:var(--muted); margin-bottom: 4px;}
 .movie-info .movie-name { font-size: 16px; font-weight: bold; color: var(--gold); margin-bottom: 8px;}
 
-.order-row {display: flex; justify-content: space-between; font-size: 14px; margin-bottom:20px;}
+main .summary-label {
+    font-size:12px;
+    font-weight:bold;
+    color: var(--muted);
+    margin: 0 0 12px;
+}
+.order-row {display: flex; justify-content: space-between; gap:10px; font-size: 14px; margin-bottom:20px;}
 
-#order-items {border-top: 1px solid var(--line); padding-top:20px;}
+.food-summary { border-top:1px solid var(--line);}
+
+#ticket-items p, #order-items p {border-top: 1px solid var(--line); padding-top:20px;}
 
 .subtotal { 
     display: flex; 
@@ -206,6 +246,8 @@ footer { background-image: none;}
 @media (min-width: 1024px) {
     main {padding: 5px 60px 40px 60px; grid-template-columns: 2fr 1fr; }
 }
+
+.hide{ display:none !important;}
 
 
 

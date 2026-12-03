@@ -7,9 +7,7 @@
     <link rel="stylesheet" href="../css/main.css">
     <link rel="stylesheet" href="../css/food.css">
     <script src="..//JavaScript/main.js" defer></script>
-    <script src="..//JavaScript/booking.js" defer></script>
     <script src="..//JavaScript/food.js" defer></script>
-    <script src="..//JavaScript/myorder.js" defer></script>
 </head>
 <body>
     <header>
@@ -476,24 +474,44 @@
 
         <!-- Right side, Order Summary -->
         <aside class="order">
-            <h2>Your Order</h2>
+            <h2>Order Summary</h2>
 
-            <div class="movie_box">
+        <!-- Expand order details -->
+        <div id="order-details" class="order-details">
+            <h2>Order Summary</h2>
+
+            <div class="movie-box">
                 <img id="movie-poster" src="" alt="Movie Poster">
-                <div class="movie_info">
-                    <h3 class="movie_name" id="movie-name"></h3>
+                <div class="movie-info">
+                    <h3 class="movie-name" id="movie-name"></h3>
                     <p id="movie-time"></p>
                     <p id="movie-date"></p>
                     <p id="movie-venue"></p>
                 </div>
             </div>
 
+            <!-- Ticket Details -->
+            <p class="summary-label">Ticket Details</p>
             <div id="ticket-items"></div>
-            <div id="order_items"></div>
 
-            <div class="subtotal">
+            <!-- Food & Drinks details -->
+            <div class="food-summary">
+                <p class="summary-label">Food & Drinks Details</p>
+                <div id="order_items"></div>
+            </div>
+        </div>
+
+            <!-- Subtotal and expand button -->
+            <div class="subtotal" onclick="toggleOrder()">
                 <span>Subtotal</span>
-                <span class="price" id="subtotal">RM 0.00</span>
+
+                <div class="subtotal-right">
+                    <span class="price" id="subtotal">RM 0.00</span>
+                    <button type="button" id="order-arrow"
+                        aria-expanded="false"
+                        aria-controls="order-details"
+                        aria-label="Toggle order details"></button>
+                </div>
             </div>
 
             <a href="payment.html" class="yellowbox">

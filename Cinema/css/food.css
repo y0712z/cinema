@@ -100,14 +100,14 @@ main h1 {
 .item h2 {
     font-size: 18px;
     text-align: center;
-    margin-bottom: 20px;
+    margin-bottom: 10px;
 }
 
 .item .description {
     font-size: 12px;
     color: var(--muted);
     text-align: center;
-    margin-bottom: 15px;
+    margin-bottom: 10px;
 }
 
 .item_bottom { /* item_bottom is the price at the bottom of food */
@@ -122,7 +122,7 @@ main h1 {
 .item_bottom .price {
     font-size: 20px;
     font-weight: bold;
-    padding: 5px 0;
+    padding: 0;
     color: var(--gold);
 }
 
@@ -229,16 +229,66 @@ main h1 {
 .order h2 {
     font-size: 18px;
     margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid var(--line);
 }
 
 .subtotal {
     font-weight: bold;
     display: flex;
     justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+}
+
+.summary-label {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 15px;
+}
+
+.food-summary {
     border-top: 1px solid var(--line);
-    padding-top: 20px;
+    margin-top: 20px;
+    padding-top: 15px;
+}
+
+.subtotal .price { padding:0; margin:0; color:var(--gold);}
+
+/* expand order summary box */
+.order-details {
+    display: none;
+}
+
+.order-details.expand {
+    display:block;
+}
+
+.subtotal-right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+#order-arrow {
+    background:transparent;
+    border: none;
+    color: var(--gold);
+    font-size: 24px;
+    cursor: pointer;
+    transition: transform 0.3s;
+}
+
+#order-arrow.expand {
+    transform: rotate(180deg);
+}
+
+.order-details.expand + .subtotal {
+    border-top: 1px solid var(--line);
+    padding-top:20px;
     margin-top: 10px;
 }
+
 
 /* continue to payment buttom */
 .order .yellowbox {
@@ -267,17 +317,17 @@ main h1 {
 .order .yellowbox:hover {background-color: var(--red); color:var(--text);}
 
 /*movie pic on left and details on right side */
-.movie_box {
+.movie-box {
     display:flex; margin-bottom: 20px;
 }
 
-.movie_box img {width: 70px; height: auto; border-radius:8px; margin-right:12px;}
+.movie-box img {width: 70px; height: auto; border-radius:8px; margin-right:12px;}
 
-.movie_name { font-weight:bold; color:var(--gold); margin-bottom: 8px;}
+.movie-name { font-weight:bold; color:var(--gold); margin-bottom: 8px;}
 
-.movie_info p { font-size: 13px; color:var(--muted); margin-bottom: 4px;}
+.movie-info p { font-size: 13px; color:var(--muted); margin-bottom: 4px;}
 
-.movie_info .movie_name { font-size: 16px; color:var(--gold);}
+.movie-info .movie-name { font-size: 16px; color:var(--gold);}
 
 /* smaller button in front of each row */
 .remove { width: 22px; height: 22px; margin-right:6px; border:none; border-radius: 6px; background-color: var(--line); color:var(--text);}
@@ -290,10 +340,6 @@ main h1 {
     font-size: 14px;
     margin-bottom: 20px;
 }
-
-#order_items { border-top: 1px solid var(--line); padding-top:20px;}
-
-.subtotal .price { padding:0; margin:0;}
 
 footer {
   background-image: none;
@@ -324,7 +370,7 @@ footer {
     }
     .price {
         font-size: 16px;
-        margin-bottom: 8px;
+        margin-bottom: 5px;
     }
     .item .yellowbox {
         padding: 8px 10px;
@@ -339,6 +385,9 @@ footer {
         background-color: var(--bg);
         border-top: 1px solid var(--line);
         font-family: Arial;
+        z-index: 9999;
+        max-height: 80vh;
+        overflow-y: auto;
     }
 }
 
@@ -355,6 +404,9 @@ footer {
         right: 0;
         border-top: 1px solid var(--line);
         font-family: Arial;
+        z-index: 9999;
+        max-height: 80vh;
+        overflow-y: auto;
     }
 }
 
@@ -392,6 +444,9 @@ footer {
         top: 140px;
         align-self: start;
         max-height: calc(100vh - 110px);
+        overflow-y: auto;
+        z-index: 9999;
+        max-height: 80vh;
         overflow-y: auto;
     }
 }

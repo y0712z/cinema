@@ -1,13 +1,13 @@
 // Our Halls
 // Halls List
 var halls = [
-    { key:"Dolby", name: "DOLBY", type: "PREMIUM", price: "RM 30", 
+    { key:"Dolby", name: "DOLBY", type: "PREMIUM", price: "RM 15", 
         facilities1: "Dolby Atmos", facilities2: "Dolby Vision", facilities3: "Recliner seats", image:"../Images/Halls/dolby.png"},
-    { key:"Junior", name: "JUNIOR", type: "FAMILY", price: "RM 14", 
+    { key:"Junior", name: "JUNIOR", type: "FAMILY", price: "RM 5", 
         facilities1: "Kid-sized seats", facilities2: "Playful", facilities3: "Family friendly", image:"../Images/Halls/junior.png"},
-    { key:"IMAX", name: "IMAX", type: "GIANT SCREEN", price: "RM28 ", 
+    { key:"IMAX", name: "IMAX", type: "GIANT SCREEN", price: "RM18", 
         facilities1: "Big Screen", facilities2: "Powerful sound", facilities3: "Laser projection", image:"../Images/Halls/imax.png"},
-    { key:"ScreenX", name: "SCREEN X", type: "PANORAMIC", price: "RM 24", 
+    { key:"ScreenX", name: "SCREEN X", type: "PANORAMIC", price: "RM 18", 
         facilities1: "270° screen", facilities2: "Surround Audio", facilities3: "Side-wall visuals", image:"../Images/Halls/screen_x.png"},
    
 ];

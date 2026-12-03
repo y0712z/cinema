@@ -1,4 +1,3 @@
-
 // ===== payment.js =====
 // DEMO ONLY - No real payment is processed.
 

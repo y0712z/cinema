@@ -53,13 +53,15 @@ const orderItems = document.getElementById('order_items'); // the food rows in t
 
 // ---------- 2. Booking and Cart ----------
 
-// read the saved booking. If nothing is saved, use the demo booking first.
-let booking = JSON.parse(localStorage.getItem("booking"));
+// read the saved booking.
+let booking = JSON.parse(localStorage.getItem("booking")) || {
+    movie: {},
+    tickets: [],
+    seats: []
+};
 
-if (!booking) {
-    alert("Please select your movie and tickets first.");
-    window.location.href = "movies.html";
-}
+const tickets =  booking.tickets || [];
+const seats = booking.seats || [];
 
 // read the saved cart. If nothing is saved, use an empty array first.
 let cart = JSON.parse(localStorage.getItem("foodCart"));
@@ -107,22 +109,41 @@ function getName(item) {
 // ---------- 4. Show the order summary on the right side ----------
 function showSummary() {
     // movie info
-    document.getElementById("movie-poster").src = booking.movie.poster;
-    document.getElementById("movie-name").textContent = booking.movie.title;
-    document.getElementById("movie-date").textContent = booking.movie.date;
-    document.getElementById("movie-time").textContent = booking.movie.time;
-    document.getElementById("movie-venue").textContent = booking.movie.venue;
+    if (tickets.length > 0 && booking.movie) {
+        document.querySelector(".movie-box").style.display = "flex";
+
+        document.getElementById("movie-poster").src = booking.movie.poster;
+        document.getElementById("movie-name").textContent = booking.movie.title;
+        document.getElementById("movie-date").textContent = booking.movie.date;
+        document.getElementById("movie-time").textContent = booking.movie.time;
+        document.getElementById("movie-venue").textContent = booking.movie.venue;
+    } 
+    else {
+
+        document.querySelector(".movie-box").style.display = "none";
+    }
 
     // tickets and seats
     let ticketTotal = 0;
     let ticketHtml = "";
-    for (let i = 0; i < booking.tickets.length; i++) {
-        const ticket = booking.tickets[i];
-        ticketTotal += ticket.price * ticket.qty;
-        ticketHtml +=row(ticket.type + " x " + ticket.qty, money(ticket.price * ticket.qty));
+
+    if (tickets.length === 0){
+        ticketHtml = "<p>No ticket selected</p>";
     }
-    ticketHtml += row("Seats: " + booking.seats.join(", "), "");
-    document.getElementById("ticket-items").innerHTML = ticketHtml;
+    else {
+
+        for (let i = 0; i < booking.tickets.length; i++) {
+            const ticket = booking.tickets[i];
+            ticketTotal += ticket.price * ticket.qty;
+            ticketHtml +=row(ticket.type + " x " + ticket.qty, money(ticket.price * ticket.qty));
+    }
+
+    if(seats.length > 0){
+        ticketHtml += row("Seats: " + seats.join(", "), "");
+    }
+}
+    
+document.getElementById("ticket-items").innerHTML = ticketHtml;
 
     // food and drinks (every row has a "-" button to minus qty)
     let foodTotal = 0;
@@ -130,7 +151,7 @@ function showSummary() {
     for (let i = 0; i < cart.length; i++) {
         const f = cart[i];
         foodTotal += f.price * f.qty;
-           foodHtml = foodHtml + row('<button class="remove" data-index="' + i + '">-</button>' + f.name + "x" + f.qty, money(f.price * f.qty));
+           foodHtml = foodHtml + row('<button class="remove" data-index="' + i + '">-</button>' + f.name + " x " + f.qty, money(f.price * f.qty));
     }
     // Show food order
     if(cart.length === 0){

@@ -61,7 +61,7 @@
             placeholder="Search movies or genres">
 
             <button class="filter-button" onclick="toogleFilterPanel()">
-                <img class="filter-icon" src="../Images/Logo and Icon/white_filter.svg" alt="Filter">
+                <span class="filter-icon"></span>
                 <span class="filter-count" id="filterCount" hidden>0</span>
             </button>
         </div>         
@@ -119,25 +119,29 @@
 
             <button class="halls-card" data-hall="Dolby" onclick="chooseHall('Dolby', this)">
                 <div class="hall-logo dolby-logo">
-                      <img src = "../Images/Logo and Icon/dolby_logo.svg" alt="Dolby Logo">
+                    <img class="hall-dark" src="../Images/Logo and Icon/dolby_logo.svg" alt="Dolby Icon">
+                    <img class="hall-light" src="../Images/Logo and Icon/hall_logo/lightmode/dolby_logo.svg" alt="Dolby Icon">
                 </div>
             </button>
                    
             <button class="halls-card" data-hall="Junior" onclick="chooseHall('Junior', this)">
                 <div class="hall-logo junior-logo">
-                        <img src = "../Images/Logo and Icon/junior_logo.svg" alt="Junior Logo">
+                    <img class="hall-dark" src="../Images/Logo and Icon/junior_logo.svg" alt="Junior Logo">
+                    <img class="hall-light" src="../Images/Logo and Icon/hall_logo/lightmode/junior_logo.svg" alt="Junior Logo">
                 </div>
             </button>
                     
             <button class="halls-card" data-hall="IMAX" onclick="chooseHall('IMAX', this)">
                 <div class="hall-logo imax-logo">
-                    <img src = "../Images/Logo and Icon/imax_logo.svg" alt="IMAX Logo">
+                    <img class="hall-dark" src="../Images/Logo and Icon/imax_logo.svg" alt="IMAX Logo">
+                    <img class="hall-light" src="../Images/Logo and Icon/hall_logo/lightmode/imax_logo.svg" alt="IMAX Logo">
                 </div>
             </button>
                     
             <button class="halls-card" data-hall="ScreenX" onclick="chooseHall('ScreenX', this )">
                 <div class="hall-logo screenx-logo">
-                    <img src = "../Images/Logo and Icon/screenx_logo.svg" alt="SCREEN X Logo">
+                    <img class="hall-dark" src="../Images/Logo and Icon/screenx_logo.svg" alt="SCREEN X Logo">
+                    <img class="hall-light" src="../Images/Logo and Icon/hall_logo/lightmode/screenx_logo.svg" alt="SCREEN X Logo">
                 </div>
             </button>
         </div>

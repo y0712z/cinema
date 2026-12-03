@@ -93,7 +93,7 @@ if (selectedMovie) {
     updateReleaseTimeline(selectedMovie);
 
     } else {
-         document.getElementById("booking").style.display = "block";
+         document.getElementById("booking").style.display = "";
 
     document.getElementById("countdown-section").style.display = "none";
     document.getElementById("release").style.display = "none";
@@ -334,7 +334,7 @@ function clearShowtime() {
 
 function chooseSeats() {
 
-    window.location.href = "seat-selection.html";
+    window.location.href = "seats.html";
 }
 
 

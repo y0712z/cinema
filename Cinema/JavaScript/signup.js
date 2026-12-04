@@ -283,6 +283,3 @@ document.getElementById("showComfirm").addEventListener("click", function() {
 
 
 showStep(1);
-
-
-

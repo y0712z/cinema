@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width-device-width, initial-scale=1.0">
+
+        <title>TNG Wallet</title>
+
+        <link rel="stylesheet" href="../css/wallet-demo.css">
+        <script src="..//JavaScript/wallet-demo.js" defer></script>
+    </head>
+
+    <body>
+        <main class="wallet">
+            <header class="wallet-header">
+                <button id="back-button" class="back" aria-label="Go back">&#10094;</button>
+                <h2 id="page-title">Touch' n Go wallet</h2>
+                <p>PAYMENT</p>
+            </header>
+
+            <!-- User Account -->
+            <section id="step-login" class="wallet-content">
+                <div class="wallet-icon" style="background-image: url('../Images/Logo\ and\ Icon/Tngewallet.png');"></div>
+
+                <h1>Welcome</h1>
+                <p class="subtitle">Continue with your account</p>
+
+                <label class="field">Mobile Number<input type="text" value="01000000000" readonly></label>
+                <label class="field">Password<input type="text" value=000000 readonly></label>
+                
+                <button id="login-button" class="blue-button">
+                    Continue
+                </button>
+            </section>
+
+            <!-- Secure Approval -->
+            <section id="step-approval" class="wallet-content hide">
+                <div class="secure-icon">&#128738;</div>
+
+                <h2>Secure Approval</h2>
+                <p class="approval-note">
+                    You're about to perform the following action:
+                </p>
+
+                <div class="transaction">
+                    <div class="transaction-row">
+                        <span>Type</span>
+                        <strong id="amount"></strong>
+                    </div>
+                    
+                    <div class="transaction-row">
+                        <span>Receiver</span>
+                        <strong>Lumière Cinemas</strong>
+                    </div>
+
+                    <div class="transaction-row">
+                        <span>Date & Time</span>
+                        <strong id="datetime"></strong>
+                    </div>
+
+                    <div class="transaction-row">
+                        <span>Reference</span>
+                        <strong id="reference"></strong>
+                    </div>
+                </div>
+
+                <p class="warning">Tap on "Reject" if you did not perform this action.</p>
+
+                <div class="actions">
+                    <button id="reject" class="outline-button">
+                        Reject
+                    </button>
+
+                    <button id="approve" class="blue-button">
+                        Approve
+                    </button>
+                </div>
+            </section>
+
+            <!-- Payment result -->
+            <section id="step-result" class="wallet-content hide">
+                <div id="result-icon" class="result-icon"></div> 
+                
+                <h1 id="result-title"></h1>
+                <p id="result-amount"></p>
+                <p id="result-message"></p>
+
+                <button id="return-button" class="blue-button">Return to Lumière Cinemas</button>
+        </section>
+        
+        <footer>Lumière Cinemas - Demo Payment Gateway<p>No real money will be charged</p></footer>
+    
+    </main>
+
+    </body>
+</html>

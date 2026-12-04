@@ -352,17 +352,21 @@ document.getElementById("pay-button").addEventListener("click", function() {
     // Prepare gateway information
     if (method === "tng") {
 
-        methodName = "Touch 'n Go eWallet";
+        const pendingPayment = {
+            ref: "LC" + String(Date.now()).slice(-8),
+            total: total,
+            method: "Touch 'n Go eWallet"
+        };
 
-        failReason =
-            "Demo payment rejected. Please try another payment method.";
+        sessionStorage.setItem(
+            "pendingPayment",
+            JSON.stringify(pendingPayment)
+        );
 
-        document.getElementById("gateway-title").textContent =
-            "Touch 'n Go eWallet";
+        sessionStorage.removeItem("paymentResult");
 
-        document.getElementById("gateway-text").textContent =
-            "Approve " + money(total) + " to Lumière Cinemas.";
-
+        window.location.href = "wallet-demo.html";
+        return;
     }
 
     else if (method === "fpx") {
@@ -523,3 +527,19 @@ function goOrders() {
 }
 
 document.getElementById("go-orders").addEventListener("click", goOrders);
+
+if(paymentResult === "approved"){
+    sessionStorage.removeItem("paymentResult");
+    sessionStorage.removeItem("pendingPayment");
+
+    finishPayment();
+
+} else if (paymentResult === "rejected") {
+    sessionStorage.removeItem("paymentResult");
+    sessionStorage.removeItem("pendingPayment");
+
+    document.getElementById("failed-text").textContent =
+    "Your payment was rejected.";
+
+    show("failed-popup");
+} 

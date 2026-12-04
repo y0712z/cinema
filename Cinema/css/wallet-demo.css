@@ -131,6 +131,20 @@ body {
 }
 
 /* Secure approval */
+.secure-icon {
+    display:flex;
+    justify-content:center;
+    align-items: center;
+    width:100px;
+    height: 100px;
+    background-color:none;
+    background-size:150px;
+    background-position: center;
+    background-repeat: no-repeat;
+    border:none;
+    border-radius: 50%;
+    margin: 0 auto 15px auto;
+}
 .approval-note {
     color: #0864bd;
     font-size: 14px;
@@ -141,19 +155,35 @@ body {
 
 .transaction {
     display: flex;
-    justify-content: space-between;
+    flex-direction: column;
     gap: 15px;
-    font-size: 14px;
-    margin-bottom: 20px;
+    width: 100%;
+    margin-bottom: 25px 0;
+}
+
+.transaction-row {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items:flex-start;
+    gap: 15px;
+    width: 100%;
 }
 
 .transaction-row span {
     color: #777;
+    line-height: 1.5;
 }
 
-.transaction-row strong {text-align:right;}
+.transaction-row strong {
+    color: #222;
+    text-align:right;
+    font-size: 14px;
+    font-weight: bold;
+    line-height: 1.5;
+}
 
-#amount {font-size:20px;}
+.transaction-row #amount {font-size:14px;}
 
 .warning {
     border-top: 1px solid #ddd;
@@ -161,6 +191,7 @@ body {
     color: #777;
     font-size: 12px;
     line-height: 1.5;
+    text-align: center;
 }
 
 .actions {
@@ -202,7 +233,7 @@ footer {
     padding:15px;
 }
 
-footer p{margin: 5px 0; }
+footer p {margin: 5px 0; }
 
 .hide { display: none !important;}
 

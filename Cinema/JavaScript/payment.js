@@ -17,7 +17,7 @@ const seats = booking.seats || [];
 // Check whether the booking/order is empty
 if (tickets.length === 0 && cart.length === 0) {
     alert("Please select your tickets / food & drinks first.");
-    window.location.href = "food.html";
+    window.location.href = "home.html";
     throw new Error("Order is empty.");
 }
 
@@ -47,7 +47,7 @@ function hide(id) {
 }
 
 // 3. Show movie information 
-if(tickets.length > 0 && booking.movies){
+if(tickets.length > 0 && booking.movie){
 
 document.getElementById("movie-poster").src =
     booking.movie.poster || "";
@@ -96,18 +96,16 @@ if (tickets.length === 0) {
             t.type + " x " + t.qty,
             money(itemTotal)
         );
-
+        ticketHtml += row(
+            "Seats: " + seats.join(", "),""
+        );
     });
 
 }
 
-ticketHtml += row(
-    "Seats: " + seats.join(", "),""
-);
-
 document.getElementById("ticket-items").innerHTML = ticketHtml;
 
-// ---------- 5. Display food details ----------
+// 5. Display food details
 
 let foodTotal = 0;
 let foodHtml = "";
@@ -124,11 +122,14 @@ if (cart.length === 0) {
 
         foodTotal += itemTotal;
 
-        foodHtml += row(
-            item.name + " x " + item.qty,
-            money(itemTotal)
-        );
-
+        let foodName = item.name + " x " + item.qty;
+        if(item.description){
+            foodName += `<span class="food-description">
+            ${item.description}
+            </span>`;
+        }
+        
+        foodHtml += row(foodName, money(itemTotal));
     });
 
 }

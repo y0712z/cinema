@@ -346,6 +346,20 @@ main h1 {
     margin-bottom: 20px;
 }
 
+.order-description {
+    display:block;
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: normal;
+    margin-top: 6px;
+    margin-left: 28px;
+    line-height: 1.5;
+}
+
+#order_items .order-row {
+    align-items: flex-start;
+}
+
 footer {
   background-image: none;
 }

@@ -139,6 +139,13 @@ main #pay-button {margin-top:20px;}
 
 .panel h2 {margin-top: 0; color:var(--gold);}
 .panel p{ color: var(--muted); margin-bottom:20px;}
+#step-gateway .yellowbox {
+    background-color: var(--bg);
+    color:var(--text);
+    border: 1px solid var(--gold);
+    border-radius:10px;
+    margin: 10px 0;
+}
 
 .big {font-size:50px; color:var(--gold);}
 .red {color:var(--red);}
@@ -244,6 +251,16 @@ main .summary-label {
     margin: 0 0 12px;
 }
 .order-row {display: flex; justify-content: space-between; gap:10px; font-size: 14px; margin-bottom:20px;}
+#order-items .order-row{align-items: flex-start;}
+
+.food-description {
+    display: block;
+    font-size:12px;
+    font-weight: normal;
+    color: var(--muted);
+    margin-top: 6px;
+    line-height:1.5;
+}
 
 .food-summary { border-top:1px solid var(--line); padding-top: 20px; padding-bottom: 15px;  margin-top: 20px;}
 

@@ -1,7 +1,7 @@
 // ===== payment.js =====
 // DEMO ONLY - No real payment is processed.
 
-// ---------- 1. Get saved booking and food cart ----------
+// 1. Get saved booking and food cart
 
 const booking = JSON.parse(localStorage.getItem("booking")) || {
     movie: {},
@@ -16,7 +16,7 @@ const seats = booking.seats || [];
 
 // Check whether the booking/order is empty
 if (tickets.length === 0 && cart.length === 0) {
-    alert("Please select your movie and tickets or food and drinks first.");
+    alert("Please select your tickets / food & drinks first.");
     window.location.href = "food.html";
     throw new Error("Order is empty.");
 }
@@ -46,7 +46,7 @@ function hide(id) {
     if (element) element.classList.add("hide");
 }
 
-// ---------- 3. Display movie information ----------
+// 3. Show movie information 
 if(tickets.length > 0 && booking.movies){
 
 document.getElementById("movie-poster").src =
@@ -67,6 +67,9 @@ document.getElementById("movie-venue").textContent =
 document.getElementById("movie-hall").textContent =
     "Hall:" + (booking.movie.hall || "-");
 
+document.getElementById("movie-seats").textContent =
+    "Seats" + seats.join(", ");
+
 } else {
 
     document.querySelector(".movie-box").classList.add("hide");
@@ -79,7 +82,7 @@ let ticketHtml = "";
 
 if (tickets.length === 0) {
 
-    ticketHtml = "<p>No tickets selected</p>";
+    ticketHtml = '<p class="empty-box">No tickets selected</p>';
 
 } else {
 
@@ -98,13 +101,9 @@ if (tickets.length === 0) {
 
 }
 
-if (tickets.length > 0 && seats.length > 0){
-
 ticketHtml += row(
-    "Seats: " + seats.join(", "),
-    ""
+    "Seats: " + seats.join(", "),""
 );
-}
 
 document.getElementById("ticket-items").innerHTML = ticketHtml;
 
@@ -115,7 +114,7 @@ let foodHtml = "";
 
 if (cart.length === 0) {
 
-    foodHtml = "<p>No food ordered</p>";
+    foodHtml = '<p class="empty-box">No food ordered</p>';
 
 } else {
 
@@ -272,47 +271,45 @@ document.getElementById("pay-button").addEventListener("click", function() {
 
     error.textContent = "";
 
-    var phoneError = document.getElementById("phone-error");
-    var emailError = document.getElementById("email-error");
+    const nameError = document.getElementById("name-error");
+    const phoneError = document.getElementById("phone-error");
+    const emailError = document.getElementById("email-error");
 
+
+    // Clear previous error messages
+    nameError.textContent = "";
     phoneError.textContent = "";
     emailError.textContent = "";
 
     var valid = true;
 
     // Check customer details
-    if (!name || !phone || !email) {
-        alert("Please fill in your name, phone number and email.");
-
-        if(!name){
-            document.getElementById("name").focus();
-        }
-
-        else if(!phone){
-            document.getElementById("phone").focus();
-        }
-
-        else if(!email){
-            document.getElementById("email").focus();
-        }
-
-        return;
-    }
-
-    var valid = true;
-
-    if (!/^0\d{9,10}$/.test(phone)) { // Check phone number
-        phoneError.textContent = "Please enter a valid phone number.";
+    // check full name
+    if (name === "") {
+        nameError.textContent = "Please enter your full name.";
         valid = false;
     }
 
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { // Check email
-
-        emailError.textContent = "Please enter a valid email address.";
+    // check phone number
+    if(phone === ""){
+        phoneError.textContent = "Please enter your phone number";
         valid = false;
-    }
+        }
+        else if (!/^0\d{9,10}$/.test(phone)) {
+            phoneError.textContent = "Please enter a valid phone number.";
+            valid = false;
+        }
 
-    if (valid === false){
+        if (email === ""){
+            emailError.textContent = "Please enter your email address.";
+            valid = false;
+        }
+        else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+            emailError.textContent = "Please enter a valid email address.";
+            valid = false;
+        }
+
+    if (valid === false){ // stop payment if the personal information is incorrect
         return;
     }
 

@@ -66,6 +66,7 @@
          <div id="step-pay">
             <h2>Your details</h2>
             <label class="field">Full name<input type="text" id="name" placeholder="(Same as Your NRIC Name)"></label>
+                <p id="name-error" class="field-error"></p>
             <label class="field">Phone number<input type="text" id="phone" placeholder="01234567890" maxlength="11"></label>
                 <p id="phone-error" class="field-error"></p>
             <label class="field">Email (send your e-ticket here)<input type="email" id="email" placeholder="example@gmail.com"></label>
@@ -150,21 +151,31 @@
 
     <!-- Right Side: Order Summary -->
      <aside class="order">
-        <h2>Your Order</h2>
-        <div class="movie-box">
-            <img id="movie-poster" src="" alt="Movie Poster">
-            <div class="movie-info">
-                <p class="movie-name" id="movie-name"></p>
-                <p id="movie-date"></p>
-                <p id="movie-time"></p>
-                <p id="movie-venue"></p>
-                <p id="movie-hall"></p>
-            </div>
-        </div>
+        <h2>Order Summary</h2>
+
+        <!-- tickets details -->
+        <div class="ticket-summary">
+            <p class="summary-label">Ticket Details</p>
         
-        <div id="ticket-items"></div>
-        <div id="order-items"></div>
-        <div class="subtotal">
+            <div class="movie-box">
+                <img id="movie-poster" src="" alt="Movie Poster">
+                <div class="movie-info">
+                    <p class="movie-name" id="movie-name"></p>
+                    <p id="movie-date"></p>
+                    <p id="movie-time"></p>
+                    <p id="movie-venue"></p>
+                    <p id="movie-hall"></p>
+                </div>
+            </div>
+            <div id="ticket-items"></div>
+        </div>
+
+        <div class="food-summary"> <!-- food n drink details-->
+            <p class="summary-label">Food &amp; Drinks Details</p>
+            <div id="order-items"></div>
+        </div>
+
+        <div class="subtotal"> <!-- total price -->
             <span>Total</span>
             <span class="price" id="total">RM0.00</span>
         </div>
@@ -174,7 +185,11 @@
      <div id="bank-popup" class="hide">
         <div class="backdrop"></div>
         <div class="popup-box">
+
+            <button type="button" id="close_bank" class="close-icon" aria-label="Close button">&#10005;</button> <!-- 'x' button to close popup-box -->
+
             <h2>Choose Your Bank</h2>
+            <!-- Bank -->
             <button class="bank">Maybank2U</button>
             <button class="bank">Maybank2E</button>
             <button class="bank">Public Bank</button>
@@ -184,7 +199,6 @@
             <button class="bank">Hong Leong Bank</button>
             <button class="bank">AmBank</button>
             <button class="bank">UOB Bank</button>
-            <button id="close_bank" class="grey">Close</button>
         </div>
      </div>
 

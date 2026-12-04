@@ -271,10 +271,15 @@ main h1 {
 }
 
 #order-arrow {
+    display:inline-block;
     background:transparent;
     border: none;
     color: var(--gold);
     font-size: 24px;
+    width: 20px;
+    height: 20px;
+    padding: 0;
+    margin: 0;
     cursor: pointer;
     transition: transform 0.3s;
 }
@@ -448,5 +453,16 @@ footer {
         z-index: 9999;
         max-height: 80vh;
         overflow-y: auto;
+    }
+
+    .order-details{ display: block;}
+
+    .order #order-arrow {display: none;}
+
+    .subtotal {
+        cursor:default;
+        border-top: 1px solid var(--line);
+        padding-top: 20px;
+        margin-top: 10px;
     }
 }

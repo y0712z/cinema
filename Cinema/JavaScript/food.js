@@ -217,6 +217,14 @@ orderItems.addEventListener("click", function(event) {
     }
 });
 
-// ---------- 7. When the page loads/open, show the order summary ----------
+// --------- 7. Expandable order summary ----------
+function toggleOrder() {
+    const details = document.getElementById("order-details");;
+    const arrow = document.getElementById("order-arrow");
+    details.classList.toggle("expand");
+    arrow.classList.toggle("expand");
+}
+
+// ---------- 8. When the page loads/open, show the order summary ----------
 showSummary();
 localStorage.setItem("foodCart", JSON.stringify(cart));

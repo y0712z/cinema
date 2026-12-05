@@ -1,0 +1,245 @@
+* { box-sizing: border-box;}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #e8edf3;
+    color: #222;
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 0;
+    min-height: 100vh;
+}
+
+/* wallet */
+.wallet{
+    background-color: white;
+    border-radius: 20px;
+    width: 100%;
+    max-width: 420px;
+    min-height: 650px;
+    overflow: hidden;
+    box-shadow: 0 10px 35px #00000020;
+    margin:auto;
+}
+
+/* Header */
+.wallet-header{
+    position: relative;
+    background-color: #0864bd;
+    color: white;
+    text-align: center;
+    padding: 22px 35px;
+}
+
+.wallet-header h2{
+    font-size: 18px;
+    margin:0;
+}
+
+.wallet-header p{
+    font-size:12px;
+    letter-spacing: 2px;
+    margin: 8px 0 0;
+}
+
+.back{
+    position:absolute;
+    left: 15px;
+    top: 22px;
+    font-size: 20px;
+    background:transparent;
+    color:white;
+    border: none;
+    cursor:pointer;
+}
+
+/* Main content */
+.wallet-content {padding: 30px 25px; }
+
+.wallet-content h1, h2 {text-align:center;}
+
+.subtitle {
+    text-align: center;
+    color: #777;
+    font-size: 14px;
+    margin-bottom: 30px;
+}
+
+/* Icons */
+
+.wallet-content .wallet-icon {
+    width: 150px;
+    height: 150px;
+    margin: 0 auto 15px auto;
+    border:none;
+    background-color: none;
+    background-size: 85%;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* Input fields */
+.field {
+    display: block;
+    font-size: 14px;
+    color: #555;
+    margin-bottom: 20px;
+}
+
+.field input {
+    display: block;
+    width: 100%;
+    font-size: 16px;
+    background-color: #f5f7fa;
+    color: #555;
+    border: 1px solid #ccc;
+    border-radius:8px;
+    padding: 14px;
+    margin-top: 8px;
+}
+
+/* Button */
+.blue-button, .outline-button {
+    width: 100%;
+    height:45px;
+    border-radius: 25px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.blue-button:hover {
+    background-color:#004c99;
+}
+
+.outline-button {
+    background-color: white;
+    color: #0864bd;
+    border: 1px solid #0864bd;
+}
+
+/* Demo reminder */
+.demo-note {
+    font-size: 12px;
+    line-height: 1.5;
+    background-color: #f2f5f8;
+    color: #777;
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 25px;
+}
+
+/* Secure approval */
+.secure-icon {
+    display:flex;
+    justify-content:center;
+    align-items: center;
+    width:100px;
+    height: 100px;
+    background-color:none;
+    background-size:150px;
+    background-position: center;
+    background-repeat: no-repeat;
+    border:none;
+    border-radius: 50%;
+    margin: 0 auto 15px auto;
+}
+.approval-note {
+    color: #0864bd;
+    font-size: 14px;
+    font-weight: bold;
+    line-height: 1.5;
+    margin-bottom: 25px;
+}
+
+.transaction {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 100%;
+    margin-bottom: 25px 0;
+}
+
+.transaction-row {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items:flex-start;
+    gap: 15px;
+    width: 100%;
+}
+
+.transaction-row span {
+    color: #777;
+    line-height: 1.5;
+}
+
+.transaction-row strong {
+    color: #222;
+    text-align:right;
+    font-size: 14px;
+    font-weight: bold;
+    line-height: 1.5;
+}
+
+.transaction-row #amount {font-size:14px;}
+
+.warning {
+    border-top: 1px solid #ddd;
+    padding-top: 15px;
+    color: #777;
+    font-size: 12px;
+    line-height: 1.5;
+    text-align: center;
+}
+
+.actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+/* Payment result */
+#step-result {
+    text-align: center;
+    padding-top: 70px;
+}
+
+.result-icon {
+    font-size: 65px;
+    margin-bottom: 20px;
+}
+.success{color: #20a65a;}
+
+.failed{color:#d94040;}
+
+#result-amount {
+    font-size:30px;
+    font-weight: bold;
+}
+
+#result-message{
+    color: #777;
+    font-size: 14px;
+    margin-bottom: 30px;
+}
+
+/* footer */
+footer {
+    text-align: center;
+    font-size: 11px;
+    color:#888;
+    padding:15px;
+}
+
+footer p {margin: 5px 0; }
+
+.hide { display: none !important;}
+
+/* Mobile version */
+@media (max-width:480px){
+    body{ display:block; background-color: white;}
+
+.wallet { max-width:none; min-height:100vh; border-radius: 0; box-shadow:none;}
+}

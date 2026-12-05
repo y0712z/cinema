@@ -1,8 +1,7 @@
-
 // ===== payment.js =====
 // DEMO ONLY - No real payment is processed.
 
-// ---------- 1. Get saved booking and food cart ----------
+// 1. Get saved booking and food cart
 
 const booking = JSON.parse(localStorage.getItem("booking")) || {
     movie: {},
@@ -17,8 +16,8 @@ const seats = booking.seats || [];
 
 // Check whether the booking/order is empty
 if (tickets.length === 0 && cart.length === 0) {
-    alert("Please select your movie and tickets or food and drinks first.");
-    window.location.href = "food.html";
+    alert("Please select your tickets / food & drinks first.");
+    window.location.href = "home.html";
     throw new Error("Order is empty.");
 }
 
@@ -47,8 +46,8 @@ function hide(id) {
     if (element) element.classList.add("hide");
 }
 
-// ---------- 3. Display movie information ----------
-if(tickets.length > 0 && booking.movies){
+// 3. Show movie information 
+if(tickets.length > 0 && booking.movie){
 
 document.getElementById("movie-poster").src =
     booking.movie.poster || "";
@@ -68,6 +67,9 @@ document.getElementById("movie-venue").textContent =
 document.getElementById("movie-hall").textContent =
     "Hall:" + (booking.movie.hall || "-");
 
+document.getElementById("movie-seats").textContent =
+    "Seats" + seats.join(", ");
+
 } else {
 
     document.querySelector(".movie-box").classList.add("hide");
@@ -80,7 +82,7 @@ let ticketHtml = "";
 
 if (tickets.length === 0) {
 
-    ticketHtml = "<p>No tickets selected</p>";
+    ticketHtml = '<p class="empty-box">No tickets selected</p>';
 
 } else {
 
@@ -94,29 +96,23 @@ if (tickets.length === 0) {
             t.type + " x " + t.qty,
             money(itemTotal)
         );
-
+        ticketHtml += row(
+            "Seats: " + seats.join(", "),""
+        );
     });
 
 }
 
-if (tickets.length > 0 && seats.length > 0){
-
-ticketHtml += row(
-    "Seats: " + seats.join(", "),
-    ""
-);
-}
-
 document.getElementById("ticket-items").innerHTML = ticketHtml;
 
-// ---------- 5. Display food details ----------
+// 5. Display food details
 
 let foodTotal = 0;
 let foodHtml = "";
 
 if (cart.length === 0) {
 
-    foodHtml = "<p>No food ordered</p>";
+    foodHtml = '<p class="empty-box">No food ordered</p>';
 
 } else {
 
@@ -126,11 +122,14 @@ if (cart.length === 0) {
 
         foodTotal += itemTotal;
 
-        foodHtml += row(
-            item.name + " x " + item.qty,
-            money(itemTotal)
-        );
-
+        let foodName = item.name + " x " + item.qty;
+        if(item.description){
+            foodName += `<span class="food-description">
+            ${item.description}
+            </span>`;
+        }
+        
+        foodHtml += row(foodName, money(itemTotal));
     });
 
 }
@@ -273,47 +272,45 @@ document.getElementById("pay-button").addEventListener("click", function() {
 
     error.textContent = "";
 
-    var phoneError = document.getElementById("phone-error");
-    var emailError = document.getElementById("email-error");
+    const nameError = document.getElementById("name-error");
+    const phoneError = document.getElementById("phone-error");
+    const emailError = document.getElementById("email-error");
 
+
+    // Clear previous error messages
+    nameError.textContent = "";
     phoneError.textContent = "";
     emailError.textContent = "";
 
     var valid = true;
 
     // Check customer details
-    if (!name || !phone || !email) {
-        alert("Please fill in your name, phone number and email.");
-
-        if(!name){
-            document.getElementById("name").focus();
-        }
-
-        else if(!phone){
-            document.getElementById("phone").focus();
-        }
-
-        else if(!email){
-            document.getElementById("email").focus();
-        }
-
-        return;
-    }
-
-    var valid = true;
-
-    if (!/^0\d{9,10}$/.test(phone)) { // Check phone number
-        phoneError.textContent = "Please enter a valid phone number.";
+    // check full name
+    if (name === "") {
+        nameError.textContent = "Please enter your full name.";
         valid = false;
     }
 
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { // Check email
-
-        emailError.textContent = "Please enter a valid email address.";
+    // check phone number
+    if(phone === ""){
+        phoneError.textContent = "Please enter your phone number";
         valid = false;
-    }
+        }
+        else if (!/^0\d{9,10}$/.test(phone)) {
+            phoneError.textContent = "Please enter a valid phone number.";
+            valid = false;
+        }
 
-    if (valid === false){
+        if (email === ""){
+            emailError.textContent = "Please enter your email address.";
+            valid = false;
+        }
+        else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+            emailError.textContent = "Please enter a valid email address.";
+            valid = false;
+        }
+
+    if (valid === false){ // stop payment if the personal information is incorrect
         return;
     }
 
@@ -355,17 +352,21 @@ document.getElementById("pay-button").addEventListener("click", function() {
     // Prepare gateway information
     if (method === "tng") {
 
-        methodName = "Touch 'n Go eWallet";
+        const pendingPayment = {
+            ref: "LC" + String(Date.now()).slice(-8),
+            total: total,
+            method: "Touch 'n Go eWallet"
+        };
 
-        failReason =
-            "Demo payment rejected. Please try another payment method.";
+        sessionStorage.setItem(
+            "pendingPayment",
+            JSON.stringify(pendingPayment)
+        );
 
-        document.getElementById("gateway-title").textContent =
-            "Touch 'n Go eWallet";
+        sessionStorage.removeItem("paymentResult");
 
-        document.getElementById("gateway-text").textContent =
-            "Approve " + money(total) + " to Lumière Cinemas.";
-
+        window.location.href = "wallet-demo.html";
+        return;
     }
 
     else if (method === "fpx") {
@@ -526,3 +527,19 @@ function goOrders() {
 }
 
 document.getElementById("go-orders").addEventListener("click", goOrders);
+
+if(paymentResult === "approved"){
+    sessionStorage.removeItem("paymentResult");
+    sessionStorage.removeItem("pendingPayment");
+
+    finishPayment();
+
+} else if (paymentResult === "rejected") {
+    sessionStorage.removeItem("paymentResult");
+    sessionStorage.removeItem("pendingPayment");
+
+    document.getElementById("failed-text").textContent =
+    "Your payment was rejected.";
+
+    show("failed-popup");
+} 

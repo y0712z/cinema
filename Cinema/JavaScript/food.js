@@ -19,7 +19,8 @@ function chooseFoodTab(category, button, shouldScroll = true) {
 
     for (var i = 0; i < foodCategories.length; i++) {
 
-        if (foodCategories[i].dataset.category === category) {
+        if (category === "all" ||
+            foodCategories[i].dataset.category === category) {
             foodCategories[i].style.display = "block";
         } else {
             foodCategories[i].style.display = "none";
@@ -28,15 +29,23 @@ function chooseFoodTab(category, button, shouldScroll = true) {
 
     // Scroll to selected category
 if (shouldScroll) {
-    var selectedCategory = document.querySelector(
-        '.food-category[data-category="' + category + '"]'
-    );
 
-    window.scrollTo({
-        top: selectedCategory.offsetTop - 210,
-        behavior: "smooth"
-    });
-}
+    if(category === "all"){
+        window.scrollTo({
+            top: 0,
+            behavior:"smooth"
+        });
+    } else{
+        var selectedCategory = document.querySelector(
+            '.food-category[data-category="' + category + '"]'
+        );
+
+        window.scrollTo({
+            top: selectedCategory.offsetTop - 210,
+            behavior: "smooth"
+            });
+        }
+    }
 }
 
 // Automatically display Combo first
@@ -44,7 +53,7 @@ document.addEventListener("DOMContentLoaded", function() {
 
     var firstTab = document.querySelector(".tab");
 
-    chooseFoodTab("combos", firstTab, false);
+    chooseFoodTab("all", firstTab, false);
 
 });
 
@@ -53,13 +62,15 @@ const orderItems = document.getElementById('order_items'); // the food rows in t
 
 // ---------- 2. Booking and Cart ----------
 
-// read the saved booking. If nothing is saved, use the demo booking first.
-let booking = JSON.parse(localStorage.getItem("booking"));
+// read the saved booking.
+let booking = JSON.parse(localStorage.getItem("booking")) || {
+    movie: {},
+    tickets: [],
+    seats: []
+};
 
-if (!booking) {
-    alert("Please select your movie and tickets first.");
-    window.location.href = "movies.html";
-}
+const tickets =  booking.tickets || [];
+const seats = booking.seats || [];
 
 // read the saved cart. If nothing is saved, use an empty array first.
 let cart = JSON.parse(localStorage.getItem("foodCart"));
@@ -69,7 +80,7 @@ if (cart === null) {
 }
 
 // ---------- 3. Small helper functions ----------
-// 7 -> "RM7.00"
+// 5 -> "RM5.00"
 function money(number) {
     return "RM" + number.toFixed(2);
 }
@@ -107,31 +118,67 @@ function getName(item) {
 // ---------- 4. Show the order summary on the right side ----------
 function showSummary() {
     // movie info
-    document.getElementById("movie-poster").src = booking.movie.poster;
-    document.getElementById("movie-name").textContent = booking.movie.title;
-    document.getElementById("movie-date").textContent = booking.movie.date;
-    document.getElementById("movie-time").textContent = booking.movie.time;
-    document.getElementById("movie-venue").textContent = booking.movie.venue;
+    if (tickets.length > 0 && booking.movie) {
+        document.querySelector(".movie-box").style.display = "flex";
+
+        document.getElementById("movie-poster").src = booking.movie.poster;
+        document.getElementById("movie-name").textContent = booking.movie.title;
+        document.getElementById("movie-date").textContent = booking.movie.date;
+        document.getElementById("movie-time").textContent = booking.movie.time;
+        document.getElementById("movie-venue").textContent = booking.movie.venue;
+    } 
+    else {
+
+        document.querySelector(".movie-box").style.display = "none";
+    }
 
     // tickets and seats
     let ticketTotal = 0;
     let ticketHtml = "";
-    for (let i = 0; i < booking.tickets.length; i++) {
-        const ticket = booking.tickets[i];
-        ticketTotal += ticket.price * ticket.qty;
-        ticketHtml +=row(ticket.type + " x " + ticket.qty, money(ticket.price * ticket.qty));
+
+    if (tickets.length === 0){
+        ticketHtml = "<p>No ticket selected</p>";
     }
-    ticketHtml += row("Seats: " + booking.seats.join(", "), "");
-    document.getElementById("ticket-items").innerHTML = ticketHtml;
+    else {
+
+        for (let i = 0; i < booking.tickets.length; i++) {
+            const ticket = booking.tickets[i];
+            ticketTotal += ticket.price * ticket.qty;
+            ticketHtml +=row(ticket.type + " x " + ticket.qty, money(ticket.price * ticket.qty));
+    }
+
+    if(seats.length > 0){
+        ticketHtml += row("Seats: " + seats.join(", "), "");
+    }
+}
+    
+document.getElementById("ticket-items").innerHTML = ticketHtml;
 
     // food and drinks (every row has a "-" button to minus qty)
     let foodTotal = 0;
     let foodHtml = "";
+
     for (let i = 0; i < cart.length; i++) {
         const f = cart[i];
+
         foodTotal += f.price * f.qty;
-           foodHtml = foodHtml + row('<button class="remove" data-index="' + i + '">-</button>' + f.name + "x" + f.qty, money(f.price * f.qty));
+
+        foodHtml += `
+        <div class="order-row">
+            <div class="food-info">
+                <button class="remove" data-index="${i}">-</button>
+                ${f.name} x ${f.qty}
+
+                <div class="order-description">
+                    ${f.description || ""}
+                </div>
+            </div>
+            <span class="food-price">
+                ${money(f.price * f.qty)}
+            </span>
+        </div> `;
     }
+    
     // Show food order
     if(cart.length === 0){
         orderItems.innerHTML = "<p>No food ordered</p>";
@@ -151,16 +198,24 @@ function addToCart(item) {
     const name = getName(item);
     const price = getPrice(item);
 
+    let description = "";
+    const desc = item.querySelector(".description");
+
+    if(desc && (name.includes("Combo") || name.includes("nugget set"))){
+        description = desc.textContent.trim();
+    }
+
     // already in the cart? If yes, then just increase the qty. If no, add a new row.
     for (let i = 0; i < cart.length; i++) {
         if (cart[i].name === name) {
             cart[i].qty = cart[i].qty + 1;
+            cart[i].description = description;
             showSummary();
             return;
         }
     }
 
-    cart.push({name: name, price: price, qty: 1});
+    cart.push({name: name, price: price, qty: 1, description: description });
     showSummary();
 }
 
@@ -196,6 +251,14 @@ orderItems.addEventListener("click", function(event) {
     }
 });
 
-// ---------- 7. When the page loads/open, show the order summary ----------
+// --------- 7. Expandable order summary ----------
+function toggleOrder() {
+    const details = document.getElementById("order-details");;
+    const arrow = document.getElementById("order-arrow");
+    details.classList.toggle("expand");
+    arrow.classList.toggle("expand");
+}
+
+// ---------- 8. When the page loads/open, show the order summary ----------
 showSummary();
 localStorage.setItem("foodCart", JSON.stringify(cart));

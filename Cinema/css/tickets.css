@@ -235,7 +235,7 @@ footer {
 
 /* desktop ver */
 
-@media (min-width: 1025px) {
+@media (min-width: 1024px) {
 
     .booking-layout {
         display: grid;
@@ -249,6 +249,21 @@ footer {
         margin: 0;
         padding-bottom: 30px;    
     }  
+
+    .page h1{
+        margin: 28px 0 0 20px;
+    }
+
+    .subtitle{
+        margin: 10px 0 0 20px;
+    }
+
+    .label,
+    .ticket,
+    .btn {
+        margin: 15px 0 0 20px; 
+    }
+    
 
     .summary-bar {
         position: sticky;          

@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Lumière Cinema</title>
     <link rel="stylesheet" href="../css/main.css">
-    <link rel="stylesheet" href="../css/tickets.css">
+    <link rel="stylesheet" href="../css/seats.css">
     <script src="..//JavaScript/main.js" defer></script>
-    <script src="..//JavaScript/ticket.js" defer></script>
+    <script src="..//JavaScript/seats.js" defer></script>
 </head>
 <body>
      <header>
@@ -54,11 +54,48 @@
         </ul> 
     </nav>
 
-     <hr>
+    <hr>
 
+    <div class="booking-layout">
+        
+        <main class="page">
+            <div class="page-content">
+                <h1>Choose Seats</h1>
+                <p class="subtitle">Select your preferred seats for the movie.</p>
+            
+                <!-- view from seat pics -->
+                
+                <div class="screen-wrap">
+                        <span class="hall-name">IMAX</span>
+                        <div class="screen"></div>
+                        <p class="screen-label">SCREEN</p>
+                </div>
+            </div>
+            
+            <section class="hall" id="seat-layout" aria-label="IMAX seating"></section>
+            
+            <div class="legend">
+                <div class="legend-item"><img src="../Images/Seating/seat-available.svg" alt=""> Available</div>
+                <div class="legend-item"><img src="../Images/Seating/seat-selected.svg" alt=""> Selected</div>
+                <div class="legend-item"><img src="../Images/Seating/seat-unavailable.svg" alt=""> Occupied</div>
+            </div>
+
+        </main>
+        <div class="summary-bar">  
+
+            <div class="summary-content">
+                <div class="summary-text">
+                    <p class="summary-line">Seats: </p>
+                </div>
+            <a href="tickets.html" class="summary-btn">Continue</a>
+            </div>
+        </div>
+
+    </div>
 
     <footer>
     <hr>
+
      <p class="copyright">
             &copy; 2026 Lumière Cinema. All rights reserved.
     </p>

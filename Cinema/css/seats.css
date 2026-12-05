@@ -1,0 +1,247 @@
+/* page layout*/
+.booking-layout {
+    padding-bottom: 130px;
+}
+
+.page {
+    max-width: 1600px;
+    margin: 0 auto;
+    font-family: Arial;
+    color: var(--text);
+}
+
+.page h1 {
+    margin: 25px 0 12px;
+    font-size: 2em;
+}
+
+.subtitle {
+    margin: 0 0 30px;
+    color: var(--muted);
+}
+
+.label {
+    color: var(--muted);
+    font-size: 0.95em;
+    letter-spacing: 0.5px;
+    margin: 0 0 5px;
+}
+
+/* screen */
+
+.screen-wrap {
+    max-width: 1000px;
+    margin: 30px auto 25px;
+    padding: 0 28px;
+    box-sizing: border-box;
+    text-align: center;
+}
+
+.hall-name {
+    display: inline-block;
+    margin-bottom: 12px;
+    padding: 4px 14px;
+    border: 1px solid var(--gold-text);
+    border-radius: 90px;
+    color: var(--gold-text);
+    font-size: 1em;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.screen {
+    height: 6px;
+    background-color: var(--gold);
+    border-radius: 6px;
+    box-shadow: 0 8px 24px -4px var(--gold);
+}
+
+.screen-label {
+    margin: 10px 0 0;
+    color: var(--muted);
+    font-size: 0.7em;
+    letter-spacing: 1px;
+}
+
+/* arrange the three seat sections */
+
+.hall {
+    padding-bottom: 10px;
+}
+
+.seat-row {
+    display: grid;
+    grid-template-columns: 1px 4fr 13fr 4fr;
+    gap: 12px;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+#seat-layout {
+    margin-left: -30px;
+    margin-right: -30px;
+}
+
+.row-label {
+    color: var(--muted);
+    font-size: 0.8em;
+
+}
+
+.seat-section {
+    display: grid;
+    gap: 1px;
+}
+
+.seat-section:nth-child(2) {
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.seat-section:nth-child(3) {
+    grid-template-columns: repeat(13, 1fr);
+}
+
+.seat-section:nth-child(4) {
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.seat {
+    padding: 0;
+    border: none;
+    background: none;
+    cursor: pointer;
+}
+
+.seat img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.seat.occupied {
+    cursor: not-allowed;
+}
+
+/* legend */
+.legend {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin: 20px 0 30px;
+    color: var(--muted);
+    font-size: 0.9em;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.legend-item img {
+    width: 28px;
+    height: auto;
+}
+
+/*bottom summary bar*/
+.summary-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background-color: var(--bg);
+    border-top: 1px solid var(--line);
+    font-family: Arial;
+    z-index: 100;
+}
+
+.summary-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin: 20px;
+}
+
+.summary-text p {
+    margin: 10px 10px;
+    color: var(--muted);
+    font-size: 1em;
+}
+
+.summary-btn {
+    background-color: var(--gold);
+    color: var(--gold-ink);
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 12px;
+    padding: 15px 30px;
+    text-align: center;
+}
+
+.summary-btn:hover {
+    background-color: var(--red);
+    color: white;
+}
+
+footer {
+    background-image: none;
+}
+
+
+/*desktop view*/
+@media (min-width: 1024px) {
+    
+    .booking-layout {
+        display: grid;
+        grid-template-columns: 1fr 300px;
+        gap: 30px;
+        align-items: start;
+        margin: 0 auto;
+        padding: 0 20px 130px;
+    }
+
+   .page {
+        max-width: none;
+        margin: 0;
+        padding: 5px 20px 30px;
+    }
+
+    .page h1{
+        margin: 28px 0 0 20px;
+    }
+
+    .subtitle{
+        margin: 10px 0 0 20px;
+    }
+    
+    .seat-row {
+        gap: 25px;
+        padding:5px 10px 0 10px;
+        margin: 10px;
+    }
+
+    .summary-bar {
+        position: sticky;          
+        top: 20px;
+        bottom: auto;
+        left: auto;
+        right: auto;
+        margin: 100px 10px;
+        background-color: var(--surface);
+        border: 1px solid #fdfcfc33;
+        border-radius: 20px;
+    }
+
+    .summary-content {
+        max-width: none;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 25px;
+        gap: 20px;
+    }
+
+    .summary-btn {
+        display: block;
+    }
+}

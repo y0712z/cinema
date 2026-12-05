@@ -431,7 +431,8 @@ footer {
 
 /* Computer version 3 per row */
 @media (min-width: 1024px) {
-    main {padding: 5px 60px; 
+    main {
+        padding: 5px 60px; 
         grid-template-columns: 2fr 1fr;
         margin-top: 50px;}
 

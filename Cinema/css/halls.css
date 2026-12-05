@@ -133,7 +133,8 @@ footer {
 
 /*desktop*/
 @media (min-width: 1024px) {
-    main {padding: 5px 60px; 
+    main {
+        padding: 5px 60px; 
         margin-top: 50px;
     }
     

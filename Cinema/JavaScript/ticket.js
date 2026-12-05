@@ -76,7 +76,9 @@ function counter(node, min, max, initial) {
 
     if (getTotalTickets() >= selectedSeats.length) {
         alert("You chose " + selectedSeats.length +" seat(s), please pick no more or less than " + selectedSeats.length + " ticket(s).");
+        window.location.href= "movies.html"
         return;
+
     }
     else if (count + 1>max) {
         count = max;

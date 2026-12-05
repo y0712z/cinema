@@ -68,9 +68,6 @@ document.getElementById("movie-time").textContent =
 document.getElementById("movie-venue").textContent =
     "Venue: " + (booking.movie.venue || "-");
 
-document.getElementById("movie-hall").textContent =
-    "Hall:" + (booking.movie.hall || "-");
-
 document.getElementById("movie-seats").textContent =
     "Seats:" + seats.join(", ");
 
@@ -366,7 +363,7 @@ document.getElementById("pay-button").addEventListener("click", function() {
 
         sessionStorage.removeItem("paymentResult");
 
-        window.location.href = "wallet-demo.html";
+        window.location.href = "wallet.html";
         return;
     }
 
@@ -377,7 +374,7 @@ document.getElementById("pay-button").addEventListener("click", function() {
             total: total,
             ref: "LC" + String(Date.now()).slice(-8)
         }));
-        window.location.href= "bank-demo.html"
+        window.location.href= "bank.html"
         return;
 
     }
@@ -520,7 +517,7 @@ function finishPayment() {
 
 function goOrders() {
 
-    window.location.href = "orders.html";
+    window.location.href = "myorders.html";
 
 }
 

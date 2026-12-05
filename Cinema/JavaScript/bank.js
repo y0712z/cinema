@@ -1,4 +1,4 @@
-// bank-demo js
+// bank(demo) js
 
 const pending = JSON.parse(sessionStorage.getItem("pendingPayment"));
 

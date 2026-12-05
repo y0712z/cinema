@@ -219,7 +219,7 @@ function addToCart(item) {
     let description = "";
     const desc = item.querySelector(".description");
 
-    if(desc && (name.includes("Combo") || name.includes("nugget set"))){
+    if(desc && (name.toLowerCase().includes("combo") || name.includes("nugget set"))){
         description = desc.textContent.trim();
     }
 
@@ -235,6 +235,7 @@ function addToCart(item) {
     }
 
     cart.push({name: name, price: price, qty: 1, description: description });
+    saveCart();
     showSummary();
 }
 
@@ -266,6 +267,7 @@ orderItems.addEventListener("click", function(event) {
         if (cart[i].qty === 0) {
             cart.splice(i, 1); // remove the row if qty = 0
         }
+        saveCart();
         showSummary();
     }
 });

@@ -1,3 +1,4 @@
+// wallet-demo.js
 // Read pending payment from payment.js
 const pending = JSON.parse(
     sessionStorage.getItem("pendingPayment")

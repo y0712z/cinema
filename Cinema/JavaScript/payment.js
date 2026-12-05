@@ -49,6 +49,8 @@ function hide(id) {
 // 3. Show movie information 
 if(tickets.length > 0 && booking.movie){
 
+    document.querySelector(".movie-box").classList.remove("hide");
+
 document.getElementById("movie-poster").src =
     booking.movie.poster || "";
 
@@ -68,7 +70,7 @@ document.getElementById("movie-hall").textContent =
     "Hall:" + (booking.movie.hall || "-");
 
 document.getElementById("movie-seats").textContent =
-    "Seats" + seats.join(", ");
+    "Seats:" + seats.join(", ");
 
 } else {
 
@@ -95,9 +97,6 @@ if (tickets.length === 0) {
         ticketHtml += row(
             t.type + " x " + t.qty,
             money(itemTotal)
-        );
-        ticketHtml += row(
-            "Seats: " + seats.join(", "),""
         );
     });
 
@@ -371,16 +370,13 @@ document.getElementById("pay-button").addEventListener("click", function() {
 
     else if (method === "fpx") {
 
-        methodName = "Online Banking - " + selectedBank;
-
-        failReason =
-            "Bank payment was rejected. Please try again.";
-
-        document.getElementById("gateway-title").textContent =
-            "Online Banking - " + selectedBank;
-
-        document.getElementById("gateway-text").textContent =
-            "Confirm your demo payment of " + money(total) + " to continue.";
+        sessionStorage.setItem("pendingPayment",JSON.stringify({
+            bank: selectedBank,
+            total: total,
+            ref: "LC" + String(Date.now()).slice(-8)
+        }));
+        window.location.href= "bank-demo.html"
+        return;
 
     }
 
@@ -528,7 +524,9 @@ function goOrders() {
 
 document.getElementById("go-orders").addEventListener("click", goOrders);
 
-if(paymentResult === "approved"){
+const paymentResult = sessionStorage.getItem("paymentResult");
+    if(paymentResult === "approved"){
+
     sessionStorage.removeItem("paymentResult");
     sessionStorage.removeItem("pendingPayment");
 
@@ -542,4 +540,4 @@ if(paymentResult === "approved"){
     "Your payment was rejected.";
 
     show("failed-popup");
-} 
+}

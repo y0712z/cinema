@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width", initial-scale="1.0">
+        <title> Online Banking </title>
+
+        <link rel="stylesheet" href="../css/bank-demo.css">
+        <script src="../JavaScript/bank-demo.js" defer></script>
+    </head>
+
+    <body>
+        <main class="bank-app">
+        <header>
+            <button class="back" onclick="goBack()">&#10094;</button>
+            <h2>Lumière Cinemas</h2>
+            <p>Online Banking</p>
+        </header>
+
+        <section id="step-approval">
+            <div class="icon" style="background-image: url('../Images/Logo\ and\ Icon/Banklock.png');"></div>
+            <h2>Payment Authorisation</h2>
+            <p id="bank-name"></p>
+            <h1 id="amount"></h1>
+
+            <div class="transaction">
+                <div class="row">
+                    <span>Type</span><b>Payment</b>
+                </div>
+                <div class="row">
+                    <span>Merchant</span><b>Lumière Cinemas</b>
+                </div>
+                <div class="row">
+                    <span>Date & Time</span><b id="datetime"></b>
+                </div>
+                <div class="row">
+                    <span>Reference</span><b id="reference"></b>
+                </div>
+            </div>
+
+            <p> Review your transaction before approving.</p>
+
+            <button class="approve" onclick="showResult(true)">
+                ✔ Approve Payment
+            </button>
+            <button class="reject" onclick="showResult(false)">
+                ✕ Decline Payment
+            </button>
+        </section>
+
+        <section id="step-result" class="hide">
+            <div class="icon" id="result-icon"></div>
+            <h2 id="result-title"></h2>
+            <h1 id="result-amount"></h1>
+            <p id="result-message"></p>
+
+            <button class="approve" onclick="goBack()">
+                Return to Lumière Cinemas
+            </button>
+        </section>
+
+        <footer>It's just a demo payment, don't worry about charging real money!</footer>
+        </main>
+    </body>
+</html>

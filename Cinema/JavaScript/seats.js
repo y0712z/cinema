@@ -13,8 +13,26 @@ var unavailableImage = "../Images/Seating/seat-unavailable.svg";
 var seatLayout = document.getElementById("seat-layout");
 var summaryLine = document.querySelector(".summary-line");
 
+// true if the page was refreshed (not with back button)
+function pageReloaded() {
+    var navigation = performance.getEntriesByType("navigation")[0];
+    return navigation && navigation.type == "reload";
+}
+
 // chosen seats by user
 var selectedSeats = [];
+
+if (pageReloaded()) {
+    // refresh starts the seat selection again
+    sessionStorage.removeItem("selectedSeats");
+} else {
+    // bring back the seats chosen before
+    var saved = sessionStorage.getItem("selectedSeats");
+
+    if (saved) {
+        selectedSeats = JSON.parse(saved);
+    }
+}
 
 // create on seat
 function createSeat(seatID) {
@@ -102,7 +120,7 @@ function clickSeat(seat) {
     }
     updateSummary();
 
-    //save the seats everytime its clicked
+    // save the seats every time one is clicked
     sessionStorage.setItem("selectedSeats", JSON.stringify(selectedSeats));
 }
 
@@ -132,3 +150,9 @@ showSeats();
 activateSeats();
 updateSummary();
 
+//save selected seats when going to a diff page
+var continueBtn = document.querySelector(".summary-btn");
+
+continueBtn.onclick = function () {
+    sessionStorage.setItem("selectedSeats", JSON.stringify(selectedSeats));
+};

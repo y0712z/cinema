@@ -29,6 +29,8 @@ if (!selectedMovie) {
 
 var selectedCinema = "Sunway Pyramid";
 var selectedDate = "10 Jan";
+var selectedTime = "";
+var selectedHallName = "";
 
 // Display the selected movie information
 var movieInfo = document.getElementById("movie-info");
@@ -283,7 +285,7 @@ function displayLocation(cinema) {
 function chooseShowtime(button) {
 
     // Get selected showtime
-    var selectedTime = button.querySelector("b").textContent;
+    selectedTime = button.querySelector("b").textContent;
 
     // Get selected hall
     var hallGroup = button.closest(".hall-group");
@@ -304,6 +306,9 @@ function chooseShowtime(button) {
         hallName = "Dolby Atmos";
     }
 
+    //remeber hall name
+    selectedHallName = hallName;
+
     document.getElementById("selected-details").textContent =
         cinema + " · " + hallName + " · " + date;
 
@@ -322,6 +327,8 @@ function chooseShowtime(button) {
 
 // Clear Selected Showtime
 function clearShowtime() {
+    selectedTime = "";
+    selectedHallName = "";
 
     document.getElementById("selected-showtime").style.display = "none";
 
@@ -334,6 +341,23 @@ function clearShowtime() {
 
 function chooseSeats() {
 
+    //start new booking
+    sessionStorage.removeItem("selectedSeats");
+    sessionStorage.removeItem("ticketDetails");
+    sessionStorage.removeItem("foodCart");
+
+    //save movie and showtime
+    var booking = {
+        movie: {
+            title: selectedMovie.name,
+            poster: selectedMovie.image,
+            date: selectedDate,
+            time: selectedTime,
+            venue: selectedCinema + ", " + selectedHallName
+        }
+    };
+
+    localStorage.setItem("booking", JSON.stringify(booking));
     window.location.href = "seats.html";
 }
 

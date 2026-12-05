@@ -5,20 +5,22 @@
 
 const booking = JSON.parse(localStorage.getItem("booking")) || {
     movie: {},
-    tickets: [],
-    seats: [],
 };
 
-const cart = JSON.parse(localStorage.getItem("foodCart")) || [];
+const cart = JSON.parse(sessionStorage.getItem("foodCart")) || [];
+const tickets = JSON.parse(sessionStorage.getItem("ticketDetails")) || []; // Get ticket and seat data safely
+const seats = JSON.parse(sessionStorage.getItem("selectedSeats")) || [];
+const subtotal = Number(sessionStorage.getItem("bookingSubtotal")) || 0;
 
-const tickets = booking.tickets || []; // Get ticket and seat data safely
-const seats = booking.seats || [];
+// put the tickets and seats inside booking
+booking.tickets = tickets;
+booking.seats = seats;
 
-// Check whether the booking/order is empty
-if (tickets.length === 0 && cart.length === 0) {
-    alert("Please select your tickets / food & drinks first.");
-    window.location.href = "home.html";
-    throw new Error("Order is empty.");
+// Check whether the booking is empty
+if (tickets.length == 0) {
+    alert("Please select your tickets first.");
+    window.location.href = "tickets.html";
+    throw new Error("No tickets selected.");
 }
 
 // ---------- 2. Helper functions ----------
@@ -68,7 +70,7 @@ document.getElementById("movie-hall").textContent =
     "Hall:" + (booking.movie.hall || "-");
 
 document.getElementById("movie-seats").textContent =
-    "Seats" + seats.join(", ");
+    "Seats: " + seats.join(", ");
 
 } else {
 
@@ -138,7 +140,7 @@ document.getElementById("order-items").innerHTML = foodHtml;
 
 // ---------- 6. Calculate final total ----------
 
-const total = ticketTotal + foodTotal;
+const total = subtotal;
 
 document.getElementById("total").textContent = money(total);
 
@@ -506,7 +508,7 @@ function finishPayment() {
     // Clear current booking
     localStorage.removeItem("booking");
 
-    localStorage.removeItem("foodCart");
+    sessionStorage.removeItem("foodCart");
 
     // Show success popup
     document.getElementById("popup-text").textContent =
@@ -528,13 +530,13 @@ function goOrders() {
 
 document.getElementById("go-orders").addEventListener("click", goOrders);
 
-if(paymentResult === "approved"){
+if(paymentResult == "approved"){
     sessionStorage.removeItem("paymentResult");
     sessionStorage.removeItem("pendingPayment");
 
     finishPayment();
 
-} else if (paymentResult === "rejected") {
+} else if (paymentResult == "rejected") {
     sessionStorage.removeItem("paymentResult");
     sessionStorage.removeItem("pendingPayment");
 

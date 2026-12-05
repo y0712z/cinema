@@ -73,11 +73,27 @@ const tickets = JSON.parse(sessionStorage.getItem("ticketDetails")) || [];
 // get selected seats from seats.js
 const seats = JSON.parse(sessionStorage.getItem("selectedSeats")) || [];
 
+// true if the page was refreshed (not with back button)
+function pageReloaded() {
+    var navigation = performance.getEntriesByType("navigation")[0];
+    return navigation && navigation.type == "reload";
+}
+
+//  refresh clears the cart
+if (pageReloaded()) {
+    sessionStorage.removeItem("foodCart");
+}
+
 // read the saved cart
-let cart = JSON.parse(localStorage.getItem("foodCart"));
-if (cart === null) {
+let cart = JSON.parse(sessionStorage.getItem("foodCart"));
+if (cart == null) {
     cart = [];
-    localStorage.setItem("foodCart", JSON.stringify(cart));
+    sessionStorage.setItem("foodCart", JSON.stringify(cart));
+}
+
+// Save the cart whenever it changes
+function saveCart() {
+    sessionStorage.setItem("foodCart", JSON.stringify(cart));
 }
 
 // ---------- 3. Small helper functions ----------
@@ -187,10 +203,12 @@ document.getElementById("ticket-items").innerHTML = ticketHtml;
     }
 
     // subtotal = tickets + food
-    document.getElementById("subtotal").textContent = money(ticketTotal + foodTotal);
+    let subtotal = ticketTotal + foodTotal;
 
-    // save the cart, so the payment.html can read it
-    localStorage.setItem("foodCart", JSON.stringify(cart));
+    document.getElementById("subtotal").textContent = money(subtotal);
+
+    // save subtotal for payment.js
+    sessionStorage.setItem("bookingSubtotal", subtotal);
 }
 
 // ---------- 5. Add a food item to the cart ----------
@@ -210,6 +228,7 @@ function addToCart(item) {
         if (cart[i].name === name) {
             cart[i].qty = cart[i].qty + 1;
             cart[i].description = description;
+            saveCart();
             showSummary();
             return;
         }
@@ -261,4 +280,3 @@ function toggleOrder() {
 
 // ---------- 8. When the page loads/open, show the order summary ----------
 showSummary();
-localStorage.setItem("foodCart", JSON.stringify(cart));

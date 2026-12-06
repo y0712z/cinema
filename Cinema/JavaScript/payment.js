@@ -5,20 +5,22 @@
 
 const booking = JSON.parse(localStorage.getItem("booking")) || {
     movie: {},
-    tickets: [],
-    seats: [],
 };
 
-const cart = JSON.parse(localStorage.getItem("foodCart")) || [];
+const cart = JSON.parse(sessionStorage.getItem("foodCart")) || [];
+const tickets = JSON.parse(sessionStorage.getItem("ticketDetails")) || []; // Get ticket and seat data safely
+const seats = JSON.parse(sessionStorage.getItem("selectedSeats")) || [];
+const subtotal = Number(sessionStorage.getItem("bookingSubtotal")) || 0;
 
-const tickets = booking.tickets || []; // Get ticket and seat data safely
-const seats = booking.seats || [];
+// put the tickets and seats inside booking
+booking.tickets = tickets;
+booking.seats = seats;
 
-// Check whether the booking/order is empty
-if (tickets.length === 0 && cart.length === 0) {
-    alert("Please select your tickets / food & drinks first.");
-    window.location.href = "home.html";
-    throw new Error("Order is empty.");
+// Check whether the booking is empty
+if (tickets.length == 0) {
+    alert("Please select your tickets first.");
+    window.location.href = "tickets.html";
+    throw new Error("No tickets selected.");
 }
 
 // ---------- 2. Helper functions ----------
@@ -49,6 +51,8 @@ function hide(id) {
 // 3. Show movie information 
 if(tickets.length > 0 && booking.movie){
 
+    document.querySelector(".movie-box").classList.remove("hide");
+
 document.getElementById("movie-poster").src =
     booking.movie.poster || "";
 
@@ -64,11 +68,8 @@ document.getElementById("movie-time").textContent =
 document.getElementById("movie-venue").textContent =
     "Venue: " + (booking.movie.venue || "-");
 
-document.getElementById("movie-hall").textContent =
-    "Hall:" + (booking.movie.hall || "-");
-
 document.getElementById("movie-seats").textContent =
-    "Seats" + seats.join(", ");
+    "Seats:" + seats.join(", ");
 
 } else {
 
@@ -96,11 +97,10 @@ if (tickets.length === 0) {
             t.type + " x " + t.qty,
             money(itemTotal)
         );
-        ticketHtml += row(
-            "Seats: " + seats.join(", "),""
-        );
     });
-
+    ticketHtml += row(
+        "Seats: " + seats.join(", "),""
+    );
 }
 
 document.getElementById("ticket-items").innerHTML = ticketHtml;
@@ -138,7 +138,7 @@ document.getElementById("order-items").innerHTML = foodHtml;
 
 // ---------- 6. Calculate final total ----------
 
-const total = ticketTotal + foodTotal;
+const total = subtotal;
 
 document.getElementById("total").textContent = money(total);
 
@@ -365,22 +365,19 @@ document.getElementById("pay-button").addEventListener("click", function() {
 
         sessionStorage.removeItem("paymentResult");
 
-        window.location.href = "wallet-demo.html";
+        window.location.href = "wallet.html";
         return;
     }
 
     else if (method === "fpx") {
 
-        methodName = "Online Banking - " + selectedBank;
-
-        failReason =
-            "Bank payment was rejected. Please try again.";
-
-        document.getElementById("gateway-title").textContent =
-            "Online Banking - " + selectedBank;
-
-        document.getElementById("gateway-text").textContent =
-            "Confirm your demo payment of " + money(total) + " to continue.";
+        sessionStorage.setItem("pendingPayment",JSON.stringify({
+            bank: selectedBank,
+            total: total,
+            ref: "LC" + String(Date.now()).slice(-8)
+        }));
+        window.location.href= "bank.html"
+        return;
 
     }
 
@@ -506,7 +503,7 @@ function finishPayment() {
     // Clear current booking
     localStorage.removeItem("booking");
 
-    localStorage.removeItem("foodCart");
+    sessionStorage.removeItem("foodCart");
 
     // Show success popup
     document.getElementById("popup-text").textContent =
@@ -522,19 +519,21 @@ function finishPayment() {
 
 function goOrders() {
 
-    window.location.href = "orders.html";
+    window.location.href = "myorders.html";
 
 }
 
 document.getElementById("go-orders").addEventListener("click", goOrders);
 
-if(paymentResult === "approved"){
+const paymentResult = sessionStorage.getItem("paymentResult");
+    if(paymentResult === "approved"){
+
     sessionStorage.removeItem("paymentResult");
     sessionStorage.removeItem("pendingPayment");
 
     finishPayment();
 
-} else if (paymentResult === "rejected") {
+} else if (paymentResult == "rejected") {
     sessionStorage.removeItem("paymentResult");
     sessionStorage.removeItem("pendingPayment");
 
@@ -542,4 +541,4 @@ if(paymentResult === "approved"){
     "Your payment was rejected.";
 
     show("failed-popup");
-} 
+}

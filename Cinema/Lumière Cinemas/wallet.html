@@ -6,8 +6,8 @@
 
         <title>TNG Wallet</title>
 
-        <link rel="stylesheet" href="../css/wallet-demo.css">
-        <script src="..//JavaScript/wallet-demo.js" defer></script>
+        <link rel="stylesheet" href="../css/wallet.css">
+        <script src="..//JavaScript/wallet.js" defer></script>
     </head>
 
     <body>
@@ -25,8 +25,17 @@
                 <h1>Welcome</h1>
                 <p class="subtitle">Continue payment with your account</p>
 
-                <label class="field">Mobile Number<input type="text" placeholder="01000000000"></label>
-                <label class="field">Password<input type="text" placeholder= "000000"></label>
+                <label class="field">Mobile Number<input type="text" id="phonenumber" 
+                    inputmode="numeric"
+                    maxlength="10" 
+                    placeholder="01000000000"></label>
+
+                <label class="field">PIN<input type="text" id="pin"
+                    inputmode="numeric"
+                    maxlength="6"
+                    placeholder= "000000"></label>
+
+                <p id="login-error"></p>
                 
                 <button id="login-button" class="blue-button">
                     Continue

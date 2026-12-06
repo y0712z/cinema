@@ -96,7 +96,7 @@ function updateAccountButton() {
 
     if (accountLink && currentUser) {
         accountLink.innerHTML = '<img src = "../Images/Logo and Icon/signup_icon.png" alt="Profile">';
-        accountLink.href = "profile.html";
+        accountLink.href = "myorders.html";
         accountLink.classList.add("profile-icon");
     }
 }

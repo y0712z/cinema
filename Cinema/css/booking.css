@@ -791,6 +791,29 @@ body {
         transition: opacity 0.2s, background-color 0.2s;
     }
 
+       .reviews {
+        width: 92%;
+        margin: 40px auto;
+    }
+
+    .reviews-header h2 {
+        font-size: 25px;
+    }
+
+    .reviews-layout {
+        display: grid;
+        grid-template-columns: 280px minmax(0, 1fr);
+        gap: 18px;
+    }
+
+    .review-summary {
+        padding: 20px;
+    }
+
+    .review-card {
+        width: 310px;
+    }
+
     /* ---------- Countdown ---------- */
     #countdown-section {
         margin: 0 0 28px;
@@ -1131,6 +1154,42 @@ body {
         min-width: 260px;
         padding: 16px 40px;
         font-size: 17px;
+    }
+
+      .reviews {
+        width: 95%;
+        margin: 50px auto;
+    }
+
+    .reviews-header h2 {
+        font-size: 26px;
+    }
+
+    .reviews-layout {
+        grid-template-columns: 325px minmax(0, 1fr);
+        gap: 25px;
+    }
+
+    .review-summary {
+        padding: 25px;
+    }
+
+    .review-summary h1 {
+        font-size: 58px;
+    }
+
+    .review-card {
+        width: 375px;
+        min-height: 180px;
+        padding: 22px;
+    }
+
+    .review-user h4 {
+        font-size: 16px;
+    }
+
+    .review-comment {
+        font-size: 16px;
     }
 
     /* Countdown */

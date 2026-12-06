@@ -1,3 +1,4 @@
+// wallet(demo).js
 // Read pending payment from payment.js
 const pending = JSON.parse(
     sessionStorage.getItem("pendingPayment")
@@ -37,6 +38,24 @@ document.getElementById("reference").textContent = pending.ref;
 // Continue payment with account
 document.getElementById("login-button")
     .addEventListener("click", function(){
+
+        const error = document.getElementById("login-error");
+        error.textContent = "";
+
+        if (!/^0\d{9,10}$/.test(phonenumber)) {
+            phoneError.textContent = "Please enter a valid phone number.";
+            phonenumber.focus();
+            return;
+        }
+
+        if (!/^\d{6}$/.test(pin.value)) {
+            pinError.textContent = "Enter a 6-digit PIN number.";
+            pin.focus();
+            return;
+        }
+
+        phonenumber.value = "";
+        pin.value = "";
     
         document.getElementById("page-title")
             .textContent = "Secure Approval";

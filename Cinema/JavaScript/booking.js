@@ -29,6 +29,9 @@ if (!selectedMovie) {
 
 var selectedCinema = "Sunway Pyramid";
 var selectedDate = "10 Jan";
+var selectedTime = "";
+var selectedHallName = "";
+var selectedHallKey = "";
 
 // Display the selected movie information
 var movieInfo = document.getElementById("movie-info");
@@ -43,14 +46,15 @@ if (selectedMovie) {
     document.getElementById("movie-rating").textContent = "★ " + selectedMovie.rating;
     document.getElementById("movie-synopsis").textContent = selectedMovie.synopsis;
 
-     var actionButton = document.getElementById("button-action");
+    var actionButton = document.getElementById("button-action");
 
-     // Check movie status
+    // Check movie status
     if (selectedMovie.status === "comingsoon") {
 
     // Hide showtimes
     document.getElementById("booking").style.display = "none";
     document.getElementById("rating").style.display = "none";
+    document.getElementById("review-section").style.display = "none";
     document.getElementById("movie-duration").style.display = "none";
     document.getElementById("coming-date").textContent = "🔔In cinemas on " + selectedMovie.date;
     document.getElementById("timeline-release-date").textContent =
@@ -73,6 +77,7 @@ if (selectedMovie) {
     actionButton.textContent = "Prebook";
     document.getElementById("rating").style.display = "none";
     document.getElementById("movie-duration").style.display = "none";
+    document.getElementById("review-section").style.display = "none";
     document.getElementById("booking").style.display = "block";
     document.getElementById("countdown-section").style.display = "block";
     document.getElementById("release").style.display = "grid";
@@ -95,16 +100,19 @@ if (selectedMovie) {
     } else {
          document.getElementById("booking").style.display = "";
 
-    document.getElementById("countdown-section").style.display = "none";
-    document.getElementById("release").style.display = "none";
-    actionButton.style.display = "block";
-    actionButton.textContent = "Book Tickets";
+        document.getElementById("countdown-section").style.display = "none";
+        document.getElementById("release").style.display = "none";
+        actionButton.style.display = "block";
+        actionButton.textContent = "Book Tickets";
 
     displayShowtimes(
         selectedMovie.name,
         selectedCinema,
         selectedDate
     );
+
+    // Display reviews for the selected movie
+    displayMovieReviews(selectedMovie.name);
 
      // Reset timeline
     updateReleaseTimeline(selectedMovie);
@@ -283,11 +291,12 @@ function displayLocation(cinema) {
 function chooseShowtime(button) {
 
     // Get selected showtime
-    var selectedTime = button.querySelector("b").textContent;
+    selectedTime = button.querySelector("b").textContent;
 
     // Get selected hall
     var hallGroup = button.closest(".hall-group");
     var selectedHall = hallGroup.dataset.hall;
+    selectedHallKey = selectedHall;
 
     // Get selected cinema and date
     var cinema = selectedCinema;
@@ -303,6 +312,9 @@ function chooseShowtime(button) {
     if (selectedHall === "Dolby") {
         hallName = "Dolby Atmos";
     }
+
+    //remeber hall name
+    selectedHallName = hallName;
 
     document.getElementById("selected-details").textContent =
         cinema + " · " + hallName + " · " + date;
@@ -322,6 +334,9 @@ function chooseShowtime(button) {
 
 // Clear Selected Showtime
 function clearShowtime() {
+    selectedTime = "";
+    selectedHallName = "";
+    selectedHallKey = "";
 
     document.getElementById("selected-showtime").style.display = "none";
 
@@ -334,7 +349,24 @@ function clearShowtime() {
 
 function chooseSeats() {
 
-    window.location.href = "seats.html";
+    //start new booking
+    sessionStorage.removeItem("selectedSeats");
+    sessionStorage.removeItem("ticketDetails");
+    sessionStorage.removeItem("foodCart");
+
+    //save movie and showtime
+    var booking = {
+        movie: {
+            title: selectedMovie.name,
+            poster: selectedMovie.image,
+            date: selectedDate,
+            time: selectedTime,
+            venue: selectedCinema + ", " + selectedHallName
+        }
+    };
+
+    localStorage.setItem("booking", JSON.stringify(booking));
+    window.location.href = "seats.html?hall=" + encodeURIComponent(selectedHallKey);
 }
 
 

@@ -34,7 +34,7 @@
             <li><a href="halls.html">OUR HALLS</a></li> 
             <li><a href="food.html">FOOD & DRINKS</a></li>
             <li><a href="team.html">OUR TEAM</a></li>
-            <li><a href="orders.html">YOUR ORDERS</a></li>
+            <li><a href="myorders.html">YOUR ORDERS</a></li>
             <div class="theme-container">
                 <li><p class="theme-label">THEME: </p></li>
                 <li><button class="theme-toggle" type="button" 
@@ -61,16 +61,16 @@
 
         <main class="page">
             <h1>Choose Tickets</h1>
-            <p class="subtitle">Movie name | Hall name </p> <!-- javascript -->
+            <p class="subtitle" id="ticket-info">Movie name | Hall name </p>
             <div class="date-showtime">
                 <div>
                     <h2 class="label">DATE</h2>
-                    <p class="btn">15 Nov</p> <!--change to javascript for current date-->
+                    <p class="btn" id="ticket-date"></p>
                 </div>
                 
                 <div>
                     <h2 class="label">SHOWTIME</h2>
-                    <p class="btn">8:30 PM</p> <!--change to javascript for current time-->
+                    <p class="btn" id="ticket-time"></p> 
                 </div>   
             </div>
             <h2 class="label">Ticket Type</h2>
@@ -138,7 +138,7 @@
                         <div class="summary-details">
                             <h3 id="summary-movie">Movie name</h3>
                             <p id="summary-hall">Hall name</p>
-                            <p>Seats: <span id="summary-seats">C5, C6</span></p> <!--javascript for seats-->
+                            <p>Seats: <span id="summary-seats"></span></p>
                         </div>
                     </div>
 
@@ -151,11 +151,11 @@
                 </div>
 
                 <div class="summary-text">
-                    <p class="summary-line"><span id="ticket-count">0</span> tickets | Seats C5, C6</p> <!--javascript for seats-->
+                    <p class="summary-line"><span id="ticket-count"></span> Tickets | Seats <span id="mobile-seats"></span></p>
                     <strong id="total">RM 0.00</strong>
                 </div>
-                <a href="food.html" class="summary-btn">Add Food & Drinks</a>
-                <a href="payment.html" class="skip"> Skip to payment</a>
+                <a href="food.html" class="summary-btn" onclick="return checkTickets();">Add Food & Drinks</a>
+                <a href="payment.html" class="skip" onclick="return checkTickets();"> Skip to payment</a>
             </div>
         </div>
 

@@ -301,6 +301,8 @@ main h1 {
     overflow: hidden;
     display: block;
     height: 50px;
+    max-height: 50px;
+    flex-shrink: 0;
     margin-top: 20px;
     background-color: var(--gold);
     color:var(--gold-ink);

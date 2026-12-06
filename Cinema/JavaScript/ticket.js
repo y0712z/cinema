@@ -3,6 +3,53 @@ const orderList = document.querySelector("#order-items");
 const ticketCount = document.querySelector("#ticket-count");
 const totalPrice = document.querySelector("#total");
 
+
+//true if page was refereshed (not with back button)
+function pageReloaded() {
+    var navigation = performance.getEntriesByType("navigation")[0];
+    return navigation && navigation.type == "reload";
+}
+
+//refresh will restart ticket selection
+if (pageReloaded()) {
+    sessionStorage.removeItem("ticketDetails");
+}
+
+//previously chosen tickets
+var savedTickets = [];
+
+if (sessionStorage.getItem("ticketDetails")) {
+    savedTickets = JSON.parse(sessionStorage.getItem("ticketDetails"));
+}
+
+// how many of one ticket type were chosen before
+function getSavedQty(type) {
+    for (var i = 0; i < savedTickets.length; i++) {
+        if (savedTickets[i].type == type) {
+            return savedTickets[i].qty;
+        }
+    }
+    return 0;
+}
+
+//get selected seats
+var selectedSeats = [];
+
+if (sessionStorage.getItem("selectedSeats")) {
+    selectedSeats = JSON.parse(sessionStorage.getItem("selectedSeats"));
+}
+
+//how many tickets are chosen
+function getTotalTickets() {
+    var total = 0;
+
+    tickets.forEach(function(ticket) {
+        total += Number(ticket.querySelector(".qty").textContent);
+    });
+
+    return total;
+}
+
 function counter(node, min, max, initial) {
     let count = initial;
 
@@ -26,11 +73,17 @@ function counter(node, min, max, initial) {
 
     //increase qty
    plusBtn.addEventListener("click", function () {
-    if (count + 1> max) {
+
+    if (getTotalTickets() >= selectedSeats.length) {
+        alert("You chose " + selectedSeats.length +" seat(s), please pick no more or less than " + selectedSeats.length + " ticket(s).");
+        return;
+
+    }
+    else if (count + 1>max) {
         count = max;
     }
     else {
-        count += 1;
+        count += 1 ;
     }
     qty.textContent = count;
     updateSummary();
@@ -64,13 +117,68 @@ function updateSummary() {
 
     ticketCount.textContent = count;
     totalPrice.textContent = "RM " + total.toFixed(2);
+
+    // display selected seats
+    var summarySeats = document.getElementById("summary-seats");
+    var mobileSeats = document.getElementById("mobile-seats");
+
+    if (summarySeats) {
+        summarySeats.textContent = selectedSeats.join(", ");
+    }
+    if (mobileSeats) {
+        mobileSeats.textContent = selectedSeats.join(", ");
+    }
+
+    //save ticket qty and price
+    var ticketDetails = [];
+
+    tickets.forEach(function(ticket) {
+        var qty = Number(ticket.querySelector(".qty").textContent);
+        var price = Number(ticket.querySelector(".price").textContent.replace("RM",""));
+
+        if (qty>0) {
+            ticketDetails.push({
+                type: ticket.querySelector("h3").textContent, qty: qty, price: price
+            });
+        }
+    });
+
+    sessionStorage.setItem("ticketDetails", JSON.stringify(ticketDetails));
 }
 
-//select and activate al ticket counters
+//select and activate all ticket counters
 const counters = document.querySelectorAll(".counter");
 
 counters.forEach(function(node) {
-    counter(node, 0, 10, 0);
+    var type = node.closest(".ticket").querySelector("h3").textContent;
+    counter(node, 0, 10, getSavedQty(type));
 });
 
+//check if user chose the right amt of tickets
+function checkTickets() {
+    if (getTotalTickets() == 0) {
+        alert("You chose " + selectedSeats.length +" seat(s), please pick no more or less than " + selectedSeats.length + " ticket(s).");
+        return false;
+    }
+
+    if (getTotalTickets() !== selectedSeats.length) {
+        alert("You chose " + selectedSeats.length +" seat(s), please pick no more or less than " + selectedSeats.length + " ticket(s).");
+        return false;
+    }
+    return true;
+}
+
 updateSummary();
+
+// get movie, date and showtime
+var booking = JSON.parse(localStorage.getItem("booking"));
+
+if (booking && booking.movie) {
+    var m = booking.movie;
+    document.getElementById("ticket-info").textContent = m.title + " | " + m.venue;
+    document.getElementById("ticket-date").textContent = m.date;
+    document.getElementById("ticket-time").textContent = m.time;
+    document.getElementById("summary-movie").textContent = m.title;
+    document.getElementById("summary-hall").textContent = m.venue;
+    document.querySelector(".summary-poster").src = m.poster;
+}

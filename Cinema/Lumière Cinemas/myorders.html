@@ -9,6 +9,7 @@
         <link rel="stylesheet" href="../css/myorders.css">
 
         <script src="..//JavaScript/main.js" defer></script>
+        <script src="..//JavaScript/review.js" defer></script>
         <script src="..//JavaScript/myorders.js" defer></script>
 
     </head>
@@ -93,12 +94,14 @@
 
             <!--review form-->
             <h2>Review your last movie</h2>
-            <div class="card review"></div>
+            <div class="card review">
 
             <!--left side of review form-->
             <div>
                 <label for="movieSelect">Which movie?</label>
-                <select id="movieSelect"></select>
+                <select id="movieSelect">
+                     <option value="">Select a movie</option>
+                </select>
 
                 <label>Your rating</label>
                 <div class="stars" id="stars"></div>
@@ -119,7 +122,7 @@
                 <button class="button gold" id="postBtn">Post Review</button>
                 <p id="message"></p>
             </div>
-
+            </div>
         </main>
     </body>
 </html>

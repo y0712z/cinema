@@ -7,8 +7,10 @@
     <link rel="stylesheet" href="../css/main.css">
     <link rel="stylesheet" href="../css/home.css">
     <link rel="stylesheet" href="../css/booking.css">
+    <link rel="stylesheet" href="../css/review.css">
     <script src="..//JavaScript/main.js" defer></script>
     <script src="..//JavaScript/movies.js" defer></script>
+    <script src="..//JavaScript/review.js" defer></script>
     <script src="..//JavaScript/booking.js" defer></script>
 </head>
 <body>
@@ -170,10 +172,41 @@
     </div>
         </section>
 
-         <div id="booking">
+         
          <!-- Section 2 : Movie Reviews -->
-         <section class="reviews" id="movie-reviews"></section>
-    
+            <section class="review-section">
+                
+                <!-- Header -->
+                <div class="reviews-header">
+                <h2>Reviews</h2>
+
+                    <a class="more-info" href="myorders.html?tab=review">Write a review</a>
+        
+                </div>
+
+                <!-- Rating Summary -->
+                <div class="review-summary">
+                    <div class="rating-overview">
+                        <h1 id="average-rating">0.0</h1>
+                        <div class="summary-stars" id="summary-stars">☆☆☆☆☆</div>
+                        <p id="total-reviews">0 reviews</p>
+                </div>
+
+                <div class="rating-breakdown" id="rating-breakdown"></div>
+                
+                </div>
+
+                <!-- Review Cards -->
+                <div class="scroll-wrapper">
+                    <button class="scroll-btn prev">&#10094;</button>
+                    <div class="reviews" id="movie-reviews"></div>
+                    <button class="scroll-btn next">&#10095;</button>
+                 </div>
+
+            </section>
+
+        <div id="booking">
+
          <div class="booking-sidebar">
 
          <!-- Section 3 : Date Selection -->

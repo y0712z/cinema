@@ -45,9 +45,9 @@ if (selectedMovie) {
     document.getElementById("movie-rating").textContent = "★ " + selectedMovie.rating;
     document.getElementById("movie-synopsis").textContent = selectedMovie.synopsis;
 
-     var actionButton = document.getElementById("button-action");
+    var actionButton = document.getElementById("button-action");
 
-     // Check movie status
+    // Check movie status
     if (selectedMovie.status === "comingsoon") {
 
     // Hide showtimes
@@ -97,16 +97,19 @@ if (selectedMovie) {
     } else {
          document.getElementById("booking").style.display = "";
 
-    document.getElementById("countdown-section").style.display = "none";
-    document.getElementById("release").style.display = "none";
-    actionButton.style.display = "block";
-    actionButton.textContent = "Book Tickets";
+        document.getElementById("countdown-section").style.display = "none";
+        document.getElementById("release").style.display = "none";
+        actionButton.style.display = "block";
+        actionButton.textContent = "Book Tickets";
 
     displayShowtimes(
         selectedMovie.name,
         selectedCinema,
         selectedDate
     );
+    
+    // Display reviews for the selected movie
+    displayMovieReviews(selectedMovie.name);
 
      // Reset timeline
     updateReleaseTimeline(selectedMovie);

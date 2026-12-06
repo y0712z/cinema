@@ -112,8 +112,8 @@ let me, allOrders, allReminders, lastOrderID;
 if (isDemo) {
     const demo = makeDemodata(demoMode);    //fake data, kept in memory only
     me = demo.me;
-    allOrders = demo.me;
-    allOrders = demo.reminders;
+    allOrders = demo.orders;
+    allReminders = demo.reminders;
     lastOrderID = demo.lastOrderID;
 }
 

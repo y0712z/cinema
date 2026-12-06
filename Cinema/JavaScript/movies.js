@@ -17,7 +17,7 @@ var hallMovies = {
         "Inside Out 2", "Minions & Monsters", "Moana 2", "Toy Story 5"
     ],
     IMAX: [
-        "Spider-Man: Brand New Day", "Avengers: Infinity War", "The Shadow's Edge", "Obsession", "Clayface","Moana 2", "Annabelle", "The Odyssey"
+        "Spider-Man: Brand New Day", "Avengers: Infinity War", "The Shadow's Edge", "Obsession", "Clayface", "Annabelle", "The Odyssey"
     ],
     ScreenX: [
         "Resident Evil", "Mission: Impossible-Dead Reckoning", "Obsession", "Clayface","Moana 2", "The Shadow's Edge", "Annabelle", "The Odyssey", "Spider-Man: Brand New Day"

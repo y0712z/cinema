@@ -171,16 +171,14 @@
 
     </div>
         </section>
-
          
          <!-- Section 2 : Movie Reviews -->
             <section class="review-section" id="review-section">
                 
                 <!-- Header -->
                 <div class="reviews-header">
-                <h2>Reviews</h2>
-
-                    <a class="more-info" href="myorders.html?tab=review">Write a review</a>
+                    <h2>Reviews</h2>
+                    <a class="more-info" id="booking-info" href="myorders.html?tab=review">Write a review</a>
         
                 </div>
 
@@ -190,19 +188,20 @@
                         <h1 id="average-rating">0.0</h1>
                         <div class="summary-stars" id="summary-stars">☆☆☆☆☆</div>
                         <p id="total-reviews">0 reviews</p>
-                </div>
+                    </div>
 
                 <div class="rating-breakdown" id="rating-breakdown"></div>
                 
                 </div>
 
                 <!-- Review Cards -->
-                <div class="scroll-wrapper">
+            <div class="review-container">
+                <div class="scroll-wrapper" id="review-scroll">
                     <button class="scroll-btn prev">&#10094;</button>
-                    <div class="reviews" id="movie-reviews"></div>
+                    <div class="horizontal-scroll" id="movie-reviews"></div>
                     <button class="scroll-btn next">&#10095;</button>
-                 </div>
-
+                </div>
+            </div>
             </section>
 
         <div id="booking">

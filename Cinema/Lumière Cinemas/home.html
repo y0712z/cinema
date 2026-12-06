@@ -178,20 +178,34 @@
 
         <!-- reviews -->
         <section class="review-section" id="all-reviews">
-            <h2>Customer Reviews</h2>
-            
-                <div class="scroll-wrapper">
+            <div class="review-container">
+
+                 <!-- Review header -->
+                <div class="reviews-header">
+
+                    <div class="review-info">
+                        <h2>Customer Reviews</h2>
+                        <p>What our movie lovers say</p>
+                    </div>
+
+                    <a class="more-info" href="myorders.html?tab=review">
+                        Write a review
+                    </a>
+
+                </div>
+
+                <div class="scroll-wrapper" id="review-scroll">
                     <button class="scroll-btn prev">&#10094;</button>
-                    <div class="horizontal-scroll" id="halls-list"></div>
+                    <div class="horizontal-scroll" id="review-list"></div>
                     <button class="scroll-btn next">&#10095;</button>
                  </div>
 
+            </div>
         </section>
 
         <section class="subscribe"> 
             <h2 class="title">Never Miss A Premiere</h2>
             <p class="description">New releases, member offers and early-access tickets.</p>
-            
             <input type="email" id="email" placeholder="you@email.com">
             <button id="subscribe">Subscribe</button>
             <h5 id="message"></h5>

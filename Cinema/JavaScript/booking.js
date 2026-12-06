@@ -114,7 +114,7 @@ if (selectedMovie) {
     // Display reviews for the selected movie
     displayMovieReviews(selectedMovie.name);
 
-     // Reset timeline
+    // Reset timeline
     updateReleaseTimeline(selectedMovie);
 
     }

@@ -51,6 +51,8 @@ function hide(id) {
 // 3. Show movie information 
 if(tickets.length > 0 && booking.movie){
 
+    document.querySelector(".movie-box").classList.remove("hide");
+
 document.getElementById("movie-poster").src =
     booking.movie.poster || "";
 
@@ -66,11 +68,8 @@ document.getElementById("movie-time").textContent =
 document.getElementById("movie-venue").textContent =
     "Venue: " + (booking.movie.venue || "-");
 
-document.getElementById("movie-hall").textContent =
-    "Hall:" + (booking.movie.hall || "-");
-
 document.getElementById("movie-seats").textContent =
-    "Seats: " + seats.join(", ");
+    "Seats:" + seats.join(", ");
 
 } else {
 
@@ -366,22 +365,19 @@ document.getElementById("pay-button").addEventListener("click", function() {
 
         sessionStorage.removeItem("paymentResult");
 
-        window.location.href = "wallet-demo.html";
+        window.location.href = "wallet.html";
         return;
     }
 
     else if (method === "fpx") {
 
-        methodName = "Online Banking - " + selectedBank;
-
-        failReason =
-            "Bank payment was rejected. Please try again.";
-
-        document.getElementById("gateway-title").textContent =
-            "Online Banking - " + selectedBank;
-
-        document.getElementById("gateway-text").textContent =
-            "Confirm your demo payment of " + money(total) + " to continue.";
+        sessionStorage.setItem("pendingPayment",JSON.stringify({
+            bank: selectedBank,
+            total: total,
+            ref: "LC" + String(Date.now()).slice(-8)
+        }));
+        window.location.href= "bank.html"
+        return;
 
     }
 
@@ -523,13 +519,15 @@ function finishPayment() {
 
 function goOrders() {
 
-    window.location.href = "orders.html";
+    window.location.href = "myorders.html";
 
 }
 
 document.getElementById("go-orders").addEventListener("click", goOrders);
 
-if(paymentResult == "approved"){
+const paymentResult = sessionStorage.getItem("paymentResult");
+    if(paymentResult === "approved"){
+
     sessionStorage.removeItem("paymentResult");
     sessionStorage.removeItem("pendingPayment");
 
@@ -543,4 +541,4 @@ if(paymentResult == "approved"){
     "Your payment was rejected.";
 
     show("failed-popup");
-} 
+}

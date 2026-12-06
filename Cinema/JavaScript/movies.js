@@ -493,12 +493,6 @@ function getFilteredMovies() {
         // Search by movie name
         var matchSearch = movie.name.toLowerCase().includes(searchKeyword);
 
-         // Search by genre (Now Showing only)
-        if (currentMovieTab === "now") {
-            matchSearch = matchSearch ||
-                movie.type.toLowerCase().includes(searchKeyword);
-        }
-
         var matchLanguage = selectedLanguages.length === 0 ||
                             selectedLanguages.includes(movie.language);
 

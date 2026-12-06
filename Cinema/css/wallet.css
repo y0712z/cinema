@@ -99,6 +99,12 @@ body {
     margin-top: 8px;
 }
 
+#login-error {
+    color:red;
+    font-size: 12px;
+    margin: 10px 0;
+}
+
 /* Button */
 .blue-button, .outline-button {
     width: 100%;

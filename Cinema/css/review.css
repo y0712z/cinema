@@ -1,0 +1,82 @@
+/* =================================
+   REVIEWS SECTION - MOBILE DEFAULT
+================================= */
+
+.review-section {
+    width: 94%;
+    margin: 30px auto;
+    color: var(--text);
+    font-family: Arial, sans-serif;
+}
+
+/* Header */
+.reviews-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.reviews-header h2 {
+    font-size: 23px;
+}
+
+.more-info {
+    margin-top: 30px;
+    margin-bottom: -5px;
+    text-decoration: underline;
+}
+
+/* Rating summary box */
+.review-summary {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 22px;
+    margin-bottom: 28px;
+}
+
+.rating-overview h1 {
+    font-size: 56px;
+    margin: 0;
+}
+
+.summary-stars {
+    color: var(--gold);
+    font-size: 22px;
+}
+
+.rating-overview p {
+    color: var(--muted);
+    margin: 5px 0 20px;
+}
+
+/* Rating breakdown */
+.rating-breakdown {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.reviews {
+    display: flex;
+    gap: 15px;
+    width: 100%;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+}
+
+/* Individual review card */
+.review-card {
+    width: 82vw;
+    max-width: 375px;
+    min-height: 180px;
+    flex-shrink: 0;
+    scroll-snap-align: start;
+
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 20px;
+    box-sizing: border-box;
+}

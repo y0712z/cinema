@@ -598,7 +598,9 @@ footer hr {
 
 .horizontal-scroll {
     display: flex;
+    flex-direction: row;
     align-items: stretch;
+    width: 100%;
     gap: 20px;
     overflow-x: auto;
     overflow-y: hidden;
@@ -606,6 +608,7 @@ footer hr {
     padding: 30px 10px 0 10px;
     box-sizing: border-box;
     scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
     scrollbar-width: none;
 }
 

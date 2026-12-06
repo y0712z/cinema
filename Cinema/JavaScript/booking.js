@@ -31,6 +31,7 @@ var selectedCinema = "Sunway Pyramid";
 var selectedDate = "10 Jan";
 var selectedTime = "";
 var selectedHallName = "";
+var selectedHallKey = "";
 
 // Display the selected movie information
 var movieInfo = document.getElementById("movie-info");
@@ -295,6 +296,7 @@ function chooseShowtime(button) {
     // Get selected hall
     var hallGroup = button.closest(".hall-group");
     var selectedHall = hallGroup.dataset.hall;
+    selectedHallKey = selectedHall;
 
     // Get selected cinema and date
     var cinema = selectedCinema;
@@ -334,6 +336,7 @@ function chooseShowtime(button) {
 function clearShowtime() {
     selectedTime = "";
     selectedHallName = "";
+    selectedHallKey = "";
 
     document.getElementById("selected-showtime").style.display = "none";
 
@@ -363,7 +366,7 @@ function chooseSeats() {
     };
 
     localStorage.setItem("booking", JSON.stringify(booking));
-    window.location.href = "seats.html";
+    window.location.href = "seats.html?hall=" + encodeURIComponent(selectedHallKey);
 }
 
 

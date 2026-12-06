@@ -1,8 +1,30 @@
-// the rows of seats
-var seatRows = ["A", "B", "C", "D", "E", "F", "G", "H"];
+//specific hall settings
+var hallSettings = {
+    "IMAX": {
+        name: "IMAX", rows: ["A", "B", "C", "D", "E", "F", "G", "H"], sections: [4, 13, 4], occupied: ["A3", "B5", "C7", "D2", "E15"], maxWidth: ""
+    },
+    "Dolby": {
+        name: "Dolby Atmos", rows: ["A", "B", "C", "D", "E", "F", "G", "H"], sections: [13], occupied: ["A2", "C5", "D3", "D2", "E8"], maxWidth: "760px"
+    },
+    "Screen X": {
+        name: "Screen X", rows: ["A", "B", "C", "D", "E", "F", "G", "H"], sections: [13], occupied: ["C2", "D9", "D10", "G2", "H1"], maxWidth: "760px"
+    },
+    "Junior": {
+        name: "Junior", rows: ["A", "B", "C", "D", "E"], sections: [13], occupied: ["A2", "B3", "B4","C6","C7"], maxWidth: "800px"
+    }
+};
 
-// occupied seats
-var occupiedSeats = ["A3", "B5", "C7", "D2", "E15"];
+//which hall
+var hallName = new URLSearchParams(window.location.search).get("hall");
+var hall = hallSettings[hallName];
+
+// if the address has no hall (or a name that doesn't exist), use IMAX
+if (!hall) {
+    hall = hallSettings["Dolby"];
+}
+
+var seatRows = hall.rows;
+var occupiedSeats = hall.occupied;
 
 // seat images
 var availableImage = "../Images/Seating/seat-available.svg";
@@ -12,6 +34,16 @@ var unavailableImage = "../Images/Seating/seat-unavailable.svg";
 // get seat layout and summary
 var seatLayout = document.getElementById("seat-layout");
 var summaryLine = document.querySelector(".summary-line");
+
+//show hall name on page
+document.querySelector(".hall-name").textContent = hall.name;
+seatLayout.setAttribute("aria-label", hall.name + " seating");
+
+//keep smaller halls from stretching too much
+if (hall.maxWidth != "") {
+    seatLayout.style.maxWidth = hall.maxWidth;
+    seatLayout.style.margin = "0 auto";
+}
 
 // true if the page was refreshed (not with back button)
 function pageReloaded() {
@@ -34,7 +66,7 @@ if (pageReloaded()) {
     }
 }
 
-// create on seat
+// create one seat
 function createSeat(seatID) {
 
     var seatClass = "seat";
@@ -74,31 +106,33 @@ function showSeats() {
 
     var html = "";
 
-    for (var i = 0; i < seatRows.length; i++) {
+    //hall layouts (imax:13px 4fr 13fr 4fr, other halls: 18px 13fr)
+    var rowColumns = "18px";
 
-        var row = seatRows[i];
-
-        html += '<div class="seat-row">';
-        html += '<span class="row-label">' + row + '</span>';
-
-        //left section
-        html += '<div class="seat-section">';
-        html += makeSeats(row, 1, 4);
-        html += '</div>';
-
-        //middle section 
-        html += '<div class="seat-section">';
-        html += makeSeats(row, 5, 17); 
-        html += '</div>';
-
-        //right section
-        html += '<div class="seat-section">';
-        html += makeSeats(row, 18, 21);
-        html += '</div>';
-
-        html += '</div>'
+    for (var i = 0; i <hall.sections.length; i++) {
+        rowColumns += " " + hall.sections[i] + "fr";
     }
 
+    for (var j = 0; j < seatRows.length; j++) {
+        var row = seatRows[j];
+
+        html += '<div class="seat-row" style="grid-template-columns: ' + rowColumns + '">';
+        html += '<span class="row-label">' + row + '</span>';
+
+        //build each row section
+        var seatNumber = 1;
+
+        for (var i = 0; i < hall.sections.length; i++) {
+            var seatsInSection = hall.sections[i];
+
+            html += '<div class="seat-section" style="grid-template-columns: repeat(' + seatsInSection + ', 1fr)">';
+            html += makeSeats(row, seatNumber, seatNumber + seatsInSection - 1);
+            html += '</div>';
+
+            seatNumber += seatsInSection;
+        }
+        html += '</div>'
+    }
     seatLayout.innerHTML = html;
 }
 

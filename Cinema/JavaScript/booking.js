@@ -53,6 +53,7 @@ if (selectedMovie) {
     // Hide showtimes
     document.getElementById("booking").style.display = "none";
     document.getElementById("rating").style.display = "none";
+    document.getElementById("review-section").style.display = "none";
     document.getElementById("movie-duration").style.display = "none";
     document.getElementById("coming-date").textContent = "🔔In cinemas on " + selectedMovie.date;
     document.getElementById("timeline-release-date").textContent =
@@ -75,6 +76,7 @@ if (selectedMovie) {
     actionButton.textContent = "Prebook";
     document.getElementById("rating").style.display = "none";
     document.getElementById("movie-duration").style.display = "none";
+    document.getElementById("review-section").style.display = "none";
     document.getElementById("booking").style.display = "block";
     document.getElementById("countdown-section").style.display = "block";
     document.getElementById("release").style.display = "grid";
@@ -107,7 +109,7 @@ if (selectedMovie) {
         selectedCinema,
         selectedDate
     );
-    
+
     // Display reviews for the selected movie
     displayMovieReviews(selectedMovie.name);
 

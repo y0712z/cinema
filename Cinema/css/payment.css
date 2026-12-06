@@ -96,7 +96,8 @@ main .field:has(+ .field-error:not(:empty)) input {
 .method:hover, .method.selected { border-color: var(--gold);}
 
 .method.selected { background-color: var(--bg); color:var(--gold);}
-.method-icon { font-size: 26px; height: 26px;}
+.method-icon { font-size: 26px; height: 26px; filter:brightness(0) invert(1);} /* change the icon color to white */
+:root[data-theme="light"] .method-icon {filter: brightness(0);} /* change the icon to black when lightmode */
 .method-description { font-size: 12px; color:var(--muted);}
 
 main #error {

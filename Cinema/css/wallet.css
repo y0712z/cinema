@@ -98,11 +98,17 @@ body {
     padding: 14px;
     margin-top: 8px;
 }
+.field input.invalid{
+    border: 2px solid red;
+}
 
-#login-error {
+.field input.invalid:focus{
+    border: 2px solid red;
+}
+
+.field .field-error{
     color:red;
-    font-size: 12px;
-    margin: 10px 0;
+    font-weight:bold;
 }
 
 /* Button */

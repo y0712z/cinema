@@ -7,6 +7,10 @@
     color: var(--text);
 }
 
+.orders_page h2 {
+    margin: 44px 0 14px;
+}
+
 .card {
     background: var(--surface);
     border: 1px solid var(--line);
@@ -24,6 +28,12 @@
     font-size: 14px;
     color: var(--text);
     cursor: pointer;
+}
+
+a.button {
+    display: inline-block;
+    text-decoration: none;
+    flex: none;
 }
 
 .button.gold {
@@ -183,7 +193,7 @@
 .poster {
     position: relative;
     overflow: hidden;
-    background: var(--c1);
+    background: var(--line);
     flex: none;
 }
 
@@ -199,7 +209,7 @@
     margin-bottom: 16px;
 }
 
-.order.poster {
+.order .poster {
     width: 130px;
 }
 
@@ -362,16 +372,16 @@
     border-radius: 6px;
 }
 
-.row.text {
+.row .text {
     flex: 1;
 }
 
-.row.text b{
+.row .text b{
     display: block;
     font-size: 17px;
 }
 
-.row.text span {
+.row .text span {
     color: var(--muted);
     font-size: 14px;
 }
@@ -428,6 +438,14 @@ textarea {
 
 /*gold star rating*/
 .stars button {
+    background: none;
+    border: 0;
+    font-size: 32px;
+    color: var(--muted);
+    cursor: pointer;
+}
+
+.stars button.on {
     color: var(--gold);
 }
 
@@ -440,7 +458,7 @@ textarea {
     font-family: Arial, sans-serif;
     font-weight: bold;
     font-size: 14px;
-    margin: 0 8 px 8px 0;
+    margin: 0 8px 8px 0;
     cursor: pointer;
 }
 
@@ -478,7 +496,7 @@ textarea {
         flex-direction: column; /*stack ticket part*/
     }
 
-    .order.poster {
+    .order .poster {
         width: 100%;
         height: 90px;
     }

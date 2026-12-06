@@ -8,8 +8,8 @@
         <link rel="stylesheet" href="../css/main.css">
         <link rel="stylesheet" href="../css/myorders.css">
 
-        <script src="..//JavaScript/main.js" defer></script>
-        <script src="..//JavaScript/myorders.js" defer></script>
+        <script src="../JavaScript/main.js" defer></script>
+        <script src="../JavaScript/myorders.js" defer></script>
 
     </head>
 
@@ -92,33 +92,34 @@
 
             <!--review form-->
             <h2>Review your last movie</h2>
-            <div class="card review"></div>
+            <div class="card review">
 
-            <!--left side of review form-->
-            <div>
-                <label for="movieSelect">Which movie?</label>
-                <select id="movieSelect"></select>
+                <!--left side of review form-->
+                <div>
+                    <label for="movieSelect">Which movie?</label>
+                    <select id="movieSelect"></select>
 
-                <label>Your rating</label>
-                <div class="stars" id="stars"></div>
+                    <label>Your rating</label>
+                    <div class="stars" id="stars"></div>
 
-                <label>What stood out?</label>
-                <div id="chips">
-                    <button class="chip">Great visuals</button>
-                    <button class="chip">Powerful sound</button>
-                    <button class="chip">Emotional</button>
-                    <button class="chip">Fun with friends</button>
+                    <label>What stood out?</label>
+                    <div id="chips">
+                        <button class="chip">Great visuals</button>
+                        <button class="chip">Powerful sound</button>
+                        <button class="chip">Emotional</button>
+                        <button class="chip">Fun with friends</button>
+                    </div>
+                </div>
+
+                <!--right side-->
+                <div>
+                    <label for="reviewText">Your review</label>
+                    <textarea id="reviewText" placeholder="What did you think?"></textarea>
+                    <button class="button gold" id="postBtn">Post Review</button>
+                    <p id="message"></p>
                 </div>
             </div>
-
-            <!--right side-->
-            <div>
-                <label for="reviewText">Your review</label>
-                <textarea id="reviewText" placeholder="What did you think?"></textarea>
-                <button class="button gold" id="postBtn">Post Review</button>
-                <p id="message"></p>
-            </div>
-
+            
         </main>
     </body>
 </html>

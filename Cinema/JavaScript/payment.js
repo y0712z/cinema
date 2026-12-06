@@ -98,11 +98,10 @@ if (tickets.length === 0) {
             t.type + " x " + t.qty,
             money(itemTotal)
         );
-        ticketHtml += row(
-            "Seats: " + seats.join(", "),""
-        );
     });
-
+    ticketHtml += row(
+        "Seats: " + seats.join(", "),""
+    );
 }
 
 document.getElementById("ticket-items").innerHTML = ticketHtml;

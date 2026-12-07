@@ -1,21 +1,3 @@
-function readJSON(key, fallback) {
-    try {
-        const text = localStorage.getItem(key);
-        if (text === null) {
-            return fallback;
-        }
-        return JSON.parse(text);
-    }
-
-    catch(error) {
-        return fallback; //if saved text is broken use fallback
-    }
-}
-
-function saveJSON(key, value) {
-    localStorage.setItem(key, JSON.stringify(value));
-}
-
 //points
 const REWARD_AT = 200;
 
@@ -40,49 +22,9 @@ const posters = {
 };
 
 //load all data saved from other page
-const users = readJSON("users", []);
-const currentUserValue = localStorage.getItem("currentUser");
 const rawOrders = readJSON("orders", []);
 let allReminders = readJSON("remindMovies", []);
 const lastOrderRef = localStorage.getItem("lastOrderRef");
-
-//find who is logged in if null = guest
-function findLoggedInUser() {
-    if (!currentUserValue) {
-        return null;
-    }
-
-    let value = currentUserValue;
-
-    //in case login page saved it as JSon insted of plain text
-    try {
-        const parsed = JSON.parse(value);
-        if (typeof parsed === "string") {
-            value = parsed;
-        }
-
-        else if (parsed && (parsed.email || parsed.username)) {
-            value = parsed.email || parsed.username;
-        }
-    }
-
-    catch(error) {
-        //it was plain text, what was expected
-    }
-
-    value = String(value).toLowerCase();
-
-    //look at email or username
-    for (const u of users) {
-        if ((u.email || "").toLowerCase() === value || (u.username || "").toLowerCase() === value) {
-            return u;
-        }
-    }
-    return {username: value, email: value}; //looged in but not found in list
-}
-
-const me = findLoggedInUser() || {};
-const isLoggedIn = Boolean(me.username);
 
 //turn payment.js orders into simple shape this page use
 function convertOrder(o) {
@@ -358,6 +300,10 @@ function showProfile() {
     //show something the user typed
     $("username").textContent = me.username;
     $("avatar").textContent = me.username.slice(0, 2).toUpperCase();
+
+    // Apply profile icon colour
+    $("avatar").style.backgroundColor = getProfileColor(me.username);
+    $("avatar").style.color = "white";
 }
 
 //payment comfirmation
@@ -602,57 +548,70 @@ $("chips").onclick = function (event) {
 };
 
 //when post review is clicked
-$("postBtn").onclick = function() {
+$("postBtn").onclick = function () {
     const message = $("message");
     const text = $("reviewText").value.trim();
     const movie = $("movieSelect").value;
     message.className = "error";
 
-    //check if everything is filled in (stop with reuturn if not)
     if (!isLoggedIn) {
         message.textContent = "Please log in to review movies you've watched";
         return;
     }
-
     if (movie === "") {
-        message.textContent = "You have not watched any movies to review yet";
+        message.textContent = "Please select a movie you have watched";
         return;
     }
-
     if (rating === 0) {
         message.textContent = "Please select a star rating";
         return;
     }
-
     if (text === "") {
         message.textContent = "Please write a few words";
         return;
     }
 
-    //collect names of the chips that are switched on
-    const tags = [];
-    document.querySelectorAll(".chip.on").forEach(function (chip) {
-        tags.push(chip.textContent);
-    });
-
-    //has this user alr review the movie?
-    const reviews = readJSON("reviews", []);
+    // uses the shared "reviews" array from reviews.js
     const already = reviews.some(r => r.username === me.username && r.movie === movie);
-
     if (already) {
         message.textContent = "You already reviewed this movie.";
         return;
     }
 
-    //add the new review and save
-    reviews.push ({username: me.username, movie: movie, rating: rating, text: text, tags: tags});
+    const tags = [];
+    document.querySelectorAll(".chip.on").forEach(function (chip) {
+        tags.push(chip.textContent.trim());
+    });
+
+    reviews.push({
+        username: me.username,
+        movie: movie,
+        rating: rating,
+        experiences: tags,
+        comment: text,
+        date: new Date().toLocaleDateString("en-GB")
+    });
     saveJSON("reviews", reviews);
 
-    message.className = "";
-    message.textContent = "Review posted. Thank you!";
+    // reset the form
+    rating = 0;
+    for (const star of $("stars").children) {
+        star.classList.remove("on");
+    }
+    document.querySelectorAll(".chip.on").forEach(function (chip) {
+        chip.classList.remove("on");
+    });
     $("reviewText").value = "";
-};
 
+    message.className = "success";
+    message.textContent = "Review posted. Thank you!";
+
+    // refresh the display
+    displayAllReviews();
+    if (currentReviewMovie !== "") {
+        displayMovieReviews(currentReviewMovie);
+    }
+};
 
 showProfile();
 showComfirmation();
@@ -660,3 +619,4 @@ showTickets("upcoming");
 showFood();
 showReminders();
 fillMovieDropdown();
+window.getProfileColor = getProfileColor;

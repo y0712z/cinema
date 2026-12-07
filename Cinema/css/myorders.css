@@ -1,3 +1,8 @@
+html {
+    scroll-behavior: smooth;
+}
+
+
 /*page wrapper*/
 .orders_page {
     max-width: 900px;
@@ -15,6 +20,19 @@
     background: var(--surface);
     border: 1px solid var(--line);
     border-radius: 18px;
+}
+
+.avatar {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-weight: bold;
+    font-size: 16px;
 }
 
 /*buttons*/
@@ -480,6 +498,10 @@ textarea {
 /*for error message*/
 #message.error {
     color: var(--red);
+}
+
+#review-form {
+    scroll-margin-top: 90px; 
 }
 
 /*phones*/

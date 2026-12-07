@@ -131,7 +131,7 @@ if (selectedMovie) {
     document.getElementById("countdown-section").style.display = "block";
     document.getElementById("release").style.display = "grid";
 
-    console.log(selectedMovie.releaseDate);
+    displayAllLocations(); 
 
     // Start countdown
     startCountdown(selectedMovie.releaseDate);
@@ -316,6 +316,42 @@ function getStatusText(status) {
 
     return "Sold out";
 
+}
+
+var cinemaLocations = [
+    {
+        name: "Sunway Pyramid",
+        address: "F1.01, Level 1, Sunway Pyramid,<br>3, Jalan PJS11/15, Bandar Sunway,<br>46150 Petaling Jaya, Selangor, Malaysia",
+        map: "https://maps.app.goo.gl/gASpTRt8vBQXxhzL9"
+    },
+    {
+        name: "Sunway Square",
+        address: "L1.01, Level 1, Sunway SQ Mall,<br>Jalan Lagoon Selatan, Bandar Sunway,<br>47500 Petaling Jaya, Selangor, Malaysia",
+        map: "https://maps.app.goo.gl/UenbkBaVTPTdUcnP8"
+    }
+];
+
+// Coming Soon only: show every cinema
+function displayAllLocations() {
+    var html = "";
+
+    for (var i = 0; i < cinemaLocations.length; i++) {
+        var c = cinemaLocations[i];
+
+        html += `
+            <div class="location-item">
+                <h4>📍${c.name}</h4>
+                <p>${c.address}</p>
+                <a href="${c.map}" target="_blank">View on map</a>
+            </div>
+        `;
+    }
+
+    document.getElementById("location-single").style.display = "none";
+
+    var all = document.getElementById("location-all");
+    all.innerHTML = html;
+    all.style.display = "";
 }
 
 function displayLocation(cinema) {

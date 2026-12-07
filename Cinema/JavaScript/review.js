@@ -2,55 +2,6 @@
    REVIEW SYSTEM
 ===================================== */
 
-// Check demo mode from URL
-const reviewDemoMode = new URLSearchParams(window.location.search).get("demo");
-const reviewIsDemo = (reviewDemoMode === "user" || reviewDemoMode === "guest");
-
-// Sample reviews for demo
-const demoReviews = [
-    {
-        username: "alex",
-        movie: "Toy Story 5",
-        rating: 5,
-        experiences: ["Funny", "Emotional", "Family-friendly"],
-        comment: "A wonderful movie! The story was funny and touching.",
-        date: "01/12/2026"
-    },
-    {
-        username: "sarah",
-        movie: "Toy Story 5",
-        rating: 4,
-        experiences: ["Enjoyable", "Great animation"],
-        comment: "Really enjoyed watching this with my family.",
-        date: "02/12/2026"
-    },
-    {
-        username: "james",
-        movie: "Inside Out 2",
-        rating: 5,
-        experiences: ["Emotional", "Meaningful"],
-        comment: "A beautiful movie with an important message.",
-        date: "25/11/2026"
-    },
-    {
-        username: "mia",
-        movie: "Spider-Man: Brand New Day",
-        rating: 4,
-        experiences: ["Action-packed", "Exciting"],
-        comment: "The action scenes were amazing!",
-        date: "03/12/2026"
-    },
-
-    {
-    username: "drjavid",
-    movie: "Toy Story 5",
-    rating: 5,
-    experiences: ["Enjoyable", "Funny"],
-    comment: "This is my demo review. Testing delete!",
-    date: "06/12/2026"
-    }
-];
-
 // Get saved reviews
 function getSavedReviews() {
     try {
@@ -62,27 +13,15 @@ function getSavedReviews() {
     }
 }
 
-// Use sample reviews in demo mode
-var reviews = reviewIsDemo ? [...demoReviews] : getSavedReviews();
+// Load reviews saved by registered users
+var reviews = getSavedReviews();
 
 // Current movie displayed on booking page
 var currentReviewMovie = "";
 
 // Get current logged-in user
 function getReviewUser() {
-
-    // Demo user
-    if (reviewDemoMode === "user") {
-        return { username: "drjavid" };
-    }
-
-    // Demo guest
-    if (reviewDemoMode === "guest") {
-        return {};
-    }
-
-    // Real user
-    return getData("currentUser") || {};
+    return isLoggedIn ? me : {};
 }
 
 // Check whether the user is logged in
@@ -107,331 +46,41 @@ function standardiseReview(review) {
 reviews = reviews.map(standardiseReview);
 
 /* =====================================
-   1. PROFILE PAGE - SUBMIT REVIEW
-===================================== */
-
-// Get HTML elements
-var movieSelect = document.getElementById("movieSelect");
-var stars = document.getElementById("stars");
-var chips = document.querySelectorAll(".chip");
-var reviewText = document.getElementById("reviewText");
-var postBtn = document.getElementById("postBtn");
-var message = document.getElementById("message");
-
-var selectedRating = 0;
-var selectedChips = [];
-
-// Check whether review form exists
-if (movieSelect && stars && postBtn && reviewText && message) {
-
-    // Populate movie selection
-    function fillReviewMovies() {
-
-        movieSelect.innerHTML =
-            '<option value="">Select a movie</option>';
-
-        // Guests cannot review movies
-        if (!reviewUserLoggedIn()) {
-            movieSelect.innerHTML =
-                '<option value="">Please log in to review</option>';
-            return;
-        }
-
-        const addedMovies = [];
-
-        for (const order of myOrders) {
-
-            // Only display movies already watched
-            if (isPast(order) && !addedMovies.includes(order.movie)) {
-
-                const option = document.createElement("option");
-
-                option.value = order.movie;
-                option.textContent = order.movie;
-
-                movieSelect.appendChild(option);
-
-                addedMovies.push(order.movie);
-            }
-        }
-
-        if (addedMovies.length === 0) {
-            movieSelect.innerHTML =
-                '<option value="">No watched movies yet</option>';
-        }
-    }
-
-    fillReviewMovies();
-
-
-    // Create 5 stars
-    stars.innerHTML = "";
-
-    for (let i = 1; i <= 5; i++) {
-
-        const star = document.createElement("span");
-
-        star.textContent = "★";
-        star.dataset.rating = i;
-        star.classList.add("star");
-
-        stars.appendChild(star);
-    }
-
-
-    // Select rating
-    stars.addEventListener("click", function(event) {
-
-        if (event.target.classList.contains("star")) {
-
-            selectedRating = Number(event.target.dataset.rating);
-
-            updateStars();
-        }
-    });
-
-
-    // Update star appearance
-    function updateStars() {
-
-        const allStars = stars.querySelectorAll(".star");
-
-        allStars.forEach(function(star) {
-
-            const rating = Number(star.dataset.rating);
-
-            star.classList.toggle("active", rating <= selectedRating);
-        });
-    }
-
-
-    // Select experience chips
-    chips.forEach(function(chip) {
-
-        chip.addEventListener("click", function() {
-
-            chip.classList.toggle("selected");
-
-            const experience = chip.textContent.trim();
-
-            if (selectedChips.includes(experience)) {
-
-                selectedChips = selectedChips.filter(function(item) {
-                    return item !== experience;
-                });
-
-            }
-            else {
-
-                selectedChips.push(experience);
-            }
-        });
-    });
-
-
-    // Display error or success message
-    function showReviewMessage(text, type) {
-
-        message.textContent = text;
-        message.className = type;
-    }
-
-
-    // Post review
-    postBtn.addEventListener("click", function() {
-
-        const movie = movieSelect.value;
-        const review = reviewText.value.trim();
-
-        const currentUser = getReviewUser();
-
-        // Check login
-        if (!currentUser.username) {
-
-            showReviewMessage(
-                "Please log in to post a review.",
-                "error"
-            );
-
-            return;
-        }
-
-        // Check movie selection
-        if (movie === "") {
-
-            showReviewMessage(
-                "Please select a movie you have watched.",
-                "error"
-            );
-
-            return;
-        }
-
-        // Check rating
-        if (selectedRating === 0) {
-
-            showReviewMessage(
-                "Please select a star rating.",
-                "error"
-            );
-
-            return;
-        }
-
-        // Check review text
-        if (review === "") {
-
-            showReviewMessage(
-                "Please write a few words about the movie.",
-                "error"
-            );
-
-            return;
-        }
-
-        // Check whether user has watched the movie
-        const hasWatched = myOrders.some(function(order) {
-
-            return order.movie === movie && isPast(order);
-        });
-
-        if (!hasWatched) {
-
-            showReviewMessage(
-                "You can only review movies you have watched.",
-                "error"
-            );
-
-            return;
-        }
-
-        // Check duplicate review
-        const alreadyReviewed = reviews.some(function(r) {
-
-            return r.username === currentUser.username &&
-                   r.movie === movie;
-        });
-
-        if (alreadyReviewed) {
-
-            showReviewMessage(
-                "You have already reviewed this movie.",
-                "error"
-            );
-
-            return;
-        }
-
-        // Create new review
-        const newReview = {
-
-            username: currentUser.username,
-
-            movie: movie,
-
-            rating: selectedRating,
-
-            experiences: [...selectedChips],
-
-            comment: review,
-
-            date: new Date().toLocaleDateString("en-GB")
-        };
-
-
-        // Save review
-        reviews.push(newReview);
-
-        // Only save real reviews
-        if (!reviewIsDemo) {
-            localStorage.setItem(
-                "reviews",
-                JSON.stringify(reviews)
-            );
-        }
-
-
-        // Reset form
-        selectedRating = 0;
-        selectedChips = [];
-
-        updateStars();
-
-        chips.forEach(function(chip) {
-            chip.classList.remove("selected");
-        });
-
-        reviewText.value = "";
-        movieSelect.selectedIndex = 0;
-
-
-        // Display success message
-        showReviewMessage(
-            "Your review has been posted successfully!",
-            "success"
-        );
-
-
-        // Update review displays
-        displayAllReviews();
-
-        if (currentReviewMovie !== "") {
-            displayMovieReviews(currentReviewMovie);
-        }
-
-    });
-}
-
-// Get avatar colour based on username
-function getAvatarColor(username) {
-
-    const colors = {
-        alex: "#684078",
-        sarah: "#C34D65",
-        james: "#347C86",
-        mia: "#B47A35",
-        drjavid: "#456A9B"
-    };
-
-    return colors[username.toLowerCase()] || "#65758B";
-}
-
-/* =====================================
    2. CREATE REVIEW CARD
 ===================================== */
 
-function createReviewCard(review, index) {
+function createReviewCard(review, index, clickable = true) {
 
     const card = document.createElement("div");
     card.classList.add("review-card");
 
-    // Make review card clickable
-    card.style.cursor = "pointer";
+    if (clickable) {
+        card.classList.add("clickable");
 
-    card.addEventListener("click", function() {
-
-        const movieName = encodeURIComponent(review.movie);
-
-        window.location.href =
-            "booking.html?movie=" + movieName;
-
-    });
+        card.addEventListener("click", function () {
+            const movieName = encodeURIComponent(review.movie);
+            window.location.href = "booking.html?movie=" + movieName + "#review-section";
+        });
+    }
 
     // Username section
     const userInfo = document.createElement("div");
     userInfo.classList.add("review-user");
 
-    /// User avatar
+    // User avatar
     const avatar = document.createElement("div");
     avatar.classList.add("review-avatar");
 
+    // Display first two letters of username
     avatar.textContent = review.username
-        ? review.username.charAt(0).toUpperCase()
+        ? review.username.slice(0, 2).toUpperCase()
         : "?";
 
-    // Set avatar colour based on username
-    avatar.style.backgroundColor = getAvatarColor(review.username);
+    // Apply same profile colour
+    avatar.style.backgroundColor = getProfileColor(review.username);
 
+    // Make text white
+    avatar.style.color = "white";
     
     // Username and date container
     const userDetails = document.createElement("div");
@@ -495,7 +144,7 @@ function createReviewCard(review, index) {
 
         const deleteBtn = document.createElement("button");
 
-        deleteBtn.textContent = "🗑 Delete";
+        deleteBtn.textContent = "🗑";
         deleteBtn.classList.add("delete-review");
 
         deleteBtn.addEventListener("click", function(event) {
@@ -506,12 +155,10 @@ function createReviewCard(review, index) {
 
                 reviews.splice(index, 1);
 
-                if (!reviewIsDemo) {
-                    localStorage.setItem(
-                        "reviews",
-                        JSON.stringify(reviews)
-                    );
-                }
+                localStorage.setItem(
+                    "reviews",
+                    JSON.stringify(reviews)
+                );
 
                 displayAllReviews();
 
@@ -662,7 +309,7 @@ function displayMovieReviews(movieName) {
 
         const originalIndex = reviews.indexOf(review);
 
-        const card = createReviewCard(review, originalIndex);
+        const card = createReviewCard(review, originalIndex, false);
 
         reviewList.appendChild(card);
     });
@@ -729,27 +376,14 @@ function displayAllReviews() {
 ===================================== */
 
 // Homepage
-console.log("Demo mode:", reviewDemoMode);
-console.log("Is demo:", reviewIsDemo);
-console.log("Reviews:", reviews);
-console.log("Review container:", document.getElementById("review-list"));
-
 displayAllReviews();
 
 const reviewContainer = document.getElementById("review-list");
 
-if (reviewContainer) {
-    console.log(
-        "Reviews displayed:",
-        reviewContainer.children.length
-    );
-}
-
 // Update reviews when localStorage changes
 window.addEventListener("storage", function(event) {
 
-    // Only update real reviews
-    if (!reviewIsDemo && event.key === "reviews") {
+    if (event.key === "reviews") {
 
         reviews = getSavedReviews().map(standardiseReview);
 
@@ -793,3 +427,4 @@ if (reviewWrapper) {
 
     });
 }
+

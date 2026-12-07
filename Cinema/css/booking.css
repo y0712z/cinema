@@ -92,6 +92,7 @@ body {
     grid-template-columns: 110px minmax(0, 1fr);
     align-items: start;
     gap: 14px;
+    margin-bottom: -35px;
 }
 
 .movie-poster img {
@@ -1107,6 +1108,7 @@ body {
         margin: 0 0 6px;
         text-align: center;
     }
+
 }
 
 /* =========================================

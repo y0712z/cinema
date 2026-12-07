@@ -103,6 +103,77 @@ function updateAccountButton() {
 
 updateAccountButton();
 
+function readJSON(key, fallback) {
+    try {
+        const text = localStorage.getItem(key);
+        if (text === null) {
+            return fallback;
+        }
+        return JSON.parse(text);
+    }
+    catch (error) {
+        return fallback;
+    }
+}
+
+function saveJSON(key, value) {
+    localStorage.setItem(key, JSON.stringify(value));
+}
+
+function $(id) {
+    return document.getElementById(id);
+}
+
+// Generate a consistent colour based on username
+function getProfileColor(username) {
+    let hash = 0;
+
+    for (let i = 0; i < username.length; i++) {
+        hash = username.charCodeAt(i) + ((hash << 5) - hash);
+    }
+
+    const hue = Math.abs(hash) % 360;
+    return `hsl(${hue}, 65%, 55%)`;
+}
+
+const users = readJSON("users", []);
+const currentUserValue = localStorage.getItem("currentUser");
+
+// Find who is logged in (null = guest)
+function findLoggedInUser() {
+    if (!currentUserValue) {
+        return null;
+    }
+
+    let value = currentUserValue;
+
+    try {
+        const parsed = JSON.parse(value);
+        if (typeof parsed === "string") {
+            value = parsed;
+        }
+        else if (parsed && (parsed.email || parsed.username)) {
+            value = parsed.email || parsed.username;
+        }
+    }
+    catch (error) {
+        // plain text, as expected
+    }
+
+    value = String(value).toLowerCase();
+
+    for (const u of users) {
+        if ((u.email || "").toLowerCase() === value ||
+            (u.username || "").toLowerCase() === value) {
+            return u;
+        }
+    }
+    return { username: value, email: value };
+}
+
+const me = findLoggedInUser() || {};
+const isLoggedIn = Boolean(me.username);
+
 function logout() {
     localStorage.removeItem("currentUser");
     window.location.href = "home.html";

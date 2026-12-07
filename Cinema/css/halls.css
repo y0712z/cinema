@@ -52,7 +52,9 @@
 }
 
 .hall-icon img {
-    width: 100%;  
+    width: 100%; 
+    max-width: 250px;
+    max-height: 150px; 
     height: auto;
     object-fit: contain; 
 }
@@ -95,7 +97,7 @@
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
-    gap: 12px;
+    gap: 10px;
 }
 
 .hall-from {
@@ -122,8 +124,29 @@
 footer {
     background-image: none;
 }
+/* Mobile */
+@media (max-width: 767px) {
 
-/*table*/
+    .hall-item {
+        flex-direction: column;
+    }
+
+    .hall-icon {
+        width: 100%;
+        flex: none;
+    }
+
+    .hall-info {
+        width: 100%;
+        flex: none;
+    }
+
+    .hall-bottom {
+        flex-wrap: nowrap;
+    }
+}
+
+/*tablet*/
 @media (min-width: 768px) {
 
     .hall-cards {
@@ -179,6 +202,6 @@ footer {
 
     .showtimes-btn {
         font-size: 1.1em;
-        padding: 15px 22px;
+        padding: 15px;
     }
 }

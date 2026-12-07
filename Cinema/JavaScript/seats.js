@@ -4,13 +4,13 @@ var hallSettings = {
         name: "IMAX", rows: ["A", "B", "C", "D", "E", "F", "G", "H"], sections: [4, 13, 4], occupied: ["A3", "B5", "C7", "D2", "E15"], maxWidth: ""
     },
     "Dolby": {
-        name: "Dolby Atmos", rows: ["A", "B", "C", "D", "E", "F", "G", "H"], sections: [13], occupied: ["A2", "C5", "D3", "D2", "E8"], maxWidth: "760px"
+        name: "Dolby Atmos", rows: ["A", "B", "C", "D", "E", "F", "G", "H"], sections: [13], occupied: ["A2", "C5", "D3", "D2", "E8"], maxWidth: "670px"
     },
     "Screen X": {
-        name: "Screen X", rows: ["A", "B", "C", "D", "E", "F", "G", "H"], sections: [13], occupied: ["C2", "D9", "D10", "G2", "H1"], maxWidth: "760px"
+        name: "Screen X", rows: ["A", "B", "C", "D", "E", "F", "G", "H"], sections: [13], occupied: ["C2", "D9", "D10", "G2", "H1"], maxWidth: "670px"
     },
     "Junior": {
-        name: "Junior", rows: ["A", "B", "C", "D", "E"], sections: [13], occupied: ["A2", "B3", "B4","C6","C7"], maxWidth: "800px"
+        name: "Junior", rows: ["A", "B", "C", "D", "E"], sections: [13], occupied: ["A2", "B3", "B4","C6","C7"], maxWidth: "710px"
     }
 };
 

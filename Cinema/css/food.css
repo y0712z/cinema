@@ -5,7 +5,7 @@ main {
     font-family: Arial, sans-serif;
     background-color: var(--bg); 
     color: var(--text);
-    padding: 30px 20px 100px 20px; 
+    padding: 50px 20px 100px 20px; 
     display: grid; 
     gap: 30px;
 }

@@ -472,12 +472,19 @@ function finishPayment() {
 
     const ref = "LC" + String(Date.now()).slice(-8);
 
+    //get logged in user email
+    const loggedInEmail = (localStorage.getItem("currentUser") || "")
+    .trim()
+    .toLowerCase();
+
     const orders =
         JSON.parse(localStorage.getItem("orders")) || [];
 
     const order = {
 
         ref: ref,
+
+        account: loggedInEmail || "guest",
 
         status: "Paid",
 

@@ -1,23 +1,20 @@
-//storage functions
-function saveData(name, value) {
-    localStorage.setItem("lumiere_" + name, JSON.stringify(value));
-}
-
-function getData(name) {
-    const text = localStorage.getItem("lumiere_" + name);
-    if (text === null) {
-        if (name === "currentUser" || name === "pendingOrder") {
-            return {};
+function readJSON(key, fallback) {
+    try {
+        const text = localStorage.getItem(key);
+        if (text === null) {
+            return fallback;
         }
-        return [];
+        return JSON.parse(text);
     }
-    return JSON.parse(text);
+
+    catch(error) {
+        return fallback; //if saved text is broken use fallback
+    }
 }
 
-
-// true = fill the page with fake data to test
-// false = real data from other page
-const userDemoData = true;
+function saveJSON(key, value) {
+    localStorage.setItem(key, JSON.stringify(value));
+}
 
 //points
 const REWARD_AT = 200;
@@ -42,143 +39,183 @@ const posters = {
     "Obsession": "../Images/Movies/now_showing/obsession.jpg"
 };
 
-//  DEMO ONLY SECTION (for testing purpose only)
-const demoMode = new URLSearchParams(window.location.search).get("demo"); //user, guest or null
-const isDemo = (demoMode === "user" || demoMode === "guest");
+//load all data saved from other page
+const users = readJSON("users", []);
+const currentUserValue = localStorage.getItem("currentUser");
+const rawOrders = readJSON("orders", []);
+let allReminders = readJSON("remindMovies", []);
+const lastOrderRef = localStorage.getItem("lastOrderRef");
 
-function makeDemoData(kind) {
-    const spiderMan = {
-        id: "LC-20481",
-        movie: "Spider-Man: Brand New Day",
-        date: "2026-12-07", 
-        time: "9:15 PM",
-        cinema: "Sunway Pyramid",
-        hall: "IMAX with laser", 
-        seats: "H7, H8",
-        ticketTotal: 38,
-        pickup: "7Q4",
-        food: [
-            {qty: 1, name: "Large popcorn salted", price: 14},
-            {qty: 2, name: "Large coke", price: 6.5}
-        ]
-    };
-
-    if (kind === "guest") {
-        spiderMan.username = "guest"; //guest's username is saved as guest
-        return {
-            me: {},
-            orders: [spiderMan],
-            reminders: [],
-            lastOrderID: spiderMan.id
-        };
+//find who is logged in if null = guest
+function findLoggedInUser() {
+    if (!currentUserValue) {
+        return null;
     }
 
-    //logged-in demo: 3 bookings (2 upcoming and 1 alr watched)
-    spiderMan.username = "drjavid";
+    let value = currentUserValue;
+
+    //in case login page saved it as JSon insted of plain text
+    try {
+        const parsed = JSON.parse(value);
+        if (typeof parsed === "string") {
+            value = parsed;
+        }
+
+        else if (parsed && (parsed.email || parsed.username)) {
+            value = parsed.email || parsed.username;
+        }
+    }
+
+    catch(error) {
+        //it was plain text, what was expected
+    }
+
+    value = String(value).toLowerCase();
+
+    //look at email or username
+    for (const u of users) {
+        if ((u.email || "").toLowerCase() === value || (u.username || "").toLowerCase() === value) {
+            return u;
+        }
+    }
+    return {username: value, email: value}; //looged in but not found in list
+}
+
+const me = findLoggedInUser() || {};
+const isLoggedIn = Boolean(me.username);
+
+//turn payment.js orders into simple shape this page use
+function convertOrder(o) {
+    const booking = o.booking || {};
+    const movie = booking.movie || {};
+    const tickets = booking.tickets || [];
+    const customer = o.customer || {};
+
+    //adult x 2, child x 1
+    const ticketText = tickets.map(function (t) {
+        return t.type + " x " + t.qty;
+    }).join(", ");
+
+    //food: one entry per item (price = price of 1 item)
+    const food = (o.cart || []).map(function (f) {
+        return {qty: Number(f.qty), name: f.name, price: Number(f.price)};
+    });
 
     return {
-        me: {username: "drjavid"},
-        orders: [
-            {
-                id: "LC-19980",
-                username: "drjavid",
-                movie: "Inside Out 2",
-                date: "2026-12-12",
-                time: "3:30 PM",
-                cinema: "Sunway Pyramid",
-                hall: "Hall 5",
-                seats: "C3",
-                ticketTotal: 19,
-                food: [],
-            },
-            
-            {
-                id: "LC-20455",
-                username: "drjavid",
-                movie: "Toy Story 5",
-                date: "2026-11-28",
-                time: "7:00 PM",
-                cinema: "Sunway Square",
-                hall: "Hall 3",
-                seats: "D4",
-                ticketTotal: 19,
-                food: [],
-            },
-            spiderMan
-        ],
-
-        reminders: [
-            {
-                username: "drjavid",
-                movie: "Starfall Express",
-                opens: "2026-12-20",
-                note: "On sale, opening day"
-            },
-
-            {
-                username: "drjavid",
-                movie: "Salt & Thunder",
-                opens: "2027-01-09",
-                note: "On sale"
-            }
-        ],
-
-        lastOrderID: spiderMan.id        
+        id: o.ref,
+        account: String(o.account || "").toLowerCase(),   //who paid (saved by payment.js)
+        email: String(customer.email || "").toLowerCase(),
+        movie: movie.title || "Movie",
+        poster: movie.poster,
+        date: movie.date || "",
+        time: movie.time || "",
+        venue: movie.venue || "-",
+        seats: (booking.seats || []).join(", ") || "-",
+        ticketText: ticketText || "-",
+        ticketTotal: Number(o.ticketTotal) || 0,
+        food: food,
+        pickup: String(o.ref || "").slice(-4), //pickup code = last 4 characters of the booking ref
+        total: Number(o.total) || 0,
+        createdAt: o.createdAt || null
     };
 }
 
-//load all data
-let me, allOrders, allReminders, lastOrderID;
+const allOrders = rawOrders.map(convertOrder);
 
-if (isDemo) {
-    const demo = makeDemoData(demoMode);    //fake data, kept in memory only
-    me = demo.me;
-    allOrders = demo.orders;
-    allReminders = demo.reminders;
-    lastOrderID = demo.lastOrderID;
-}
-
-else {
-    me = getData("currentUser");
-    allOrders = getData("orders");
-    allReminders = getData("reminders");
-    lastOrderID = getData("lastOrderID");
-}
-
-//check if someone is logged in, if not, false for guests
-const isLoggedIn = Boolean(me.username);
-
-//which order should this visitor see?
+//check which order should this visitor see
 let myOrders;
 
 if (isLoggedIn) {
-    //logged in: shows EVERY order theyve ever made (history n points)
-    myOrders = allOrders.filter(order => order.username === me.username);
-}
+    //every order made with this account (history n points)
+    const myEmail = String(me.email || "").toLowerCase();
+    const myName = String(me.username || "").toLowerCase();
 
-else {
-    //guets: only shows the booking they paid for
-    myOrders = allOrders.filter(order => order.id === lastOrderID && order.username === "guest");
-}
+    myOrders = allOrders.filter(function (order) {
+        if (order.account === myEmail || order.account === myName) {
+            return true;
+        }
 
-//reminders only for logged in users
-const myReminders = isLoggedIn ? allReminders.filter(r => r.username === me.username) : [];
-
-//other stuff
-function $(id) { //shortcut: document.getelementbyid("strip") becomes $("strip")
-    return document.getElementById(id);
-}
-
-//tuns 2026-12-07 to mon 7 dec
-function formatDate(dateText) {
-    return new Date(dateText).toLocaleDateString("en-GB", {
-        weekday: "short", day: "numeric", month: "short"
+        //older orders that have no account saved: match email typed at payment
+        return order.account === "" && order.email === myEmail;
     });
 }
 
-//check if movie had alr been watch
+else {
+    //guest: only the booking they just paid for
+    let guestOrders = allOrders.filter(function (order) {
+        return order.account === "" || order.account === "guest";
+    });
+
+    if (lastOrderRef) {
+        guestOrders = guestOrders.filter(function (order) {
+            return order.id === lastOrderRef;
+        });
+    } else {
+        guestOrders = guestOrders.slice(-1); //no ref saved: show the newest one
+    }
+    myOrders = guestOrders;
+}
+
+//other stuff
+function $(id) {
+    return document.getElementById(id);
+}
+
+const MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
+
+//real date + time of the show
+function showDateTime(order) {
+    const dateText = order.date;
+
+    //2026-12-07 style format
+    if (/^\d{4}-\d{2}-\d{2}/.test(dateText)) {
+        const iso = new Date(dateText);
+        return isNaN(iso) ? null : iso;
+    }
+
+    //"10 Jan" or "10 Jan 2027"
+    const d = /(\d{1,2})\s+([A-Za-z]{3})[A-Za-z]*\.?,?\s*(\d{4})?/.exec(dateText);
+    if (!d) {
+        return null;
+    }
+
+    const month = MONTHS.indexOf(d[2].toLowerCase());
+    if (month === -1) {
+        return null;
+    }
+
+    const booked = order.createdAt ? new Date(order.createdAt) : new Date();
+    const year = d[3] ? Number(d[3]) : booked.getFullYear();
+
+    //"9:00 PM" -> 21:00
+    let hours = 0;
+    let minutes = 0;
+    const t = /(\d{1,2}):(\d{2})\s*(AM|PM)/i.exec(order.time);
+    if (t) {
+        hours = Number(t[1]) % 12;
+        minutes = Number(t[2]);
+        
+        if (t[3].toUpperCase() === "PM") {
+            hours += 12;
+        }
+    }
+
+    let when = new Date(year, month, Number(d[1]), hours, minutes);
+
+    //no year was given date is alr behind us so next year
+    if (!d[3] && when < booked) {
+        when = new Date(year + 1, month, Number(d[1]), hours, minutes);
+    }
+    return when;
+}
+
+//check if movie had alr been watched
 function isPast(order) {
-    return new Date(order.date) < new Date();
+    const when = showDateTime(order);
+    if (when === null) {
+        return false; //cannot read the date: treat as upcoming
+    }
+    return when < new Date();
 }
 
 //total price of food
@@ -190,15 +227,16 @@ function foodTotal(order) {
     return total;
 }
 
-//price for ticket + food
+//everything paid for one order (tickets + food)
 function orderTotal(order) {
-    return order.ticketTotal + foodTotal(order);
+    return order.total || (order.ticketTotal + foodTotal(order));
 }
 
+//poster
 function posterHTML(item) {
-    const image = item.poster || posters[item.movie];
+    const image = item.poster || item.image || posters[item.movie || item.name];
     if (image) {
-        return `<div class = "poster photo" style = "background-image:url('${image}')"></div>`;
+        return `<div class="poster photo" style="background-image:url('${image}')"></div>`;
     }
     return `<div class = "poster"></div>`
 }
@@ -206,7 +244,7 @@ function posterHTML(item) {
 //fake qr code
 function fakeQR(seed) {
     let number = 0;
-    for (const letter of seed) {
+    for (const letter of String(seed)) {
         number = (number * 31 + letter.charCodeAt(0)) >>> 0;
     }
 
@@ -216,7 +254,7 @@ function fakeQR(seed) {
         const isBlack = (number >>> 28) > 6;
         squares += `<i class="${isBlack ? "black" : ""}"></i>`;
     }
-    return `<div class = "qr">${squares}</div>`;
+    return `<div class="qr">${squares}</div>`;
 }
 
 //profile + points (Rm 1 = 1 point) + guest
@@ -225,11 +263,11 @@ function showProfile() {
     //guest: no profile, no points
     if (!isLoggedIn) {
         $("strip").innerHTML = `
-        <div class = "who">
+        <div class="who">
             <b>Booking as a guest</b>
             <span>Log in or sign up to earn points</span>
         </div>
-        <a class = "button gold" href = "login.html">Log in</a>`;
+        <a class="button gold" href="login.html">Log in</a>`;
         return;
     }
 
@@ -243,27 +281,27 @@ function showProfile() {
     const percent = Math.min(100, (points / REWARD_AT) * 100);
     const pointsLeft = Math.max(0, REWARD_AT - points);
 
-    let note = `${pointsLeft} more points for a free small popcorn ⋅ RM 1 = 1 point`;
+    let note = `${pointsLeft} more points for a free small popcorn · RM 1 = 1 point`;
 
     if (points >= REWARD_AT) {
         note = "You've earned a free small popcorn! Show this at the counter.";
     }
 
     $("strip").innerHTML = `
-    <div class = "avatar" id = "avatar"></div>
-    <div class = "who">
-        <b id = "username"></b>
+    <div class="avatar" id="avatar"></div>
+    <div class="who">
+        <b id="username"></b>
         <span>Welcome back</span>
     </div>
 
-    <div class = "points">
-        <div class = "points_top">
+    <div class="points">
+        <div class="points_top">
             <span>Lumière Cinema</span>
             <b>${points} / ${REWARD_AT}</b>
         </div>
 
-        <div class = "bar">
-            <div style = "width: ${percent}%"></div>
+        <div class="bar">
+            <div style="width: ${percent}%"></div>
         </div>
         <small>${note}</small>
     </div>
@@ -317,23 +355,24 @@ function showTickets(tab) {
                         <div class = "grid">
                             <div>
                                 <small>Date and time</small>
-                                <b>${formatDate(order.date)}, ${order.time}</b>
+                                <b>${(order.date)}, ${order.time}</b>
                             </div>
 
                             <div>
-                                <small>Cinema</small>
-                                <b>${order.cinema}</b>
-                            </div>
-
-                            <div>
-                                <small>Hall</small>
-                                <b>${order.hall}</b>
+                                <small>Venue</small>
+                                <b>${order.venue}</b>
                             </div>
 
                             <div>
                                 <small>Seats</small>
                                 <b>${order.seats}</b>
                             </div>
+
+                            <div>
+                                <small>Tickets</small>
+                                <b>${order.ticketText}</b>
+                            </div>
+
                         </div>
 
                         <div class = "paid">
@@ -344,6 +383,7 @@ function showTickets(tab) {
 
                     <div class = "stub">
                         <div>${fakeQR(order.id)}<small>Scan at the entrance</small></div>
+                        <div class = "stub_seats">Seats<b>${order.seats}</b></div>
                     </div>
                 </article>
             `;
@@ -356,7 +396,7 @@ function showTickets(tab) {
                     ${posterHTML(order)}
                     <div class = "text">
                         <b>${order.movie}</b>
-                        <span>Watched on ${formatDate(order.date)} ⋅ ${order.cinema}</span>
+                        <span>Watched on ${order.date} ⋅ ${order.cinema}</span>
                     </div>
                 </div>
             `;
@@ -381,12 +421,12 @@ $("pastBtn").onclick = function () {
     showTickets("past");
 };
 
-//food and drinks
+//food and drinks (only for shows not happeni9ng yet)
 function showFood() {
     let html = "";
 
     for (const order of myOrders) {
-        if (order.food.length === 0) {
+        if (order.food.length === 0 || isPast(order)) {
             continue;
         }
 
@@ -430,20 +470,20 @@ function showFood() {
     $("food").innerHTML = html;
 }
 
-//reminders (for loggend in users only)
+//reminders: saved by movie.js
 function showReminders() {
     let html = "";
 
-    myReminders.forEach(function (r, index) {
-        const daysLeft = Math.ceil((new Date(r.opens) - new Date()) / (1000 * 60 * 60 * 24));
+    allReminders.forEach(function (r, index) {
+        const daysLeft = Math.ceil((new Date(r.releaseDate) - new Date()) / (1000 * 60 * 60 * 24));
         const tagText = daysLeft > 0 ? daysLeft + " days to go ": "Now showing";
 
         html += `
             <div class = "card row">
                 ${posterHTML(r)}
                 <div class = "text">
-                    <b>${r.movie}</b>
-                    <span>Opens ${formatDate(r.opens)} ⋅ ${r.note}</span>
+                    <b>${r.name}</b>
+                    <span>${r.type} · Opens ${r.date}</span>
                 </div>
 
                 <span class = "tag">${tagText}</span>
@@ -453,30 +493,18 @@ function showReminders() {
     });
 
     if (html === "") {
-        if (isLoggedIn) {
-            html = `
-                <div class = "card empty">No reminders yet. Tap "Remind me" on an upcoming movie.</div>
-            `;
-        }
-
-        else {
-            html = `
-            <div class = "card empty">Log in to set reminders for upcoming movies.</div>
-            `;
-        }
+        html = `
+            <div class = "card empty">No reminders yet. Tap "Remind me" on an upcoming movie.</div>
+        `;
     }
     $("reminders").innerHTML = html;
 }
 
 //called when remove is clicked
 function removeReminder(index) {
-    const reminderToRemove = myReminders[index]; //check which reminder was clicked
-    myReminders.splice(index, 1); //remove it from the list
-    allReminders = allReminders.filter(r => r !== reminderToRemove);
+    allReminders.splice(index, 1); //remove it from the list
 
-    if (!isDemo) {
-        saveData("reminders", allReminders); //demo data is never saved
-    }
+    saveJSON("remindMovies", allReminders); //save the shorter list
     showReminders();
 }
 
@@ -560,7 +588,7 @@ $("postBtn").onclick = function() {
     });
 
     //has this user alr review the movie?
-    const reviews = getData("reviews");
+    const reviews = readJSON("reviews", []);
     const already = reviews.some(r => r.username === me.username && r.movie === movie);
 
     if (already) {
@@ -568,11 +596,9 @@ $("postBtn").onclick = function() {
         return;
     }
 
-    //add the new review and save (demo are not saved)
+    //add the new review and save
     reviews.push ({username: me.username, movie: movie, rating: rating, text: text, tags: tags});
-    if (!isDemo) {
-        saveData("reviews", reviews);
-    }
+    saveJSON("reviews", reviews);
 
     message.className = "";
     message.textContent = "Review posted. Thank you!";

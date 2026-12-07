@@ -170,10 +170,14 @@ function $(id) { //shortcut: document.getelementbyid("strip") becomes $("strip")
 }
 
 //tuns 2026-12-07 to mon 7 dec
-function formatDate(dateText) {
-    return new Date(dateText).toLocaleDateString("en-GB", {
-        weekday: "short", day: "numeric", month: "short"
-    });
+function isPast(order) {
+
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    const screeningDate = new Date(order.date + "T00:00:00");
+
+    return screeningDate < today;
 }
 
 //check if movie had alr been watch

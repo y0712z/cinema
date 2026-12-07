@@ -866,12 +866,37 @@ var specialTimes = [
 
 function createDates(day1, day2, day3) {
 
-    return {
-        "10 Jan": day1,
-        "11 Jan": day2,
-        "12 Jan": day3
-    };
+    const today = new Date();
 
+    function formatDate(date) {
+        return date.getFullYear() + "-" +
+               String(date.getMonth() + 1).padStart(2, "0") + "-" +
+               String(date.getDate()).padStart(2, "0");
+    }
+
+    return {
+        [formatDate(today)]: day1,
+        [formatDate(new Date(today.getFullYear(), today.getMonth(), today.getDate() + 1))]: day2,
+        [formatDate(new Date(today.getFullYear(), today.getMonth(), today.getDate() + 2))]: day3
+    };
+}
+
+function getTicketStatus(ticketDate) {
+
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    const date = new Date(ticketDate + "T00:00:00");
+
+    if (date < today) {
+        return "History";
+    }
+    else if (date > today) {
+        return "Coming Soon";
+    }
+    else {
+        return "Today";
+    }
 }
 
 // Create showtimes for each movie

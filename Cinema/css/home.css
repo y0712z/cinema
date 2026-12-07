@@ -701,6 +701,12 @@ footer {
         width: 50%;
         margin: 0 auto;
     }
+
+    #movies,
+    #halls {
+        scroll-margin-top: 100px;
+    }
+
 }
 
 
@@ -814,4 +820,9 @@ footer {
     margin-right: auto;
     box-sizing: border-box;
 }
+
+   #movies,
+    #halls {
+        scroll-margin-top: 110px;
+    }
 }

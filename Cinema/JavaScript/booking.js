@@ -28,10 +28,75 @@ if (!selectedMovie) {
 }
 
 var selectedCinema = "Sunway Pyramid";
-var selectedDate = "10 Jan";
+var selectedDate = getDateKey(new Date());
 var selectedTime = "";
 var selectedHallName = "";
 var selectedHallKey = "";
+
+// Get date in YYYY-MM-DD format
+function getDateKey(date) {
+    var year = date.getFullYear();
+    var month = String(date.getMonth() + 1).padStart(2, "0");
+    var day = String(date.getDate()).padStart(2, "0");
+
+    return year + "-" + month + "-" + day;
+}
+
+// Generate the next 3 date buttons
+function generateDateButtons() {
+
+    var dateList = document.querySelector(".date-list");
+
+    dateList.innerHTML = "";
+
+    var today = new Date();
+
+    for (var i = 0; i < 3; i++) {
+
+        var currentDate = new Date(today);
+        currentDate.setDate(today.getDate() + i);
+
+        var dateKey = getDateKey(currentDate);
+
+        // Display Today for the first button
+        var dayName;
+
+        if (i === 0) {
+            dayName = "Today";
+        } else {
+            dayName = currentDate.toLocaleDateString("en-MY", {
+                weekday: "short"
+            });
+        }
+
+        // Display date, e.g. 7 Dec
+        var dateLabel = currentDate.toLocaleDateString("en-MY", {
+            day: "numeric",
+            month: "short"
+        });
+
+        var button = document.createElement("button");
+
+        button.className = "date";
+
+        if (i === 0) {
+            button.classList.add("active");
+        }
+
+        button.dataset.date = dateKey;
+        button.setAttribute("onclick", "chooseDate(this)");
+
+        button.innerHTML = `
+            <span>${dayName}</span>
+            <b>${dateLabel}</b>
+        `;
+
+        dateList.appendChild(button);
+    }
+}
+
+// Generate date buttons when booking page loads
+generateDateButtons();
 
 // Display the selected movie information
 var movieInfo = document.getElementById("movie-info");
@@ -355,18 +420,20 @@ function chooseSeats() {
     sessionStorage.removeItem("ticketDetails");
     sessionStorage.removeItem("foodCart");
 
-    //save movie and showtime
+    // Save movie and showtime
     var booking = {
         movie: {
             title: selectedMovie.name,
             poster: selectedMovie.image,
             date: selectedDate,
             time: selectedTime,
-            venue: selectedCinema + ", " + selectedHallName
+            venue: selectedCinema,
+            hall: selectedHallName
         }
     };
 
     localStorage.setItem("booking", JSON.stringify(booking));
+
     window.location.href = "seats.html?hall=" + encodeURIComponent(selectedHallKey);
 }
 

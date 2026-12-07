@@ -28,9 +28,9 @@ footer {
 }
 
   /* header */
-    header {
-        border-bottom: 1px solid var(--line);
-    }
+header {        
+    border-bottom: 1px solid var(--line);
+}
 
 
 .location-title {

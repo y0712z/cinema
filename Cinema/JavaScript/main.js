@@ -174,10 +174,6 @@ function findLoggedInUser() {
 const me = findLoggedInUser() || {};
 const isLoggedIn = Boolean(me.username);
 
-function logout() {
-    localStorage.removeItem("currentUser");
-    window.location.href = "home.html";
-}
 
 
 

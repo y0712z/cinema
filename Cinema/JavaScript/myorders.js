@@ -295,15 +295,27 @@ function showProfile() {
         </div>
         <small>${note}</small>
     </div>
+
+    <button class = "button logout_btn" id = "logoutBtn" type = "button">Log out</button>
     `;
 
-    //show something the user typed
+    //show username and avatar
     $("username").textContent = me.username;
     $("avatar").textContent = me.username.slice(0, 2).toUpperCase();
 
     // Apply profile icon colour
     $("avatar").style.backgroundColor = getProfileColor(me.username);
     $("avatar").style.color = "white";
+    
+    $("logoutBtn").onclick = function () {
+        if (typeof logout === "function") {
+            logout();
+        } else {
+            localStorage.removeItem("currentUser");
+        }
+        window.location.href = "home.html";
+    };
+
 }
 
 //payment comfirmation
@@ -612,6 +624,7 @@ $("postBtn").onclick = function () {
         displayMovieReviews(currentReviewMovie);
     }
 };
+
 
 showProfile();
 showComfirmation();

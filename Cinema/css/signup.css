@@ -300,3 +300,26 @@ a:hover {
 .account {
     text-decoration: underline;
 }
+
+/*forgot password link*/
+.forgot {
+    margin: 0 0 6px;
+    text-align: left;
+    font-size: 0.9rem;
+}
+
+.reset_title {
+    margin: 0;
+    font-size: 22px;
+}
+
+/*message after reset*/
+.success {
+    margin: 0 0 10px;
+    font-size: 0.9rem;
+    color: var(--green);
+}
+
+.success:empty {
+    display: none;
+}

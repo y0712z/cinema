@@ -117,7 +117,7 @@ body {
         color: var(--text);
         font-family: Arial, sans-serif;
 
-        width: 300px;
+        width: 350px;
         padding: 35px;
         border-radius: 15px;
 
@@ -165,7 +165,7 @@ body {
     color: var(--muted);
     margin-bottom: 20px;
     font-size: 15px;
-    white-space: nowrap;
+    white-space: pre-line;
 }
 
 .popup-box .popup_name {

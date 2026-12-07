@@ -75,8 +75,14 @@ function counter(node, min, max, initial) {
    plusBtn.addEventListener("click", function () {
 
     if (getTotalTickets() >= selectedSeats.length) {
-        alert("You chose " + selectedSeats.length +" seat(s), please pick no more or less than " + selectedSeats.length + " ticket(s).");
-        return;
+        showPopup(
+            "Ticket Selection Error",
+            "You chose " + selectedSeats.length + " seat(s)\nPlease pick exactly " + selectedSeats.length + " ticket(s)",
+            "../Images/Logo and Icon/warning_icon.svg",
+            "warning"
+    );
+
+    return;
 
     }
     else if (count + 1>max) {
@@ -157,14 +163,25 @@ counters.forEach(function(node) {
 //check if user chose the right amt of tickets
 function checkTickets() {
     if (getTotalTickets() == 0) {
-        alert("You chose " + selectedSeats.length +" seat(s), please pick no more or less than " + selectedSeats.length + " ticket(s).");
+        showPopup(
+            "Ticket Selection Error",
+            "You chose " + selectedSeats.length + " seat(s),\nplease pick exactly " + selectedSeats.length + " ticket(s).",
+            "../Images/Logo and Icon/warning_icon.svg",
+            "warning"
+        );
         return false;
     }
 
     if (getTotalTickets() !== selectedSeats.length) {
-        alert("You chose " + selectedSeats.length +" seat(s), please pick no more or less than " + selectedSeats.length + " ticket(s).");
+        showPopup(
+            "Ticket Selection Error",
+            "You chose " + selectedSeats.length + " seat(s),\nplease pick exactly " + selectedSeats.length + " ticket(s).",
+            "../Images/Logo and Icon/warning_icon.svg",
+            "warning"
+        );
         return false;
     }
+
     return true;
 }
 

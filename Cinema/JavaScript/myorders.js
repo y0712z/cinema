@@ -163,49 +163,97 @@ function $(id) {
 
 const MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
 
-//real date + time of the show
+// Get the actual screening date and time
 function showDateTime(order) {
+
     const dateText = order.date;
+    const timeText = order.time || "";
 
-    //2026-12-07 style format
-    if (/^\d{4}-\d{2}-\d{2}/.test(dateText)) {
-        const iso = new Date(dateText);
-        return isNaN(iso) ? null : iso;
+    let year, month, day;
+
+    // Extract screening date
+    const iso = /^(\d{4})-(\d{2})-(\d{2})/.exec(dateText);
+
+    if (iso) {
+        year = Number(iso[1]);
+        month = Number(iso[2]) - 1;
+        day = Number(iso[3]);
     }
 
-    //"10 Jan" or "10 Jan 2027"
-    const d = /(\d{1,2})\s+([A-Za-z]{3})[A-Za-z]*\.?,?\s*(\d{4})?/.exec(dateText);
-    if (!d) {
-        return null;
+    else {
+        // Example: 10 Jan or 10 Jan 2027
+        const d = /(\d{1,2})\s+([A-Za-z]{3})[A-Za-z]*\.?,?\s*(\d{4})?/.exec(dateText);
+
+        if (!d) {
+            return null;
+        }
+
+        day = Number(d[1]);
+        month = MONTHS.indexOf(d[2].toLowerCase());
+
+        if (month === -1) {
+            return null;
+        }
+
+        const booked = order.createdAt
+            ? new Date(order.createdAt)
+            : new Date();
+
+        year = d[3] ? Number(d[3]) : booked.getFullYear();
     }
 
-    const month = MONTHS.indexOf(d[2].toLowerCase());
-    if (month === -1) {
-        return null;
-    }
+    // Extract screening time
+    let hours, minutes;
 
-    const booked = order.createdAt ? new Date(order.createdAt) : new Date();
-    const year = d[3] ? Number(d[3]) : booked.getFullYear();
+    // 12-hour format: 9:00 PM
+    const t12 = /^(\d{1,2}):(\d{2})\s*(AM|PM)$/i.exec(timeText);
 
-    //"9:00 PM" -> 21:00
-    let hours = 0;
-    let minutes = 0;
-    const t = /(\d{1,2}):(\d{2})\s*(AM|PM)/i.exec(order.time);
-    if (t) {
-        hours = Number(t[1]) % 12;
-        minutes = Number(t[2]);
-        
-        if (t[3].toUpperCase() === "PM") {
+    // 24-hour format: 21:00
+    const t24 = /^(\d{1,2}):(\d{2})$/.exec(timeText);
+
+    if (t12) {
+        hours = Number(t12[1]) % 12;
+        minutes = Number(t12[2]);
+
+        if (t12[3].toUpperCase() === "PM") {
             hours += 12;
         }
     }
 
-    let when = new Date(year, month, Number(d[1]), hours, minutes);
-
-    //no year was given date is alr behind us so next year
-    if (!d[3] && when < booked) {
-        when = new Date(year + 1, month, Number(d[1]), hours, minutes);
+    else if (t24) {
+        hours = Number(t24[1]);
+        minutes = Number(t24[2]);
     }
+
+    else {
+        return null;
+    }
+
+    // Validate time
+    if (hours > 23 || minutes > 59) {
+        return null;
+    }
+
+    // Combine date and time using local time
+    let when = new Date(year, month, day, hours, minutes);
+
+    if (isNaN(when.getTime())) {
+        return null;
+    }
+
+    // If year is missing and date has already passed,
+    // assume the screening is next year
+    if (!iso && !/\d{4}/.test(dateText)) {
+
+        const booked = order.createdAt
+            ? new Date(order.createdAt)
+            : new Date();
+
+        if (when < booked) {
+            when.setFullYear(when.getFullYear() + 1);
+        }
+    }
+
     return when;
 }
 

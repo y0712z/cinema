@@ -37,23 +37,56 @@
                     <div class="box">
                         <a href="home.html" class="close_btn" id="close_btn" aria-label="Cancel sign up">&#10005</a>
 
-                        <label for="loginEmail">Email <span class="required">*</span></label>
-                            <input class="input" type="email" id="loginEmail" placeholder="name@example.com">
-                            <p class="error" id="loginEmailError"></p>
+                        <div id="loginForm">
+                            <p class="success" id="loginSuccess"></p>
+                            <label for="loginEmail">Email <span class="required">*</span></label>
+                                <input class="input" type="email" id="loginEmail" placeholder="name@example.com">
+                                <p class="error" id="loginEmailError"></p>
 
-                        <label for="loginPassword">Password <span class="required">*</span></label>
-                            <div class="password">
-                                <input class="input" type="password" placeholder="Enter password" id="loginPassword">
-                                <button type="button" class="show_pass" id="showLoginPassword">Show</button>
+                            <label for="loginPassword">Password <span class="required">*</span></label>
+                                <div class="password">
+                                    <input class="input" type="password" placeholder="Enter password" id="loginPassword">
+                                    <button type="button" class="show_pass" id="showLoginPassword">Show</button>
+                                </div>
+                                <p class="error" id="loginPasswordError"></p>
+
+                                <p class="forgot"><a class="account" href="#" id="forgotLink">Forgot Password?</a></p>
+
+                            <div class="buttons">
+                                    <button type="button" class="button" id="loginBtn">Login</button>
                             </div>
-                            <p class="error" id="loginPasswordError"></p>
 
-                        <div class="buttons">
-                                <button type="button" class="button" id="loginBtn">Login</button>
+                            <p class="switch_text">Don't have an account? <a class="account" href="signup.html">Sign Up</a></p>
+                            
                         </div>
+                            <!--reset password-->
+                            <div id = "resetForm" hidden>
+                                <h2 class="reset_title">Reset password</h2>
+                                <p class="subtitle">Enter your email and choose a new password.</p>
 
-                        <p class="switch_text">Don't have an account? <a class="account" href="signup.html">Sign Up</a></p>
-                        
+                                <label for="resetEmail">Email <span class="required">*</span></label>
+                                <input class="input" type="email" id="resetEmail" placeholder="name@example.com">
+                                <p class="error" id="resetEmailError"></p>
+
+                                <label for="resetPassword">New password <span class="required">*</span></label>
+                                <div class="password">
+                                    <input class="input" type="password" placeholder="Enter new password" id="resetPassword">
+                                    <button type="button" class="show_pass" id="showResetPassword">Show</button>
+                                </div>
+                                <p class="error" id="resetPasswordError"></p>
+
+                                <label for="resetConfirm">Confirm new password <span class="required">*</span></label>
+                                <div class="password">
+                                    <input class="input" type="password" placeholder="Re-enter new password" id="resetConfirm">
+                                    <button type="button" class="show_pass" id="showResetConfirm">Show</button>
+                                </div>
+                                <p class="error" id="resetConfirmError"></p>
+
+                                <div class="buttons">
+                                    <button type="button" class="button back" id="backToLogin">Back</button>
+                                    <button type="button" class="button" id="resetBtn">Reset Password</button>
+                                </div>
+                            </div>
                     </div>
                 </div>
             </div>

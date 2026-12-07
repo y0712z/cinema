@@ -444,7 +444,7 @@ function showTickets(tab) {
                     ${posterHTML(order)}
                     <div class = "text">
                         <b>${order.movie}</b>
-                        <span>Watched on ${order.date} ⋅ ${order.cinema}</span>
+                        <span>Watched on ${order.date} ⋅ ${order.venue || "Cinema unavailable"}</span>
                     </div>
                 </div>
             `;

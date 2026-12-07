@@ -141,6 +141,9 @@ function updateSummary() {
     // update total price
     totalPrice.textContent = "RM " + total.toFixed(2);
 
+    // save ticket subtotal
+    sessionStorage.setItem("bookingSubtotal", total);
+
     // save ticket quantity and price
     var ticketDetails = [];
 

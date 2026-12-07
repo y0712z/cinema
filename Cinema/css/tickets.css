@@ -14,7 +14,7 @@
 .page {
     width:100%;
     max-width: 767px;
-    margin: 0 auto;
+    margin-top: 50px;
     padding: 5px 10px 130px; 
     box-sizing: border-box;     
     font-family: Arial;
@@ -22,13 +22,13 @@
 }
 
 .page h1 {
-    font-size: 2em;
+    font-size: 30px;
     margin: 0 0 15px;
 }
 
 .subtitle {
   font-size: 16px;
-  color: #9e9489;
+  color: var(--muted);
   margin-bottom: 20px;
 }
 

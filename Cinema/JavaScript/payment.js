@@ -407,7 +407,7 @@ document.getElementById("pay-button").addEventListener("click", function() {
             "Card Verification";
 
         document.getElementById("gateway-text").textContent =
-            "Confirm your demo payment of " + money(total) + " to continue.";
+            "Confirm your payment of " + money(total) + " to continue.";
 
     }
 

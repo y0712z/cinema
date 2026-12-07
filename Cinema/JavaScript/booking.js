@@ -124,6 +124,7 @@ if (selectedMovie) {
     document.getElementById("coming-date").textContent = "🔔In cinemas on " + selectedMovie.date;
     document.getElementById("timeline-release-date").textContent =
     "Release Date: " + selectedMovie.date;
+    document.getElementById("location-all").style.display = "block";
     
     actionButton.textContent = "Remind Me";
 
@@ -131,12 +132,12 @@ if (selectedMovie) {
     document.getElementById("countdown-section").style.display = "block";
     document.getElementById("release").style.display = "grid";
 
-    displayAllLocations(); 
-
     // Start countdown
     startCountdown(selectedMovie.releaseDate);
     updateReleaseTimeline(selectedMovie);
 
+    // Show both cinema locations
+    displayAllLocations();
 
     } else if (selectedMovie.status === "prebook") {
     actionButton.textContent = "Prebook";
@@ -149,6 +150,8 @@ if (selectedMovie) {
     document.getElementById("coming-date").textContent = "🔔In cinemas on " + selectedMovie.date;
     document.getElementById("timeline-release-date").textContent =
     "Release Date: " + selectedMovie.date;
+    document.getElementById("location-all").style.display = "none";
+    document.getElementById("location-single").style.display = "block";
 
     displayShowtimes(
         selectedMovie.name,
@@ -156,11 +159,11 @@ if (selectedMovie) {
         selectedDate
     );
 
-    console.log(selectedMovie.releaseDate);
-
-      // Start countdown
+    // Start countdown
     startCountdown(selectedMovie.releaseDate);
     updateReleaseTimeline(selectedMovie);
+
+    displayLocation(selectedCinema);
 
     } else {
          document.getElementById("booking").style.display = "";
@@ -169,6 +172,8 @@ if (selectedMovie) {
         document.getElementById("release").style.display = "none";
         actionButton.style.display = "block";
         actionButton.textContent = "Book Tickets";
+        document.getElementById("location-all").style.display = "none"; 
+        document.getElementById("location-single").style.display = "block";
 
     displayShowtimes(
         selectedMovie.name,
@@ -182,6 +187,7 @@ if (selectedMovie) {
     // Reset timeline
     updateReleaseTimeline(selectedMovie);
 
+    displayLocation(selectedCinema);
     }
 
 } else if (movieInfo) {
@@ -213,13 +219,16 @@ function chooseDate(button) {
     // Get selected date
     selectedDate = button.dataset.date;
 
-    // Update showtimes
-    displayShowtimes(
-        selectedMovie.name,
-        selectedCinema,
-        selectedDate
-    );
+    // Only update showtimes for movies that can be booked
+    if (selectedMovie && selectedMovie.status === "prebook" ||
+        selectedMovie && selectedMovie.status !== "comingsoon") {
 
+        displayShowtimes(
+            selectedMovie.name,
+            selectedCinema,
+            selectedDate
+        );
+    }
 }
 
 // Choose Cinema
@@ -245,17 +254,15 @@ function chooseCinema(button, cinemaName) {
 function displayShowtimes(movieName, cinema, date) {
 
     var hallGroups = document.querySelectorAll(".hall-group");
+    var now = new Date();
 
     for (var i = 0; i < hallGroups.length; i++) {
 
         var hallType = hallGroups[i].dataset.hall;
-
         var grid = hallGroups[i].querySelector(".showtime-grid");
 
-        // Clear previous showtimes
         grid.innerHTML = "";
 
-        // Get showtime data
         var movieData = showtimeData[movieName];
 
         if (!movieData ||
@@ -269,37 +276,86 @@ function displayShowtimes(movieName, cinema, date) {
 
         var times = movieData[cinema][date][hallType];
 
+        // Get the selected date
+        var selectedDateParts = date.split("-");
+        var showDate = new Date(
+            Number(selectedDateParts[0]),
+            Number(selectedDateParts[1]) - 1,
+            Number(selectedDateParts[2])
+        );
+
+        var previousMinutes = -1;
+        var availableTimes = [];
+
+        // Check every showtime
+        for (var j = 0; j < times.length; j++) {
+
+            var parts = times[j].time.match(/(\d+):(\d+)\s*(AM|PM)/i);
+
+            if (!parts) continue;
+
+            var hours = parseInt(parts[1]);
+            var minutes = parseInt(parts[2]);
+            var period = parts[3].toUpperCase();
+
+            // Convert to 24-hour format
+            if (period === "AM" && hours === 12) {
+                hours = 0;
+            } else if (period === "PM" && hours !== 12) {
+                hours += 12;
+            }
+
+            var totalMinutes = hours * 60 + minutes;
+
+            // Detect midnight crossover
+            // Example: 11:30 PM followed by 1:00 AM
+            if (previousMinutes >= 18 * 60 && totalMinutes < 6 * 60) {
+                showDate.setDate(showDate.getDate() + 1);
+            }
+
+            previousMinutes = totalMinutes;
+
+            // Create the actual showtime date and time
+            var actualShowtime = new Date(showDate);
+
+            actualShowtime.setHours(hours, minutes, 0, 0);
+
+            // Only display showtimes that have not passed
+            if (actualShowtime > now) {
+                availableTimes.push(times[j]);
+            }
+        }
+
+        // Hide hall if no future showtimes remain
+        if (availableTimes.length === 0) {
+            hallGroups[i].style.display = "none";
+            continue;
+        }
+
         hallGroups[i].style.display = "block";
 
-        // Generate buttons
-        for (var j = 0; j < times.length; j++) {
+        // Generate showtime buttons
+        for (var j = 0; j < availableTimes.length; j++) {
 
             var button = document.createElement("button");
 
-            button.className = "showtime " + times[j].status;
+            button.className = "showtime " + availableTimes[j].status;
 
             button.innerHTML =
-                "<b>" + times[j].time + "</b>" +
-                "<span>" + getStatusText(times[j].status) + "</span>";
+                "<b>" + availableTimes[j].time + "</b>" +
+                "<span>" + getStatusText(availableTimes[j].status) + "</span>";
 
-            if (times[j].status === "sold-out") {
-
+            if (availableTimes[j].status === "sold-out") {
                 button.disabled = true;
-
             } else {
-
                 button.onclick = function() {
                     chooseShowtime(this);
                 };
-
             }
 
             grid.appendChild(button);
-
         }
-
     }
-
 }
 
 
@@ -330,29 +386,6 @@ var cinemaLocations = [
         map: "https://maps.app.goo.gl/UenbkBaVTPTdUcnP8"
     }
 ];
-
-// Coming Soon only: show every cinema
-function displayAllLocations() {
-    var html = "";
-
-    for (var i = 0; i < cinemaLocations.length; i++) {
-        var c = cinemaLocations[i];
-
-        html += `
-            <div class="location-item">
-                <h4>📍${c.name}</h4>
-                <p>${c.address}</p>
-                <a href="${c.map}" target="_blank">View on map</a>
-            </div>
-        `;
-    }
-
-    document.getElementById("location-single").style.display = "none";
-
-    var all = document.getElementById("location-all");
-    all.innerHTML = html;
-    all.style.display = "";
-}
 
 function displayLocation(cinema) {
 
@@ -388,6 +421,37 @@ function displayLocation(cinema) {
     }
 }
 
+function displayAllLocations() {
+
+    var locationSingle = document.getElementById("location-single");
+    var locationAll = document.getElementById("location-all");
+
+    // Hide single location
+    locationSingle.style.display = "none";
+
+    // Generate both cinema locations
+    var html = "";
+
+    for (var i = 0; i < cinemaLocations.length; i++) {
+
+        var c = cinemaLocations[i];
+
+        html += `
+            <div class="location-item">
+                <h4>📍${c.name}</h4>
+                <p>${c.address}</p>
+                <h4>🕒Opening Hours</h4>
+                <p>10 AM - 3 AM</p>
+                <a href="${c.map}" target="_blank">
+                    View on Google Maps
+                </a>
+            </div>
+        `;
+    }
+
+    locationAll.innerHTML = html;
+    locationAll.style.display = "block";
+}
 
 function chooseShowtime(button) {
 

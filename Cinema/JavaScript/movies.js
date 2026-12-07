@@ -840,29 +840,69 @@ function displayAvailableHalls(movieName) {
 }
 
 var standardTimes = [
-    { time: "10:30 AM", status: "available" },
+    { time: "10:00 AM", status: "available" },
+    { time: "10:30 AM", status: "sold-out" },
     { time: "1:00 PM", status: "available" },
     { time: "3:45 PM", status: "selling" },
+    { time: "5:30 PM", status: "sold-out"  },
     { time: "6:15 PM", status: "available" },
     { time: "9:00 PM", status: "available" },
     { time: "11:30 PM", status: "sold-out" },
+    { time: "12:00 AM", status: "selling" },
     { time: "1:00 AM", status: "selling" }
-];
-
-var juniorTimes = [
-    { time: "10:00 AM", status: "available" },
-    { time: "12:30 PM", status: "available" },
-    { time: "3:00 AM", status: "selling" },
-    { time: "5:30 PM", status: "available" }
 ];
 
 // Different showtimes
 var specialTimes = [
     { time: "11:00 AM", status: "available" },
+    { time: "12:30 PM", status: "available" },
     { time: "2:00 PM", status: "sold-out" },
     { time: "5:00 PM", status: "selling" },
-    { time: "8:30 PM", status: "available" }
+    { time: "8:30 PM", status: "available" },
+    { time: "10:00 PM", status: "sold-out" }
 ];
+
+function filterPastShowtimes(times, selectedDate) {
+
+    var now = new Date();
+
+    // Get today's date
+    var today = getDateKey(now);
+
+    // If selected date is in the future, show all showtimes
+    if (selectedDate > today) {
+        return times;
+    }
+
+    // If selected date is today, filter past showtimes
+    if (selectedDate === today) {
+
+        var currentMinutes = now.getHours() * 60 + now.getMinutes();
+
+        return times.filter(function(show) {
+
+            var parts = show.time.match(/(\d+):(\d+)\s*(AM|PM)/i);
+
+            var hours = parseInt(parts[1]);
+            var minutes = parseInt(parts[2]);
+            var period = parts[3].toUpperCase();
+
+            // Convert to 24-hour format
+            if (period === "AM" && hours === 12) {
+                hours = 0;
+            } else if (period === "PM" && hours !== 12) {
+                hours += 12;
+            }
+
+            var showMinutes = hours * 60 + minutes;
+
+            // Only display upcoming showtimes
+            return showMinutes > currentMinutes;
+        });
+    }
+
+    return times;
+}
 
 function createDates(day1, day2, day3) {
 

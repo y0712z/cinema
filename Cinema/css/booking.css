@@ -478,6 +478,8 @@ body {
 
 #countdown-section {
     text-align: center;
+    margin-top: 70px;
+    margin-bottom: -45px;
 }
 
 .countdown {
@@ -681,6 +683,14 @@ body {
     white-space: nowrap;
 }
 
+#location-all .location-item {
+    margin-bottom: 20px;
+}
+
+#location-all .location-item h4 {
+    margin-bottom: 8px;
+}
+
 /* =========================================
    TABLET + DESKTOP SHARED (730px and up)
 ========================================= */
@@ -820,6 +830,9 @@ body {
         margin: 0 0 28px;
         padding: 28px;
         border-radius: 20px;
+        background-color: var(--bg);
+        border: 1px solid var(--line);
+        border-radius: 15px;
     }
 
     #countdown-section h3 {
@@ -857,6 +870,7 @@ body {
         margin: 0 0 28px;
         padding: 32px;
         border-radius: 20px;
+        background-color: var(--bg);
     }
 
     .release-heading h2 {

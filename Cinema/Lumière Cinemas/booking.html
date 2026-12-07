@@ -130,6 +130,8 @@
                     <p>Seconds</p>
                 </div>
 
+                <p id="countdown-message"></p>
+                
             </div>
         </section>
 
@@ -320,30 +322,39 @@
          </div>
     </main>
 
-    <footer>
-        <div class="location-title">
-             <h3>OUR LOCATION</h3>
+    
+<footer>
+    <div class="location-title">
+        <h3>OUR LOCATION</h3>
 
-         <div class="location" id="location-details">
-          <h4 id="location-name">📍Sunway Pyramid</h4>
+        <!-- Normal movies: one selected cinema -->
+        <div class="location" id="location-single">
 
-        <p id="location-address">
-            F1.01, Level 1, Sunway Pyramid,
-            <br>3, Jalan PJS11/15, Bandar Sunway,
-            <br>46150 Petaling Jaya, Selangor, Malaysia
-        </p>
+            <h4 id="location-name">📍Sunway Pyramid</h4>
 
-        <h4>🕒Opening Hours</h4>
-        <p>10 AM - 3 AM</p>
+            <p id="location-address">
+                F1.01, Level 1, Sunway Pyramid,
+                <br>3, Jalan PJS11/15, Bandar Sunway,
+                <br>46150 Petaling Jaya, Selangor, Malaysia
+            </p>
 
-        <a id="location-map"
-           href="https://maps.app.goo.gl/gASpTRt8vBQXxhzL9"
-           target="_blank">
-            View on Google Maps
-        </a>
-         </div>
+            <h4>🕒Opening Hours</h4>
+            <p>10 AM - 3 AM</p>
+
+            <a id="location-map"
+               href="https://maps.app.goo.gl/gASpTRt8vBQXxhzL9"
+               target="_blank">
+                View on Google Maps
+            </a>
+
         </div>
-    </footer>
+
+        <!-- Coming Soon: both cinemas -->
+        <div class="location" id="location-all" style="display:none;">
+        </div>
+
+    </div>
+</footer>
 
 </body> 
 </html>

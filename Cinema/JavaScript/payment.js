@@ -1,7 +1,25 @@
-// ===== payment.js =====
+// payment javascript
 // DEMO ONLY - No real payment is processed.
 
-// 1. Get saved booking and food cart
+
+// After payment completed go back to home page only 
+function checkCompletedPayment(){
+
+    if(sessionStorage.getItem("paymentCompleted") === "true"){
+        window.location.replace("home.html");
+        return true;
+    }
+
+    return false;
+}
+
+window.addEventListener("pageshow", checkCompletedPayment);
+
+if(checkCompletedPayment()){
+    throw new Error("Payment already completed.")
+}
+
+// Get saved booking and food cart
 
 const booking = JSON.parse(localStorage.getItem("booking")) || {
     movie: {},
@@ -23,7 +41,7 @@ if (tickets.length == 0) {
     throw new Error("No tickets selected.");
 }
 
-// ---------- 2. Helper functions ----------
+// Helper functions 
 
 function money(number) {
     return "RM " + Number(number).toFixed(2);
@@ -48,7 +66,7 @@ function hide(id) {
     if (element) element.classList.add("hide");
 }
 
-// 3. Show movie information 
+// Show the movie information 
 if(tickets.length > 0 && booking.movie){
 
     document.querySelector(".movie-box").classList.remove("hide");
@@ -60,23 +78,23 @@ document.getElementById("movie-name").textContent =
     booking.movie.title || "Unknown Movie";
 
 document.getElementById("movie-date").textContent =
-    "Date: " + (booking.movie.date || "-");
+    "Date : " + (booking.movie.date || "-");
 
 document.getElementById("movie-time").textContent =
-    "Show Time: " + (booking.movie.time || "-");
+    "Show Time : " + (booking.movie.time || "-");
 
 document.getElementById("movie-venue").textContent =
-    "Venue: " + (booking.movie.venue || "-");
+    "Venue : " + (booking.movie.venue || "-");
 
 document.getElementById("movie-seats").textContent =
-    "Seats:" + seats.join(", ");
+    "Seats : " + seats.join(", ");
 
 } else {
 
     document.querySelector(".movie-box").classList.add("hide");
 
 }
-// ---------- 4. Display ticket details ----------
+// Display the ticket details 
 
 let ticketTotal = 0;
 let ticketHtml = "";
@@ -98,14 +116,11 @@ if (tickets.length === 0) {
             money(itemTotal)
         );
     });
-    ticketHtml += row(
-        "Seats: " + seats.join(", "),""
-    );
 }
 
 document.getElementById("ticket-items").innerHTML = ticketHtml;
 
-// 5. Display food details
+// Display food details
 
 let foodTotal = 0;
 let foodHtml = "";
@@ -136,7 +151,7 @@ if (cart.length === 0) {
 
 document.getElementById("order-items").innerHTML = foodHtml;
 
-// ---------- 6. Calculate final total ----------
+// Calculate total amount
 
 const total = subtotal;
 
@@ -145,7 +160,7 @@ document.getElementById("total").textContent = money(total);
 document.getElementById("pay-button").textContent =
     "Pay " + money(total);
 
-// ---------- 7. Payment method ----------
+// Payment method 
 
 let selectedBank = "";
 let methodName = "";
@@ -187,8 +202,7 @@ paymentMethods.forEach(function(radio) {
 
 });
 
-// ---------- 8. Choose bank ----------
-
+// Choose bank 
 document.querySelectorAll(".bank").forEach(function(button) {
 
     button.addEventListener("click", function() {
@@ -213,7 +227,8 @@ document.getElementById("close_bank").addEventListener("click", function() {
     hide("bank-popup");
 });
 
-// ---------- 9. Pay button and form validation ----------
+// Pay button and form validation 
+
 // Card number formatting
 var cardNumber = document.getElementById("card-number");
 
@@ -402,8 +417,7 @@ document.getElementById("pay-button").addEventListener("click", function() {
 
 });
 
-// ---------- 10. Switch payment steps ----------
-
+// Switch payment
 function showStep(id) {
 
     hide("step-pay");
@@ -413,8 +427,7 @@ function showStep(id) {
 
 }
 
-// ---------- 11. Gateway buttons ----------
-
+// cancel,reject and approve buttons 
 document.getElementById("cancel").addEventListener("click", function() {
 
     showStep("step-pay");
@@ -454,8 +467,7 @@ document.getElementById("try-again").addEventListener("click", function() {
 
 });
 
-// ---------- 12. Payment successful ----------
-
+// Payment successful 
 function finishPayment() {
 
     const ref = "LC" + String(Date.now()).slice(-8);
@@ -504,6 +516,9 @@ function finishPayment() {
     localStorage.removeItem("booking");
 
     sessionStorage.removeItem("foodCart");
+    sessionStorage.removeItem("ticketDetails");
+    sessionStorage.removeItem("selectedSeats");
+    sessionStorage.removeItem("bookingSubtotal");
 
     // Show success popup
     document.getElementById("popup-text").textContent =
@@ -515,11 +530,11 @@ function finishPayment() {
 
 }
 
-// ---------- 13. Go to My Orders ----------
-
+// Automatically Go to My Orders page
 function goOrders() {
 
-    window.location.href = "myorders.html";
+    sessionStorage.setItem("paymentCompleted", "true");
+    window.location.replace("myorders.html");
 
 }
 

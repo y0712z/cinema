@@ -1,4 +1,4 @@
-// wallet(demo).js
+// wallet javasript (demo only, not charging real money)
 // Read pending payment from payment.js
 const pending = JSON.parse(
     sessionStorage.getItem("pendingPayment")
@@ -35,22 +35,56 @@ document.getElementById("amount").textContent = money(pending.total);
 document.getElementById("datetime").textContent = new Date().toLocaleString("en-MY");
 document.getElementById("reference").textContent = pending.ref;
 
+// Make the error message under the corresponding field
+// show error message
+function showError(input, error, message){
+    error.textContent = message;
+    input.classList.add("invalid");
+}
+// clear the error message
+function clearError(input, error){
+    error.textContent ="";
+    input.classList.remove("invalid");
+}
+
+// retrieve HTML elements (phonenumber, pin)
+const phonenumber = document.getElementById("phonenumber");
+const phonenumberError = document.getElementById("phonenumber-error")
+
+const pin = document.getElementById("pin");
+    const pinError = document.getElementById("pin-error");
+
+// Get input elements
+phonenumber.addEventListener("input", function(){ // allow user keyin numbers only
+    this.value = this.value.replace(/\D/g, "");
+});
+
+pin.addEventListener("input", function(){ // allow user keyin numbers only
+    this.value = this.value.replace(/\D/g, "");
+});
+
 // Continue payment with account
 document.getElementById("login-button")
     .addEventListener("click", function(){
 
-        const error = document.getElementById("login-error");
-        error.textContent = "";
+        clearError(phonenumber, phonenumberError);
+        clearError(pin, pinError);
 
-        if (!/^0\d{9,10}$/.test(phonenumber)) {
-            phoneError.textContent = "Please enter a valid phone number.";
-            phonenumber.focus();
-            return;
+        let valid = true;
+
+        // phone number format
+        if (!/^0\d{9,10}$/.test(phonenumber.value)) {
+            showError(phonenumber, phonenumberError, "Please enter a valid phone number.");
+            valid = false;
         }
 
+        // pin number format
         if (!/^\d{6}$/.test(pin.value)) {
-            pinError.textContent = "Enter a 6-digit PIN number.";
-            pin.focus();
+            showError(pin, pinError, "Please enter a valid PIN number.");
+            valid = false;
+        }
+
+        if (!valid){
             return;
         }
 
@@ -62,6 +96,8 @@ document.getElementById("login-button")
 
         showStep("step-approval");
 });
+
+
 
 // Approve payment
 document.getElementById("approve")

@@ -144,37 +144,46 @@
             </div>
         </main>
 
-        <div class="summary-bar">
+        <aside class="summary-bar">
             <div class="summary-content">
 
-                <!-- only on desktop -->
+                <!-- desktop only-->
                 <div class="summary-extra">
-                    <div class="summary-movie">
-                        <img src="../Images/Posters/movie-poster.jpg" alt="Movie poster" class="summary-poster"> <!--change to javascript-->
-                        <div class="summary-details">
-                            <h3 id="summary-movie">Movie name</h3>
-                            <p id="summary-hall">Hall name</p>
-                            <p>Seats: <span id="summary-seats"></span></p>
+                    <h2>Order Summary</h2>
+
+                    <div class="movie-box">
+                        <img class="summary-poster" src="" alt="Movie Poster">
+
+                        <div class="movie-info">
+                            <p class="movie-name" id="summary-movie"></p>
+                            <p id="summary-date"></p>
+                            <p id="summary-time"></p>
+                            <p id="summary-hall"></p>
                         </div>
                     </div>
 
-                    <div class = "order-summary">
-                        <h3>Order Summary</h3>
-                        <ul id="order-items">
-                            <li> No tickets selected</li>
-                        </ul>
-                    </div>
+                    <p class="summary-label">Ticket Details</p>
+                    
+                    <ul id="order-items"></ul>
                 </div>
 
                 <div class="summary-text">
-                    <p class="summary-line"><span id="ticket-count"></span> Tickets | Seats <span id="mobile-seats"></span></p>
-                    <strong id="total">RM 0.00</strong>
+                    <p>Tickets: <span id="ticket-count"></span></p>
+                    <span>Subtotal</span>
+                    <p id="total"></p>
                 </div>
-                <a href="food.html" class="summary-btn" onclick="return checkTickets();">Add Food & Drinks</a>
-                <a href="payment.html" class="skip" onclick="return checkTickets();"> Skip to payment</a>
-            </div>
-        </div>
 
+                <a href="food.html" class="summary-btn"
+                onclick="return checkTickets();">
+                    Add Food & Drinks
+                </a>
+
+                <a href="payment.html" class="skip"
+                onclick="return checkTickets();">
+                    Skip to payment
+                </a>
+            </div>
+        </aside>
     </div>
 
     <footer>

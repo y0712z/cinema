@@ -350,6 +350,7 @@ function clearShowtime() {
 function chooseSeats() {
 
     //start new booking
+    sessionStorage.removeItem("paymentCompleted");
     sessionStorage.removeItem("selectedSeats");
     sessionStorage.removeItem("ticketDetails");
     sessionStorage.removeItem("foodCart");

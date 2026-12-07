@@ -96,7 +96,8 @@ main .field:has(+ .field-error:not(:empty)) input {
 .method:hover, .method.selected { border-color: var(--gold);}
 
 .method.selected { background-color: var(--bg); color:var(--gold);}
-.method-icon { font-size: 26px; height: 26px;}
+.method-icon { font-size: 26px; height: 26px; filter:brightness(0) invert(1);} /* change the icon color to white */
+:root[data-theme="light"] .method-icon {filter: brightness(0);} /* change the icon to black when lightmode */
 .method-description { font-size: 12px; color:var(--muted);}
 
 main #error {
@@ -202,12 +203,12 @@ main #bank-popup .close-icon {
 }
 
 main #bank-popup .close-icon:hover {
-    background-color:none;
+    background-color: transparent;
     color:var(--red);
 }
 
 
-.popup-box .bank {
+#bank-popup .bank {
     display: block;
     background-color: transparent;
     color: var(--text);
@@ -218,9 +219,10 @@ main #bank-popup .close-icon:hover {
     border: 1px solid var(--gold);
     border-radius: 10px;
     cursor: pointer;
+    transition: background-color 0.3s, color 0.3s;
 }
 
-.popup-box .bank:hover {background-color: var(--gold); color: var(--gold-ink);}
+#bank-popup .bank:hover, #bank-popup .bank:active {background-color: var(--gold) !important; color: var(--gold-ink) !important; }
 /* order/payment summary */
 .order {
     background-color: var(--surface);

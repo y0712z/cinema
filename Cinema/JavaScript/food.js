@@ -1,8 +1,8 @@
-// ===== food.js =====
+// Food javascript
 // Page flow: movies.html -> tickets.html -> food.html (this page) -> payment.html
 // movies.html and tickets.html save the booking in localStorage under the key "booking".
 
-// ---------- 1. tabs: the clicked tab turns gold, the others go back to normal ----------
+// tabs: the clicked tab turns gold, the others go back to normal
 function chooseFoodTab(category, button, shouldScroll = true) {
 
     // Update active tab
@@ -60,7 +60,7 @@ document.addEventListener("DOMContentLoaded", function() {
 const items = document.querySelectorAll('.item'); // all the food items in the menu
 const orderItems = document.getElementById('order_items'); // the food rows in the order summary
 
-// ---------- 2. Booking and Cart ----------
+// Get the Booking and Cart details
 
 // read the saved movie information
 let booking = JSON.parse(localStorage.getItem("booking")) || {
@@ -96,7 +96,7 @@ function saveCart() {
     sessionStorage.setItem("foodCart", JSON.stringify(cart));
 }
 
-// ---------- 3. Small helper functions ----------
+// Small helper functions
 // 5 -> "RM5.00"
 function money(number) {
     return "RM" + number.toFixed(2);
@@ -132,7 +132,7 @@ function getName(item) {
     return name;
 }
 
-// ---------- 4. Show the order summary on the right side ----------
+// Show the order summary on the right side
 function showSummary() {
     // movie info
     if (booking.movie.title && booking.movie) {
@@ -143,6 +143,7 @@ function showSummary() {
         document.getElementById("movie-date").textContent = booking.movie.date;
         document.getElementById("movie-time").textContent = booking.movie.time;
         document.getElementById("movie-venue").textContent = booking.movie.venue;
+        document.getElementById("movie-seats").textContent = "Seats: " + seats.join(", ");
     } 
     else {
 
@@ -162,10 +163,6 @@ function showSummary() {
 
             ticketTotal += ticket.price * ticket.qty;
             ticketHtml += row(ticket.type + " x " + ticket.qty, money(ticket.price * ticket.qty));
-        }
-
-        if (seats.length > 0) {
-            ticketHtml += row("Seats: " + seats.join(", "), "");
         }
     }  
 document.getElementById("ticket-items").innerHTML = ticketHtml;
@@ -211,7 +208,7 @@ document.getElementById("ticket-items").innerHTML = ticketHtml;
     sessionStorage.setItem("bookingSubtotal", subtotal);
 }
 
-// ---------- 5. Add a food item to the cart ----------
+// Add a food item to the cart
 function addToCart(item) {
     const name = getName(item);
     const price = getPrice(item);
@@ -258,7 +255,7 @@ for (let i = 0; i < items.length; i++) {
     });
 }
 
-// ---------- 6. Remove by clicking [-] button to minus qty of food in the order summary ----------
+// 6. Remove items by clicking [-] button to minus qty of food in the order summary 
 orderItems.addEventListener("click", function(event) {
     const button = event.target;                    // the thing that was clicked
     if (button.className === "remove") {
@@ -272,7 +269,7 @@ orderItems.addEventListener("click", function(event) {
     }
 });
 
-// --------- 7. Expandable order summary ----------
+// Expandable order summary 
 function toggleOrder() {
     const details = document.getElementById("order-details");;
     const arrow = document.getElementById("order-arrow");
@@ -280,5 +277,4 @@ function toggleOrder() {
     arrow.classList.toggle("expand");
 }
 
-// ---------- 8. When the page loads/open, show the order summary ----------
 showSummary();

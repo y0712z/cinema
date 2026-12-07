@@ -28,14 +28,16 @@
                 <label class="field">Mobile Number<input type="text" id="phonenumber" 
                     inputmode="numeric"
                     maxlength="10" 
-                    placeholder="01000000000"></label>
+                    placeholder="0123456789">
+                    <small class="field-error" id="phonenumber-error"></small>
+                </label>
 
                 <label class="field">PIN<input type="text" id="pin"
                     inputmode="numeric"
                     maxlength="6"
-                    placeholder= "000000"></label>
-
-                <p id="login-error"></p>
+                    placeholder= "6-digit number">
+                    <small class="field-error" id="pin-error"></small>
+                </label>
                 
                 <button id="login-button" class="blue-button">
                     Continue

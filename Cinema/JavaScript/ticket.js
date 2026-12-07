@@ -96,12 +96,13 @@ function counter(node, min, max, initial) {
    });
 }
 
+
 function updateSummary() {
     let count = 0;
     let total = 0;
-    orderList.innerHTML = ""; //clear previous order summary
+    orderList.innerHTML = ""; // clear previous order summary
 
-    //calc qty and ticket price
+    // calculate ticket quantity and price
     tickets.forEach(function(ticket) {
         let qty = Number(ticket.querySelector(".qty").textContent);
         let price = Number(ticket.querySelector(".price").textContent.replace("RM", ""));
@@ -109,48 +110,56 @@ function updateSummary() {
         count += qty;
         total += qty * price;
 
-        //display selected tickets
+        // display selected ticket types
         if (qty > 0) {
             let li = document.createElement("li");
-            li.textContent = ticket.querySelector("h3").textContent + " x" + qty + " - RM " + (qty * price).toFixed(2);
+
+            li.classList.add("order-row");
+
+            li.innerHTML =
+                "<span>" + ticket.querySelector("h3").textContent + " x " + qty + "</span>" +
+                "<span>RM " + (qty * price).toFixed(2) + "</span>";
+
             orderList.appendChild(li);
         }
     });
+
+    // display seats ONCE, outside the ticket loop
+    if (selectedSeats.length > 0) {
+        let seatRow = document.createElement("li");
+
+        seatRow.classList.add("seat-row");
+        seatRow.textContent = "Seats: " + selectedSeats.join(", ");
+
+        orderList.appendChild(seatRow);
+    }
 
     if (count == 0) {
         orderList.textContent = "No tickets selected";
     }
 
-    ticketCount.textContent = count;
+    // update total price
     totalPrice.textContent = "RM " + total.toFixed(2);
 
-    // display selected seats
-    var summarySeats = document.getElementById("summary-seats");
-    var mobileSeats = document.getElementById("mobile-seats");
-
-    if (summarySeats) {
-        summarySeats.textContent = selectedSeats.join(", ");
-    }
-    if (mobileSeats) {
-        mobileSeats.textContent = selectedSeats.join(", ");
-    }
-
-    //save ticket qty and price
+    // save ticket quantity and price
     var ticketDetails = [];
 
     tickets.forEach(function(ticket) {
         var qty = Number(ticket.querySelector(".qty").textContent);
-        var price = Number(ticket.querySelector(".price").textContent.replace("RM",""));
+        var price = Number(ticket.querySelector(".price").textContent.replace("RM", ""));
 
-        if (qty>0) {
+        if (qty > 0) {
             ticketDetails.push({
-                type: ticket.querySelector("h3").textContent, qty: qty, price: price
+                type: ticket.querySelector("h3").textContent,
+                qty: qty,
+                price: price
             });
         }
     });
 
     sessionStorage.setItem("ticketDetails", JSON.stringify(ticketDetails));
 }
+
 
 //select and activate all ticket counters
 const counters = document.querySelectorAll(".counter");
@@ -192,10 +201,20 @@ var booking = JSON.parse(localStorage.getItem("booking"));
 
 if (booking && booking.movie) {
     var m = booking.movie;
-    document.getElementById("ticket-info").textContent = m.title + " | " + m.venue;
+
+    document.getElementById("ticket-info").textContent =
+        m.title + " | " + m.venue;
+
     document.getElementById("ticket-date").textContent = m.date;
     document.getElementById("ticket-time").textContent = m.time;
+    //movie details in the summary
     document.getElementById("summary-movie").textContent = m.title;
-    document.getElementById("summary-hall").textContent = m.venue;
+    document.getElementById("summary-date").textContent = "Date : " + m.date;
+    document.getElementById("summary-time").textContent = "Show Time : " + m.time;
+    document.getElementById("summary-hall").textContent = "Venue : " + m.venue;
+
     document.querySelector(".summary-poster").src = m.poster;
+} else {
+    // hide empty box if no booking is saved
+    document.querySelector(".movie-box").style.display = "none";
 }

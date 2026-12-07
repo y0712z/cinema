@@ -5,7 +5,7 @@
 
 .page {
     max-width: 1600px;
-    margin: 0 auto;
+    margin-top: 80px;
     font-family: Arial;
     color: var(--text);
 }
@@ -26,7 +26,6 @@
     letter-spacing: 0.5px;
     margin: 0 0 5px;
 }
-
 /* screen */
 
 .screen-wrap {
@@ -66,7 +65,7 @@
 /* arrange the three seat sections */
 
 .hall {
-    padding-bottom: 10px;
+    padding-bottom: 0px;
 }
 
 .seat-row {
@@ -135,7 +134,7 @@
 .legend-item {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 5px;
 }
 
 .legend-item img {
@@ -188,7 +187,6 @@ footer {
     background-image: none;
 }
 
-
 /*desktop view*/
 @media (min-width: 1024px) {
     
@@ -197,7 +195,7 @@ footer {
         grid-template-columns: 1fr 300px;
         gap: 30px;
         align-items: start;
-        margin: 0 auto;
+        margin: 10px auto;
         padding: 0 20px 130px;
     }
 
@@ -220,7 +218,7 @@ footer {
         padding:5px 10px 0 10px;
         margin: 10px;
     }
-
+    
     .summary-bar {
         position: sticky;          
         top: 20px;

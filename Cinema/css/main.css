@@ -627,7 +627,7 @@ footer hr {
 
 */
 
-@media (min-width:730px) {
+@media (min-width:730px)  {
 
     body {
         padding: 1em;
@@ -638,7 +638,7 @@ footer hr {
     margin-left: auto;      
     margin-right: 15px;     
     }
-
+    
     /* horizontal navigation bar */
     .navbar {
         margin-top: 10px;

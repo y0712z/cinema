@@ -50,7 +50,7 @@ html {scroll-behavior: smooth;}
         aspect-ratio: 16 / 9;
         object-fit: cover;
         scroll-snap-align: center;
-        border-radius: 20px;
+        cursor: pointer;
 }
 
 .dots {
@@ -637,7 +637,7 @@ footer {
    TABLET: 768px - 1089px
 ================================= */
 
-@media (min-width: 768px) and (max-width: 1089px) {
+@media (min-width: 768px) and (max-width: 1269px) {
 
     body {
         padding: 1em;
@@ -714,7 +714,7 @@ footer {
    DESKTOP: 1090px and above
 ================================= */
 
-@media (min-width: 1090px) {
+@media (min-width: 1270px) {
 
     main {
         padding: 0 10px;

@@ -281,7 +281,7 @@ function showProfile() {
     <div class="avatar" id="avatar"></div>
     <div class="who">
         <b id="username"></b>
-        <span>Welcome back</span>
+        <span id="userEmail"></span>
     </div>
 
     <div class="points">
@@ -299,9 +299,10 @@ function showProfile() {
     <button class = "button logout_btn" id = "logoutBtn" type = "button">Log out</button>
     `;
 
-    //show username and avatar
-    $("username").textContent = me.username;
-    $("avatar").textContent = me.username.slice(0, 2).toUpperCase();
+    //show username, email and avatar
+   $("username").textContent = me.username;
+   $("userEmail").textContent = me.email;
+   $("avatar").textContent = me.username.slice(0, 2).toUpperCase();
 
     // Apply profile icon colour
     $("avatar").style.backgroundColor = getProfileColor(me.username);

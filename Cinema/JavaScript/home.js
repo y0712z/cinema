@@ -23,6 +23,36 @@ setInterval (() => show ((current + 1) % count), 4000);
 
 show(0);
 
+// Slideshow image clicks
+const slideImages = document.querySelectorAll(".slides img");
+
+for (let i = 0; i < slideImages.length; i++) {
+
+    slideImages[i].onclick = function () {
+
+        const linkParam = this.dataset.link;
+        const params = new URLSearchParams(linkParam);
+
+        // Movie
+        if (params.has("movie")) {
+
+            window.location.href =
+                "booking.html?movie=" + params.get("movie");
+
+        }
+
+        // Hall
+        else if (params.has("hall")) {
+
+            window.location.href =
+                "movies.html?hall=" + params.get("hall");
+
+        }
+
+    };
+
+}
+
 // Email Subscribe
 document.getElementById("subscribe").onclick = function () {
     var email = document.getElementById("email").value;

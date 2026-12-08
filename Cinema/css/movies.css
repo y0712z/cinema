@@ -354,9 +354,6 @@ body {
 }
 
 @media (min-width: 768px) {
-   body {
-        padding: 1.5em;
-    }
 
     /* Hall selection */
     .hall-section {
@@ -394,6 +391,7 @@ body {
         width: 100%;
     }
 
+
       main {
         width: 100%;
         max-width: 1600px;
@@ -402,7 +400,7 @@ body {
     }
 
     body {
-        padding: 0 24px;
+        padding: 1em;
         margin: 0;
         box-sizing: border-box;
     }
@@ -437,10 +435,12 @@ body {
         max-width: none;
         box-sizing: border-box;
     }
+
+    
 }
 
 /* DESKTOP */
-@media (min-width: 1210px) {
+@media (min-width: 1270px) {
 
     main {
         width: 100%;

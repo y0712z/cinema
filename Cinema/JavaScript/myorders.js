@@ -27,6 +27,7 @@ let allReminders = readJSON(userKey("remindMovies"), []);
 const lastOrderRef = localStorage.getItem("lastOrderRef");
 let redeemed = readJSON(userKey("redeemedRewards"), []);   //code, date, collected
 let collectedIds = readJSON(userKey("collectedFood"), []); //order ids already collected
+let currentTab = "upcoming";
 
 //turn payment.js orders into simple shape this page use
 function convertOrder(o) {
@@ -464,19 +465,23 @@ function showTickets(tab) {
 }
 
 $("upcomingBtn").onclick = function () {
-    $("upcomingBtn").classList.add('active');
+    $("upcomingBtn").classList.add("active");
     $("pastBtn").classList.remove("active");
+    currentTab = "upcoming";
     showTickets("upcoming");
+    showFood("upcoming");
 };
 
 $("pastBtn").onclick = function () {
     $("pastBtn").classList.add('active');
     $("upcomingBtn").classList.remove("active");
+    currentTab = "past"
     showTickets("past");
+    showFood("past");
 };
 
 //food and drinks (only for shows not happeni9ng yet)
-function showFood() {
+function showFood(tab = currentTab) {
     let active = "";
     let history = "";
 
@@ -572,16 +577,19 @@ function showFood() {
         }
     }
 
-    if (active === "") {
-        active = `<div class = "card empty">No food or drinks ordered.</div>`
+       if (tab === "upcoming") {
+        if (active === "") {
+            active = `<div class="card empty">No food or drinks to collect.</div>`;
+        }
+        $("food").innerHTML = active;
+    }
+    else {
+        if (history === "") {
+            history = `<div class="card empty">No past food or drinks yet.</div>`;
+        }
+        $("food").innerHTML = history;
     }
 
-    if (history !== "") {
-        history = `<h3 class = "history_title">Past food and drinks</h3>` + history;
-    }
-
-
-    $("food").innerHTML = active + history;
 }
 
 function collectOrder(id) {

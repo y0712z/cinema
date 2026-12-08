@@ -581,3 +581,62 @@ textarea {
     }
 
 }
+
+/*redeem button*/
+.redeem_btn {
+    display: block;
+    margin-top: 10px;
+    width: 100%;
+}
+
+.collect_row {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 28px;
+}
+
+/*collected button*/
+.collect_btn {
+    width: auto;
+    margin-top: 0;
+    padding: 8px 22px;
+    font-size: 13px;
+}
+
+.history_title {
+    margin: 28px 0 12px;
+    color: var(--muted);
+}
+
+/*popup*/
+.modal_overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 1000;
+}
+
+.modal {
+    max-width: 340px;
+    width: 100%;
+    padding: 28px;
+    text-align: center;
+}
+
+.modal h3 {
+    margin: 0 0 16px;
+}
+
+.modal .qr {
+    margin: 0 auto 16px;
+}
+
+.modal p {
+    color: var(--muted);
+    font-size: 14px;
+    margin: 16px 0;
+}

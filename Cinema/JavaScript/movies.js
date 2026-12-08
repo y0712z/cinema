@@ -176,10 +176,6 @@ function showComingsoon(type) {
     document.getElementById("home-soon-list").innerHTML = html;
 }
 
-// REMIND AND PREBOOK BUTTON
-
-var remind = JSON.parse(localStorage.getItem("remindMovies")) || [];
-
 
 // ===================================
 // HOMEPAGE REMIND AND PREBOOK
@@ -241,7 +237,7 @@ if (actionButton) {
 
 function setMovieReminder(movie) {
 
-    var remind = JSON.parse(localStorage.getItem("remindMovies")) || [];
+    var remind = JSON.parse(localStorage.getItem(userkey("remindMovies"))) || [];
 
     // Check whether reminder already exists
     var alreadyReminded = remind.some(function(m) {
@@ -263,7 +259,7 @@ function setMovieReminder(movie) {
         remind.push(movie);
 
         // Save reminders
-        localStorage.setItem("remindMovies", JSON.stringify(remind));
+        localStorage.setItem(userKey("remindMovies"), JSON.stringify(remind));
 
         showPopup(
             "Reminder Set!",

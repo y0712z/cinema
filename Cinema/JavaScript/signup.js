@@ -138,22 +138,22 @@ function checkStep1() {
     return allGood;
 }
 
-//check step 2 (password and comfirm pass)
+//check step 2 (password and confirm pass)
 function checkStep2() {
     var allGood = true;
     var password = document.getElementById("password").value;
-    var comfirm = document.getElementById("comfirm").value;
+    var confirm = document.getElementById("confirm").value;
 
     showError("password", "");
-    showError("comfirm", "");
+    showError("confirm", "");
 
     if (password.length < 8) {
         showError("password", "Use at least 8 characters");
         allGood = false;
     }
 
-    if (comfirm !== password || comfirm === "") {
-        showError("comfirm", "Passwords do not match");
+    if (confirm !== password || confirm === "") {
+        showError("confirm", "Passwords do not match");
         allGood = false;
     }
 
@@ -249,6 +249,7 @@ nextButton.addEventListener("click", function() {
     }
 });
 
+//Back button: go back the previous step
 backButton.addEventListener("click", function() {
     if (currentStep > 1) {
         currentStep = currentStep -1;
@@ -276,8 +277,8 @@ document.getElementById("showPassword").addEventListener("click", function() {
     togglePassword("password", "showPassword");
 });
 
-document.getElementById("showComfirm").addEventListener("click", function() {
-    togglePassword("comfirm", "showComfirm");
+document.getElementById("showConfirm").addEventListener("click", function() {
+    togglePassword("confirm", "showConfirm");
 });
 
 

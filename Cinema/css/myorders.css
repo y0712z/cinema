@@ -1,5 +1,4 @@
 /*1. Base and page wrapper*/
-
 html {
     scroll-behavior: smooth;
 }
@@ -14,7 +13,6 @@ html {
     color: var(--text);
 }
 
-/* Long headings wrap instead of overflowing */
 .orders_page h2 {
     max-width: 100%;
     white-space: normal;
@@ -28,8 +26,7 @@ html {
 }
 
 
-/*2. SHARED PARTS*/
-
+/*2. Shared parts*/
 /* Rounded dark box used all over the page */
 .card {
     background: var(--surface);
@@ -37,7 +34,6 @@ html {
     border-radius: 18px;
 }
 
-/* --- Buttons --- */
 .button {
     background: none;
     border: 1px solid var(--text);
@@ -55,14 +51,12 @@ html {
     color: var(--red);
 }
 
-/* Link that looks like a button (guest "Log in") */
 a.button {
     display: inline-block;
     text-decoration: none;
     flex: none;
 }
 
-/* Gold (main action) button */
 .button.gold {
     background: var(--gold);
     border-color: var(--gold);
@@ -75,7 +69,7 @@ a.button {
     color: var(--text);
 }
 
-/* --- Pills (rounded Upcoming / Past buttons) --- */
+/* Pills (rounded Upcoming / Past buttons) */
 .pill {
     background: none;
     border: 1px solid var(--text);
@@ -94,7 +88,7 @@ a.button {
     color: var(--gold-ink);
 }
 
-/* --- Small gold label (e.g. "Collected", "3 days to go") --- */
+/* Small gold label (e.g. "Collected", "3 days to go") */
 .tag {
     background: color-mix(in srgb, var(--gold) 25%, transparent);
     color: var(--gold-text);
@@ -105,14 +99,12 @@ a.button {
     white-space: nowrap;
 }
 
-/* --- "Nothing here yet" box --- */
 .empty {
     padding: 22px;
     text-align: center;
     color: var(--muted);
 }
 
-/* --- Movie poster (image is set by JS) --- */
 .poster {
     position: relative;
     overflow: hidden;
@@ -125,7 +117,7 @@ a.button {
     background-position: center;
 }
 
-/* --- Pickup / reward code box (used in food cards and the popup) --- */
+/* Pickup / reward code box (used in food cards and the popup) */
 .pickup {
     border: 1px dashed var(--gold);
     border-radius: 10px;
@@ -142,7 +134,7 @@ a.button {
     letter-spacing: 3px;
 }
 
-/* --- Fake QR code (11 x 11 grid of squares) --- */
+/* Fake QR code */
 .qr {
     width: 112px;
     height: 112px;
@@ -155,16 +147,14 @@ a.button {
 }
 
 .qr i {
-    background: #fff;       /* white square */
+    background: #fff;  /* white square */
 }
 
 .qr i.black {
-    background: #111;       /* black square */
+    background: #111; /* black square */
 }
 
-
 /*3. Top row (section title on the left, Upcoming/Past pills on the right)*/
-
 .top_row {
     display: flex;
     justify-content: space-between;
@@ -182,7 +172,6 @@ a.button {
 
 
 /*4. Profile strip and points*/
-
 /* The whole strip: avatar, name, points, log out */
 .strip {
     display: flex;
@@ -196,8 +185,8 @@ a.button {
 .avatar {
     width: 54px;
     height: 54px;
-    border-radius: 50%;         /* perfect circle */
-    background: var(--gold);    /* JS overrides with the profile colour */
+    border-radius: 50%;  /* perfect circle */
+    background: var(--gold); /* JS overrides with the profile colour */
     color: var(--gold-ink);
     font-weight: bold;
     font-size: 20px;
@@ -282,9 +271,8 @@ a.button {
 }
 
 
-/*5. Payment comfirmation banner (only after a new payemnt*/
-
-.comfirm {
+/*5. Payment confirmation banner (only after a new payemnt*/
+.confirm {
     background: color-mix(in srgb, var(--green) 22%, transparent);
     border: 1px solid var(--green);
     border-radius: 14px;
@@ -295,7 +283,7 @@ a.button {
 }
 
 /* Keeps it hidden until JS removes the hidden attribute */
-.comfirm[hidden] {
+.confirm[hidden] {
     display: none;
 }
 
@@ -313,14 +301,12 @@ a.button {
     flex: none;
 }
 
-.comfirm span {
+.confirm span {
     color: var(--muted);
     font-size: 14px;
 }
 
-
 /*Upcoming tickets (posters, details, qr)*/
-
 .order {
     display: flex;
     overflow: hidden;
@@ -399,7 +385,6 @@ a.button {
 
 
 /* 7. Food and drinks (upcoming orders + free popcorn rewards)*/
-
 .food {
     padding: 24px;
     margin-bottom: 16px;
@@ -425,7 +410,7 @@ a.button {
     font-size: 15px;
 }
 
-/* One food item per line: "2 x Popcorn ........ RM 20.00" */
+/* One food item per line */
 .line {
     display: flex;
     justify-content: space-between;
@@ -459,9 +444,7 @@ a.button {
     font-size: 13px;
 }
 
-
 /* 8. Small rows (past tickets + reminders) */
-
 .row {
     display: flex;
     align-items: center;
@@ -490,9 +473,7 @@ a.button {
     font-size: 14px;
 }
 
-
 /* 9. Past food (expandable card, uses <details> */
-
 .past_food {
     padding: 0;
     margin-bottom: 14px;
@@ -500,7 +481,7 @@ a.button {
     overflow: hidden;
 }
 
-/* Clickable header: [movie + date] [tag] [total + "View items"] */
+/* Clickable header */
 .past_food_header {
     display: grid;
     grid-template-columns: 1fr auto auto;
@@ -549,7 +530,7 @@ a.button {
     font-size: 12px;
 }
 
-/* When open: swap "View items⌄" for "Hide items⌃" */
+/* When open: swap "View items" for "Hide items" */
 .past_food[open] .expand_text {
     font-size: 0;
 }
@@ -595,9 +576,7 @@ a.button {
     font-size: 15px;
 }
 
-
 /* 10. Review form*/
-
 /* Two columns: movie + rating | review text */
 .review {
     padding: 28px;
@@ -679,9 +658,7 @@ textarea {
     color: var(--red);
 }
 
-
 /* 11. Reward pop-up (modal)*/
-
 /* Dark background covering the whole screen */
 .modal_overlay {
     position: fixed;
@@ -717,8 +694,7 @@ textarea {
 }
 
 
-/*12. Responsive (at the end so will override the normal styles)*/
-
+/*12. Responsive */
 /* --- Tablet / small laptop --- */
 @media (min-width: 730px) and (max-width: 1260px) {
     .orders_page {
@@ -726,7 +702,7 @@ textarea {
     }
 }
 
-/* --- Phones --- */
+/* Phones*/
 @media (max-width: 729px) {
     .orders_page {
         padding-top: 20px;
@@ -806,7 +782,7 @@ textarea {
         gap: 10px 14px;
     }
 
-    .row_text {
+    .row .text {
         flex: 1 1 140px;
         min-width: 0;
     }

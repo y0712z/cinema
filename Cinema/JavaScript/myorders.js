@@ -120,7 +120,7 @@ const MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "
 function showDateTime(order) {
 
     const dateText = order.date;
-    const timeText = order.time || "";
+    const timeText = order.time || "".trim();
 
     let year, month, day;
 
@@ -387,8 +387,8 @@ function showRewardPopup(code) {
     };
 }
 
-//7. Payment comfirmation banner (only after a new payment: ?new=1)
-function showComfirmation() {
+//7. Payment confirmation banner (only after a new payment: ?new=1)
+function showConfirmation() {
     const params = new URLSearchParams(window.location.search);
 
     //Not new payments: keep banner hidden
@@ -406,8 +406,8 @@ function showComfirmation() {
         text += " Log in or sign up next time to collect points."
     }
 
-    $("comfirmText").textContent = text;
-    $("comfirm").hidden = false;
+    $("confirmText").textContent = text;
+    $("confirm").hidden = false;
 
 }
 
@@ -881,7 +881,7 @@ $("pastBtn").onclick = function () {
 
 //13. Start up (runs when page loads)
 showProfile();
-showComfirmation();
+showConfirmation();
 showTickets("upcoming");
 showFood();
 showReminders();

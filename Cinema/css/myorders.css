@@ -800,4 +800,20 @@ textarea {
     .past_food_total {
         flex: 0 0 auto;
     }
+
+    .row {
+        flex-wrap: wrap;
+        gap: 10px 14px;
+    }
+
+    .row_text {
+        flex: 1 1 140px;
+        min-width: 0;
+    }
+
+    .row .button {
+        padding: 6px 14px;
+        font-size: 13px;
+        margin-left: auto;
+    }
 }

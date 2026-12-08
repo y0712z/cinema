@@ -530,7 +530,8 @@ function chooseSeats() {
             date: selectedDate,
             time: selectedTime,
             venue: selectedCinema,
-            hall: selectedHallName
+            hall: selectedHallName,
+            hallKey: selectedHallKey
         }
     };
 

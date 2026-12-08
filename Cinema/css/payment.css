@@ -3,8 +3,8 @@ main {
     font-family: Arial, sans-serif;
     background-color: var(--bg);
     color: var(--text);
-    padding: 0 20px 100px 20px;
-    margin-top:60px;
+    padding: 0px 20px 100px 20px;
+    margin-top:50px;
     display: grid;
     gap: 30px;
 }
@@ -229,17 +229,30 @@ main #bank-popup .close-icon:hover {
     padding: 15px;
     border-radius:15px;
     align-self: start;
+    margin-top: 20px;
 }
 
-.order h2 { margin: 0 0 20px 0; }
+.order h2 {
+    font-size: 18px;
+    margin:0 0 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid var(--line);
+}
 
 .movie-box {display: flex; margin-bottom: 20px;} /* movie box */
-.movie-box img { width: 70px; height: auto; align-self:start; border: 8px; margin-right:12px;}
+.movie-box img { width: 90px; height: auto; align-self:start; border: 8px; margin-right:12px;}
 .movie-info p { font-size: 13px; color:var(--muted); margin-bottom: 4px;}
 .movie-info .movie-name { font-size: 16px; font-weight: bold; color: var(--gold); margin-bottom: 8px;}
 
 .ticket-summary { margin-bottom:20px;}
 #ticket-items .order-row {
+    background-color: var(--bg);
+    padding: 12px;
+    margin-bottom: 8px;
+    border-radius: 8px;
+}
+
+#order-items .order-row {
     background-color: var(--bg);
     padding: 12px;
     margin-bottom: 8px;

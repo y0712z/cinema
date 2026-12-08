@@ -83,7 +83,7 @@
                 <div class="ticket-info">
                     <h3>Child</h3>
                     <p>Ages 3 to 12</p>
-                    <span class="price">RM 20.00</span>
+                    <span class="price"></span>
                 </div>
                 <div class="counter">
                     <button class="minus">-</button>
@@ -96,7 +96,7 @@
                 <div class="ticket-info">
                     <h3>Adult</h3>
                     <p>Ages 13 and above</p>
-                    <span class="price">RM 28.00</span>
+                    <span class="price"></span>
                 </div>
                 <div class="counter">
                     <button class="minus">-</button>
@@ -109,7 +109,7 @@
                 <div class="ticket-info">
                     <h3>Senior</h3>
                     <p>Ages 60 and above</p>
-                    <span class="price">RM 20.00</span>
+                    <span class="price"></span>
                 </div>
                 <div class="counter">
                     <button class="minus">-</button>
@@ -122,7 +122,7 @@
                 <div class="ticket-info">
                     <h3>Student</h3>
                     <p>Valid student ID (Sunway, Monash, Taylor's etc.)</p>
-                    <span class="price">RM 24.00</span>
+                    <span class="price"></span>
                 </div>
                 <div class="counter">
                     <button class="minus">-</button>
@@ -133,11 +133,11 @@
         </main>
 
         <aside class="summary-bar">
+            
             <div class="summary-content">
-
-                <!-- desktop only-->
-                <div class="summary-extra">
-                    <h2>Order Summary</h2>
+                <h2>Order Summary</h2>  
+                <!-- always visible on desktop, expandable on mobile -->
+                <div id ="order-details" class="summary-extra">
 
                     <div class="movie-box">
                         <img class="summary-poster" src="" alt="Movie Poster">
@@ -147,6 +147,7 @@
                             <p id="summary-date"></p>
                             <p id="summary-time"></p>
                             <p id="summary-hall"></p>
+                            <p id="summary-seats"></p>
                         </div>
                     </div>
 
@@ -155,10 +156,16 @@
                     <ul id="order-items"></ul>
                 </div>
 
+                <!--subtotal and expand -->
                 <div class="summary-text">
-                    <p>Tickets: <span id="ticket-count"></span></p>
-                    <span>Subtotal</span>
-                    <p id="total"></p>
+                    <div class="subtotal" onclick="toggleOrder()">
+                        <span>Subtotal</span>
+
+                        <div class="subtotal-right">
+                            <span class="price" id="total"> RM0.00</span>
+                            <button type="button" id="order-arrow">^</button>
+                        </div>
+                    </div>
                 </div>
 
                 <a href="food.html" class="summary-btn"

@@ -243,6 +243,7 @@ main h1 {
 
 .summary-label {
     font-size: 12px;
+    font-weight: bold;
     color: var(--muted);
     margin-bottom: 15px;
 }
@@ -254,6 +255,14 @@ main h1 {
 }
 
 .subtotal .price { padding:0; margin:0; color:var(--gold);}
+
+#ticket-items .order-row,
+#order_items .order-row {
+    background-color: var(--bg);
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 8px;
+}
 
 /* expand order summary box */
 .order-details {
@@ -328,13 +337,11 @@ main h1 {
     display:flex; margin-bottom: 20px;
 }
 
-.movie-box img {width: 70px; height: auto; border-radius:8px; margin-right:12px;}
+.movie-box img { width: 90px; height: auto; align-self: flex-start; margin-right:12px;}
 
-.movie-name { font-weight:bold; color:var(--gold); margin-bottom: 8px;}
+.movie-info p { font-size: 13px; color:var(--muted); margin: 0 0 4px;}
 
-.movie-info p { font-size: 13px; color:var(--muted); margin-bottom: 4px;}
-
-.movie-info .movie-name { font-size: 16px; color:var(--gold);}
+.movie-info .movie-name { margin:0 0 8px; font-size: 16px; color:var(--gold);}
 
 /* smaller button in front of each row */
 .remove { width: 22px; height: 22px; margin-right:6px; border:none; border-radius: 6px; background-color: var(--line); color:var(--text);}
@@ -474,7 +481,7 @@ footer {
         bottom: 0;
         left: 0;
         right: 0;
-        border-top: 1px solid var(--line);
+        border: none;
         font-family: Arial;
         z-index: 9999;
         max-height: 80vh;
@@ -512,13 +519,10 @@ footer {
         font-size: 13px;
     } 
 
-    .order {
+   .order {
         position: sticky;
-        top: 140px;
+        top: 143.5px;
         align-self: start;
-        max-height: calc(100vh - 110px);
-        overflow-y: auto;
-        z-index: 9999;
         max-height: 80vh;
         overflow-y: auto;
     }

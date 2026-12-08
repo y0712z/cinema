@@ -99,7 +99,7 @@ function saveCart() {
 // Small helper functions
 // 5 -> "RM5.00"
 function money(number) {
-    return "RM" + number.toFixed(2);
+    return "RM " + number.toFixed(2);
 }
 
 // make one line for the order summary. Text is on the left and price is on the right.
@@ -140,9 +140,9 @@ function showSummary() {
 
         document.getElementById("movie-poster").src = booking.movie.poster;
         document.getElementById("movie-name").textContent = booking.movie.title;
-        document.getElementById("movie-date").textContent = booking.movie.date;
-        document.getElementById("movie-time").textContent = booking.movie.time;
-        document.getElementById("movie-venue").textContent = booking.movie.venue;
+        document.getElementById("movie-date").textContent = "Date: " + booking.movie.date;
+        document.getElementById("movie-time").textContent = "Show Time: " + booking.movie.time;
+        document.getElementById("movie-venue").textContent = "Venue: " + booking.movie.venue + ", " + booking.movie.hall;
         document.getElementById("movie-seats").textContent = "Seats: " + seats.join(", ");
     } 
     else {

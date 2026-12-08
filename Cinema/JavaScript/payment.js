@@ -78,16 +78,17 @@ document.getElementById("movie-name").textContent =
     booking.movie.title || "Unknown Movie";
 
 document.getElementById("movie-date").textContent =
-    "Date : " + (booking.movie.date || "-");
+    "Date: " + (booking.movie.date || "-");
 
 document.getElementById("movie-time").textContent =
-    "Show Time : " + (booking.movie.time || "-");
+    "Show Time: " + (booking.movie.time || "-");
 
 document.getElementById("movie-venue").textContent =
-    "Venue : " + (booking.movie.venue || "-");
+    "Venue: " + (booking.movie.venue || "-") +
+    ", " + (booking.movie.hall || "-");;
 
 document.getElementById("movie-seats").textContent =
-    "Seats : " + seats.join(", ");
+    "Seats: " + seats.join(", ");
 
 } else {
 

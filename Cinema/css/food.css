@@ -8,6 +8,7 @@ main {
     padding: 50px 20px 100px 20px; 
     display: grid; 
     gap: 30px;
+    position: relative;
 }
 
 body {
@@ -24,10 +25,32 @@ main h1, main h2, main p {
 
 main a { text-decoration: none; color: var(--gold); }
 
+/*back button */
+.back-button {
+    background: none;
+    border: 2px solid var(--muted);
+    border-radius: 50%;
+    color: var(--muted);
+    font-size: 25px;
+    cursor: pointer;
+    padding: 5px 10px;
+    position: absolute;
+    left: 0px;
+    top: 10px;
+}
+
+.back-button:hover {
+    border: 2px solid var(--gold);
+    color: var(--gold-text);
+}
+
+
 /* title and description */
 main h1 {
-  font-size: 30px;
-  margin-bottom: 10px;
+    display: inline-block; 
+    vertical-align: middle;
+    font-size: 30px;
+    margin-bottom: 10px;
 }
 
 .subtitle {
@@ -343,6 +366,7 @@ main h1 {
 
 .movie-info .movie-name { margin:0 0 8px; font-size: 16px; color:var(--gold);}
 
+
 /* smaller button in front of each row */
 .remove { width: 22px; height: 22px; margin-right:6px; border:none; border-radius: 6px; background-color: var(--line); color:var(--text);}
 
@@ -388,6 +412,13 @@ footer {
     }
 
     body main > *{min-width: 0; max-width: 100%;}
+    
+    .back-button {
+        font-size: 20px;
+        padding: 3px 7px;
+        top: 48px;
+        left: -25px;
+    }
 
     .tabs{
         display: flex;
@@ -472,6 +503,7 @@ footer {
 
 /* Tablet version 2 per row */
 @media (min-width: 768px) {
+
     .food_items {
         grid-template-columns: 1fr 1fr;
     }

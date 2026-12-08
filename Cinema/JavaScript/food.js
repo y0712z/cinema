@@ -278,3 +278,8 @@ function toggleOrder() {
 }
 
 showSummary();
+
+// Back to previous page
+function goBack() {
+    history.back();
+}

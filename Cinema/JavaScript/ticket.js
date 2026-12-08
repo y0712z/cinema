@@ -272,3 +272,8 @@ function toggleOrder() {
     details.classList.toggle("expand");
     arrow.classList.toggle("expand");
 }
+
+// Back to previous page
+function goBack() {
+    history.back();
+}

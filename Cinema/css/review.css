@@ -1,6 +1,4 @@
-/* =================================
-   REVIEWS SECTION - MOBILE DEFAULT
-================================= */
+/* 1. Review section and container (mobile = base) */
 
 .review-section {
     width: 100%;
@@ -25,7 +23,8 @@
     padding: 20px;
 }
 
-/* Header */
+/* 2. Header (title on the left, link on the right) */
+
 .reviews-header {
     display: flex;
     justify-content: space-between;
@@ -45,7 +44,6 @@
     color: var(--muted);
 }
 
-
 .reviews-header .more-info {
     margin-top: 35px;
     font-size: 14px;
@@ -57,8 +55,13 @@
     margin-bottom: -8px;
 }
 
-/* Rating summary box */
+/* 3. Rating summary (average on the left, breakdown on the right) */
+
 .review-summary {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+
     background: var(--surface);
     border: 1px solid var(--line);
     border-radius: 16px;
@@ -66,9 +69,19 @@
     margin-bottom: 28px;
 }
 
+/* Average rating */
+.rating-overview {
+    flex: 0 0 180px;
+}
+
 .rating-overview h1 {
     font-size: 56px;
     margin: 0;
+}
+
+.rating-overview p {
+    color: var(--muted);
+    margin: 5px 0 20px;
 }
 
 .summary-stars {
@@ -83,17 +96,36 @@
     margin: 10px 0;
 }
 
-.rating-overview p {
-    color: var(--muted);
-    margin: 5px 0 20px;
-}
-
-/* Rating breakdown */
+/* Rating breakdown rows */
 .rating-breakdown {
     display: flex;
     flex-direction: column;
     gap: 13px;
+    flex: 1;
+    min-width: 0;
 }
+
+.rating-row {
+    display: grid;
+    grid-template-columns: 35px 1fr 40px;
+    align-items: center;
+    gap: 10px;
+}
+
+.rating-bar {
+    height: 8px;
+    background: #292936;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.rating-fill {
+    height: 100%;
+    background: var(--gold);
+    border-radius: 20px;
+}
+
+/* 4. Review list (scrolls sideways) */
 
 .reviews {
     display: flex;
@@ -104,26 +136,25 @@
     scrollbar-width: none;
 }
 
-
 /* Horizontal review container */
-#review-list, 
+#review-list,
 #movie-reviews {
     display: flex;
     flex-direction: row;
-    align-items: flex-start;
+    align-items: stretch;
     gap: 25px;
 
     width: 100%;
-    height: 350px;
+    height: auto;
+    min-height: 350px;
 
     overflow-x: auto;
-    overflow-y: hidden;
+    overflow-y: visible;
 
     padding: 25px;
     margin: -10px 15px -30px 15px;
 
     box-sizing: border-box;
-
     background: transparent;
 
     scroll-behavior: smooth;
@@ -131,15 +162,26 @@
     scrollbar-width: none;
 }
 
+/* Arrow buttons sit in the middle of the cards */
+#review-scroll .scroll-btn {
+    top: 45%;
+}
 
+/* 5. Review cards (user, movie, delete button) */
+
+.review-card {
+    position: relative;
+}
 
 /* Individual review card */
 #review-list .review-card,
 #movie-reviews .review-card {
     flex: 0 0 345px;
-
-    height: 260px;
+    height: auto;
     min-height: 260px;
+
+    display: flex;
+    flex-direction: column;
 
     scroll-snap-align: start;
 
@@ -149,6 +191,21 @@
 
     padding: 20px;
     box-sizing: border-box;
+
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+}
+
+/* Card lifts and turns gold on hover */
+.review-card.clickable {
+    cursor: pointer;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+#review-list .review-card.clickable:hover,
+#movie-reviews .review-card.clickable:hover {
+    transform: translateY(-4px);
+    border-color: var(--gold);
 }
 
 /* User information */
@@ -193,7 +250,7 @@
     flex-shrink: 0;
 }
 
-/* Movie title */
+/* Movie title and experience */
 .review-movie {
     font-size: 17px;
     margin: 12px 0;
@@ -204,62 +261,15 @@
     font-size: 14px;
 }
 
-#review-scroll .scroll-btn {
-    top: 45%;
+/* Review comment */
+.review-card p {
+    max-width: 100%;
+    overflow-wrap: break-word;
+    word-break: normal;
+    line-height: 1.4;
 }
 
-/* Rating summary: average on left, breakdown on right */
-.review-summary {
-    display: flex;
-    align-items: center;
-    gap: 35px;
-}
-
-.rating-overview {
-    flex: 0 0 180px;
-}
-
-.rating-breakdown {
-    flex: 1;
-    min-width: 0;
-}
-
-/* Rating breakdown rows */
-.rating-row {
-    display: grid;
-    grid-template-columns: 35px 1fr 40px;
-    align-items: center;
-    gap: 10px;
-}
-
-.rating-bar {
-    height: 8px;
-    background: #292936;
-    border-radius: 20px;
-    overflow: hidden;
-}
-
-.rating-fill {
-    height: 100%;
-    background: var(--gold);
-    border-radius: 20px;
-}
-
-.review-card {
-    position: relative;
-}
-
-.review-card.clickable {
-    cursor: pointer;
-    transition: transform 0.2s ease, border-color 0.2s ease;
-}
-
-#review-list .review-card.clickable:hover,
-#movie-reviews .review-card.clickable:hover {
-    transform: translateY(-4px);
-    border-color: var(--gold);
-}
-
+/* Delete button (top right of the card) */
 .delete-review {
     position: absolute;
     top: 12px;
@@ -283,7 +293,9 @@
     color: var(--red);
 }
 
-/* Mobile */
+/* 6. Responsive (at the end so it overrides the normal styles) */
+
+/* --- Phones (600px and down) --- */
 @media (max-width: 600px) {
 
     .reviews-header {
@@ -297,6 +309,7 @@
     .review-container .more-info {
         margin: 40px 20px -15px -10px;
     }
+
     .review-container {
         padding: 12px;
     }
@@ -335,22 +348,33 @@
         gap: 8px;
     }
 
-    /* Review list: remove the extra margin and fixed height */
+    /* Review list */
     #review-list,
     #movie-reviews {
         height: auto;
+        min-height: 0;
+
         margin: 0;
         padding: 10px;
         gap: 12px;
+
+        align-items: stretch;
+        overflow-y: visible;
+
         scroll-padding: 0 10px;
     }
 
-    /* One card fills the visible width */
+    /* Review cards */
     #review-list .review-card,
     #movie-reviews .review-card {
         flex: 0 0 100%;
         height: auto;
         min-height: 240px;
+    }
+
+    /* Review text */
+    .review-card p {
+        overflow-wrap: break-word;
     }
 
     /* Keep the username away from the delete button */

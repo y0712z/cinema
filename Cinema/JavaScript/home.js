@@ -1,39 +1,56 @@
+// 1. Homepage slideshow
 const slides = document.querySelector('.slides');
 const count = slides.children.length;
 const dotsBox = document.querySelector('.dots');
 let current = 0;
 
-// one dot per image
-for (let i=0; i<count; i++) {
+
+// Create one navigation dot for each slideshow image
+for (let i = 0; i < count; i++) {
     const dot = document.createElement('button');
+
+    // Display the corresponding slide when a dot is clicked
     dot.onclick = () => show(i);
+
     dotsBox.appendChild(dot);
 }
 
-function show (i) {
+
+// Display the selected slideshow image
+function show(i) {
     current = i;
-    slides.scrollTo({left: slides.clientWidth * i});
-    dotsBox.querySelectorAll('button').forEach((d,n) =>
+
+    // Scroll to the selected image
+    slides.scrollTo({
+        left: slides.clientWidth * i
+    });
+
+    // Update the active navigation dot
+    dotsBox.querySelectorAll('button').forEach((d, n) =>
         d.classList.toggle('active', n === i)
     );
 }
 
-// autoplay every 4 seconds
-setInterval (() => show ((current + 1) % count), 4000);
 
+// Automatically change slideshow image every 4 seconds
+setInterval(() => show((current + 1) % count), 4000);
+
+// Display the first slideshow image when the page loads
 show(0);
 
-// Slideshow image clicks
+
+// 2. Slideshow image clicks
 const slideImages = document.querySelectorAll(".slides img");
 
 for (let i = 0; i < slideImages.length; i++) {
 
     slideImages[i].onclick = function () {
 
+        // Get the link information from the selected image
         const linkParam = this.dataset.link;
         const params = new URLSearchParams(linkParam);
 
-        // Movie
+        // Redirect to booking page if a movie is selected
         if (params.has("movie")) {
 
             window.location.href =
@@ -41,7 +58,7 @@ for (let i = 0; i < slideImages.length; i++) {
 
         }
 
-        // Hall
+        // Redirect to movies page if a hall is selected
         else if (params.has("hall")) {
 
             window.location.href =
@@ -53,11 +70,15 @@ for (let i = 0; i < slideImages.length; i++) {
 
 }
 
-// Email Subscribe
+
+// 3. Email subscription
 document.getElementById("subscribe").onclick = function () {
     var email = document.getElementById("email").value;
 
-    if (!email.includes("@") || !email.includes(".") ) {
+    // Check whether the email contains "@" and "."
+    if (!email.includes("@") || !email.includes(".")) {
+
+        // Display warning popup for invalid email
         showPopup(
             "Invalid Email!",
             "Please enter a valid email.",
@@ -66,13 +87,16 @@ document.getElementById("subscribe").onclick = function () {
         );
 
     } else {
+
+        // Display success popup for successful subscription
         showPopup(
             "Subscription Sucessful!",
             "Thanks for subscribing!",
             "../Images/Logo and Icon/success_icon.svg",
             "success"
         );
-        
+
+        // Clear the email input after successful subscription
         document.getElementById("email").value = "";
     }
 };

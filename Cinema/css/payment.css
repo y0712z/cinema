@@ -7,13 +7,14 @@ main {
     margin-top:50px;
     display: grid;
     gap: 30px;
+    position: relative;
 }
 
 main * { box-sizing: border-box; }
 
 main h1, main h2, main p { margin: 0; }
 
-main h1 { font-size: 30px; margin-bottom: 13px; font-weight: bold; font-family: Arial, Helvetica, sans-serif;}
+main h1 { font-size: 30px; margin-bottom: 13px; font-weight: bold; display: inline-block; vertical-align: middle; font-family: Arial, Helvetica, sans-serif;}
 main h2 { font-size: 20px; margin:25px 0 10px 0; }
 main a { text-decoration: none; }
 
@@ -24,6 +25,24 @@ main .demo-note { /*demo setting */
     padding: 10px 15px;
     margin-bottom: 10px;
     border-radius: 10px;
+}
+
+.back-button {
+    background: none;
+    border: 2px solid var(--muted);
+    border-radius: 50%;
+    color: var(--muted);
+    font-size: 25px;
+    cursor: pointer;
+    padding: 5px 10px;
+    position: absolute;
+    left: 0px;
+    top: 10px;
+}
+
+.back-button:hover {
+    border: 2px solid var(--gold);
+    color: var(--gold-text);
 }
 
 /* form fields */
@@ -302,6 +321,20 @@ main .summary-label {
 
 /* remove the cinema logo from the footer */
 footer { background-image: none;}
+
+/*mobile/tablet*/
+@media (max-width: 1023px) {
+
+    main{
+        padding:7px 10px 0 13px;
+    }
+    .back-button {
+        font-size: 20px;
+        padding: 3px 7px;
+        top: 5px;
+        left: -25px;
+    }
+}
 
 /* for computer: form on the left, summary on the right */
 @media (min-width: 1024px) {

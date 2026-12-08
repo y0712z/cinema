@@ -4,15 +4,22 @@
 }
 
 .page {
-    max-width: 1600px;
-    margin-top: 80px;
+    width:100%;
+    max-width: 767px;
+    margin-top: 50px;
+    padding: 5px 10px 130px; 
+    box-sizing: border-box;     
     font-family: Arial;
     color: var(--text);
+    position: relative;
 }
 
+
 .page h1 {
-    margin: 25px 0 12px;
-    font-size: 2em;
+    margin: 0 0 15px;
+    font-size: 30px;
+    display: inline-block;
+    vertical-align: middle;
 }
 
 .subtitle {
@@ -26,6 +33,31 @@
     letter-spacing: 0.5px;
     margin: 0 0 5px;
 }
+
+.back-button {
+    background: none;
+    border: 2px solid var(--muted);
+    border-radius: 50%;
+    color: var(--muted);
+    font-size: 25px;
+    cursor: pointer;
+    padding: 5px 10px;
+    position: absolute;
+    margin-left: -40px;
+    top: 40px;
+}
+
+.back-button:hover {
+    border: 2px solid var(--gold);
+    color: var(--gold-text);
+}
+
+.page .back-button {
+    display: inline-block;
+    vertical-align: middle;
+    margin-right: 10px;
+}
+
 /* screen */
 
 .screen-wrap {
@@ -34,6 +66,7 @@
     padding: 0 28px;
     box-sizing: border-box;
     text-align: center;
+    transform: translateX(20px);
 }
 
 .hall-name {
@@ -187,6 +220,16 @@ footer {
     background-image: none;
 }
 
+/*mobile/tablet*/
+@media (max-width: 1023px) {
+    .back-button {
+    font-size: 20px;
+    padding: 3px 7px;
+    top: 5px;
+    left: 15px;
+}
+}
+
 /*desktop view*/
 @media (min-width: 1024px) {
     
@@ -202,7 +245,7 @@ footer {
    .page {
         max-width: none;
         margin: 0;
-        padding: 5px 20px 30px;
+        padding: 10px 20px 30px;
     }
 
     .page h1{

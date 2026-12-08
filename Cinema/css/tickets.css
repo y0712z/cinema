@@ -19,11 +19,14 @@
     box-sizing: border-box;     
     font-family: Arial;
     color: var(--text);
+    position: relative;
 }
 
 .page h1 {
     font-size: 30px;
     margin: 0 0 15px;
+    display: inline-block;
+    vertical-align: middle;
 }
 
 .subtitle {
@@ -37,6 +40,30 @@
     font-size: 0.95em;
     letter-spacing: 0.5px;
     margin: 0 0 5px;
+}
+
+.back-button {
+    background: none;
+    border: 2px solid var(--muted);
+    border-radius: 50%;
+    color: var(--muted);
+    font-size: 25px;
+    cursor: pointer;
+    padding: 5px 10px;
+    position: absolute;
+    margin-left: -40px;
+    top: 35px;
+}
+
+.back-button:hover {
+    border: 2px solid var(--gold);
+    color: var(--gold-text);
+}
+
+.page .back-button {
+    display: inline-block;
+    vertical-align: middle;
+    margin-right: 10px;
 }
 
 /* date n showtime */
@@ -324,6 +351,13 @@ footer {
         margin-top: 10px;
         padding-top: 20px;
         border-top: 1px solid var(--line);
+    }
+
+    .back-button {
+        font-size: 20px;
+        padding: 3px 7px;
+        top: 5px;
+        left: 15px;
     }
 }
 

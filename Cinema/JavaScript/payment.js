@@ -565,3 +565,8 @@ const paymentResult = sessionStorage.getItem("paymentResult");
 
     show("failed-popup");
 }
+
+// Back to previous page
+function goBack() {
+    history.back();
+}

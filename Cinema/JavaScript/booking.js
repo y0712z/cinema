@@ -1,4 +1,6 @@
 var tabParam = new URLSearchParams(window.location.search).get("tab");
+var selectedShowtimeStatus = "available";
+
 var cinemaLocations = [
     {
         name: "Sunway Pyramid",
@@ -465,6 +467,13 @@ function chooseShowtime(button) {
     var selectedHall = hallGroup.dataset.hall;
     selectedHallKey = selectedHall;
 
+    // Get selected showtime status
+    selectedShowtimeStatus = "available";
+
+    if (button.classList.contains("selling")) {
+        selectedShowtimeStatus = "selling";
+    }
+
     // Get selected cinema and date
     var cinema = selectedCinema;
     var date = selectedDate;
@@ -504,6 +513,7 @@ function clearShowtime() {
     selectedTime = "";
     selectedHallName = "";
     selectedHallKey = "";
+    selectedShowtimeStatus = "available";
 
     document.getElementById("selected-showtime").style.display = "none";
 
@@ -531,7 +541,8 @@ function chooseSeats() {
             time: selectedTime,
             venue: selectedCinema,
             hall: selectedHallName,
-            hallKey: selectedHallKey
+            hallKey: selectedHallKey,
+            status: selectedShowtimeStatus
         }
     };
 

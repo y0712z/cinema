@@ -9,6 +9,23 @@
     <script src="..//JavaScript/main.js" defer></script>
     <script src="..//JavaScript/seats.js" defer></script>
 </head>
+
+<!-- popup-->
+<div id="customPopup" class="popup-overlay">
+
+    <div class="popup-box">
+        <div class="popup-icon">
+            <img id="popupIcon" src="" alt="Popup icon" >
+        </div>
+        
+            <h3 id="popupTitle"></h3>
+                <p id="popupMessage"></p>
+                <p span id="movie_popup" class="popup_name"></span></p>
+
+        <button onclick="closePopup()"><b>Got it!</b></button>
+    </div>
+</div>
+    
 <body>
      <header>
         <!-- menu button for mobile -->
@@ -71,15 +88,48 @@
             </div>
 
         </main>
-        <div class="summary-bar">  
+        <aside class="summary-bar">
 
             <div class="summary-content">
-                <div class="summary-text">
-                    <p class="summary-line">Seats: </p>
+
+                <h2>Order Summary</h2>
+
+                <!-- expandable details -->
+                <div id="order-details" class="summary-extra">
+
+                    <div class="movie-box">
+                        <img class="summary-poster" src="" alt="Movie Poster">
+
+                        <div class="movie-info">
+                            <p class="movie-name" id="summary-movie"></p>
+                            <p id="summary-date"></p>
+                            <p id="summary-time"></p>
+                            <p id="summary-hall"></p>
+                            <p id="summary-seats">Seats: none selected</p>
+                        </div>
+                    </div>
+
                 </div>
-            <a href="tickets.html" class="summary-btn">Continue</a>
+
+                <!-- selected seats and expand button -->
+                <div class="summary-text">
+                    <div class="subtotal" onclick="toggleOrder()">
+
+                        <span>Selected Seats</span>
+
+                        <div class="subtotal-right">
+                            <span class="price" id="seat-count">0</span>
+                            <button type="button" id="order-arrow">^</button>
+                        </div>
+
+                    </div>
+                </div>
+
+                <a href="tickets.html" class="summary-btn" onclick="return checkSeats()">Continue</a>
+
             </div>
-        </div>
+
+        </aside>
 
     </div>
 

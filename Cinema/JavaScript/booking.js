@@ -591,7 +591,8 @@ function chooseSeats() {
             venue: selectedCinema,
             hall: selectedHallName,
             hallKey: selectedHallKey,
-            status: selectedShowtimeStatus
+            status: selectedShowtimeStatus,
+            age: selectedMovie.age,
         }
     };
 

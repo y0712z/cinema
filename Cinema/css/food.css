@@ -362,9 +362,9 @@ main h1 {
 
 .movie-box img { width: 90px; height: auto; align-self: flex-start; margin-right:12px;}
 
-.movie-info p { font-size: 13px; color:var(--muted); margin: 0 0 4px;}
+.movie-info p { font-size: 13px; color:var(--muted); margin: 0 0 8px;}
 
-.movie-info .movie-name { margin:0 0 8px; font-size: 16px; color:var(--gold);}
+.movie-info .movie-name { margin:0 0 8px; font-size: 18px; color:var(--gold);}
 
 
 /* smaller button in front of each row */

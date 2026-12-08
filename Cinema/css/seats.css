@@ -180,7 +180,7 @@
     height: auto;
 }
 
-/*bottom summary bar*/
+/* order summary */
 .summary-bar {
     position: fixed;
     bottom: 0;
@@ -188,31 +188,124 @@
     right: 0;
     background-color: var(--bg);
     border-top: 1px solid var(--line);
+    border-radius: 15px;
+    padding: 15px;
     font-family: Arial;
-    z-index: 100;
+    z-index: 1000;
+    max-height: 80vh;
+    overflow-y: auto;
+}
+
+.summary-bar,
+.summary-bar * {
+    box-sizing: border-box;
+}
+
+.summary-bar h2 {
+    margin: 0 0 20px;
+    padding-bottom: 15px;
+    font-size: 18px;
+    border-bottom: 1px solid var(--line);
 }
 
 .summary-content {
     display: flex;
+    flex-direction: column;
+}
+
+/* hidden details unti needed */
+
+.summary-extra {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+}
+
+.summary-extra.expand {
+    max-height: 500px;
+}
+
+.movie-box {
+    display: flex;
+    margin-bottom: 20px;
+}
+
+.movie-box img {
+    width: 90px;
+    height: auto;
+    align-self: flex-start;
+    margin-right: 12px;
+}
+
+.movie-info p {
+    margin: 0 0 8px;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.movie-info .movie-name {
+    margin-bottom: 8px;
+    font-size: 18px;
+    font-weight: bold;
+    color: var(--gold);
+}
+
+/* selected seats and expand arrow */
+
+.subtotal {
+    display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 15px;
-    margin: 20px;
+    font-weight: bold;
+    color: var(--text);
+    cursor: pointer;
 }
 
-.summary-text p {
-    margin: 10px 10px;
-    color: var(--muted);
-    font-size: 1em;
+.subtotal-right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
 }
+
+.subtotal .price {
+    padding: 0;
+    margin: 0;
+    font-size: 1em;
+    color: var(--gold);
+}
+
+#order-arrow {
+    display: inline-block;
+    background: transparent;
+    border: none;
+    color: var(--gold);
+    font-size: 24px;
+    width: 20px;
+    height: 20px;
+    padding: 0;
+    margin: 0;
+    cursor: pointer;
+    transition: transform 0.3s;
+}
+
+#order-arrow.expand {
+    transform: rotate(180deg);
+}
+
+/* continue button */
 
 .summary-btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 50px;
+    margin-top: 20px;
+    padding: 0;
     background-color: var(--gold);
     color: var(--gold-ink);
     text-decoration: none;
     font-weight: bold;
-    border-radius: 12px;
-    padding: 15px 30px;
+    border-radius: 10px;
     text-align: center;
 }
 
@@ -272,8 +365,8 @@ footer {
     
     .booking-layout {
         display: grid;
-        grid-template-columns: 1fr 300px;
-        gap: 30px;
+        grid-template-columns: 2fr 1fr;
+        gap: 20px;
         align-items: start;
         margin: 10px auto;
         padding: 0 20px 130px;
@@ -308,27 +401,42 @@ footer {
     }
     
     .summary-bar {
-        position: sticky;          
+        position: sticky;
         top: 20px;
-        bottom: auto;
-        left: auto;
-        right: auto;
-        margin: 100px 10px;
+        margin-top: 55px;
+        margin-left: -10px;
+        width: 93.5%;
+        max-height: 80vh;
+        overflow-y: auto;
+        z-index: auto;
         background-color: var(--surface);
-        border: 1px solid #fdfcfc33;
-        border-radius: 20px;
+        border: none;
+        border-radius: 15px;
     }
 
     .summary-content {
-        max-width: none;
+        display: flex;
         flex-direction: column;
-        align-items: stretch;
-        padding: 25px;
-        gap: 20px;
+    }
+
+    .summary-extra {
+        display: block;
+        max-height: none;
+        overflow: visible;
+    }
+
+    #order-arrow {
+        display: none;
+    }
+
+    .subtotal {
+        padding-top: 10px;
+        cursor: default;
     }
 
     .summary-btn {
         display: block;
+        padding: 14px;
     }
 
     .seating-area {
@@ -358,23 +466,23 @@ footer {
 
     /* Dolby Atmos */
     .seating-area.dolby .screen-wrap {
-        width: 57%;
+        width: 65%;
         margin-left: auto;
-        margin-right: 200px;
+        margin-right: 136px;
     }
 
     /* Screen X */
     .seating-area.screen-x .screen-wrap {
-        width: 80%;
+        width: 60%;
         margin-left: auto;
-        margin-right: auto;
+        margin-right: 180px;
     }
 
     /* Junior */
     .seating-area.junior .screen-wrap {
-        width: 60%;
+        width: 72%;
         margin-left: auto;
-        margin-right: 185px;
+        margin-right: 120px;
     }
 
     #seat-layout {

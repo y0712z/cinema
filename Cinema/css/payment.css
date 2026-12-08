@@ -62,7 +62,7 @@ main .demo-note { /*demo setting */
     color: var(--text);
     padding: 12px;
     margin-top: 6px;
-    outline: 1px solid var(--line);
+    border: 1px solid var(--line);
     border-radius: 10px;
 }
 
@@ -70,7 +70,12 @@ main .demo-note { /*demo setting */
     display:flex;
     justify-content: space-between;
 }
-.field input:focus { border: 1px solid var(--gold)}
+
+.field input:hover,
+.field input:focus { 
+    border: 1px solid var(--gold);
+    outline: none;
+}
 
 .two .field {width: 48%}
 
@@ -264,8 +269,8 @@ main #bank-popup .close-icon:hover {
 
 .movie-box {display: flex; margin-bottom: 20px;} /* movie box */
 .movie-box img { width: 90px; height: auto; align-self:start; border: 8px; margin-right:12px;}
-.movie-info p { font-size: 13px; color:var(--muted); margin-bottom: 4px;}
-.movie-info .movie-name { font-size: 16px; font-weight: bold; color: var(--gold); margin-bottom: 8px;}
+.movie-info p { font-size: 13px; color:var(--muted); margin-bottom: 8px;}
+.movie-info .movie-name { font-size: 18px; font-weight: bold; color: var(--gold); margin-bottom: 8px;}
 
 .ticket-summary { margin-bottom:20px;}
 #ticket-items .order-row {

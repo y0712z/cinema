@@ -196,7 +196,7 @@ a.button {
     flex: none;
 }
 
-/* Username + email */
+/* Username and email */
 .who {
     display: flex;
     flex-direction: column;
@@ -383,8 +383,7 @@ a.button {
     font-size: 12px;
 }
 
-
-/* 7. Food and drinks (upcoming orders + free popcorn rewards)*/
+/* 7. Food and drinks (upcoming orders and free popcorn rewards)*/
 .food {
     padding: 24px;
     margin-bottom: 16px;
@@ -444,7 +443,8 @@ a.button {
     font-size: 13px;
 }
 
-/* 8. Small rows (past tickets + reminders) */
+
+/* 8. Small rows (past tickets and reminders) */
 .row {
     display: flex;
     align-items: center;
@@ -695,7 +695,7 @@ textarea {
 
 
 /*12. Responsive */
-/* --- Tablet / small laptop --- */
+/* Tablet / small laptop*/
 @media (min-width: 730px) and (max-width: 1260px) {
     .orders_page {
         padding-top: 0;
@@ -712,7 +712,7 @@ textarea {
         margin-top: 0;
     }
 
-    /* Profile strip wraps: avatar + name, log out, then points full width */
+    /* Profile strip wraps: avatar and name, log out, then points full width */
     .strip {
         flex-wrap: wrap;
     }

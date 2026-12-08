@@ -19,11 +19,14 @@
     box-sizing: border-box;     
     font-family: Arial;
     color: var(--text);
+    position: relative;
 }
 
 .page h1 {
     font-size: 30px;
     margin: 0 0 15px;
+    display: inline-block;
+    vertical-align: middle;
 }
 
 .subtitle {
@@ -39,6 +42,30 @@
     margin: 0 0 5px;
 }
 
+.back-button {
+    background: none;
+    border: 2px solid var(--muted);
+    border-radius: 50%;
+    color: var(--muted);
+    font-size: 25px;
+    cursor: pointer;
+    padding: 5px 10px;
+    position: absolute;
+    margin-left: -40px;
+    top: 35px;
+}
+
+.back-button:hover {
+    border: 2px solid var(--gold);
+    color: var(--gold-text);
+}
+
+.page .back-button {
+    display: inline-block;
+    vertical-align: middle;
+    margin-right: 10px;
+}
+
 /* date n showtime */
 .date-showtime {
     display: flex;
@@ -47,6 +74,7 @@
     margin: 0 0 10px;
     flex-wrap: wrap;
 }
+
 .btn {
     width: 110px;
     background-color: var(--gold);
@@ -128,7 +156,9 @@
     font-weight: bold;
 }
 
-/*mobile/tablet summary bar */
+/*mobile/tablet summary bar: fixed to bottom, expands when ^ is pressed
+  desktop: always visibile on the right side */
+
 .summary-bar {
     position: fixed;
     bottom: 0;
@@ -136,37 +166,161 @@
     right: 0;
     background-color: var(--bg);
     border-top: 1px solid var(--line);
+    border-radius: 15px;
+    padding: 15px;
     font-family: Arial;
+    z-index: 1000;
+    max-height: 80vh;
+    overflow-y: auto;
+}
+
+.summary-bar,
+.summary-bar * {
+    box-sizing: border-box;
+}
+
+.summary-bar h2{
+    margin: 0 0 20px 0;
+    padding-bottom: 15px;
+    font-size: 18px;
+    border-bottom: 1px solid var(--line);
 }
 
 .summary-content {
-    max-width: 600px;
-    margin: 0 auto;
-    padding: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+/*hidden details until needed*/
+
+.summary-text p {
+    display: none;
+}
+
+.summary-extra {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+}
+
+.summary-extra.expand {
+    max-height: 500px;
+}
+
+.summary-label {
+    margin: 0 0 15px;
+    font-size: 12px;
+    font-weight: bold;
+    color: var(--muted);
+}
+
+.movie-box {
+    display: flex;
+    margin-bottom: 20px;
+}
+
+.movie-box img {
+    width: 90px;
+    height: auto;
+    align-self: flex-start;
+    margin-right: 12px;
+}
+
+.movie-info p {
+    margin: 0 0 4px;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.movie-info .movie-name {
+    margin-bottom: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    color: var(--gold);
+}
+
+/*ticket rows*/
+#order-items {
+    list-style: none;
+    margin: 0 0 20px 0;
+    padding: 0;
+}
+
+#order-items li {
     display: flex;
     justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 8px;
+    padding: 12px;
+    font-size: 14px;
+    color: var(--text);
+    background-color: var(--surface);
+    border-radius: 8px;
+}
+
+#order-items li.empty-box {
+    display: block;
+    padding: 20px 10px;
+    text-align: center;
+    color: var(--muted);
+    border: 1px dashed var(--line);
+}
+
+/*subtotal with expand*/
+.subtotal {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: bold;
+    color: var(--text);
+    cursor: pointer;
+}
+
+.subtotal-right {
+    display: flex;
     align-items: center;
     gap: 15px;
 }
 
-.summary-text p {
-    margin: 0 0 8px;
-    color: var(--muted);
-    font-size: 0.85em;
+.subtotal .price {
+    padding: 0;
+    margin: 0;
+    font-size: 1em;
+    color: var(--gold);
 }
 
-.summary-text strong {
-    color: var(--gold-text);
-    font-size: 1.4em;
+#order-arrow {
+    display: inline-block;
+    background: transparent;
+    border: none;
+    color: var(--gold);
+    font-size: 24px;
+    width: 20px;
+    height: 20px;
+    padding: 0;
+    margin: 0;
+    cursor: pointer;
+    transition: transform 0.3s;
 }
 
+#order-arrow.expand {
+    transform: rotate(180deg);
+}
+
+
+/*extra buttons*/
 .summary-btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 50px;
+    margin-top: 20px;
+    padding: 0;
     background-color: var(--gold);
     color: var(--gold-ink);
     text-decoration: none;
     font-weight: bold;
-    border-radius: 12px;
-    padding: 20px 30px;
+    border-radius: 10px;
     text-align: center;
 }
 
@@ -175,12 +329,9 @@
     color: white;
 }
 
-.summary-extra {
-    display: none;
-}
-
 .skip {
     color:var(--muted);
+    margin-top: 15px;
     font-size: 0.85em;
     text-decoration: none;
 }
@@ -193,15 +344,33 @@ footer {
     background-image: none;
 }
 
+/* mobile/tablet*/
+@media (max-width: 1023px) {
+    .summary-extra.expand + .summary-text {
+        margin-top: 10px;
+        padding-top: 20px;
+        border-top: 1px solid var(--line);
+    }
+
+    .back-button {
+        font-size: 20px;
+        padding: 3px 7px;
+        top: 5px;
+        left: 15px;
+    }
+}
+
 /* desktop ver */
 
 @media (min-width: 1024px) {
 
    .booking-layout {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 540px;
+    grid-template-columns: 2fr 1fr;       
     gap: 20px;
     align-items: flex-start;
+    padding: 5px 30px;           
+    margin-right: 30px;        
     }
 
     .page {
@@ -221,148 +390,46 @@ footer {
     .label,
     .ticket,
     .btn {
-        margin: 15px 0 0 20px; 
+        margin: 12px 0 0 20px; 
     }
 
-    /* order summary */
+    /* order summary*/
 
     .summary-bar {
         position: sticky;          
-        top: 20px;
-        bottom: auto;
-        left: auto;
-        right: auto;
         margin-top: 50px;
-        margin-right: 50px;
+        margin-left: 13px;
+        max-height: 80vh;
+        overflow-y: auto;
+        z-index: auto;
         background-color: var(--surface);
         border: none;
         border-radius: 15px;
     }
 
-    .summary-content {
-        max-width: none;
-        flex-direction: column;
-        align-items: stretch;
-        padding: 15px;
-        gap: 0;
-    }
-
     .summary-extra {
         display: block;
-        padding-top:10px;
+        max-height: none;
+        overflow: visible;
     }
 
-    .summary-extra h2 {
-        margin: 0 0 20px 0;
-        font-size: 20px;
-        color: var(--text);
+    #order-arrow {
+        display:none;
     }
 
-    .summary-label {
-        margin: 0 0 12px;
-        font-size: 12px;
-        font-weight: bold;
-        color: var(--muted);
-    }
-
-    /* movie poster and details */
-    .movie-box {
-        border-top: 1px solid var(--line);
-        padding: 10px;
-        display: flex;
-        margin-bottom: 20px;
-    }
-
-    .movie-box img {
-        padding-top: 10px;
-        width: 80px;
-        height: auto;
-        align-self: flex-start;
-        margin-right: 12px;
-    }
-
-    .movie-info p {
-        padding-top: 5px;
-        margin: 0 0 4px;
-        font-size: 13px;
-        color: var(--muted);
-    }
-
-    .movie-info .movie-name {
-        padding-top: 20px;
-        margin-bottom: 8px;
-        font-size: 16px;
-        font-weight: bold;
-        color: var(--gold);
-    }
-
-    /* ticket rows */
-    #order-items {
-        list-style: none;
-        margin: 0 0 20px 0;
-        padding: 0;
+    .subtotal {
+        cursor: default;
     }
 
     #order-items li {
-        display: flex;
-        justify-content: space-between;
-        gap: 10px;
-        margin-bottom: 8px;
-        padding: 12px;
-        font-size: 14px;
-        color: var(--text);
         background-color: var(--bg);
-        border-radius: 8px;
     }
 
-    #order-items li.empty-box {
-        display: block;
-        padding: 20px 10px;
-        text-align: center;
-        color: var(--muted);
-        border: 1px dashed var(--line);
-    }
-
-    /* total */
+    /* subtotal */
     .summary-text {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        margin-bottom: 20px;
+        margin-top: 10px;
         padding-top: 20px;
         border-top: 1px solid var(--line);
-        font-weight: bold;
     }
 
-    .summary-text p {
-        margin: 0;
-        font-size: 1em;
-        color: var(--text);
-    }
-
-    .summary-text p:first-child {
-        display: none;
-    }
-
-    .summary-text p {
-        font-size: 1em;
-        color: var(--gold);
-    }
-
-    /* buttons */
-    .summary-btn {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        height: 50px;
-        padding: 0;
-        font-size: 16px;
-        border-radius: 10px;
-    }
-
-    .skip {
-        display: block;
-        margin-top: 15px;
-        text-align: center;
-    }
 }

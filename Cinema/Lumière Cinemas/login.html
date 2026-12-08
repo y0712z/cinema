@@ -14,10 +14,8 @@
     </head>
 
     <body>
-
         <img src = "../Images/Logo and Icon/dark_logo.svg" alt="Logo"
 >
-
         <!-- Sign Up / Login Tab Selection-->
         <div class="auth-tabs"> 
 
@@ -27,22 +25,25 @@
         </div>
 
         <div class="page">
-
             <div class="form_side">
                 <div class="form_wrapper">
 
                     <h1>Welcome Back!</h1>
                     <p class="subtitle">Seats are waiting for you.</p>
 
+                    <!--Login form-->
                     <div class="box">
                         <a href="home.html" class="close_btn" id="close_btn" aria-label="Cancel sign up">&#10005</a>
 
                         <div id="loginForm">
                             <p class="success" id="loginSuccess"></p>
+
+                            <!--Enter email-->
                             <label for="loginEmail">Email <span class="required">*</span></label>
                                 <input class="input" type="email" id="loginEmail" placeholder="name@example.com">
                                 <p class="error" id="loginEmailError"></p>
 
+                            <!--Enter password-->
                             <label for="loginPassword">Password <span class="required">*</span></label>
                                 <div class="password">
                                     <input class="input" type="password" placeholder="Enter password" id="loginPassword">
@@ -50,6 +51,7 @@
                                 </div>
                                 <p class="error" id="loginPasswordError"></p>
 
+                                <!--Forgot password?-->
                                 <p class="forgot"><a class="account" href="#" id="forgotLink">Forgot Password?</a></p>
 
                             <div class="buttons">
@@ -64,10 +66,12 @@
                                 <h2 class="reset_title">Reset password</h2>
                                 <p class="subtitle">Enter your email and choose a new password.</p>
 
+                                <!--enter email for reset passsword-->
                                 <label for="resetEmail">Email <span class="required">*</span></label>
                                 <input class="input" type="email" id="resetEmail" placeholder="name@example.com">
                                 <p class="error" id="resetEmailError"></p>
 
+                                <!--New password-->
                                 <label for="resetPassword">New password <span class="required">*</span></label>
                                 <div class="password">
                                     <input class="input" type="password" placeholder="Enter new password" id="resetPassword">
@@ -75,9 +79,10 @@
                                 </div>
                                 <p class="error" id="resetPasswordError"></p>
 
+                                <!--Confirm new password-->
                                 <label for="resetConfirm">Confirm new password <span class="required">*</span></label>
                                 <div class="password">
-                                    <input class="input" type="password" placeholder="Re-enter new password" id="resetConfirm">
+                                    <input class="input" type="password" placeholder="Confirm new passsword" id="resetConfirm">
                                     <button type="button" class="show_pass" id="showResetConfirm">Show</button>
                                 </div>
                                 <p class="error" id="resetConfirmError"></p>

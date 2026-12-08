@@ -33,7 +33,7 @@
             <li><a href="movies.html">MOVIES</a></li>
             <li><a href="halls.html">OUR HALLS</a></li> 
             <li><a href="team.html">OUR TEAM</a></li>
-            <li><a href="orders.html">YOUR ORDERS</a></li>
+            <li><a href="orders.html">MY ORDERS</a></li>
             <div class="theme-container">
                 <li><p class="theme-label">THEME: </p></li>
                 <li><button class="theme-toggle" type="button" 
@@ -46,6 +46,9 @@
 
     <main>
         <section>
+                            
+            <button type="button" class="back-button" onclick="goBack()">&lt;</button>
+            
             <h1>Food & Drinks</h1>
             <p class="subtitle">Pre-order and skip the queue.<br>Collect your food and drinks at the counter before your show.</p>
 
@@ -631,8 +634,8 @@
                 <img id="movie-poster" src="" alt="Movie Poster">
                 <div class="movie-info">
                     <h3 class="movie-name" id="movie-name"></h3>
-                    <p id="movie-time"></p>
                     <p id="movie-date"></p>
+                    <p id="movie-time"></p>
                     <p id="movie-venue"></p>
                     <p id="movie-seats"></p>
                 </div>

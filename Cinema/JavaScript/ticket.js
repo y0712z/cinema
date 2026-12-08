@@ -3,6 +3,48 @@ const orderList = document.querySelector("#order-items");
 const ticketCount = document.querySelector("#ticket-count");
 const totalPrice = document.querySelector("#total");
 
+//get movie and hall
+var booking = JSON.parse(localStorage.getItem("booking"));
+
+//hall
+var hall = booking.movie.hall;
+var hallPrices = {
+    "Junior": {
+        "Child": 5,
+        "Adult": 10,
+        "Senior": 5,
+        "Student": 7
+    },
+    "Dolby Atmos": {
+        "Child": 15,
+        "Adult": 23,
+        "Senior": 15,
+        "Student": 17
+    },
+    "IMAX": {
+        "Child": 18,
+        "Adult": 25,
+        "Senior": 18,
+        "Student": 20
+    },
+    "Screen X": {
+        "Child": 18,
+        "Adult": 25,
+        "Senior": 18,
+        "Student": 20
+    }
+}
+
+//change ticket prices according to halls chosen
+tickets.forEach(function(ticket){
+    var type = ticket.querySelector("h3").textContent;
+
+    var price = hallPrices[hall][type];
+
+    if (price !== undefined) {
+        ticket.querySelector(".price").textContent = "RM " + price.toFixed(2);
+    }
+});
 
 //true if page was refereshed (not with back button)
 function pageReloaded() {
@@ -125,14 +167,7 @@ function updateSummary() {
     });
 
     // display seats ONCE, outside the ticket loop
-    if (selectedSeats.length > 0) {
-        let seatRow = document.createElement("li");
-
-        seatRow.classList.add("seat-row");
-        seatRow.textContent = "Seats: " + selectedSeats.join(", ");
-
-        orderList.appendChild(seatRow);
-    }
+    document.getElementById("summary-seats").textContent = "Seats: " + selectedSeats.join(", ");
 
     if (count == 0) {
         orderList.textContent = "No tickets selected";
@@ -206,18 +241,39 @@ if (booking && booking.movie) {
     var m = booking.movie;
 
     document.getElementById("ticket-info").textContent =
-        m.title + " | " + m.venue;
+        m.title + " | " + m.venue + ", " + m.hall ;
 
-    document.getElementById("ticket-date").textContent = m.date;
+    var date = new Date(m.date + "T00:00:00");
+
+    var formattedDate = date.toLocaleDateString ("en-US", {
+        month: "short",
+        day: "numeric"
+    });
+
+    document.getElementById("ticket-date").textContent = formattedDate;
     document.getElementById("ticket-time").textContent = m.time;
     //movie details in the summary
     document.getElementById("summary-movie").textContent = m.title;
-    document.getElementById("summary-date").textContent = "Date : " + m.date;
-    document.getElementById("summary-time").textContent = "Show Time : " + m.time;
-    document.getElementById("summary-hall").textContent = "Venue : " + m.venue;
+    document.getElementById("summary-date").textContent = "Date: " + m.date;
+    document.getElementById("summary-time").textContent = "Show Time: " + m.time;
+    document.getElementById("summary-hall").textContent = "Venue: " + m.venue + ", " + m.hall;
 
     document.querySelector(".summary-poster").src = m.poster;
 } else {
     // hide empty box if no booking is saved
     document.querySelector(".movie-box").style.display = "none";
+}
+
+// Expandable order summary
+function toggleOrder() {
+    const details = document.getElementById("order-details");
+    const arrow = document.getElementById("order-arrow");
+
+    details.classList.toggle("expand");
+    arrow.classList.toggle("expand");
+}
+
+// Back to previous page
+function goBack() {
+    history.back();
 }

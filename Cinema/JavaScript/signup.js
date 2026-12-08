@@ -130,30 +130,30 @@ function checkStep1() {
         allGood = false;
     }
 
-    if (isNaN(phone) || phone.length < 9) {
-        showError("phone", "Enter a valid phone number (digits only, at least 9)");
+    if (!/^\d+$/.test(phone) || phone.length < 9 || phone.length > 12) {
+        showError("phone", "Enter a valid phone number (digits only, 9 to 12 digits)");
         allGood = false;
     }
 
     return allGood;
 }
 
-//check step 2 (password and comfirm pass)
+//check step 2 (password and confirm pass)
 function checkStep2() {
     var allGood = true;
     var password = document.getElementById("password").value;
-    var comfirm = document.getElementById("comfirm").value;
+    var confirm = document.getElementById("confirm").value;
 
     showError("password", "");
-    showError("comfirm", "");
+    showError("confirm", "");
 
     if (password.length < 8) {
         showError("password", "Use at least 8 characters");
         allGood = false;
     }
 
-    if (comfirm !== password || comfirm === "") {
-        showError("comfirm", "Passwords do not match");
+    if (confirm !== password || confirm === "") {
+        showError("confirm", "Passwords do not match");
         allGood = false;
     }
 
@@ -194,7 +194,7 @@ function checkStep3() {
 function finish () {
     var newUser = {
         email: document.getElementById("email").value.trim().toLowerCase(),
-        phone: document.getElementById("phone").value.trim(),
+        phone: document.getElementById("phone").value.trim().replaceAll(" ", "").replaceAll("-", ""),
         password: document.getElementById("password").value,
         username: document.getElementById("username").value.trim(),
         dob: document.getElementById("dob").value
@@ -213,7 +213,7 @@ function finish () {
         "Success!",
         "Your account has been created.",
         "../Images/Logo and Icon/success_icon.svg",
-        "success",
+        "success"
     );
 }
 
@@ -249,6 +249,7 @@ nextButton.addEventListener("click", function() {
     }
 });
 
+//Back button: go back the previous step
 backButton.addEventListener("click", function() {
     if (currentStep > 1) {
         currentStep = currentStep -1;
@@ -276,8 +277,8 @@ document.getElementById("showPassword").addEventListener("click", function() {
     togglePassword("password", "showPassword");
 });
 
-document.getElementById("showComfirm").addEventListener("click", function() {
-    togglePassword("comfirm", "showComfirm");
+document.getElementById("showConfirm").addEventListener("click", function() {
+    togglePassword("confirm", "showConfirm");
 });
 
 

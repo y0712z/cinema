@@ -6,7 +6,9 @@ var selectedGenres = [];
 var filterSort = "rating";
 var searchKeyword = "";
 
-//filter halls
+// 1. Movie page variables and hall filtering
+
+// Filter halls
 var hallMovies = {
     Dolby: [
         "Mikael: Pemburu Dua Alam", "Clayface", "Dear You", "Hi, Mom", "My Love", "Sunshine Women's Choir", "Obsession", "Toy Story 5"
@@ -39,7 +41,8 @@ function inHall(movie) {
     }
 }
 
-// Now Showing Movies
+// 2. Now Showing movie data
+
 // Movie List
 var nowshowing = [
     { name: "Spider-Man: Brand New Day", type: "Action", duration: "2h 25m", rating:"5.0", language:"English", age:"../Images/Logo and Icon/age_p13.png", ageRating: "P13", image:"../Images/Movies/now_showing/spiderman_poster.jpg", synopsis: "Peter Parker faces new enemies while fighting to protect the city he loves.", status:"nowshowing"},
@@ -60,7 +63,8 @@ var nowshowing = [
     { name: "Obsession", type: "Thriller", duration: "1h 48m", rating:"4.7", language:"English", age:"../Images/Logo and Icon/age_18.png", ageRating: "18", image:"../Images/Movies/now_showing/obsession.jpg", synopsis:"A psychological thriller that delves into the dark depths of human desire and obsession.", status:"nowshowing"},
 ];
 
-// Show the movies based on type
+// 3. Display Now Showing movies on the homepage
+
 function showNowshowing(type) {
     var html = "";
 
@@ -71,11 +75,11 @@ function showNowshowing(type) {
             html += '<div class="movie">' +
                     '<div class="poster"><img src="' + m.image + '" alt="' + m.name + '"></div>' +
                     '<h5>' + m.name + '</h5>' +
-                    '<h6 class="duration_rating">' + 
-                        '<span class="duration">' + m.type + ' · ' + m.duration + '</span>'  + 
+                    '<h6 class="duration_rating">' +
+                        '<span class="duration">' + m.type + ' · ' + m.duration + '</span>' +
                         '<span class="rating">★ ' + m.rating + '</span>' +
-                        '</h6>' +
-                    '<div class="movie_buttons">' + 
+                    '</h6>' +
+                    '<div class="movie_buttons">' +
                         '<button class="book" data-index="' + i + '">' +
                             '<span class="text"><b>Book</b></span>' +
                             '<span class="icon"><img src="../Images/Logo and Icon/ticket_icon.svg"></span>' +
@@ -88,7 +92,8 @@ function showNowshowing(type) {
     document.getElementById("home-movie-list").innerHTML = html;
 }
 
-// Tab clicks
+// 4. Now Showing category tabs
+
 var tabs = document.querySelectorAll(".tab");
 
 for (var i = 0; i < tabs.length; i++) {
@@ -98,49 +103,49 @@ for (var i = 0; i < tabs.length; i++) {
         for (var j = 0; j < tabs.length; j++) {
             tabs[j].classList.remove("active");
         }
+
         this.classList.add("active");
 
         showNowshowing(this.dataset.filter);
     };
 }
 
+// 5. Homepage movie booking buttons
 
-// Book buttons
 var homeMovieList = document.getElementById("home-movie-list");
 
-if (homeMovieList){
+if (homeMovieList) {
     homeMovieList.addEventListener("click", function (e) {
-    var btn = e.target.closest("button");
-    if (!btn) return;
+        var btn = e.target.closest("button");
+        if (!btn) return;
 
-    var movie = nowshowing[btn.dataset.index];
+        var movie = nowshowing[btn.dataset.index];
 
-    if (btn.classList.contains("book")) {
-        window.location.href = "booking.html?movie=" + encodeURIComponent(movie.name);
-    }
-
-});
+        if (btn.classList.contains("book")) {
+            window.location.href = "booking.html?movie=" + encodeURIComponent(movie.name);
+        }
+    });
 }
 
-// Coming Soon Movies
+// 6. Coming Soon movie data
+
 var comingsoon = [
     { name: "All In", type: "Comedy", date: "15 Jan 2027", language:"Mandarin", age:"../Images/Logo and Icon/age_p13.png", ageRating: "P13", image:"../Images/Movies/coming_soon/all_in.jpg", synopsis:"A poker champion accidentally transfers his special ability to a beginner, forcing them to team up against a powerful rival.", status:"comingsoon", releaseDate: "2027-01-15T00:00:00+08:00"},
     { name: "Annabelle", type: "Horror", date: "28 Jan 2027", language:"English", age:"../Images/Logo and Icon/age_18.png", ageRating: "18", image:"../Images/Movies/coming_soon/annabelle.jpg", synopsis:"A supernatural horror film about a young girl who becomes the target of a malevolent spirit.", status:"prebook", releaseDate: "2027-01-28T00:00:00+08:00"},
     { name: "The Backrooms", type: "Sci-Fi", date: "5 Feb 2027", language:"English", age:"../Images/Logo and Icon/age_p13.png", ageRating: "P13", image:"../Images/Movies/coming_soon/backrooms.jpg", synopsis:"A mind-bending sci-fi thriller set in an endless maze of yellow rooms and fluorescent lights.", status:"comingsoon", releaseDate: "2027-02-05T00:00:00+08:00"},
     { name: "La La Land", type: "Romance", date: "14 Feb 2027", language:"English", age:"../Images/Logo and Icon/age_p13.png", ageRating: "P13", image:"../Images/Movies/coming_soon/lalaland.jpg", synopsis:"A modern-day musical about a jazz pianist and an aspiring actress who fall in love in Los Angeles.", status:"comingsoon", releaseDate: "2027-02-14T00:00:00+08:00"},
     { name: "The Odyssey", type: "Action", date: "26 Feb 2027", language:"English", age:"../Images/Logo and Icon/age_p13.png", ageRating: "P13", image:"../Images/Movies/coming_soon/odyssey.jpg", synopsis:"An epic adventure film following the journey of a hero as he navigates the treacherous seas in search of his homeland.", status:"prebook", releaseDate: "2027-02-26T00:00:00+08:00"}
-   
 ];
 
-// Show the movies based on type
+// 7. Display Coming Soon movies on the homepage
+
 function showComingsoon(type) {
     var html = "";
 
     for (var i = 0; i < comingsoon.length; i++) {
         var m = comingsoon [i];
-        
-        if(type == "all" || m.type.toLowerCase() == type) {
 
+        if (type == "all" || m.type.toLowerCase() == type) {
             var buttonHTML = "";
 
             if (m.status == "comingsoon") {
@@ -149,8 +154,7 @@ function showComingsoon(type) {
                         '<span class="text"><b>Remind me</b></span>' +
                         '<span class="icon"><img src="../Images/Logo and Icon/reminder_icon.svg"></span>' +
                     '</button>';
-            }
-            else if (m.status == "prebook") {
+            } else if (m.status == "prebook") {
                 buttonHTML =
                     '<button class="prebook" data-index="' + i + '">' +
                         '<span class="text"><b>Prebook Now</b></span>' +
@@ -176,21 +180,12 @@ function showComingsoon(type) {
     document.getElementById("home-soon-list").innerHTML = html;
 }
 
-// REMIND AND PREBOOK BUTTON
-
-var remind = JSON.parse(localStorage.getItem("remindMovies")) || [];
-
-
-// ===================================
-// HOMEPAGE REMIND AND PREBOOK
-// ===================================
+// 8. Homepage Remind and Prebook buttons
 
 var homeSoonList = document.getElementById("home-soon-list");
 
 if (homeSoonList) {
-
     homeSoonList.addEventListener("click", function (e) {
-
         var btn = e.target.closest("button");
         if (!btn) return;
 
@@ -199,49 +194,33 @@ if (homeSoonList) {
 
         // Prebook button
         if (btn.classList.contains("prebook")) {
-
             window.location.href =
                 "booking.html?tab=coming&movie=" + encodeURIComponent(movie.name);
         }
 
         // Remind button
         if (btn.classList.contains("remind")) {
-
             setMovieReminder(movie);
         }
-
     });
 }
 
-
-// ===================================
-// BOOKING PAGE REMIND ME BUTTON
-// ===================================
+// 9. Booking page Remind Me button
 
 var actionButton = document.getElementById("button-action");
 
 if (actionButton) {
-
     actionButton.addEventListener("click", function () {
-
         if (selectedMovie && selectedMovie.status === "comingsoon") {
-
             setMovieReminder(selectedMovie);
-
         }
-
     });
-
 }
 
-
-// ===================================
-// SHARED REMINDER FUNCTION
-// ===================================
+// 10. Shared reminder function
 
 function setMovieReminder(movie) {
-
-    var remind = JSON.parse(localStorage.getItem("remindMovies")) || [];
+    var remind = JSON.parse(localStorage.getItem(userKey("remindMovies"))) || [];
 
     // Check whether reminder already exists
     var alreadyReminded = remind.some(function(m) {
@@ -249,7 +228,6 @@ function setMovieReminder(movie) {
     });
 
     if (alreadyReminded) {
-
         showPopup(
             "Already Set!",
             "You have already set a reminder for ",
@@ -259,11 +237,10 @@ function setMovieReminder(movie) {
         );
 
     } else {
-
         remind.push(movie);
 
         // Save reminders
-        localStorage.setItem("remindMovies", JSON.stringify(remind));
+        localStorage.setItem(userKey("remindMovies"), JSON.stringify(remind));
 
         showPopup(
             "Reminder Set!",
@@ -272,14 +249,13 @@ function setMovieReminder(movie) {
             "reminder",
             movie.name + "!"
         );
-
     }
-
 }
+
+// 11. Movie category tabs
 
 // Choose movie category
 function chooseMovieTab(tab, button) {
-
     currentMovieTab = tab;
 
     var tabs = document.querySelectorAll(".movie-tab");
@@ -288,7 +264,7 @@ function chooseMovieTab(tab, button) {
         tabs[i].classList.remove("active");
     }
 
-    if(button) {
+    if (button) {
         button.classList.add("active");
     }
 
@@ -296,7 +272,6 @@ function chooseMovieTab(tab, button) {
     filteredMovies = getFilteredMovies();
 
     if (tab === "now") {
-
         document.getElementById("movie-list").style.display = "grid";
         document.getElementById("soon-list").style.display = "none";
         document.getElementById("sort-rating").style.display = "inline-block";
@@ -304,7 +279,6 @@ function chooseMovieTab(tab, button) {
         displayMoviePage("all");
 
     } else {
-
         document.getElementById("movie-list").style.display = "none";
         document.getElementById("soon-list").style.display = "grid";
         document.getElementById("sort-rating").style.display = "none";
@@ -315,6 +289,7 @@ function chooseMovieTab(tab, button) {
     updateMovieCount();
 }
 
+// Get selected tab from URL
 var tabParam = new URLSearchParams(window.location.search).get("tab");
 
 if (tabParam === "coming") {
@@ -323,9 +298,9 @@ if (tabParam === "coming") {
     currentMovieTab = "now";
 }
 
-// Show the showing now movies
+// 12. Display Now Showing movies on the movie page
+
 function displayMoviePage(type) {
-    
     currentMovieType = type;
 
     var html = "";
@@ -333,15 +308,15 @@ function displayMoviePage(type) {
     for (var i = 0; i < filteredMovies.length; i++) {
         var m = filteredMovies [i];
 
-        if(type == "all" || m.type.toLowerCase() == type) {
+        if (type == "all" || m.type.toLowerCase() == type) {
             html += '<div id="moviepage" class="movie" data-index="' + nowshowing.indexOf(m) + '">' +
                     '<div class="poster">' +
                         '<img src="' + m.image + '" alt="' + m.name + '">' +
-                        '<img class="age_icon" src="' + m.age + '" alt="' + m.ageRating + '">' + 
+                        '<img class="age_icon" src="' + m.age + '" alt="' + m.ageRating + '">' +
                     '</div>' +
                     '<h5>' + m.name + '</h5>' +
-                    '<h6 class="duration_rating">' + 
-                        '<span class="duration">' + m.type + '<br>' + m.language + ' · ' + m.duration + '</span>'  + 
+                    '<h6 class="duration_rating">' +
+                        '<span class="duration">' + m.type + '<br>' + m.language + ' · ' + m.duration + '</span>' +
                         '<span class="rating">★ ' + m.rating + '</span>' +
                     '</h6>' +
                     '</div>';
@@ -350,42 +325,44 @@ function displayMoviePage(type) {
 
     document.getElementById("movie-list");
 
-    if(movieList) {
+    if (movieList) {
         movieList.innerHTML = html;
     }
 }
 
-// Show the coming soon movies
+// 13. Display Coming Soon movies on the movie page
+
 function displayComingSoon(type) {
     var html = "";
 
     for (var i = 0; i < filteredMovies.length; i++) {
         var m = filteredMovies [i];
 
-        if(type === "all" || m.type.toLowerCase() === type) {
+        if (type === "all" || m.type.toLowerCase() === type) {
             html += '<div id="moviepage" class="movie" data-index="' + comingsoon.indexOf(m) + '">' +
-                  '<div class="poster">' +
+                    '<div class="poster">' +
                         '<img src="' + m.image + '" alt="' + m.name + '">' +
-                        '<img class="age_icon" src="' + m.age + '" alt="' + m.ageRating + '">' + 
+                        '<img class="age_icon" src="' + m.age + '" alt="' + m.ageRating + '">' +
                     '</div>' +
                     '<h5>' + m.name + '</h5>' +
-                     '<h6 class="type_date">' + 
-                        '<span class="type">' + m.type + '<br>' + m.language + '</span>'  + 
+                    '<h6 class="type_date">' +
+                        '<span class="type">' + m.type + '<br>' + m.language + '</span>' +
                         '<span class="date">🔔' + m.date + '</span>' +
-                    '</h6>' +            
+                    '</h6>' +
                     '</div>';
-
         }
     }
 
     document.getElementById("soon-list");
 
-    if(soonList) {
+    if (soonList) {
         soonList.innerHTML = html;
     }
 }
 
-// Movie page - Click Now Showing Movie Card
+// 14. Movie page card click events
+
+// Click Now Showing movie card
 var movieList = document.getElementById("movie-list");
 
 if (movieList) {
@@ -400,7 +377,7 @@ if (movieList) {
     });
 }
 
-// Movie page - Click Coming Soon Movie Card
+// Click Coming Soon movie card
 var soonList = document.getElementById("soon-list");
 
 if (soonList) {
@@ -415,8 +392,10 @@ if (soonList) {
     });
 }
 
-// Open and Close Filter Box 
-function toogleFilterPanel(){
+// 15. Filter panel
+
+// Open and Close Filter Box
+function toogleFilterPanel() {
     var panel = document.getElementById("filter-panel");
 
     if (panel.style.display === "flex") {
@@ -434,22 +413,20 @@ function chooseLanguage(language, button) {
     toggleFilter(selectedLanguages, language, button);
 }
 
-
 // Select Age Rating
 function chooseAge(age, button) {
     toggleFilter(selectedAges, age, button);
 }
-
 
 // Select Genre
 function chooseGenre(genre, button) {
     toggleFilter(selectedGenres, genre, button);
 }
 
+// 16. Filter selection
 
 // Common function for all filters
 function toggleFilter(array, value, button) {
-
     var index = array.indexOf(value);
 
     if (index === -1) {
@@ -463,6 +440,8 @@ function toggleFilter(array, value, button) {
     refreshMovies();
 }
 
+// 17. Movie sorting
+
 // Choose sorting method
 function chooseSort(sort) {
     filterSort = sort;
@@ -473,34 +452,37 @@ function chooseSort(sort) {
     refreshMovies();
 }
 
-// Get matching movies
-function getFilteredMovies() {
+// 18. Get movies matching the selected filter
 
+function getFilteredMovies() {
     var result = [];
-    
     var movies;
 
-    if(currentMovieTab === "now") {
+    if (currentMovieTab === "now") {
         movies = nowshowing;
     } else {
         movies = comingsoon;
     }
 
     for (var i = 0; i < movies.length; i++) {
-
         var movie = movies[i];
 
         // Search by movie name
         var matchSearch = movie.name.toLowerCase().includes(searchKeyword);
 
+        // Match selected language
         var matchLanguage = selectedLanguages.length === 0 ||
                             selectedLanguages.includes(movie.language);
 
+        // Match selected age rating
         var matchAge = selectedAges.length === 0 ||
                        selectedAges.includes(movie.ageRating);
 
+        // Match selected genre
         var matchGenre = selectedGenres.length === 0 ||
-                        selectedGenres.includes(movie.type);
+                         selectedGenres.includes(movie.type);
+
+        // Match selected hall
         var matchHall = inHall(movie);
 
         if (matchLanguage && matchAge && matchGenre && matchHall && matchSearch) {
@@ -508,11 +490,12 @@ function getFilteredMovies() {
         }
     }
 
-     // Sort movies
+    // Sort movies
     if (currentMovieTab === "now" && filterSort === "rating") {
         result.sort(function(a, b) {
             return Number(b.rating) - Number(a.rating);
         });
+
     } else {
         result.sort(function(a, b) {
             return a.name.localeCompare(b.name);
@@ -522,9 +505,10 @@ function getFilteredMovies() {
     return result;
 }
 
+// 19. Refresh movie list
+
 // Automatically update movie list
 function refreshMovies() {
-
     filteredMovies = getFilteredMovies();
 
     if (currentMovieTab === "now") {
@@ -538,44 +522,45 @@ function refreshMovies() {
     displaySelectedFilters();
 }
 
+// 20. Update filter button count
+
 // Update Apply button count
 function updateMovieCount() {
-
     var result = getFilteredMovies();
 
     var applyButton = document.getElementById("apply-filter-button");
-    
-    if(applyButton){
+
+    if (applyButton) {
         applyButton.textContent = "Show " + result.length + " movies";
     }
 }
 
-// Update number on filter icon 
+// Update number on filter icon
 function updateFilterCount() {
     var count = selectedLanguages.length +
                 selectedAges.length +
                 selectedGenres.length;
 
     var total = document.getElementById("filterCount");
-   
+
     if (total) {
         total.textContent = count;
         total.hidden = count === 0;
     }
 }
 
-// Apply filters
-function displaySelectedFilters() {
+// 21. Display selected filters
 
+function displaySelectedFilters() {
     var selected = document.getElementById("selected-filters");
 
     if (!selected) {
-    return;
+        return;
     }
 
     selected.innerHTML = "";
 
-   // Add language chips
+    // Add language chips
     for (var i = 0; i < selectedLanguages.length; i++) {
         createFilterChip(selectedLanguages[i], "language");
     }
@@ -590,14 +575,15 @@ function displaySelectedFilters() {
         createFilterChip(selectedGenres[i], "genre");
     }
 
-    if (currentHall !== "All"){
+    // Add hall chip
+    if (currentHall !== "All") {
         createFilterChip(currentHall, "hall");
     }
 
     // Add Clear all button
     if (selectedLanguages.length + selectedAges.length +
         selectedGenres.length > 0 || currentHall !== "All") {
-             
+
         var clearButton = document.createElement("button");
 
         clearButton.className = "clear-filters";
@@ -605,14 +591,14 @@ function displaySelectedFilters() {
         clearButton.onclick = resetFilter;
 
         selected.appendChild(clearButton);
-        } else {
+
+    } else {
         // No filters selected
-        }
     }
+}
 
 // Create an individual filter chip
 function createFilterChip(value, type) {
-
     var selected = document.getElementById("selected-filters");
 
     var chip = document.createElement("button");
@@ -628,18 +614,21 @@ function createFilterChip(value, type) {
     selected.appendChild(chip);
 }
 
-// Remove one selected filter
-function removeFilter(value, type) {
+// 22. Remove selected filters
 
+function removeFilter(value, type) {
     var array;
 
     if (type === "language") {
         array = selectedLanguages;
+
     } else if (type === "age") {
         array = selectedAges;
+
     } else if (type === "genre") {
         array = selectedGenres;
-    } else if (type === "hall"){
+
+    } else if (type === "hall") {
         currentHall = "All";
 
         var hallButtons = document.querySelectorAll(".halls-card");
@@ -648,10 +637,10 @@ function removeFilter(value, type) {
             btn.classList.remove("selected");
         });
 
-         var allHallButton = document.querySelector('[data-hall="All"]');
+        var allHallButton = document.querySelector('[data-hall="All"]');
 
         if (allHallButton) {
-        allHallButton.classList.add("selected");
+            allHallButton.classList.add("selected");
         }
     }
 
@@ -677,16 +666,16 @@ function removeFilter(value, type) {
     refreshMovies();
 }
 
+// 23. Apply filters
+
 function applyFilter() {
-   
     refreshMovies();
 
     document.getElementById("filter-panel").style.display = "none";
-
 }
 
+// 24. Reset all filters
 
-// Reset all filters
 function resetFilter() {
     selectedLanguages = [];
     selectedAges = [];
@@ -700,19 +689,19 @@ function resetFilter() {
         buttons[i].classList.remove("selected");
     }
 
-  // Reset all hall buttons
-var hallButtons = document.querySelectorAll(".halls-card");
+    // Reset all hall buttons
+    var hallButtons = document.querySelectorAll(".halls-card");
 
-hallButtons.forEach(function(btn) {
-    btn.classList.remove("selected");
-});
+    hallButtons.forEach(function(btn) {
+        btn.classList.remove("selected");
+    });
 
-// Highlight only All Hall
-var allHallButton = document.querySelector('[data-hall="All"]');
+    // Highlight only All Hall
+    var allHallButton = document.querySelector('[data-hall="All"]');
 
-if (allHallButton) {
-    allHallButton.classList.add("selected");
-}
+    if (allHallButton) {
+        allHallButton.classList.add("selected");
+    }
 
     // Restore default sorting
     document.getElementById("sort-rating").classList.add("active");
@@ -727,29 +716,36 @@ if (allHallButton) {
     refreshMovies();
 }
 
+// 25. Initialise movie filters
+
 filteredMovies = nowshowing.slice();
 
 updateMovieCount();
 updateFilterCount();
 
+// 26. Get movie page elements
+
 // Homepage
-var homeMovieList = document.getElementById("home-movie-list"); 
+var homeMovieList = document.getElementById("home-movie-list");
 var homeSoonList = document.getElementById("home-soon-list");
 
-// Moviepage
+// Movie page
 var movieList = document.getElementById("movie-list");
 var soonList = document.getElementById("soon-list");
 
-if (homeMovieList){
-    showNowshowing("all");
-} 
+// 27. Display homepage movies
 
-if (homeSoonList){
+if (homeMovieList) {
+    showNowshowing("all");
+}
+
+if (homeSoonList) {
     showComingsoon("all");
 }
 
+// 28. Initialise movie page tabs
 
-if (movieList && soonList){
+if (movieList && soonList) {
     var tabs = document.querySelectorAll(".movie-tab");
     var selectedButton = null;
 
@@ -760,9 +756,9 @@ if (movieList && soonList){
     }
 
     chooseMovieTab(currentMovieTab, selectedButton);
-
 }
 
+// 29. Movie search
 
 var searchInput = document.getElementById("search");
 
@@ -773,7 +769,8 @@ if (searchInput) {
     });
 }
 
-//choose hall
+// 30. Hall selection
+
 function chooseHall(hall, button) {
     currentHall = hall;
 
@@ -787,15 +784,18 @@ function chooseHall(hall, button) {
         button.classList.add("selected");
     }
 
-    // show only the movies for this hall
+    // Show only the movies for this hall
     refreshMovies();
 }
 
-// open page with hall already chosen from halls.html page
+// 31. Open movie page with a selected hall
+
+// Open page with hall already chosen from halls.html page
 var hallParam = new URLSearchParams(window.location.search).get("hall");
 
 if (hallParam && hallMovies[hallParam]) {
     var hallButton = document.querySelector('[data-hall="' + hallParam + '"]');
+
     chooseHall(hallParam, hallButton);
 
     // Automatically scroll to the selected hall
@@ -808,17 +808,16 @@ if (hallParam && hallMovies[hallParam]) {
     }
 
 } else {
-    // show all halls
+    // Show all halls
     chooseHall("All", document.querySelector('[data-hall="All"]'));
 }
 
-// Display hall types according to selected movie
-function displayAvailableHalls(movieName) {
+// 32. Display available halls according to selected movie
 
+function displayAvailableHalls(movieName) {
     var hallGroups = document.querySelectorAll(".hall-group");
 
     for (var i = 0; i < hallGroups.length; i++) {
-
         var hallType = hallGroups[i].dataset.hall;
 
         // Get movies belonging to this hall
@@ -826,33 +825,31 @@ function displayAvailableHalls(movieName) {
 
         // Check whether the selected movie belongs to this hall
         if (movies && movies.includes(movieName)) {
-
             hallGroups[i].style.display = "block";
 
         } else {
-
             hallGroups[i].style.display = "none";
-
         }
-
     }
-
 }
 
+// 33. Standard showtimes
+
 var standardTimes = [
+    { time: "12:00 AM", status: "selling" },
+    { time: "1:00 AM", status: "selling" },
     { time: "10:00 AM", status: "available" },
     { time: "10:30 AM", status: "sold-out" },
     { time: "1:00 PM", status: "available" },
     { time: "3:45 PM", status: "selling" },
-    { time: "5:30 PM", status: "sold-out"  },
+    { time: "5:30 PM", status: "sold-out" },
     { time: "6:15 PM", status: "available" },
     { time: "9:00 PM", status: "available" },
-    { time: "11:30 PM", status: "sold-out" },
-    { time: "12:00 AM", status: "selling" },
-    { time: "1:00 AM", status: "selling" }
+    { time: "11:30 PM", status: "sold-out" }
 ];
 
-// Different showtimes
+// 34. Special showtimes
+
 var specialTimes = [
     { time: "11:00 AM", status: "available" },
     { time: "12:30 PM", status: "available" },
@@ -862,8 +859,34 @@ var specialTimes = [
     { time: "10:00 PM", status: "sold-out" }
 ];
 
-function filterPastShowtimes(times, selectedDate) {
+// Combine two sets of showtimes
+// Combine and sort two sets of showtimes
+function combineTimes(first, second) {
+    return first.concat(second).sort(function(a, b) {
 
+        function convertToMinutes(time) {
+            var parts = time.match(/(\d+):(\d+)\s*(AM|PM)/i);
+
+            var hours = parseInt(parts[1]);
+            var minutes = parseInt(parts[2]);
+            var period = parts[3].toUpperCase();
+
+            if (period === "AM" && hours === 12) {
+                hours = 0;
+            } else if (period === "PM" && hours !== 12) {
+                hours += 12;
+            }
+
+            return hours * 60 + minutes;
+        }
+
+        return convertToMinutes(a.time) - convertToMinutes(b.time);
+    });
+}
+
+// 35. Filter past showtimes
+
+function filterPastShowtimes(times, selectedDate) {
     var now = new Date();
 
     // Get today's date
@@ -876,11 +899,9 @@ function filterPastShowtimes(times, selectedDate) {
 
     // If selected date is today, filter past showtimes
     if (selectedDate === today) {
-
         var currentMinutes = now.getHours() * 60 + now.getMinutes();
 
         return times.filter(function(show) {
-
             var parts = show.time.match(/(\d+):(\d+)\s*(AM|PM)/i);
 
             var hours = parseInt(parts[1]);
@@ -904,8 +925,9 @@ function filterPastShowtimes(times, selectedDate) {
     return times;
 }
 
-function createDates(day1, day2, day3) {
+// 36. Create dates for showtimes
 
+function createDates(day1, day2, day3) {
     const today = new Date();
 
     function formatDate(date) {
@@ -921,8 +943,9 @@ function createDates(day1, day2, day3) {
     };
 }
 
-function getTicketStatus(ticketDate) {
+// 37. Get ticket status
 
+function getTicketStatus(ticketDate) {
     const today = new Date();
     today.setHours(0, 0, 0, 0);
 
@@ -930,16 +953,15 @@ function getTicketStatus(ticketDate) {
 
     if (date < today) {
         return "History";
-    }
-    else if (date > today) {
+    } else if (date > today) {
         return "Coming Soon";
-    }
-    else {
+    } else {
         return "Today";
     }
 }
 
-// Create showtimes for each movie
+// 38. Create movie showtimes
+
 function createMovieShowtimes(pyramid, square) {
     return {
         "Sunway Pyramid": pyramid,
@@ -947,554 +969,544 @@ function createMovieShowtimes(pyramid, square) {
     };
 }
 
+
+// 39. Movie showtime data
+
 // Now Showing & Prebook
 var showtimeData = {
 
     "Spider-Man: Brand New Day": createMovieShowtimes(
-        
+
         // Sunway Pyramid
-       createDates(
+        createDates(
             {
-            "IMAX": standardTimes,
-            "Dolby": specialTimes
-             },
-
-             {
-            "Screen X": specialTimes,
-            "IMAX": standardTimes
-             },
+                "IMAX": standardTimes,
+                "Dolby": specialTimes
+            },
 
             {
-            "Dolby": standardTimes,
-            "Screen X": specialTimes,
-            "IMAX": specialTimes
-             },
+                "Screen X": specialTimes,
+                "IMAX": standardTimes
+            },
+
+            {
+                "Dolby": standardTimes,
+                "Screen X": specialTimes,
+                "IMAX": specialTimes
+            }
         ),
 
         // Sunway Square
-       createDates(
+        createDates(
             {
-            "Dolby": standardTimes,
-            "Screen X": specialTimes
+                "Dolby": standardTimes,
+                "Screen X": specialTimes
             },
 
             {
-             "IMAX": specialTimes,
-             "Dolby": standardTimes,
-             "Screen X": specialTimes       
+                "IMAX": specialTimes,
+                "Dolby": standardTimes,
+                "Screen X": specialTimes
             },
 
             {
-             "Dolby": specialTimes
-            },
+                "Dolby": specialTimes
+            }
         )
     ),
 
     "Mikael: Pemburu Dua Alam": createMovieShowtimes(
         createDates(
             {
-            "Dolby": specialTimes
-             },
-
-             {
-            "Dolby": standardTimes
-             },
+                "Dolby": specialTimes
+            },
 
             {
-            "Dolby": standardTimes,
-             },
+                "Dolby": standardTimes
+            },
+
+            {
+                "Dolby": standardTimes
+            }
         ),
 
         createDates(
             {
-            "Dolby": standardTimes,
+                "Dolby": standardTimes
             },
 
             {
             },
 
             {
-             "Dolby": specialTimes,
-            },
+                "Dolby": specialTimes
+            }
         )
     ),
 
     "Moana 2": createMovieShowtimes(
         createDates(
             {
-            "Dolby": specialTimes,
-            "Junior": standardTimes,
-            "Screen X": specialTimes
-             },
-
-             {
-            "Junior": standardTimes,
-            "Dolby": standardTimes
-             },
+                "Dolby": specialTimes,
+                "Junior": standardTimes,
+                "Screen X": specialTimes
+            },
 
             {
-            "IMAX": specialTimes,
-            "Junior": standardTimes,
-            "Dolby": standardTimes
-             },
+                "Junior": standardTimes,
+                "Dolby": standardTimes
+            },
+
+            {
+                "IMAX": specialTimes,
+                "Junior": standardTimes,
+                "Dolby": standardTimes
+            }
         ),
 
         createDates(
             {
-            "Junior": standardTimes,
-             "Dolby": specialTimes
+                "Junior": standardTimes,
+                "Dolby": specialTimes
             },
 
             {
-            "Junior": standardTimes,
-            "IMAX": specialTimes,
-             "Dolby": specialTimes,
-             "Screen X": specialTimes
+                "Junior": standardTimes,
+                "IMAX": specialTimes,
+                "Dolby": specialTimes,
+                "Screen X": specialTimes
             },
 
             {
-            "Junior": standardTimes, 
-             "Dolby": specialTimes,
-             "Screen X": specialTimes
-            },
+                "Junior": standardTimes,
+                "Dolby": specialTimes,
+                "Screen X": specialTimes
+            }
         )
     ),
 
     "Inside Out 2": createMovieShowtimes(
         createDates(
             {
-            "Dolby": specialTimes,
-            "Junior": standardTimes
-             },
-
-             {
-            "Junior": standardTimes,
-            "Dolby": standardTimes
-             },
+                "Dolby": specialTimes,
+                "Junior": standardTimes
+            },
 
             {
-            "Junior": standardTimes,
-            "Dolby": specialTimes
-             },
+                "Junior": standardTimes,
+                "Dolby": standardTimes
+            },
+
+            {
+                "Junior": standardTimes,
+                "Dolby": specialTimes
+            }
         ),
 
         createDates(
             {
-            "Junior": standardTimes,
-             "Dolby": specialTimes
+                "Junior": standardTimes,
+                "Dolby": specialTimes
             },
 
             {
-            "Junior": standardTimes,
-             "Dolby": standardTimes
+                "Junior": standardTimes,
+                "Dolby": standardTimes
             },
 
             {
-            "Junior": standardTimes, 
-             "Dolby": specialTimes
-            },
+                "Junior": standardTimes,
+                "Dolby": specialTimes
+            }
         )
     ),
 
-  "The Shadow's Edge": createMovieShowtimes(
+    "The Shadow's Edge": createMovieShowtimes(
         createDates(
             {
-            "IMAX": specialTimes,
-            "Screen X": standardTimes,
-             },
-
-             {
-            "IMAX": standardTimes,
-             },
+                "IMAX": specialTimes,
+                "Screen X": standardTimes
+            },
 
             {
-            "Screen X": standardTimes,
-            "IMAX": specialTimes
-             },
-        )
+                "IMAX": standardTimes
+            },
+
+            {
+                "Screen X": standardTimes,
+                "IMAX": specialTimes
+            }
+        ),
+
+        createDates({}, {}, {})
     ),
 
     "Clayface": createMovieShowtimes(
         createDates(
             {
-            "Dolby": specialTimes,
-            "Screen X": standardTimes
-             },
-
-             {
-            "IMAX": specialTimes,
-            "Screen X": standardTimes
-             },
+                "Dolby": specialTimes,
+                "Screen X": standardTimes
+            },
 
             {
-            "Dolby": standardTimes
-             },
+                "IMAX": specialTimes,
+                "Screen X": standardTimes
+            },
+
+            {
+                "Dolby": standardTimes
+            }
         ),
 
-           createDates(
+        createDates(
             {
-             "Dolby": specialTimes,
-              "IMAX": standardTimes
+                "Dolby": specialTimes,
+                "IMAX": standardTimes
             },
 
             {
-             "IMAX": standardTimes
+                "IMAX": standardTimes
             },
 
             {
-            "Screen X": standardTimes, 
-             "IMAX": standardTimes
-            },
+                "Screen X": standardTimes,
+                "IMAX": standardTimes
+            }
         )
     ),
 
-   "Sunshine Women's Choir": createMovieShowtimes(
-       createDates(
-            {
-            "Dolby": standardTimes,
-            "Dolby": specialTimes
-             },
-
-             {
-            "Dolby": standardTimes
-             },
-
-            {
-            "Dolby": standardTimes
-             },
-        ),
-    ),
-       "Mission: Impossible-Dead Reckoning": createMovieShowtimes(
+    "Sunshine Women's Choir": createMovieShowtimes(
         createDates(
             {
-            "Dolby": specialTimes,
-            "Screen X": standardTimes
-             },
-
-             {
-            "Screen X": standardTimes,
-            "Screen X": specialTimes
-             },
+                "Dolby": combineTimes(standardTimes, specialTimes)
+            },
 
             {
-            "Dolby": standardTimes
-             },
+                "Dolby": standardTimes
+            },
+
+            {
+                "Dolby": standardTimes
+            }
         ),
 
-           createDates(
+        createDates({}, {}, {})
+    ),
+
+    "Mission: Impossible-Dead Reckoning": createMovieShowtimes(
+        createDates(
             {
-             "Dolby": specialTimes
+                "Dolby": specialTimes,
+                "Screen X": standardTimes
             },
 
             {
-             "Screen X": standardTimes
+                "Screen X": combineTimes(standardTimes, specialTimes)
             },
 
             {
-            "Screen X": standardTimes
+                "Dolby": standardTimes
+            }
+        ),
+
+        createDates(
+            {
+                "Dolby": specialTimes
             },
+
+            {
+                "Screen X": standardTimes
+            },
+
+            {
+                "Screen X": standardTimes
+            }
         )
     ),
 
-     "Avengers: Infinity War": createMovieShowtimes(
+    "Avengers: Infinity War": createMovieShowtimes(
         createDates(
             {
-            "Dolby": specialTimes,
-            "IMAX": standardTimes
-             },
-
-             {
-            "IMAX": standardTimes,
-            "IMAX": specialTimes
-             },
+                "Dolby": specialTimes,
+                "IMAX": standardTimes
+            },
 
             {
-            "Dolby": standardTimes
-             },
+                "IMAX": combineTimes(standardTimes, specialTimes)
+            },
+
+            {
+                "Dolby": standardTimes
+            }
         ),
 
-           createDates(
+        createDates(
             {
-             "Dolby": specialTimes
+                "Dolby": specialTimes
             },
 
             {
-             "IMAX": standardTimes,
-             "Dolby": specialTimes
+                "IMAX": standardTimes,
+                "Dolby": specialTimes
             },
 
             {
-            "IMAX": standardTimes, 
-            "Dolby": specialTimes
-            },
+                "IMAX": standardTimes,
+                "Dolby": specialTimes
+            }
         )
     ),
 
     "Obsession": createMovieShowtimes(
         createDates(
             {
-            "Dolby": specialTimes,
-            "IMAX": standardTimes,
-            "Screen X": specialTimes
-             },
-
-             {
-            "IMAX": standardTimes,
-            "IMAX": specialTimes
-             },
+                "Dolby": specialTimes,
+                "IMAX": standardTimes,
+                "Screen X": specialTimes
+            },
 
             {
-            "IMAX": specialTimes,
-            "Screen X": standardTimes
-             },
+                "IMAX": combineTimes(standardTimes, specialTimes)
+            },
+
+            {
+                "IMAX": specialTimes,
+                "Screen X": standardTimes
+            }
         ),
 
         createDates(
             {
-             "Dolby": specialTimes,
-             "Screen X": standardTimes
+                "Dolby": specialTimes,
+                "Screen X": standardTimes
             },
 
             {
-             "IMAX": standardTimes,
-             "Dolby": specialTimes,
-             "Screen X": standardTimes
+                "IMAX": standardTimes,
+                "Dolby": specialTimes,
+                "Screen X": standardTimes
             },
 
             {
-            "IMAX": standardTimes, 
-            "Dolby": specialTimes
-            },
+                "IMAX": standardTimes,
+                "Dolby": specialTimes
+            }
         )
     ),
 
     "Resident Evil": createMovieShowtimes(
         createDates(
             {
-            "Dolby": specialTimes,
-            "Dolby": standardTimes,
-            "Screen X": specialTimes
-             },
-
-             {
-            "Dolby": specialTimes,
-            "Dolby": standardTimes
-             },
+                "Dolby": combineTimes(specialTimes, standardTimes),
+                "Screen X": specialTimes
+            },
 
             {
-            "Screen X": standardTimes
-             },
-        )
+                "Dolby": combineTimes(specialTimes, standardTimes)
+            },
 
+            {
+                "Screen X": standardTimes
+            }
+        ),
+
+        createDates({}, {}, {})
     ),
 
-      "My Love": createMovieShowtimes(
+    "My Love": createMovieShowtimes(
+        createDates({}, {}, {}),
+
         createDates(
+            {
+                "Dolby": combineTimes(specialTimes, standardTimes)
+            },
+
+            {
+                "Dolby": specialTimes
+            },
+
+            {
+                "Dolby": standardTimes
+            }
+        )
+    ),
+
+    "Minions & Monsters": createMovieShowtimes(
+        createDates(
+            {
+                "Dolby": specialTimes,
+                "Junior": standardTimes
+            },
+
+            {
+                "Junior": combineTimes(standardTimes, specialTimes)
+            },
+
+            {
+                "Dolby": specialTimes,
+                "Junior": standardTimes
+            }
         ),
 
         createDates(
             {
-             "Dolby": specialTimes,
-             "Dolby": standardTimes
+                "Dolby": specialTimes
             },
 
             {
-             "Dolby": specialTimes
+                "Junior": standardTimes,
+                "Dolby": specialTimes
             },
 
             {
-            "Dolby": standardTimes
-            },
+                "Junior": standardTimes
+            }
         )
     ),
 
-      "Minions & Monsters": createMovieShowtimes(
+    "Toy Story 5": createMovieShowtimes(
         createDates(
             {
-            "Dolby": specialTimes,
-            "Junior": standardTimes
-             },
-
-             {
-            "Junior": standardTimes,
-            "Junior": specialTimes
-             },
+                "Dolby": specialTimes,
+                "Junior": standardTimes
+            },
 
             {
-            "Dolby": specialTimes,
-            "Junior": standardTimes
-             },
+                "Junior": combineTimes(standardTimes, specialTimes)
+            },
+
+            {
+                "Junior": standardTimes,
+                "Dolby": specialTimes
+            }
+        ),
+
+        createDates({}, {}, {})
+    ),
+
+    "Hi, Mom": createMovieShowtimes(
+        createDates(
+            {
+                "Dolby": specialTimes
+            },
+
+            {
+                "Dolby": combineTimes(standardTimes, specialTimes)
+            },
+
+            {
+                "Dolby": combineTimes(standardTimes, specialTimes)
+            }
         ),
 
         createDates(
             {
-             "Dolby": specialTimes
+                "Dolby": specialTimes
             },
 
             {
-             "Junior": standardTimes,
-             "Dolby": specialTimes
+                "Dolby": specialTimes
             },
 
             {
-            "Junior": standardTimes
-            },
+                "Dolby": standardTimes
+            }
         )
     ),
 
-      "Toy Story 5": createMovieShowtimes(
-        createDates(
-            {
-            "Dolby": specialTimes,
-            "Junior": standardTimes,
-             },
-
-             {
-            "Junior": standardTimes,
-            "Junior": specialTimes
-             },
-
-            {
-            "Junior": standardTimes,
-            "Dolby": specialTimes
-             },
-        ),
+    "Dear You": createMovieShowtimes(
+        createDates({}, {}, {}),
 
         createDates(
+            {
+                "Dolby": combineTimes(specialTimes, standardTimes)
+            },
+
+            {
+                "Dolby": combineTimes(specialTimes, standardTimes)
+            },
+
+            {
+                "Dolby": standardTimes
+            }
         )
     ),
 
-         "Hi, Mom": createMovieShowtimes(
+    "Annabelle": createMovieShowtimes(
         createDates(
             {
-            "Dolby": specialTimes,
-             },
-
-             {
-            "Dolby": standardTimes,
-            "Dolby": specialTimes
-             },
-
-            {
-            "Dolby": specialTimes,
-            "Dolby": standardTimes
-             },
-        ),
-
-        createDates(
-            {
-             "Dolby": specialTimes
+                "IMAX": standardTimes,
+                "Dolby": specialTimes,
+                "Screen X": standardTimes
             },
 
             {
-             "Dolby": specialTimes
+                "Dolby": standardTimes,
+                "Screen X": standardTimes
             },
 
             {
-            "Dolby": standardTimes
-            },
-        )
-    ),
-
-
-         "Dear You": createMovieShowtimes(
-        createDates(
+                "Dolby": specialTimes,
+                "IMAX": standardTimes,
+                "Screen X": specialTimes
+            }
         ),
 
         createDates(
             {
-             "Dolby": specialTimes,
-             "Dolby": standardTimes
+                "Dolby": specialTimes,
+                "IMAX": standardTimes
             },
 
             {
-             "Dolby": standardTimes,
-             "Dolby": specialTimes
+                "Screen X": standardTimes,
+                "IMAX": specialTimes
             },
 
             {
-            "Dolby": standardTimes
-            },
+                "IMAX": standardTimes,
+                "Dolby": specialTimes,
+                "Screen X": standardTimes
+            }
         )
     ),
 
-        "Annabelle": createMovieShowtimes(
+    "The Odyssey": createMovieShowtimes(
         createDates(
             {
-            "IMAX": standardTimes,
-             "Dolby": specialTimes,
-             "Screen X": standardTimes
-            
-             },
-
-             {
-            "Dolby": standardTimes,
-           "Screen X": standardTimes
-             },
+                "IMAX": specialTimes,
+                "Screen X": standardTimes
+            },
 
             {
-            "Dolby": specialTimes,
-            "IMAX": standardTimes,
-            "Screen X": specialTimes
-             },
+                "Dolby": standardTimes,
+                "Screen X": specialTimes
+            },
+
+            {
+                "Dolby": specialTimes,
+                "IMAX": standardTimes,
+                "Screen X": specialTimes
+            }
         ),
 
         createDates(
             {
-             "Dolby": specialTimes,
-             "IMAX": standardTimes
+                "Dolby": specialTimes,
+                "IMAX": specialTimes
             },
 
             {
-            "Screen X": standardTimes,
-            "IMAX": specialTimes 
+                "Dolby": specialTimes,
+                "Screen X": standardTimes,
+                "IMAX": specialTimes
             },
 
             {
-             "IMAX": standardTimes,
-             "Dolby": specialTimes,
-             "Screen X": standardTimes
-            },
+                "IMAX": specialTimes,
+                "Dolby": specialTimes,
+                "Screen X": standardTimes
+            }
         )
     ),
-
-      "The Odyssey": createMovieShowtimes(
-        createDates(
-            {
-            "IMAX": specialTimes,
-             "Screen X": standardTimes
-            
-             },
-
-             {
-            "Dolby": standardTimes,
-           "Screen X": specialTimes
-             },
-
-            {
-            "Dolby": specialTimes,
-            "IMAX": standardTimes,
-            "Screen X": specialTimes
-             },
-        ),
-
-        createDates(
-            {
-             "Dolby": specialTimes,
-             "IMAX": specialTimes
-            },
-
-            {
-             "Dolby": specialTimes,
-            "Screen X": standardTimes,
-            "IMAX": specialTimes 
-            },
-
-            {
-             "IMAX": specialTimes,
-             "Dolby": specialTimes,
-             "Screen X": standardTimes
-            },
-        )
-    ),
-}
+};

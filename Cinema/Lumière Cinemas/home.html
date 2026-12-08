@@ -3,10 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
     <title>Lumière Cinema</title>
+
+    <!-- CSS -->
     <link rel="stylesheet" href="../css/main.css">
     <link rel="stylesheet" href="../css/home.css">
     <link rel="stylesheet" href="../css/review.css">
+    
+    <!-- JavaScript -->
     <script src="..//JavaScript/main.js" defer></script>
     <script src="..//JavaScript/home.js" defer></script>
     <script src="..//JavaScript/movies.js" defer></script>
@@ -14,24 +19,32 @@
     <script src="..//JavaScript/review.js" defer></script>
 </head>
 
-    <!-- popup-->
+<body>
+
+    <!-- Custom popup-->
     <div id="customPopup" class="popup-overlay">
 
-    <div class="popup-box">
-        <div class="popup-icon">
-            <img id="popupIcon" src="" alt="Popup icon" >
-        </div>
+        <div class="popup-box">
+        
+            <div class="popup-icon">
+                <img id="popupIcon" src="" alt="Popup icon" >
+            </div>
+            
             <h3 id="popupTitle"></h3>
-                <p id="popupMessage"></p>
-                <p id="movie_popup" class="popup_name"></p>
+            <p id="popupMessage"></p>
+            <p id="movie_popup" class="popup_name"></p>
 
-        <button onclick="closePopup()"><b>Got it!</b></button>
+            <button onclick="closePopup()">
+                <b>Got it!</b>
+            </button>
+
         </div>
     </div>
 
-    <body>
-   <header>
-        <!-- menu button for mobile -->
+    <!-- Header -->
+    <header>
+
+        <!-- Menu button for mobile -->
         <button id="menu-toggle" type="button" 
                 aria-label="Toggle menu"
                 aria-controls="sidebar"
@@ -39,147 +52,273 @@
             <span class="hamburger"></span>
         </button>
 
-        <!-- theme toggle for desktop -->
+        <!-- Theme toggle for desktop -->
         <button class = "theme-toggle header-theme-toggle" type="button"
-            aria-label="Toggle dark/light mode"></button>
+                aria-label="Toggle dark/light mode"></button>
 
-        <a href="signup.html" class="signupbox signup" id="accountLink">SIGN UP</a>
+        <!-- Sign up button -->
+        <a href="signup.html" class="signupbox signup" id="accountLink">
+            SIGN UP
+        </a>
+
     </header>
 
-    <!--menu navigation-->
+    <!-- Sidebar navigation (mobile) -->
     <nav class="sidebar" id="sidebar">
+
         <ul>
             <li><a href="home.html">HOME</a></li>
             <li><a href="movies.html">MOVIES</a></li>
             <li><a href="halls.html">OUR HALLS</a></li> 
             <li><a href="team.html">OUR TEAM</a></li>
-            <li><a href="myorders.html">YOUR ORDERS</a></li>
+            <li><a href="myorders.html">MY ORDERS</a></li>
+
+            <!-- Theme toggle -->
             <div class="theme-container">
                 <li><p class="theme-label">THEME: </p></li>
-                <li><button class="theme-toggle" type="button" 
-                aria-label="Toggle dark/light mode"></button></li>
+                <li>
+                    <button class="theme-toggle" type="button" 
+                            aria-label="Toggle dark/light mode"></button>
+                </li>
             </div>
         </ul> 
+
     </nav>
     
-    <!--navigation bar-->
-     <nav class="navbar">
+    <!-- Navigation bar (dekstop) -->
+    <nav class="navbar">
+        
         <ul>
             <li><a href="home.html">HOME</a></li>
             <li><a href="movies.html">MOVIES</a></li>
             <li><a href="halls.html">OUR HALLS</a></li> 
-            <li><a href="myorders.html">YOUR ORDERS</a></li>
+            <li><a href="myorders.html">MY ORDERS</a></li>
             <li class="add-nav"><a href="team.html">OUR TEAM</a></li>
         </ul> 
+
     </nav>
 
-     <hr>
+    <hr>
 
+    <!-- Main content - Home Page -->
     <main>
+        
         <section class="layout">
-            <div class="home-info">
-                <p class="yellow">THE CINEMA EXPERIENCE</p> 
-                <p class="tagline"><strong>Every Story Deserves<br>A Big Screen.</strong></p>
 
-                <p class="grey">Premium halls and recliner seats. 
-                <br>Book your night in minutes.</p>
+            <!-- Introduction -->
+            <div class="home-info">
+
+                <p class="yellow">THE CINEMA EXPERIENCE</p>
+
+                <p class="tagline">
+                    <strong>
+                        Every Story Deserves<br>
+                        A Big Screen.
+                    </strong>
+                </p>
+
+                <p class="grey">
+                    Premium halls and recliner seats. 
+                    <br>
+                    Book your night in minutes.
+                </p>
+
             </div>
             
-             <div class="slideshow">
+            <!-- Image slideshow -->
+            <div class="slideshow">
+                
                 <div class="slides">
-                <img src="..//Images/Movies/slideshow/spiderman.jpg" alt="Spiderman Poster">
-                <img src="..//Images/Food and Drinks/combo_poster.png" alt="Family Combo Sets">
-                <img src="..//Images/Movies/slideshow/resident_evil.jpg" alt="Resident Evil Poster">
-                <img src="..//Images/Halls/screenx.png" alt="Screen X Hall">
-                <img src="..//Images/Movies/slideshow/toy_story.jpg" alt="Toy Story Poster">
-                <img src="..//Images/Movies/slideshow/mission_impossible.jpg" alt="Mission Impossible Poster">
-                </div>
-                <div class ="dots"></div>
-            </div>
 
+                    <img src="../Images/Movies/slideshow/spiderman.jpg"
+                        data-link="movie=Spider-Man%3A%20Brand%20New%20Day"
+                        alt="Spiderman Poster">
+
+                    <img src="../Images/Food and Drinks/combo_poster.png"
+                        data-link="page=food"
+                        alt="Family Combo Sets">
+
+                    <img src="../Images/Movies/slideshow/resident_evil.jpg"
+                        data-link="movie=Resident%20Evil"
+                        alt="Resident Evil Poster">
+
+                    <img src="../Images/Halls/screenx.png"
+                        data-link="hall=ScreenX"
+                        alt="Screen X Hall">
+
+                    <img src="../Images/Movies/slideshow/toy_story.jpg"
+                        data-link="movie=Toy%20Story%205"
+                        alt="Toy Story Poster">
+
+                    <img src="../Images/Movies/slideshow/mission_impossible.jpg"
+                        data-link="movie=Mission%3A%20Impossible-Dead%20Reckoning"
+                        alt="Mission Impossible Poster">
+
+                </div>
+
+                <div class ="dots"></div>
+            
+            </div>
+            
+            <!-- Quick navigation buttons -->
             <div class="box">
-                    <a class="box_item" href="#movies">Explore Movies</a>
-                    <a class="box_item" href="#halls">View Halls</a>
+
+                <a class="box_item" href="#movies">Explore Movies</a>
+                <a class="box_item" href="#halls">View Halls</a>
+            
             </div>
 
         </section>
 
+        <!-- Section 1: Now showing movies -->
         <section class="section" id="movies">
+
             <div class="header">
+
                 <div class="info">
                     <h2>Now Showing</h2>
                     <p>Book your seat for today.</p>
                 </div>
-                    <a class="more-info" href="movies.html?tab=now">See all → </a>
-                </div>
-            
-                <div class="tabsbar">
+
+                <a class="more-info" href="movies.html?tab=now">
+                    See all → 
+                </a>
+
+            </div>
+
+            <!-- Movie category filters -->
+            <div class="tabsbar">
+
                 <a class="tab active" href="#" data-filter="all">All</a>
                 <a class="tab" href="#" data-filter="action">Action</a>
                 <a class="tab" href="#" data-filter="animation">Animation</a>
                 <a class="tab" href="#" data-filter="drama">Drama</a>
                 <a class="tab" href="#" data-filter="thriller">Thriller</a>
-                </div>
+                
+            </div>
 
-                 <div class="scroll-wrapper">
-                    <button class="scroll-btn prev">&#10094;</button>
-                    <div class="horizontal-scroll" id="home-movie-list"></div>
-                    <button class="scroll-btn next">&#10095;</button>
-                 </div>
+            <!-- Now showing horizontal scroll -->
+            <div class="scroll-wrapper">
+                
+                <button class="scroll-btn prev">&#10094;</button>
+                
+                <div class="horizontal-scroll" id="home-movie-list"></div>
+                    
+                <button class="scroll-btn next">&#10095;</button>
+            
+            </div>
+
         </section>
 
+        <!-- Section 2: Coming soon movies-->
         <section class="section">
+
             <div class="header">
+            
                 <div class="info">
                     <h2>Coming Soon</h2>
                     <p>Get reminded when tickets open.</p>
                 </div>
-                    <a class="more-info" href="movies.html?tab=coming">See all → </a>
+
+                <a class="more-info" href="movies.html?tab=coming">
+                    See all → 
+                </a>
+
+            </div>
+            
+            <!-- Coming soon horizontal scroll -->
+            <div class="scroll-wrapper">
+                
+                <button class="scroll-btn prev">&#10094;</button>
+                    
+                <div class="horizontal-scroll" id="home-soon-list"></div>
+                    
+                <button class="scroll-btn next">&#10095;</button>
+                 
             </div>
 
-                <div class="scroll-wrapper">
-                    <button class="scroll-btn prev">&#10094;</button>
-                    <div class="horizontal-scroll" id="home-soon-list"></div>
-                    <button class="scroll-btn next">&#10095;</button>
-                 </div>
         </section>
 
-         <section class="section" id="halls">
+        <!-- Section 3: Halls -->
+        <section class="section" id="halls">
+
             <div class="header">
+
                 <div class="info">
                     <h2>Our Halls</h2>
                     <p>Pick the screen that fits your night.</p>
                 </div>
-            </div>
 
-                <div class="scroll-wrapper">
-                    <button class="scroll-btn prev" id="hall-btn">&#10094;</button>
-                    <div class="horizontal-scroll" id="halls-list"></div>
-                    <button class="scroll-btn next" id="hall-btn">&#10095;</button>
-                 </div>
+            </div>
+            
+            <!-- Halls horizontal scroll -->
+            <div class="scroll-wrapper">
+                
+                <button class="scroll-btn prev" id="hall-btn">
+                    &#10094;
+                </button>
+
+                <div class="horizontal-scroll" id="halls-list"></div>
+                
+                <button class="scroll-btn next" id="hall-btn">
+                    &#10095;
+                </button>
+
+            </div>
+        
         </section>
         
+        <!-- Section 4: Promotions -->
         <section class="promo-container">
+            
+            <!-- Food and drinks promotion -->
             <div class="promo-box food">
-                <p class="category">FOOD & DRINKS</p>
-                <h2>Pre-order & <br>skip the queue.</h2>
-                <p>Combos, popcorn and drinks delivered to your seat.</p>
-                <a href="food.html" class="promo-button">Order Food</a>
-                </div>
 
+                <p class="category">FOOD & DRINKS</p>
+
+                <h2>
+                    Pre-order & <br>
+                    skip the queue.
+                </h2>
+
+                <p>
+                    Combos, popcorn and drinks delivered to your seat.
+                </p>
+
+                <a href="movies.html" class="promo-button">
+                    Book Tickets First
+                </a>
+
+            </div>
+
+            <!-- Pre-booking promotion -->
             <div class="promo-box prebooking">
+
                 <p class="category">PRE-BOOKING</p>
-                <h2>Pre-Book<br>Coming Soon Movies</h2>
-                <p>Be the first to watch! Secure your seats early for our upcoming releases!</p>
-                <a href="movies.html?tab=coming" class="promo-button">Pre-Book Now</a>
-                </div>  
+
+                <h2>
+                    Pre-Book<br>
+                    Coming Soon Movies
+                </h2>
+
+                <p>
+                    Be the first to watch! Secure your seats early for our upcoming releases!
+                </p>
+
+                <a href="movies.html?tab=coming" class="promo-button">
+                    Pre-Book Now
+                </a>
+
+            </div>  
+        
         </section>
 
-        <!-- reviews -->
+        <!-- Section 5: Customer reviews -->
         <section class="review-section" id="all-reviews">
+
             <div class="review-container">
 
-                 <!-- Review header -->
+                <!-- Review header -->
                 <div class="reviews-header">
 
                     <div class="review-info">
@@ -193,75 +332,123 @@
 
                 </div>
 
+                <!-- Reviews horizontal scroll -->
                 <div class="scroll-wrapper" id="review-scroll">
+
                     <button class="scroll-btn prev">&#10094;</button>
+                    
                     <div class="horizontal-scroll" id="review-list"></div>
+                    
                     <button class="scroll-btn next">&#10095;</button>
-                 </div>
+                
+                </div>
 
             </div>
+
         </section>
 
+        <!-- Section 6: Email Subscription -->
         <section class="subscribe"> 
+
             <h2 class="title">Never Miss A Premiere</h2>
-            <p class="description">New releases, member offers and early-access tickets.</p>
-            <input type="email" id="email" placeholder="you@email.com">
+
+            <p class="description">
+                New releases, member offers and early-access tickets.
+            </p>
+
+            <input type="email" id="email" 
+                    placeholder="you@email.com">
+
             <button id="subscribe">Subscribe</button>
+
             <h5 id="message"></h5>
+
         </section>
        
     </main>
 
+    <!-- Footer -->
     <footer>
+
+        <!-- Footer navigation -->
         <div class="footer-links">
-        <ul>
-            <li><a href="home.html">HOME</a></li>
-            <li><a href="movies.html">MOVIES</a></li>
-            <li><a href="halls.html">OUR HALLS</a></li>
-            <li><a href="myorders.html">YOUR ORDERS</a></li>
-            <li><a href="team.html">OUR TEAM</a></li>
-        </ul>
+
+            <ul>
+                <li><a href="home.html">HOME</a></li>
+                <li><a href="movies.html">MOVIES</a></li>
+                <li><a href="halls.html">OUR HALLS</a></li>
+                <li><a href="myorders.html">MY ORDERS</a></li>
+                <li><a href="team.html">OUR TEAM</a></li>
+            </ul>
+
         </div>
 
+        <!-- Footer locations -->
         <div class="footer-location">
+            
             <h4>OUR LOCATIONS</h4>
 
-        <div class="location-list">
-            <div class="location">
-                <h4>📍Sunway Pyramid</h4>
-                <p>F1.01, Level 1, Sunway Pyramid, 
-                <br> 3, Jalan PJS11/15, Bandar Sunway, 
-                <br> 46150 Petaling Jaya, Selangor, Malaysia
-                </p>
+            <div class="location-list">
+
+                 <!-- Sunway Pyramid -->
+                <div class="location">
+                    
+                    <h4>📍Sunway Pyramid</h4>
+
+                    <p>
+                        F1.01, Level 1, Sunway Pyramid, 
+                        <br> 
+                        3, Jalan PJS11/15, Bandar Sunway, 
+                        <br> 
+                        46150 Petaling Jaya, Selangor, Malaysia
+                    </p>
                 
-                <h4>🕒Opening Hours</h4>
-                <p>10 AM - 3 AM</p>
-                <a href="https://maps.app.goo.gl/gASpTRt8vBQXxhzL9"
-                target="_blank">
-                View on Google Maps</a>
+                    <h4>🕒Opening Hours</h4>
+
+                    <p>10 AM - 3 AM</p>
+                    
+                    <a href="https://maps.app.goo.gl/gASpTRt8vBQXxhzL9"
+                        target="_blank">
+                        View on Google Maps
+                    </a>
+            
+                </div>
+            
+                <!-- Sunway Square -->
+                <div class="location">
+
+                    <h4>📍Sunway Square</h4>
+                    
+                    <p>
+                        L1.01, Level 1, Sunway SQ Mall, 
+                        <br>
+                        Jalan Lagoon Selatan, Bandar Sunway, 
+                        <br>
+                        47500 Petaling Jaya, Selangor, Malaysia
+                    </p>
+                
+                    <h4>🕒Opening Hours</h4>
+                    
+                    <p>10 AM - 3 AM</p>
+                    
+                    <a href="https://maps.app.goo.gl/UenbkBaVTPTdUcnP8"
+                        target="_blank">
+                        View on Google Maps
+                    </a>
+
+                </div>    
+
             </div>
 
-            <div class="location">
-                <h4>📍Sunway Square</h4>
-                <p>L1.01, Level 1, Sunway SQ Mall, 
-                <br>Jalan Lagoon Selatan, Bandar Sunway, 
-                <br>47500 Petaling Jaya, Selangor, Malaysia
-                </p>
-                
-                <h4>🕒Opening Hours</h4>
-                <p>10 AM - 3 AM</p>
-                <a href="https://maps.app.goo.gl/UenbkBaVTPTdUcnP8"
-                target="_blank">
-                View on Google Maps</a>
-            </div>    
-        </div>
         </div>
 
         <hr>
         
-         <p class="copyright">
+        <!-- Copyright -->
+        <p class="copyright">
             &copy; 2026 Lumière Cinema. All rights reserved.
         </p>
+        
     </footer>
 
 </body> 

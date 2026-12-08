@@ -1,16 +1,87 @@
 //specific hall settings
 var hallSettings = {
     "IMAX": {
-        name: "IMAX", rows: ["A", "B", "C", "D", "E", "F", "G", "H"], sections: [4, 13, 4], occupied: ["A3", "B5", "C7", "D2", "E15"], maxWidth: ""
+        name: "IMAX", rows: ["A", "B", "C", "D", "E", "F", "G", "H"], sections: [4, 13, 4], 
+        occupied: [
+            "A3",
+            "B5",
+            "C7",
+            "D2",
+            "D19",
+            "E15",
+            "F15", "F16", "F17",
+            "G8", "G14", "G15", "G17",
+            "H7", "H8"
+        ], 
+        sellingOccupied: [
+            "A6", "A7", "A1",
+            "B3", "B4", "B6", "B7", "B9", "B10", "B11", "B12", "B17",
+            "C4", "C9", "C10", "C11", "C12", "C15", "C16", "C17", "C18",
+            "D3", "D4", "D10", "D11", "D17", "D18", "D19",
+            "E3", "E4", "E8", "E9", "E10", "E16", "E17", "E18", "E19", "E20",
+            "F5", "F6", "F7", "F9", "F10", "F13", "F14", "F15", "F16", "F17", "F18", "F19",
+            "G3", "G4", "G8", "G9", "G13", "G14", "G15", "G16", "G17", "G20", "G21",
+            "H1", "H2", "H3", "H5", "H6", "H7", "H8", "H9", "H12", "H13", "H14", "H15", "H19", "H20", "H21"
+        ],
+        maxWidth: "", screenWidth: "120%"
     },
     "Dolby": {
-        name: "Dolby Atmos", rows: ["A", "B", "C", "D", "E", "F", "G", "H"], sections: [13], occupied: ["A2", "C5", "D3", "D2", "E8"], maxWidth: "670px"
+        name: "Dolby Atmos", rows: ["A", "B", "C", "D", "E", "F", "G", "H"], sections: [13], 
+        occupied: [
+            "A2", 
+            "C5", 
+            "D3", "D2", 
+            "E8",
+            "G5",
+            "H11","H12"
+        ],  
+        sellingOccupied: [
+            "A6",
+            "B2", "B6", "B7", "B10", "B11", "B12", "B13",
+            "C4", "C8", "C10", "C11", "C12",
+            "D4", "D5", "D11", "D12", "D13",
+            "E1", "E2", "E3", "E4", "E6", "E7", "E13",
+            "F2", "F9", "F10", "F11", "F13",
+            "G3", "G4", "G5", "G11", "G12", "G13",
+            "H1", "H2", "H3", "H4", "H5", "H6", "H9", "H12"
+        ],
+        maxWidth: "670px", screenWidth: "85%"
     },
     "Screen X": {
-        name: "Screen X", rows: ["A", "B", "C", "D", "E", "F", "G", "H"], sections: [13], occupied: ["C2", "D9", "D10", "G2", "H1"], maxWidth: "670px"
+        name: "Screen X", rows: ["A", "B", "C", "D", "E", "F", "G", "H"], sections: [13],
+        occupied: [
+            "C2", 
+            "D9", "D10", 
+            "G2", 
+            "H1","H2","H3"
+        ], 
+        sellingOccupied: [
+            "A4", "A5", "A10", "A12", "A13",
+            "B3", "B5", "B6", "B7", "B11", "B12", "B13",
+            "C1", "C3", "C5", "C7", "C8", "C9", "C13",
+            "D2", "D3", "D8", "D12",
+            "E4", "E5", "E7", "E12", "E13",
+            "F1", "F2", "F8", "F10", "F11",
+            "G4", "G8", "G11", "G12",
+            "H5", "H6", "H7", "H10", "H13" 
+        ],
+        maxWidth: "670px", screenWidth: "100%"
     },
     "Junior": {
-        name: "Junior", rows: ["A", "B", "C", "D", "E"], sections: [13], occupied: ["A2", "B3", "B4","C6","C7"], maxWidth: "710px"
+        name: "Junior", rows: ["A", "B", "C", "D", "E"], sections: [13], 
+        occupied: [
+            "A2", 
+            "B3", "B4",
+            "C6","C7"
+        ], 
+        sellingOccupied: [
+            "A1", "A6", "A7", "A11", "A12", "A13",
+            "B2", "B9", "B10", "B11", "B12",
+            "C1", "C2", "C3", "C10", "C12",
+            "D2", "D4", "D5", "D9", "D12", "D13",
+            "E3", "E4", "E10", "E11", "E12", "E13"
+        ],
+        maxWidth: "710px", screenWidth: "65%"
     }
 };
 
@@ -24,7 +95,23 @@ if (!hall) {
 }
 
 var seatRows = hall.rows;
-var occupiedSeats = hall.occupied;
+
+var booking = JSON.parse(localStorage.getItem("booking"));
+
+//get showtime status
+var showtimeStatus = "available";
+
+if (booking && booking.movie) {
+    showtimeStatus = booking.movie.status;
+}
+
+//get occupied seats
+var occupiedSeats = hall.occupied.slice();
+
+//add more occupied seats if selling fast
+if (showtimeStatus == "selling") {
+    occupiedSeats = occupiedSeats.concat(hall.sellingOccupied);
+}
 
 // seat images
 var availableImage = "../Images/Seating/seat-available.svg";
@@ -37,14 +124,13 @@ var summaryLine = document.querySelector(".summary-line");
 
 //show hall name on page
 document.querySelector(".hall-name").textContent = hall.name;
+document.querySelector(".seating-area").classList.add(hallName.toLowerCase().replace(" ", "-"));
 seatLayout.setAttribute("aria-label", hall.name + " seating");
 
 //keep smaller halls from stretching too much
 if (hall.maxWidth != "") {
     seatLayout.style.maxWidth = hall.maxWidth;
-    seatLayout.style.margin = "0 auto";
 }
-
 // true if the page was refreshed (not with back button)
 function pageReloaded() {
     var navigation = performance.getEntriesByType("navigation")[0];
@@ -190,3 +276,8 @@ var continueBtn = document.querySelector(".summary-btn");
 continueBtn.onclick = function () {
     sessionStorage.setItem("selectedSeats", JSON.stringify(selectedSeats));
 };
+
+// Back to previous page
+function goBack() {
+    history.back();
+}

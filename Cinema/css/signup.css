@@ -1,3 +1,16 @@
+/* 1. Global and base elements*/
+
+/* Include padding and border in every element's width/height */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    color: var(--text);
+    font-family: Arial, sans-serif;
+}
+
+/* Images: centred, responsive, capped at 600px wide */
 img {
     display: block;
     margin: 20px auto 25px;
@@ -5,6 +18,66 @@ img {
     max-width: 600px;
     height: auto;
 }
+
+/* Default links */
+a {
+    color: var(--gold-text);
+    font-weight: bold;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* Main page heading */
+h1 {
+    margin: 0;
+    font-size: 26px;
+    line-height: 1.3;
+}
+
+/* 2. Page layout */
+
+/* Outer container: centres the whole page content */
+.page {
+    display: flex;
+    align-items: flex-start;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+/* Column that holds the form */
+.form_side {
+    width: 100%;
+    min-width: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
+/* Narrow, centred wrapper around the form content */
+.form_wrapper {
+    max-width: 550px;
+    margin: 0 auto;
+}
+
+/* Text under the heading */
+.subtitle {
+    margin: 4px 0 20px;
+    color: var(--muted);
+}
+
+/* Card/box around the form */
+.box {
+    background-color: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 22px;
+}
+
+/* 3. Auth tabs (login / signup tabs)*/
+
+/* Tab bar container */
 .auth-tabs {
     display: flex;
     width: 100%;
@@ -17,6 +90,7 @@ img {
     margin: 40px auto 35px;
 }
 
+/* Individual tab (each takes equal width) */
 .auth-tab {
     display: block;
     flex: 1;
@@ -33,105 +107,67 @@ img {
     font-family: arial, sans-serif;
 }
 
+/* Remove the default link underline on hover */
 .auth-tab:hover {
     text-decoration: none;
 }
 
+/* Currently selected tab */
 .auth-tab.active {
     background: var(--gold);
     color: var(--gold-ink);
 }
 
-.body {
-    color: var(--text);
-    font-family: Arial, sans-serif;
-}
+/* 4. Step indicator (numbered circles) */
 
- * {
-  box-sizing: border-box;
-}
-
-/*page layout*/
-.page {
+/* Row holding all the steps */
+.steps {
     display: flex;
-    align-items: flex-start;
-    max-width: 1000px;
-    margin: 0 auto;
+    justify-content: space-between;
+    margin: 10px 0 10px;
 }
 
-.form_side {
-    width: 100%;
-    min-width: 0;
-    padding: 0;
-    font-family: Arial, sans-serif;
-}
-
-.form_wrapper {
-    max-width: 550px;
-    margin: 0 auto;
-}
-
-h1 {
-    margin: 0;
-    font-size: 26px;
-    line-height: 1.3;
-}
-
-.subtitle {
-    margin: 4px 0 20px;
+/* One step: circle + label, equal widths */
+.step_item {
+    flex: 1;
+    text-align: center;
+    font-size: 0.8rem;
     color: var(--muted);
 }
 
-/*Box around the form*/
-.box {
-    background-color: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 16px;
-    padding: 22px;
-}
-
-/*circle numbering: steps*/
-.steps {
-  display: flex;
-  justify-content: space-between;
-  margin: 10px 0 10px;
-}
-
-.step_item {
-  flex: 1;
-  text-align: center;
-  font-size: 0.8rem;
-  color: var(--muted);
-}
-
+/* Label under each circle */
 .step_item p {
-  margin: 6px 0 0;
+    margin: 6px 0 0;
 }
 
+/* The numbered circle */
 .circle {
-  width: 32px;
-  height: 32px;
-  margin: 0 auto;
-  border: 2px solid var(--line);
-  border-radius: 50%;
-  line-height: 28px;
-  text-align: center;
-  font-weight: bold;
+    width: 32px;
+    height: 32px;
+    margin: 0 auto;
+    border: 2px solid var(--line);
+    border-radius: 50%;
+    line-height: 28px;
+    text-align: center;
+    font-weight: bold;
 }
 
-/* js adds these classes to show where user is */
+/* Current step: gold outline */
 .circle.active {
-  border-color: var(--gold);
-  color: var(--gold-text);
+    border-color: var(--gold);
+    color: var(--gold-text);
 }
 
+/* Finished step: filled gold */
 .circle.complete {
-  background-color: var(--gold);
-  border-color: var(--gold);
-  color: var(--gold-ink);
+    background-color: var(--gold);
+    border-color: var(--gold);
+    color: var(--gold-ink);
 }
 
-/*progress bar: grey*/
+/* 5. Progress Bar*/
+
+/* Grey track */
 .progress {
     height: 8px;
     margin-bottom: 40px;
@@ -140,7 +176,7 @@ h1 {
     overflow: hidden;
 }
 
-/*progress bar: fill*/
+/* Gold fill (width is updated by JS as the user moves through steps) */
 .progress_fill {
     width: 33%;
     height: 100%;
@@ -148,7 +184,9 @@ h1 {
     transition: width 0.4s;
 }
 
-/*form inputs*/
+/* 6. FORM STEPS & INPUTS*/
+
+/* only the active step is shown*/
 .step {
     display: none;
 }
@@ -163,6 +201,7 @@ label {
     font-size: 0.9rem;
 }
 
+/* Red asterisk for required fields */
 .required {
     color: var(--red);
 }
@@ -182,13 +221,14 @@ label {
     border-color: var(--gold);
 }
 
+/* Password field + show/hide button */
 .password {
     display: flex;
     gap: 8px;
 }
 
 .password .input {
-    flex: 1;    /*the input takes the space the button does not need*/
+    flex: 1;        /* input takes the space the button does not need */
     min-width: 0;
 }
 
@@ -201,14 +241,14 @@ label {
     cursor: pointer;
 }
 
-/*Error message*/
 .error {
-    min-height: 1.2em;
+    min-height: 1.2em;      /* reserves space so layout doesn't jump */
     margin: 4px 0 0;
     font-size: 0.85rem;
     color: var(--red);
 }
 
+/* Checkbox row (terms n condition) */
 .check_row {
     display: flex;
     align-items: center;
@@ -223,6 +263,7 @@ label {
     text-decoration: underline;
 }
 
+/* Row with items pushed to opposite sides (eg forgot password) */
 .row_between {
     display: flex;
     justify-content: space-between;
@@ -231,13 +272,23 @@ label {
     font-size: 0.9rem;
 }
 
-/*buttons, links, success message*/
+/* "Forgot password" link */
+.forgot {
+    margin: 0 0 6px;
+    text-align: left;
+    font-size: 0.9rem;
+}
+
+
+/* 7. Buttons */
+
 .buttons {
     display: flex;
     gap: 10px;
     margin: 10px 0;
 }
 
+/* Primary button */
 .button {
     flex: 1;
     padding: 14px;
@@ -254,7 +305,7 @@ label {
     opacity: 0.80;
 }
 
-/*Back button*/
+/* Back button */
 .button.back {
     flex: none;
     padding: 14px 22px;
@@ -263,23 +314,20 @@ label {
     border: 1px solid var(--line);
 }
 
-a {
-    color: var(--gold-text);
-    font-weight: bold;
-    text-decoration: none;
-}
+/* 8. Links and small texts */
 
-a:hover {
-    text-decoration: underline;
-}
-
+/* Bottom text: alr had a account? */
 .switch_text {
     margin: 20px 0 0;
     text-align: center;
     color: var(--muted);
 }
 
-/*cancel button*/
+.account {
+    text-decoration: underline;
+}
+
+/* Close / cancel (×) button, pinned to the top-right corner. */
 .close_btn {
     position: absolute;
     top: 12px;
@@ -289,37 +337,27 @@ a:hover {
     text-decoration: none;
 }
 
-
 .close_btn:hover {
     color: var(--gold-text);
     text-decoration: none;
     border: none;
 }
 
-/*bottom text: alr have acc & dont have acc*/
-.account {
-    text-decoration: underline;
-}
+/* 9. Reset password and success message */
 
-/*forgot password link*/
-.forgot {
-    margin: 0 0 6px;
-    text-align: left;
-    font-size: 0.9rem;
-}
-
+/* Heading on the reset-password page */
 .reset_title {
     margin: 0;
     font-size: 22px;
 }
 
-/*message after reset*/
 .success {
     margin: 0 0 10px;
     font-size: 0.9rem;
     color: var(--green);
 }
 
+/* Hide the message box entirely when there's no text */
 .success:empty {
     display: none;
 }

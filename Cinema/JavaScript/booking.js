@@ -1,4 +1,17 @@
 var tabParam = new URLSearchParams(window.location.search).get("tab");
+var cinemaLocations = [
+    {
+        name: "Sunway Pyramid",
+        address: "F1.01, Level 1, Sunway Pyramid,<br>3, Jalan PJS11/15, Bandar Sunway,<br>46150 Petaling Jaya, Selangor, Malaysia",
+        map: "https://maps.app.goo.gl/gASpTRt8vBQXxhzL9"
+    },
+    {
+        name: "Sunway Square",
+        address: "L1.01, Level 1, Sunway SQ Mall,<br>Jalan Lagoon Selatan, Bandar Sunway,<br>47500 Petaling Jaya, Selangor, Malaysia",
+        map: "https://maps.app.goo.gl/UenbkBaVTPTdUcnP8"
+    }
+];
+
 
 function goBackToMovies() {
 
@@ -124,6 +137,8 @@ if (selectedMovie) {
     document.getElementById("coming-date").textContent = "🔔In cinemas on " + selectedMovie.date;
     document.getElementById("timeline-release-date").textContent =
     "Release Date: " + selectedMovie.date;
+    // Show both cinema locations
+    document.getElementById("location-single").style.display = "none";
     document.getElementById("location-all").style.display = "block";
     
     actionButton.textContent = "Remind Me";
@@ -144,7 +159,7 @@ if (selectedMovie) {
     document.getElementById("rating").style.display = "none";
     document.getElementById("movie-duration").style.display = "none";
     document.getElementById("review-section").style.display = "none";
-    document.getElementById("booking").style.display = "block";
+    document.getElementById("booking").style.display = "";
     document.getElementById("countdown-section").style.display = "block";
     document.getElementById("release").style.display = "grid";
     document.getElementById("coming-date").textContent = "🔔In cinemas on " + selectedMovie.date;
@@ -374,19 +389,6 @@ function getStatusText(status) {
 
 }
 
-var cinemaLocations = [
-    {
-        name: "Sunway Pyramid",
-        address: "F1.01, Level 1, Sunway Pyramid,<br>3, Jalan PJS11/15, Bandar Sunway,<br>46150 Petaling Jaya, Selangor, Malaysia",
-        map: "https://maps.app.goo.gl/gASpTRt8vBQXxhzL9"
-    },
-    {
-        name: "Sunway Square",
-        address: "L1.01, Level 1, Sunway SQ Mall,<br>Jalan Lagoon Selatan, Bandar Sunway,<br>47500 Petaling Jaya, Selangor, Malaysia",
-        map: "https://maps.app.goo.gl/UenbkBaVTPTdUcnP8"
-    }
-];
-
 function displayLocation(cinema) {
 
     var locationName = document.getElementById("location-name");
@@ -450,7 +452,7 @@ function displayAllLocations() {
     }
 
     locationAll.innerHTML = html;
-    locationAll.style.display = "block";
+    locationAll.style.display = "grid";
 }
 
 function chooseShowtime(button) {

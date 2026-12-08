@@ -391,6 +391,7 @@ function showComfirmation() {
 //tickets: upcoming / past
 function showTickets(tab) {
     let html = "";
+    let ticketHTML = "";
 
     for (const order of myOrders) {
         //skip orders that dont belong on the other tab
@@ -400,7 +401,7 @@ function showTickets(tab) {
 
         if (tab === "upcoming") {
             //full ticket card with fake qr
-            html += `
+            ticketHTML += `
                 <article class = "card order">
                     ${posterHTML(order)}
                     <div class = "order_body">
@@ -445,7 +446,7 @@ function showTickets(tab) {
 
         else {
             //small row for movie alr watched
-            html += `
+            ticketHTML += `
                 <div class = "card row">
                     ${posterHTML(order)}
                     <div class = "text">
@@ -457,94 +458,211 @@ function showTickets(tab) {
         }
     }
 
-    if (html === "") {
-        html = `<div class = "card empty">No ${tab} tickets yet.</div>`
+//show past food orders only in the past tab
+if (tab === "past") {
+
+    let foodHistory = "";
+
+     for (const order of myOrders) {
+
+        const collected = collectedIds.includes(order.id);
+
+        //only show collected orders or orders from past movies
+        if (order.food.length === 0 || (!collected && !isPast(order))) {
+            continue;
+        }
+
+        let foodLines = "";
+
+        for (const item of order.food) {
+            const lineTotal = item.qty * item.price;
+
+            foodLines += `
+                <div class="past_food_line">
+                    <span>${item.qty} × ${item.name}</span>
+                    <span>RM ${lineTotal.toFixed(2)}</span>
+                </div>
+            `;
+        }
+
+        foodHistory += `
+            <details class="card past_food">
+
+                <summary class="past_food_header">
+
+                    <div class="past_food_info">
+                        <b>${order.movie}</b>
+                        <span>${order.date}</span>
+                    </div>
+
+                    <span class="tag">
+                        ${collected ? "Collected" : "Not collected"}
+                    </span>
+
+                    <div class="past_food_total">
+                        <b>RM ${foodTotal(order).toFixed(2)}</b>
+                        <span class="expand_text">View items⌄</span>
+                    </div>
+
+                </summary>
+
+                <div class="past_food_content">
+
+                    <div class="past_food_list">
+                        ${foodLines}
+                    </div>
+
+                    <div class="past_food_bottom">
+                        <span>Total food and drinks</span>
+                        <b>RM ${foodTotal(order).toFixed(2)}</b>
+                    </div>
+
+                </div>
+
+            </details>
+        `;
     }
-    $("tickets").innerHTML = html;
+
+    let rewardHistory = "";
+
+    for (const r of redeemed) {
+        if (r.collected) {
+            rewardHistory += `
+                <div class="card row">
+                    <div class="text">
+                        <b>1 × Free Small Popcorn</b>
+                        <span>Redeemed on ${r.date}</span>
+                    </div>
+
+                    <span class="tag">Collected</span>
+                    <b>Free</b>
+                </div>
+            `;
+        }
+    }
+
+    // Past tickets empty message
+    if (ticketHTML === "") {
+        html += `
+            <div class="card empty">
+                No past tickets yet.
+            </div>
+        `;
+    } else {
+        html += ticketHTML;
+    }
+
+    // Past food and drinks
+    html += `
+        <h2>Past Food and Drinks</h2>
+        ${foodHistory || '<div class="card empty">No past food or drinks yet.</div>'}
+        ${rewardHistory}
+    `;
+
+} else {
+
+    // Upcoming tickets
+    html = ticketHTML;
+
+    if (html === "") {
+        html = `
+            <div class="card empty">
+                No upcoming tickets yet.
+            </div>
+        `;
+    }
+}
+
+$("tickets").innerHTML = html;
 }
 
 $("upcomingBtn").onclick = function () {
-    $("upcomingBtn").classList.add('active');
+
+    $("upcomingBtn").classList.add("active");
     $("pastBtn").classList.remove("active");
+
+    //show upcoming sections
+    $("ticketTitle").textContent = "Upcoming Tickets";
+    $("foodSection").style.display = "block";
+    $("reminderSection").style.display = "block";
+
     showTickets("upcoming");
 };
 
 $("pastBtn").onclick = function () {
-    $("pastBtn").classList.add('active');
+
+    $("pastBtn").classList.add("active");
     $("upcomingBtn").classList.remove("active");
+    $("ticketTitle").textContent = "Past Tickets";
+
+    //hide upcoming-only sections
+    $("foodSection").style.display = "none";
+    $("reminderSection").style.display = "none";
+
     showTickets("past");
 };
 
-//food and drinks (only for shows not happeni9ng yet)
+//food and drinks (upcoming orders only)
 function showFood() {
     let active = "";
-    let history = "";
 
     for (const order of myOrders) {
-        if (order.food.length === 0) {
-            continue;
-        }
+
+        //only show food for upcoming movies that have not been collected
         const collected = collectedIds.includes(order.id);
 
-        if (!collected && !isPast(order)) {
-            let lines = "";
-            for (const item of order.food) {
-                const lineTotal = item.qty * item.price;
-                lines += `
-                    <div class = "line">
-                        <span>${item.qty} x ${item.name}</span>
-                        <span>RM ${lineTotal.toFixed(2)}</span>
-                    </div>
-                `;
-            }   
+        if (order.food.length === 0 || collected || isPast(order)) {
+            continue;
+        }
 
-            active += `
-            <div class = "card food">
-                <div class = "food_top">
+        let lines = "";
+
+        //list each food item separately
+        for (const item of order.food) {
+            const lineTotal = item.qty * item.price;
+
+            lines += `
+                <div class="line">
+                    <span>${item.qty} x ${item.name}</span>
+                    <span>RM ${lineTotal.toFixed(2)}</span>
+                </div>
+            `;
+        }
+
+        active += `
+            <div class="card food">
+
+                <div class="food_top">
                     <div>
                         <b>Collect at the counter</b>
                         <span>Show your pickup code before the movie</span>
                     </div>
 
-                    <div class = "pickup">
+                    <div class="pickup">
                         Pickup code
                         <b>${order.pickup}</b>
                     </div>
                 </div>
+
                 ${lines}
 
-                <div class = "line total">
+                <div class="line total">
                     <span>Total</span>
                     <span>RM ${foodTotal(order).toFixed(2)}</span>
                 </div>
-                
+
                 <div class="collect_row">
-                    <button class="button gold collect_btn" type="button" 
-                            onclick="collectOrder('${order.id}')">Collected</button>
+                    <button class="button gold collect_btn" type="button"
+                            onclick="collectOrder('${order.id}')">
+                        Collected
+                    </button>
                 </div>
 
             </div>
         `;
-        }
-
-        else {
-            //history
-            const summary = order.food.map(i => `${i.qty} x ${i.name}`).join(", ");
-            history += `
-                <div class = "card row">
-                    <div class = "text">
-                        <b>${summary}</b>
-                        <span>${order.movie} · ${order.date}</span>
-                    </div>
-                    <span class = "tag">${collected ? "Collected" : "Not collected"}</span>
-                    <b>RM ${foodTotal(order).toFixed(2)}</b>
-                </div>
-            `;
-        }
-
     }
 
-    //redeemed free popcorn
+    //uncollected free popcorn rewards
     for (const r of redeemed) {
         if (!r.collected) {
             active += `
@@ -554,34 +672,27 @@ function showFood() {
                             <b>Free Small Popcorn</b>
                             <span>Redeemed with points · collect at the counter</span>
                         </div>
-                        <div class="pickup">Reward code<b>${r.code}</b></div>
+
+                        <div class="pickup">
+                            Reward code
+                            <b>${r.code}</b>
+                        </div>
                     </div>
+
                     <button class="button gold collect_btn" type="button"
-                            onclick="collectReward('${r.code}')">Collected</button>
-                </div>`;
-        } else {
-            history += `
-                <div class="card row">
-                    <div class="text">
-                        <b>1 x Free Small Popcorn</b>
-                        <span>Redeemed on ${r.date}</span>
-                    </div>
-                    <span class="tag">Collected</span>
-                    <b>Free</b>
-                </div>`;
+                            onclick="collectReward('${r.code}')">
+                        Collected
+                    </button>
+                </div>
+            `;
         }
     }
 
     if (active === "") {
-        active = `<div class = "card empty">No food or drinks ordered.</div>`
+        active = '<div class="card empty">No food or drinks to collect.</div>';
     }
 
-    if (history !== "") {
-        history = `<h3 class = "history_title">Past food and drinks</h3>` + history;
-    }
-
-
-    $("food").innerHTML = active + history;
+    $("food").innerHTML = active;
 }
 
 function collectOrder(id) {

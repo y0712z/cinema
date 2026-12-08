@@ -237,7 +237,7 @@ if (actionButton) {
 
 function setMovieReminder(movie) {
 
-    var remind = JSON.parse(localStorage.getItem(userkey("remindMovies"))) || [];
+    var remind = JSON.parse(localStorage.getItem(userKey("remindMovies"))) || [];
 
     // Check whether reminder already exists
     var alreadyReminded = remind.some(function(m) {

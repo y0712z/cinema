@@ -124,24 +124,13 @@ var summaryLine = document.querySelector(".summary-line");
 
 //show hall name on page
 document.querySelector(".hall-name").textContent = hall.name;
+document.querySelector(".seating-area").classList.add(hallName.toLowerCase().replace(" ", "-"));
 seatLayout.setAttribute("aria-label", hall.name + " seating");
-
-//set screen length based on the selected hall
-document.querySelector(".screen").style.width = hall.screenWidth;
-document.querySelector(".screen").style.margin = "0 auto";
 
 //keep smaller halls from stretching too much
 if (hall.maxWidth != "") {
     seatLayout.style.maxWidth = hall.maxWidth;
-    seatLayout.style.margin = "0 auto";
 }
-
-//move IMAX screen slightly to the left
-if (hallName == "IMAX") {
-    document.querySelector(".screen").style.transform = "translateX(-100px)";
-}
-
-
 // true if the page was refreshed (not with back button)
 function pageReloaded() {
     var navigation = performance.getEntriesByType("navigation")[0];

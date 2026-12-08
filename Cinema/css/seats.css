@@ -58,15 +58,17 @@
     margin-right: 10px;
 }
 
-/* screen */
+.seating-area{
+    width: 100%;
+}
 
+/* screen */
 .screen-wrap {
-    max-width: 1000px;
-    margin: 30px auto 25px;
-    padding: 0 28px;
+    width: calc(100% + 60px);
+    margin: 30px 0 25px -30px;
+    padding: 0;
     box-sizing: border-box;
     text-align: center;
-    transform: translateX(20px);
 }
 
 .hall-name {
@@ -82,10 +84,13 @@
 }
 
 .screen {
+    width: 100% !important;
     height: 6px;
     background-color: var(--gold);
     border-radius: 6px;
     box-shadow: 0 8px 24px -4px var(--gold);
+    margin: 0 auto;
+    transform: none !important;
 }
 
 .screen-label {
@@ -223,11 +228,43 @@ footer {
 /*mobile/tablet*/
 @media (max-width: 1023px) {
     .back-button {
-    font-size: 20px;
-    padding: 3px 7px;
-    top: 5px;
-    left: 15px;
+        font-size: 20px;
+        padding: 3px 7px;
+        top: 5px;
+        left: 15px;
+    }
 }
+
+/*tablet only*/
+@media (min-width: 767px) and (max-width: 1023px){
+    .seating-area {
+        width: 80%;
+        margin-left: 0;
+    }
+
+    /* IMAX */
+    .seating-area.imax {
+        width: 80%;
+        margin: 0 auto;
+    }
+
+    /* Dolby, Junior and Screen X */
+    .seating-area.dolby,
+    .seating-area.junior,
+    .seating-area.screen-x {
+        width: 90%;
+        margin: 0 auto;
+    }
+
+    .seating-area .screen-wrap {
+        width: 100%;
+        margin: 30px 0 25px;
+    }
+
+    .seating-area #seat-layout {
+        width: 100%;
+        margin: 0;
+    } 
 }
 
 /*desktop view*/
@@ -248,6 +285,14 @@ footer {
         padding: 10px 20px 30px;
     }
 
+       .page h1 {
+        margin-left: 0;
+    }
+
+    .subtitle {
+        margin-left: 0;
+    }
+    
     .page h1{
         margin: 28px 0 0 20px;
     }
@@ -284,5 +329,56 @@ footer {
 
     .summary-btn {
         display: block;
+    }
+
+    .seating-area {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .screen-wrap {
+        width: 100%;
+        margin: 30px 0 25px;
+        padding: 0;
+        box-sizing: border-box;
+        text-align: center;
+    }
+        .hall {
+        width: 100%;
+        margin: 0 auto;
+    }
+
+    .screen-wrap {
+    width: 100%;
+    margin: 30px 0 25px;
+    padding: 0;
+    box-sizing: border-box;
+    text-align: center;
+    }
+
+    /* Dolby Atmos */
+    .seating-area.dolby .screen-wrap {
+        width: 57%;
+        margin-left: auto;
+        margin-right: 200px;
+    }
+
+    /* Screen X */
+    .seating-area.screen-x .screen-wrap {
+        width: 80%;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    /* Junior */
+    .seating-area.junior .screen-wrap {
+        width: 60%;
+        margin-left: auto;
+        margin-right: 185px;
+    }
+
+    #seat-layout {
+        width: 100%;
+        margin: 0 auto;
     }
 }

@@ -1,8 +1,8 @@
-//1. Constants and saved data
-//Points needed for a free small popcorn (rm 1 = 1point)
+// 1. Constants and saved data
+// Points needed for a free small popcorn (rm 1 = 1point)
 const REWARD_AT = 200;
 
-//Movie posters
+// Movie posters
 const posters = {
     "Spider-Man: Brand New Day": "../Images/Movies/now_showing/spiderman_poster.jpg",
     "Avengers: Infinity War": "../Images/Movies/now_showing/avengers.jpg",
@@ -22,45 +22,45 @@ const posters = {
     "Obsession": "../Images/Movies/now_showing/obsession.jpg"
 };
 
-//Data saved by other pages
+// Data saved by other pages
 const rawOrders = readJSON("orders", []);
 const lastOrderRef = localStorage.getItem("lastOrderRef");
 
-//Data saved per user
+// Data saved per user
 let allReminders = readJSON(userKey("remindMovies"), []);
-let redeemed = readJSON(userKey("redeemedRewards"), []);   //code, date, collected
-let collectedIds = readJSON(userKey("collectedFood"), []); //order ids already collected
+let redeemed = readJSON(userKey("redeemedRewards"), []);   // code, date, collected
+let collectedIds = readJSON(userKey("collectedFood"), []); // order ids already collected
 
-//Shows which tab is open: upcoming or past
+// Shows which tab is open: upcoming or past
 let currentTab = "upcoming";
 
-//2. Small helpers
-//shorcut for document.getelementbyid
+// 2. Small helpers
+// Shorcut for document.getelementbyid
 function $(id) {
     return document.getElementById(id);
 }
 
-//3. Order conversion & "which orders are mine"
-//turn payment.js orders into simple shape this page use
+// 3. Order conversion & "which orders are mine"
+// Turn payment.js orders into simple shape this page use
 function convertOrder(o) {
     const booking = o.booking || {};
     const movie = booking.movie || {};
     const tickets = booking.tickets || [];
     const customer = o.customer || {};
 
-    //eg: adult x 2, child x 1
+    // Eg: adult x 2, child x 1
     const ticketText = tickets.map(function (t) {
         return t.type + " x " + t.qty;
     }).join(", ");
 
-    //food: one entry per item (price = price of 1 item)
+    // Food: one entry per item (price = price of 1 item)
     const food = (o.cart || []).map(function (f) {
         return {qty: Number(f.qty), name: f.name, price: Number(f.price)};
     });
 
     return {
         id: o.ref,
-        account: String(o.account || "").toLowerCase(),   //who paid (saved by payment.js)
+        account: String(o.account || "").toLowerCase(),   // who paid (saved by payment.js)
         email: String(customer.email || "").toLowerCase(),
         movie: movie.title || "Movie",
         poster: movie.poster,
@@ -71,7 +71,7 @@ function convertOrder(o) {
         ticketText: ticketText || "-",
         ticketTotal: Number(o.ticketTotal) || 0,
         food: food,
-        pickup: String(o.ref || "").slice(-4), //pickup code = last 4 characters of the booking ref
+        pickup: String(o.ref || "").slice(-4), // pickup code = last 4 characters of the booking ref
         total: Number(o.total) || 0,
         createdAt: o.createdAt || null
     };
@@ -79,11 +79,11 @@ function convertOrder(o) {
 
 const allOrders = rawOrders.map(convertOrder);
 
-//Work out which orders this visitor is allowed to see
+// Work out which orders this visitor is allowed to see
 let myOrders;
 
 if (isLoggedIn) {
-    //Logged in: every order made with this account (history n points)
+    // Logged in: every order made with this account (history and points)
     const myEmail = String(me.email || "").toLowerCase();
     const myName = String(me.username || "").toLowerCase();
 
@@ -92,13 +92,13 @@ if (isLoggedIn) {
             return true;
         }
 
-        //Older orders that have no account saved: match email typed at payment
+        // Older orders that have no account saved: match email typed at payment
         return order.account === "" && order.email === myEmail;
     });
 }
 
 else {
-    //guest: only the booking they just paid for
+    // Guest: only the booking they just paid for
     let guestOrders = allOrders.filter(function (order) {
         return order.account === "" || order.account === "guest";
     });
@@ -113,10 +113,10 @@ else {
     myOrders = guestOrders;
 }
 
-//4. Date and time
+// 4. Date and time
 const MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
 
-//read the screening date + time of an order and return a date (or null if unreadable)
+// Read the screening date and time of an order and return a date (or null if unreadable)
 function showDateTime(order) {
 
     const dateText = order.date;
@@ -195,8 +195,7 @@ function showDateTime(order) {
         return null;
     }
 
-    // If year is missing and date has already passed,
-    // assume the screening is next year
+    // If year is missing and date has already passed, assume the screening is next year
     if (!iso && !/\d{4}/.test(dateText)) {
 
         const booked = order.createdAt
@@ -211,16 +210,16 @@ function showDateTime(order) {
     return when;
 }
 
-//check if movie had alr been watched
+// Check if movie had alr been watched
 function isPast(order) {
     const when = showDateTime(order);
     if (when === null) {
-        return false; //cannot read the date: treat as upcoming
+        return false; // cannot read the date: treat as upcoming
     }
     return when < new Date();
 }
 
-//total price of food in one order
+// Total price of food in one order
 function foodTotal(order) {
     let total = 0;
     for (const item of order.food) {
@@ -229,13 +228,13 @@ function foodTotal(order) {
     return total;
 }
 
-//everything paid for one order (tickets + food)
+// Everything paid for one order (tickets and food)
 function orderTotal(order) {
     return order.total || (order.ticketTotal + foodTotal(order));
 }
 
-//HTML helpers (posters & fake qr)
-//poster box for an order or reminder
+// HTML helpers (posters and fake qr)
+// Poster box for an order or reminder
 function posterHTML(item) {
     const image = item.poster || item.image || posters[item.movie || item.name];
     if (image) {
@@ -244,7 +243,7 @@ function posterHTML(item) {
     return `<div class = "poster"></div>`
 }
 
-//Fake qr code
+// Fake qr code
 function fakeQR(seed) {
     let number = 0;
     for (const letter of String(seed)) {
@@ -260,10 +259,10 @@ function fakeQR(seed) {
     return `<div class="qr">${squares}</div>`;
 }
 
-//6. profile strip & points (rm1 = 1 point)
+// 5. Profile strip & points (RM1 = 1 point)
 function showProfile() {
 
-    //guest: no profile, no points
+    // Guest: no profile, no points
     if (!isLoggedIn) {
         $("strip").innerHTML = `
         <div class="who">
@@ -274,7 +273,7 @@ function showProfile() {
         return;
     }
 
-    //points = total spend - points alr used on rewards
+    // Points = total spend - points alr used on rewards
     let totalSpend = 0;
     for (const order of myOrders) {
         totalSpend += orderTotal(order);
@@ -288,7 +287,7 @@ function showProfile() {
     let note = `${pointsLeft} more points for a free small popcorn · RM 1 = 1 point`;
     let redeemHTML = "";
 
-    //Enough points: show the redeem button
+    // Enough points: show the redeem button
     if (points >= REWARD_AT) {
         note = "You've earned a free small popcorn!";
         redeemHTML = `<button class = "button gold redeem_btn" id="redeemBtn" type="button">Redeem</button>`;
@@ -321,10 +320,10 @@ function showProfile() {
         $("redeemBtn").onclick = redeemReward;
     }
 
-    //show username, email and avatar
-   $("username").textContent = me.username;
-   $("userEmail").textContent = me.email;
-   $("avatar").textContent = me.username.slice(0, 2).toUpperCase();
+    // Show username, email and avatar
+    $("username").textContent = me.username;
+    $("userEmail").textContent = me.email;
+    $("avatar").textContent = me.username.slice(0, 2).toUpperCase();
 
     // Apply profile icon colour
     $("avatar").style.backgroundColor = getProfileColor(me.username);
@@ -342,7 +341,7 @@ function showProfile() {
 
 }
 
-//Spend 200 points on a free popcorn
+// Spend 200 points on a free popcorn
 function redeemReward() {
     const code = "PC" + Date.now().toString().slice(-6);
 
@@ -358,7 +357,7 @@ function redeemReward() {
     showFood(); //reward shows up in food section
 }
 
-// Popup with the reward qr + code
+// Popup with the reward qr and code
 function showRewardPopup(code) {
     const overlay = document.createElement("div");
     overlay.className = "modal_overlay";
@@ -387,7 +386,7 @@ function showRewardPopup(code) {
     };
 }
 
-//7. Payment comfirmation banner (only after a new payment: ?new=1)
+// 6. Payment comfirmation banner (only after a new payment: ?new=1)
 function showComfirmation() {
     const params = new URLSearchParams(window.location.search);
 
@@ -411,8 +410,8 @@ function showComfirmation() {
 
 }
 
-//8. Tickets (upcoming/past)
-//full ticket card with fake qr (on upcoming tab)
+// 7. Tickets (upcoming/past)
+// Full ticket card with fake qr (on upcoming tab)
 function upcomingTicketHTML(order) {
     return `
         <article class="card order">
@@ -511,7 +510,7 @@ function pastFoodHTML(order, collected) {
     `;
 }
 
-// All past food orders + collected rewards (past tab)
+// All past food orders and collected rewards (past tab)
 function pastFoodSectionHTML() {
     let foodHistory = "";
     let rewardHistory = "";
@@ -577,7 +576,7 @@ function showTickets(tab) {
     $("tickets").innerHTML = html;
 }
 
-//9. Food and drinks (upcoming orders only)
+// 8. Food and drinks (upcoming orders only)
 function showFood(tab = currentTab) {
     let active = "";
 
@@ -637,7 +636,7 @@ function showFood(tab = currentTab) {
         `;
     }
 
-    //Free popcorn rewards not yet collected
+    // Free popcorn rewards not yet collected
     for (const r of redeemed) {
         if (!r.collected) {
             active += `
@@ -663,16 +662,16 @@ function showFood(tab = currentTab) {
         }
     }
 
-    //Nothing to show
+    // Nothing to show
     if (active === "") {
         active = `<div class = "card empty">No food or drinks ordered.</div>`
     }
 
-    //Note: past food is drawn in past tab (showTickets), not here
+    // Note: past food is drawn in past tab (showTickets), not here
     $("food").innerHTML = active;
 }
 
-//Mark a food order as collected
+// Mark a food order as collected
 function collectOrder(id) {
     if (!confirm("Mark this order as collected?")) {return;}
     if (!collectedIds.includes(id)) {
@@ -682,7 +681,7 @@ function collectOrder(id) {
     showFood();
 }
 
-//Mark a popcorn rewars as collected
+// Mark a popcorn reward as collected
 function collectReward(code) {
     if (!confirm("Mark this reward as collected?")) {
         return;
@@ -696,7 +695,7 @@ function collectReward(code) {
     showFood();
 }
 
-//10. Reminders (saved by movie.js)
+// 9. Reminders (saved by movie.js)
 function showReminders() {
     let html = "";
 
@@ -726,7 +725,7 @@ function showReminders() {
     $("reminders").innerHTML = html;
 }
 
-//called when remove is clicked
+// Called when remove is clicked
 function removeReminder(index) {
     allReminders.splice(index, 1); //remove it from the list
 
@@ -734,11 +733,11 @@ function removeReminder(index) {
     showReminders();
 }
 
-//11. review form (only for movies users has alr watched)
-//chosen star rating (0 = none yet)
+// 10. Review form (only for movies users has alr watched)
+// Chosen star rating (0 = none yet)
 let rating = 0;
 
-//dropdown with past movie user alr wacthed
+// Dropdown with past movie user alr wacthed
 function fillMovieDropdown() {
     let options = "";
     const added = [];   //movies alr added to avoid doubles
@@ -757,12 +756,12 @@ function fillMovieDropdown() {
     $("movieSelect").innerHTML = options;
 }
 
-//Create 5 star button
+// Create 5 star button
 for (let i = 1; i <= 5; i++) {
     $("stars").innerHTML += `<button data-n = "${i}">★</button>`;
 }
 
-//Star clicked: remember the rating and color of the star gold
+// Star clicked: remember the rating and color of the star gold
 $("stars").onclick = function (event) {
     const n = event.target.dataset.n;
     if (!n) {return;}
@@ -773,21 +772,21 @@ $("stars").onclick = function (event) {
     }
 };
 
-//"What stood out" chip clicked: switch on/off
+// "What stood out" chip clicked: switch on/off
 $("chips").onclick = function (event) {
     if (event.target.classList.contains("chip")) {
         event.target.classList.toggle("on");
     }
 };
 
-//"Post review" clicked
+// "Post review" clicked
 $("postBtn").onclick = function () {
     const message = $("message");
     const text = $("reviewText").value.trim();
     const movie = $("movieSelect").value;
     message.className = "error";
 
-    //Validation
+    // Validation
     if (!isLoggedIn) {
         message.textContent = "Please log in to review movies you've watched";
         return;
@@ -812,7 +811,7 @@ $("postBtn").onclick = function () {
         return;
     }
 
-    //save ther review
+    // Save ther review
     const tags = [];
 
     document.querySelectorAll(".chip.on").forEach(function (chip) {
@@ -829,7 +828,7 @@ $("postBtn").onclick = function () {
     });
     saveJSON("reviews", reviews);
 
-    // reset the form
+    // Reset the form
     rating = 0;
 
     for (const star of $("stars").children) {
@@ -851,7 +850,7 @@ $("postBtn").onclick = function () {
     }
 };
 
-//12. Tab buttons
+// 11. Tab buttons
 $("upcomingBtn").onclick = function () {
     $("upcomingBtn").classList.add("active");
     $("pastBtn").classList.remove("active");
@@ -879,7 +878,7 @@ $("pastBtn").onclick = function () {
     showTickets("past");
 };
 
-//13. Start up (runs when page loads)
+// 12. Start up (runs when page loads)
 showProfile();
 showComfirmation();
 showTickets("upcoming");

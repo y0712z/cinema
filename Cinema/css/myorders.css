@@ -1,4 +1,4 @@
-/*1. Base and page wrapper*/
+/* 1. Base and page wrapper*/
 
 html {
     scroll-behavior: smooth;
@@ -28,7 +28,7 @@ html {
 }
 
 
-/*2. SHARED PARTS*/
+/* 2. SHARED PARTS*/
 
 /* Rounded dark box used all over the page */
 .card {
@@ -181,7 +181,7 @@ a.button {
 }
 
 
-/*4. Profile strip and points*/
+/* 4. Profile strip and points*/
 
 /* The whole strip: avatar, name, points, log out */
 .strip {
@@ -207,7 +207,7 @@ a.button {
     flex: none;
 }
 
-/* Username + email */
+/* Username and email */
 .who {
     display: flex;
     flex-direction: column;
@@ -282,7 +282,7 @@ a.button {
 }
 
 
-/*5. Payment comfirmation banner (only after a new payemnt*/
+/* 5. Payment comfirmation banner (only after a new payemnt */
 
 .comfirm {
     background: color-mix(in srgb, var(--green) 22%, transparent);
@@ -319,7 +319,7 @@ a.button {
 }
 
 
-/*Upcoming tickets (posters, details, qr)*/
+/* Upcoming tickets (posters, details, qr) */
 
 .order {
     display: flex;
@@ -398,7 +398,7 @@ a.button {
 }
 
 
-/* 7. Food and drinks (upcoming orders + free popcorn rewards)*/
+/* 7. Food and drinks (upcoming orders and free popcorn rewards)*/
 
 .food {
     padding: 24px;
@@ -460,7 +460,7 @@ a.button {
 }
 
 
-/* 8. Small rows (past tickets + reminders) */
+/* 8. Small rows (past tickets and reminders) */
 
 .row {
     display: flex;
@@ -717,7 +717,7 @@ textarea {
 }
 
 
-/*12. Responsive (at the end so will override the normal styles)*/
+/* 12. Responsive (at the end so will override the normal styles)*/
 
 /* --- Tablet / small laptop --- */
 @media (min-width: 730px) and (max-width: 1260px) {
@@ -736,7 +736,7 @@ textarea {
         margin-top: 0;
     }
 
-    /* Profile strip wraps: avatar + name, log out, then points full width */
+    /* Profile strip wraps: avatar and name, log out, then points full width */
     .strip {
         flex-wrap: wrap;
     }

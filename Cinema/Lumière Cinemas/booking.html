@@ -3,19 +3,48 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lumière Cinema</title>
+    
+    <title>Booking Movies</title>
+    
+    <!-- CSS -->
     <link rel="stylesheet" href="../css/main.css">
     <link rel="stylesheet" href="../css/home.css">
     <link rel="stylesheet" href="../css/booking.css">
     <link rel="stylesheet" href="../css/review.css">
+    
+    <!-- JavaScript -->
     <script src="..//JavaScript/main.js" defer></script>
     <script src="..//JavaScript/movies.js" defer></script>
     <script src="..//JavaScript/review.js" defer></script>
     <script src="..//JavaScript/booking.js" defer></script>
 </head>
+
 <body>
-   <header>
-        <!-- menu button for mobile -->
+
+    <!-- Custom popup-->
+    <div id="customPopup" class="popup-overlay">
+
+        <div class="popup-box">
+        
+            <div class="popup-icon">
+                <img id="popupIcon" src="" alt="Popup icon" >
+            </div>
+            
+            <h3 id="popupTitle"></h3>
+            <p id="popupMessage"></p>
+            <p id="movie_popup" class="popup_name"></p>
+
+            <button onclick="closePopup()">
+                <b>Got it!</b>
+            </button>
+
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header>
+
+        <!-- Menu button for mobile -->
         <button id="menu-toggle" type="button" 
                 aria-label="Toggle menu"
                 aria-controls="sidebar"
@@ -23,108 +52,131 @@
             <span class="hamburger"></span>
         </button>
 
-        <!-- theme toggle for desktop -->
+        <!-- Theme toggle for desktop -->
         <button class = "theme-toggle header-theme-toggle" type="button"
-            aria-label="Toggle dark/light mode"></button>
+                aria-label="Toggle dark/light mode"></button>
 
-        <a href="signup.html" class="signupbox signup" id="accountLink">SIGN UP</a>
+        <!-- Sign up button -->
+        <a href="signup.html" class="signupbox signup" id="accountLink">
+            SIGN UP
+        </a>
+
     </header>
 
-    <!--menu navigation-->
+    <!-- Sidebar navigation (mobile) -->
     <nav class="sidebar" id="sidebar">
+
         <ul>
             <li><a href="home.html">HOME</a></li>
             <li><a href="movies.html">MOVIES</a></li>
             <li><a href="halls.html">OUR HALLS</a></li> 
             <li><a href="team.html">OUR TEAM</a></li>
-            <li><a href="myorders.html">YOUR ORDERS</a></li>
+            <li><a href="myorders.html">MY ORDERS</a></li>
+
+            <!-- Theme toggle -->
             <div class="theme-container">
                 <li><p class="theme-label">THEME: </p></li>
-                <li><button class="theme-toggle" type="button" 
-                aria-label="Toggle dark/light mode"></button></li>
+                <li>
+                    <button class="theme-toggle" type="button" 
+                            aria-label="Toggle dark/light mode"></button>
+                </li>
             </div>
         </ul> 
+
     </nav>
-
-    <!-- popup-->
-    <div id="customPopup" class="popup-overlay">
-
-    <div class="popup-box">
-        <div class="popup-icon">
-            <img id="popupIcon" src="" alt="Popup icon" >
-        </div>
-            <h3 id="popupTitle"></h3>
-                <p id="popupMessage"></p>
-                <p span id="movie_popup" class="popup_name"></span></p>
-
-        <button onclick="closePopup()"><b>Got it!</b></button>
-        </div>
-    </div>
     
+    <!-- Main content - Booking Page -->
     <main>
+
+        <!-- Back to movies button -->
         <button class="back-button" onclick="goBackToMovies()">
             ← Back to Movies
         </button>
 
-        <!-- Section 1 : Movie Information -->
-         <section id ="movie-info">
+        <!-- Section 1: Movie information -->
+        <section id ="movie-info">
+
             <div class="movie-details">
+
+                <!-- Movie poster -->
                 <div class="movie-poster">
                     <img id="movie-image" src="" alt="Movie Poster">
                 </div>
 
+                <!-- Movie details -->
                 <div class="movie-text">
+
                     <div class="movie-title">
+                        
                         <h1 id="movie-name"></h1>
+                        
                         <div class="movie-rating" id="rating">
-                        <span id="movie-rating"></span>
+                            <span id="movie-rating"></span>
                         </div>
+                    
                     </div>
 
+                    <!-- Movie information -->
                     <div class="movie-info">
+                        
                         <img id="movie-age" src="" alt="Age Rating">
+                        
                         <span id="movie-genre"></span>
                         <span id="movie-duration"></span>
                         <span id="movie-language"></span>
+                    
                     </div>
 
+                    <!-- Movie synopsis -->
                     <div id="synopsis">
-                      <p id="movie-synopsis"></p>
+                        <p id="movie-synopsis"></p>
                     </div>
 
-                     <p id="coming-date"></p>
+                    <!-- Coming soon release date -->
+                    <p id="coming-date"></p>
             
+                    <!-- Book tickets button -->
                     <div class="movie-book" id="book-button">
-                        <button type="button" id="button-action" onclick="goToBooking()">
+                        
+                        <button type="button" id="button-action" 
+                                onclick="goToBooking()">
                             Book Tickets 
                         </button>
-                    </div>      
+
+                    </div>
+
                 </div>
 
             </div>
-       </section>
 
-        <!-- Section 8: Coming Soon Countdown -->
+        </section>
+
+        <!-- Section 2: Coming soon countdown -->
         <section id="countdown-section">
+
             <h3>Countdown To Release</h3>
 
             <div class="countdown" id="countdown">
 
+                <!-- Days -->
                 <div class="countdown-box">
                     <h2 id="days">00</h2>
                     <p>Days</p>
                 </div>
 
+                <!-- Hours -->
                 <div class="countdown-box">
                     <h2 id="hours">00</h2>
                     <p>Hours</p>
                 </div>
 
+                <!-- Minutes -->
                 <div class="countdown-box">
                     <h2 id="minutes">00</h2>
                     <p>Minutes</p>
                 </div>
 
+                <!-- Seconds -->
                 <div class="countdown-box">
                     <h2 id="seconds">00</h2>
                     <p>Seconds</p>
@@ -133,227 +185,329 @@
                 <p id="countdown-message"></p>
                 
             </div>
+
         </section>
 
+        <!-- Section 3: Coming soon movie release timeline -->
         <section class="release-section" id="release">
+            
+            <!-- Timeline heading -->
             <div class="release-heading">
-        <h2>Movie Release Timeline</h2>
-        <p>Get ready for the big release!</p>
-    </div>
-
-    <div class="release-timeline">
-
-        <div class="timeline-item completed">
-            <div class="timeline-icon">✓</div>
-            <div class="timeline-content">
-                <h3>Movie Announced</h3>
-                <p>The movie has officially been announced!</p>
-                <span>Out Now</span>
+                <h2>Movie Release Timeline</h2>
+                <p>Get ready for the big release!</p>
             </div>
-        </div>
+            
+            <!-- Release timeline -->
+            <div class="release-timeline">
 
-        <div class="timeline-item" id="advance-booking">   
-            <div class="timeline-icon" id="booking-icon">🎟</div>
-            <div class="timeline-content">
-                <h3>Advance Booking</h3>
-                <p>Reserve your seats before everyone else!</p>
-                <span id="booking-status">Coming Soon</span>
-            </div>
-        </div>
+                <!-- Movie announced -->
+                <div class="timeline-item completed">
+                    
+                    <div class="timeline-icon">✓</div>
+                    
+                    <div class="timeline-content">
+                        
+                        <h3>Movie Announced</h3>
+                        <p>The movie has officially been announced!</p>
+                        
+                        <span>Out Now</span>
 
-        <div class="timeline-item">
-            <div class="timeline-icon">🎬</div>
-            <div class="timeline-content">
-                <h3>In Cinemas</h3>
-                <p>The wait is almost over. <br>Experience it on the big screen!</p>
-                <span id="timeline-release-date">12 December 2026</span>
-            </div>
-        </div>
-
-    </div>
-        </section>
-         
-         <!-- Section 2 : Movie Reviews -->
-            <section class="review-section" id="review-section">
+                    </div>
+                </div>
                 
-                <!-- Header -->
-                <div class="reviews-header">
-                    <h2>Reviews</h2>
-                    <a class="more-info" id="booking-info" href="myorders.html?tab=review">Write a review</a>
-        
+                <!-- Advance booking -->
+                <div class="timeline-item" id="advance-booking">   
+            
+                    <div class="timeline-icon" id="booking-icon">🎟</div>
+            
+                    <div class="timeline-content">
+
+                        <h3>Advance Booking</h3>
+                        <p>Reserve your seats before everyone else!</p>
+                
+                        <span id="booking-status">Coming Soon</span>
+                    
+                    </div>
+                </div>
+                
+                <!-- In cinemas -->
+                <div class="timeline-item">
+                    
+                    <div class="timeline-icon">🎬</div>
+                    
+                    <div class="timeline-content">
+                        
+                        <h3>In Cinemas</h3>
+                        <p>The wait is almost over. 
+                            <br>
+                            Experience it on the big screen!
+                        </p>
+                
+                        <span id="timeline-release-date">12 December 2026</span>
+                    
+                    </div>
                 </div>
 
-                <!-- Rating Summary -->
-                <div class="review-summary">
-                    <div class="rating-overview">
-                        <h1 id="average-rating">0.0</h1>
-                        <div class="summary-stars" id="summary-stars">☆☆☆☆☆</div>
-                        <p id="total-reviews">0 reviews</p>
+            </div>
+
+        </section>
+         
+        <!-- Section 4: Now showing movie reviews -->
+        <section class="review-section" id="review-section">
+                
+            <!-- Review header -->
+            <div class="reviews-header">
+                    
+                <h2>Reviews</h2>
+                    
+                <a class="more-info" id="booking-info" 
+                    href="myorders.html?tab=review">
+                    Write a review
+                </a>
+        
+            </div>
+
+            <!-- Rating summary -->
+            <div class="review-summary">
+                    
+                <!-- Overall rating -->
+                <div class="rating-overview">
+
+                    <h1 id="average-rating">0.0</h1>
+
+                    <div class="summary-stars" id="summary-stars">
+                        ☆☆☆☆☆
                     </div>
+
+                    <p id="total-reviews">0 reviews</p>
+
+                </div>
 
                 <div class="rating-breakdown" id="rating-breakdown"></div>
                 
-                </div>
+            </div>
 
-                <!-- Review Cards -->
+            <!-- Review cards -->
             <div class="review-container">
+                
                 <div class="scroll-wrapper" id="review-scroll">
+                    
                     <button class="scroll-btn prev">&#10094;</button>
+                    
                     <div class="horizontal-scroll" id="movie-reviews"></div>
+                    
                     <button class="scroll-btn next">&#10095;</button>
+                
                 </div>
-            </div>
-            </section>
-
-        <div id="booking">
-
-         <div class="booking-sidebar">
-
-         <!-- Section 3 : Date Selection -->
-         <section id ="date-selection">
-            <div class="date-list">
-            </div>
-         </section>
-
-         <!-- Section 4 : Cinema Selection -->
-         <section id ="cinema-selection">
-            <p class="location-label">Select Cinema Location</p>
-
-            <div class="cinema-list">
-                <button class="cinema-card active"
-                    onclick="chooseCinema(this, 'Sunway Pyramid')">
-                    <h3>Sunway Pyramid</h3>
-                </button>
-
-                <button class="cinema-card"
-                    onclick="chooseCinema(this, 'Sunway Square')">
-                    <h3>Sunway Square</h3>
-                </button>
+            
             </div>
             
-         </section>
-         </div>
-
-           <!-- Section 5: Hall and Showtime -->
-        <section id="showtime-selection">
-            <h2 id="cinema-heading">Sunway Pyramid</h2>
-            <div class="legend">
-                <span class="available">
-                    <i></i>Available
-                </span>
-
-                <span class="selling">
-                    <i></i>Selling Fast
-                </span>
-
-                <span class="sold">
-                    <i></i>Sold Out
-                </span>
-            </div>
-
-            <hr>
-
-            <!-- Dolby Atmos -->
-             <div class="hall-group" data-hall="Dolby">
-                <img class="hall-dark" src="../Images/Logo and Icon/dolby_logo.svg" alt="Dolby Icon">
-                <img class="hall-light" src="../Images/Logo and Icon/hall_logo/lightmode/dolby_logo.svg" alt="Dolby Icon">
-                <p class="hall-description">
-                    Object-based 3D sound all around you
-                </p>
-
-                <div class="showtime-grid"></div>
-             </div>
-
-            <!-- IMAX -->
-            <div class="hall-group" data-hall="IMAX">
-                <img class="hall-dark" src="../Images/Logo and Icon/imax_logo.svg" alt="IMAX Icon">
-                <img class="hall-light" src="../Images/Logo and Icon/hall_logo/lightmode/imax_logo.svg" alt="IMAX Icon">
-                <p class="hall-description">
-                    Immersive large-screen experience
-                </p>
-
-                <div class="showtime-grid"></div>
-             </div>
-             
-            <!-- Junior -->
-            <div class="hall-group" data-hall="Junior">
-                <img class="hall-dark" src="../Images/Logo and Icon/junior_logo.svg" alt="Junior Icon">
-                <img class="hall-light" src="../Images/Logo and Icon/hall_logo/lightmode/junior_logo.svg" alt="Junior Icon">
-                <p class="hall-description">
-                    Fun and safe for kids
-                </p>
-
-                <div class="showtime-grid"></div>
-             </div>
-
-             <!-- Screen X -->
-            <div class="hall-group" data-hall="Screen X">
-                <img class="hall-dark" src="../Images/Logo and Icon/screenx_logo.svg" alt="Screen X Icon">
-                <img class="hall-light" src="../Images/Logo and Icon/hall_logo/lightmode/screenx_logo.svg" alt="Screen X Icon">
-                <p class="hall-description">
-                    270° panoramic viewing experience
-                </p>
-
-                <div class="showtime-grid"></div>
-             </div>
-
         </section>
 
-        <!-- Section 6: Booking Summary -->
-            <section class="selected-showtime" id="selected-showtime">
+        <!-- Section 5: Booking for now showing and prebook movies -->
+        <section id="booking">
 
+            <div class="booking-sidebar">
+
+                <!-- date selection -->
+                <div id ="date-selection">
+
+                    <div class="date-list"></div>
+
+                </div>
+
+                <!-- Cinema selection -->
+                <div id ="cinema-selection">
+
+                    <p class="location-label">Select Cinema Location</p>
+
+                    <div class="cinema-list">
+                        
+                        <!-- Sunway Pyramid -->
+                        <button class="cinema-card active"
+                                onclick="chooseCinema(this, 'Sunway Pyramid')">
+                            
+                            <h3>Sunway Pyramid</h3>
+                        </button>
+                        
+                        <!-- Sunway Square -->
+                        <button class="cinema-card"
+                                onclick="chooseCinema(this, 'Sunway Square')">
+                        
+                            <h3>Sunway Square</h3>
+                        </button>
+                    
+                    </div>
+            
+                </div>
+         
+            </div>
+
+           <!-- Hall and showtime -->
+            <div id="showtime-selection">
+            
+                <h2 id="cinema-heading">Sunway Pyramid</h2>
+                
+                <!-- Showtime legend -->
+                <div class="legend">
+                    <span class="available">
+                        <i></i>Available
+                    </span>
+
+                    <span class="selling">
+                        <i></i>Selling Fast
+                    </span>
+
+                    <span class="sold">
+                        <i></i>Sold Out
+                    </span>
+                </div>
+
+                <hr>
+
+                <!-- Dolby Atmos -->
+                <div class="hall-group" data-hall="Dolby">
+
+                    <img class="hall-dark" 
+                        src="../Images/Logo and Icon/dolby_logo.svg" 
+                        alt="Dolby Icon">
+                
+                    <img class="hall-light" 
+                        src="../Images/Logo and Icon/hall_logo/lightmode/dolby_logo.svg" 
+                        alt="Dolby Icon">
+                
+                    <p class="hall-description">
+                        Object-based 3D sound all around you
+                    </p>
+
+                    <div class="showtime-grid"></div>
+                </div>
+
+                <!-- IMAX -->
+                <div class="hall-group" data-hall="IMAX">
+
+                    <img class="hall-dark" 
+                        src="../Images/Logo and Icon/imax_logo.svg" 
+                        alt="IMAX Icon">
+                
+                    <img class="hall-light" 
+                        src="../Images/Logo and Icon/hall_logo/lightmode/imax_logo.svg" 
+                        alt="IMAX Icon">
+                
+                    <p class="hall-description">
+                        Immersive large-screen experience
+                    </p>
+
+                    <div class="showtime-grid"></div>
+                </div>
+             
+                <!-- Junior -->
+                <div class="hall-group" data-hall="Junior">
+                    
+                    <img class="hall-dark" 
+                        src="../Images/Logo and Icon/junior_logo.svg" 
+                        alt="Junior Icon">
+                
+                    <img class="hall-light" 
+                        src="../Images/Logo and Icon/hall_logo/lightmode/junior_logo.svg" 
+                        alt="Junior Icon">
+                
+                    <p class="hall-description">
+                        Fun and safe for kids
+                    </p>
+
+                    <div class="showtime-grid"></div>
+                </div>
+
+                <!-- Screen X -->
+                <div class="hall-group" data-hall="Screen X">
+                
+                    <img class="hall-dark" 
+                        src="../Images/Logo and Icon/screenx_logo.svg" 
+                        alt="Screen X Icon">
+                
+                    <img class="hall-light" 
+                        src="../Images/Logo and Icon/hall_logo/lightmode/screenx_logo.svg" 
+                        alt="Screen X Icon">
+
+                    <p class="hall-description">
+                        270° panoramic viewing experience
+                    </p>
+
+                    <div class="showtime-grid"></div>
+                </div>
+
+            </div>
+
+            <!-- Booking summary -->
+            <div class="selected-showtime" id="selected-showtime">
+
+                <!-- Selected movie information -->
                 <div class="booking-info">
+
                     <div>
                         <h4 id="selected-movie"></h4>
                         <p id="selected-details"></p>
                     </div>
 
+                    <!-- Clear selection -->
                     <button type="button" id="clear-showtime"
-                        onclick="clearShowtime()">
+                            onclick="clearShowtime()">
                         Clear
                     </button>
+
                 </div>
                 
-                    <button type="button" class="choose-seats" onclick="chooseSeats()">
-                            Choose seats
-                    </button>
+                <!-- Choose seats button -->
+                <button type="button" class="choose-seats" 
+                        onclick="chooseSeats()">
+                    Choose seats
+                </button>
                     
-        </section>
-         </div>
+            </div>
+
+        </secction>
+
     </main>
 
-    
-<footer>
-    <div class="location-title">
-        <h3>OUR LOCATION</h3>
+    <!-- Footer -->
+    <footer>
+        
+        <div class="location-title">
+            
+            <h3>OUR LOCATION</h3>
 
-        <!-- Normal movies: one selected cinema -->
-        <div class="location" id="location-single">
+            <!-- Normal and prebook movies: one selected cinema (Sunway Pyramid or Sunway Square) -->
+            <div class="location" id="location-single">
 
-            <h4 id="location-name">📍Sunway Pyramid</h4>
+                <h4 id="location-name">📍Sunway Pyramid</h4>
 
-            <p id="location-address">
-                F1.01, Level 1, Sunway Pyramid,
-                <br>3, Jalan PJS11/15, Bandar Sunway,
-                <br>46150 Petaling Jaya, Selangor, Malaysia
-            </p>
+                <p id="location-address">
+                    F1.01, Level 1, Sunway Pyramid,
+                    <br>
+                    3, Jalan PJS11/15, Bandar Sunway,
+                    <br>
+                    46150 Petaling Jaya, Selangor, Malaysia
+                </p>
 
-            <h4>🕒Opening Hours</h4>
-            <p>10 AM - 3 AM</p>
+                <h4>🕒Opening Hours</h4>
+                
+                <p>10 AM - 3 AM</p>
+                
+                <!-- Google map -->
+                <a id="location-map"
+                    href="https://maps.app.goo.gl/gASpTRt8vBQXxhzL9"
+                    target="_blank">
+                    View on Google Maps
+                </a>
 
-            <a id="location-map"
-               href="https://maps.app.goo.gl/gASpTRt8vBQXxhzL9"
-               target="_blank">
-                View on Google Maps
-            </a>
+            </div>
+
+            <!-- Coming soon: both cinemas -->
+            <div class="location" id="location-all"></div>
 
         </div>
-
-        <!-- Coming Soon: both cinemas -->
-        <div class="location" id="location-all"></div>
-
-    </div>
-</footer>
+    </footer>
 
 </body> 
 </html>

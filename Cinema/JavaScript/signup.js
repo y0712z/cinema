@@ -130,8 +130,8 @@ function checkStep1() {
         allGood = false;
     }
 
-    if (isNaN(phone) || phone.length < 9) {
-        showError("phone", "Enter a valid phone number (digits only, at least 9)");
+    if (!/^\d+$/.test(phone) || phone.length < 9 || phone.length > 12) {
+        showError("phone", "Enter a valid phone number (digits only, 9 to 12 digits)");
         allGood = false;
     }
 
@@ -194,7 +194,7 @@ function checkStep3() {
 function finish () {
     var newUser = {
         email: document.getElementById("email").value.trim().toLowerCase(),
-        phone: document.getElementById("phone").value.trim(),
+        phone: document.getElementById("phone").value.trim().replaceAll(" ", "").replaceAll("-", ""),
         password: document.getElementById("password").value,
         username: document.getElementById("username").value.trim(),
         dob: document.getElementById("dob").value

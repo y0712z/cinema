@@ -23,8 +23,10 @@ const posters = {
 
 //load all data saved from other page
 const rawOrders = readJSON("orders", []);
-let allReminders = readJSON("remindMovies", []);
+let allReminders = readJSON(userKey("remindMovies"), []);
 const lastOrderRef = localStorage.getItem("lastOrderRef");
+let redeemed = readJSON(userKey("redeemedRewards"), []);   //code, date, collected
+let collectedIds = readJSON(userKey("collectedFood"), []); //order ids already collected
 
 //turn payment.js orders into simple shape this page use
 function convertOrder(o) {
@@ -267,14 +269,17 @@ function showProfile() {
         totalSpend += orderTotal(order);
     }
 
-    const points = Math.floor(totalSpend); //27.5 -> 27 (float to int)
+    const earned = Math.floor(totalSpend);
+    const points = earned - redeemed.length * REWARD_AT;
     const percent = Math.min(100, (points / REWARD_AT) * 100);
     const pointsLeft = Math.max(0, REWARD_AT - points);
 
     let note = `${pointsLeft} more points for a free small popcorn · RM 1 = 1 point`;
+    let redeemHTML = "";
 
     if (points >= REWARD_AT) {
-        note = "You've earned a free small popcorn! Show this at the counter.";
+        note = "You've earned a free small popcorn!";
+        redeemHTML = `<button class = "button gold redeem_btn" id="redeemBtn" type="button">Redeem</button>`;
     }
 
     $("strip").innerHTML = `
@@ -294,10 +299,15 @@ function showProfile() {
             <div style="width: ${percent}%"></div>
         </div>
         <small>${note}</small>
+        ${redeemHTML}
     </div>
 
     <button class = "button logout_btn" id = "logoutBtn" type = "button">Log out</button>
     `;
+
+    if ($("redeemBtn")) {
+        $("redeemBtn").onclick = redeemReward;
+    }
 
     //show username and avatar
     $("username").textContent = me.username;
@@ -316,6 +326,43 @@ function showProfile() {
         window.location.href = "home.html";
     };
 
+}
+
+//redeem points
+function redeemReward() {
+    const code = "PC" + Date.now().toString().slice(-6);
+
+    redeemed.push({
+        code:code,
+        date: new Date().toLocaleDateString("en-GB"),
+        collected: false
+    });
+    saveJSON(userKey("redeemedRewards"), redeemed);
+
+    showRewardPopup(code);
+    showProfile(); //if points < 200, button dissapears
+    showFood(); //reward shows up in food section
+}
+
+function showRewardPopup(code) {
+    const overlay = document.createElement("div");
+    overlay.className = "modal_overlay";
+    overlay.innerHTML = `
+        <div class = "card modal">
+            <h3>Free Small Popcorn 🍿</h3>
+            ${fakeQR(code)}
+            <div class = "pickup">Reward code<b>${code}</b></div>
+            <p>Show this at the counter to collect your free small popcorn.</p>
+            <button class = "button gold" id="closeModal" type="button">Done</button>
+        </div>
+    `;
+    document.body.appendChild(overlay);
+
+    function close() { overlay.remove();}
+    $("closeModal").onclick = close;
+    overlay.onclick = function (e) {
+        if (e.target === overlay) {close();}
+    };
 }
 
 //payment comfirmation
@@ -389,7 +436,7 @@ function showTickets(tab) {
 
                     <div class = "stub">
                         <div>${fakeQR(order.id)}<small>Scan at the entrance</small></div>
-                        <div class = "stub_seats">Seats<b>${order.seats}</b></div>
+                        <div class = "stub_seats">Seats <b>${order.seats}</b></div>
                     </div>
                 </article>
             `;
@@ -429,25 +476,28 @@ $("pastBtn").onclick = function () {
 
 //food and drinks (only for shows not happeni9ng yet)
 function showFood() {
-    let html = "";
+    let active = "";
+    let history = "";
 
     for (const order of myOrders) {
-        if (order.food.length === 0 || isPast(order)) {
+        if (order.food.length === 0) {
             continue;
         }
+        const collected = collectedIds.includes(order.id);
 
-    let lines = "";
-    for (const item of order.food) {
-        const lineTotal = item.qty * item.price;
-        lines += `
-            <div class = "line">
-                <span>${item.qty} x ${item.name}</span>
-                <span>RM ${lineTotal.toFixed(2)}</span>
-            </div>
-        `;
-        }   
+        if (!collected && !isPast(order)) {
+            let lines = "";
+            for (const item of order.food) {
+                const lineTotal = item.qty * item.price;
+                lines += `
+                    <div class = "line">
+                        <span>${item.qty} x ${item.name}</span>
+                        <span>RM ${lineTotal.toFixed(2)}</span>
+                    </div>
+                `;
+            }   
 
-        html += `
+            active += `
             <div class = "card food">
                 <div class = "food_top">
                     <div>
@@ -466,14 +516,93 @@ function showFood() {
                     <span>Total</span>
                     <span>RM ${foodTotal(order).toFixed(2)}</span>
                 </div>
+                
+                <div class="collect_row">
+                    <button class="button gold collect_btn" type="button" 
+                            onclick="collectOrder('${order.id}')">Collected</button>
+                </div>
+
             </div>
         `;
+        }
+
+        else {
+            //history
+            const summary = order.food.map(i => `${i.qty} x ${i.name}`).join(", ");
+            history += `
+                <div class = "card row">
+                    <div class = "text">
+                        <b>${summary}</b>
+                        <span>${order.movie} · ${order.date}</span>
+                    </div>
+                    <span class = "tag">${collected ? "Collected" : "Not collected"}</span>
+                    <b>RM ${foodTotal(order).toFixed(2)}</b>
+                </div>
+            `;
+        }
+
     }
 
-    if (html === "") {
-        html = `<div class = "card empty">No food or drinks ordered.</div>`
+    //redeemed free popcorn
+    for (const r of redeemed) {
+        if (!r.collected) {
+            active += `
+                <div class="card food">
+                    <div class="food_top">
+                        <div>
+                            <b>Free Small Popcorn</b>
+                            <span>Redeemed with points · collect at the counter</span>
+                        </div>
+                        <div class="pickup">Reward code<b>${r.code}</b></div>
+                    </div>
+                    <button class="button gold collect_btn" type="button"
+                            onclick="collectReward('${r.code}')">Collected</button>
+                </div>`;
+        } else {
+            history += `
+                <div class="card row">
+                    <div class="text">
+                        <b>1 x Free Small Popcorn</b>
+                        <span>Redeemed on ${r.date}</span>
+                    </div>
+                    <span class="tag">Collected</span>
+                    <b>Free</b>
+                </div>`;
+        }
     }
-    $("food").innerHTML = html;
+
+    if (active === "") {
+        active = `<div class = "card empty">No food or drinks ordered.</div>`
+    }
+
+    if (history !== "") {
+        history = `<h3 class = "history_title">Past food and drinks</h3>` + history;
+    }
+
+
+    $("food").innerHTML = active + history;
+}
+
+function collectOrder(id) {
+    if (!confirm("Mark this order as collected?")) {return;}
+    if (!collectedIds.includes(id)) {
+        collectedIds.push(id);
+    }
+    saveJSON(userKey("collectedFood"), collectedIds);
+    showFood();
+}
+
+function collectReward(code) {
+    if (!confirm("Mark this reward as collected?")) {
+        return;
+    }
+    const r = redeemed.find(x => x.code === code);
+
+    if (r) {
+        r.collected = true;
+    }
+    saveJSON(userKey("redeemedRewards"), redeemed);
+    showFood();
 }
 
 //reminders: saved by movie.js
@@ -510,7 +639,7 @@ function showReminders() {
 function removeReminder(index) {
     allReminders.splice(index, 1); //remove it from the list
 
-    saveJSON("remindMovies", allReminders); //save the shorter list
+    saveJSON(userKey("remindMovies"), allReminders); //save the shorter list
     showReminders();
 }
 

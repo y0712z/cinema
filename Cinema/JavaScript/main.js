@@ -174,7 +174,8 @@ function findLoggedInUser() {
 const me = findLoggedInUser() || {};
 const isLoggedIn = Boolean(me.username);
 
-
-
-
-
+//makes a storage key that belongs to the current user (or "guest")
+function userKey(base) {
+    const who = isLoggedIn ? String(me.username).toLowerCase() : "guest";
+    return base + "_" + who;
+}

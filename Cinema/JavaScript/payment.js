@@ -321,7 +321,7 @@ document.getElementById("pay-button").addEventListener("click", function() {
             emailError.textContent = "Please enter your email address.";
             valid = false;
         }
-        else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+        else if (!/^[^\s@]+@gmail+\.com+$/.test(email)){
             emailError.textContent = "Please enter a valid email address.";
             valid = false;
         }

@@ -213,7 +213,7 @@ function finish () {
         "Success!",
         "Your account has been created.",
         "../Images/Logo and Icon/success_icon.svg",
-        "success",
+        "success"
     );
 }
 

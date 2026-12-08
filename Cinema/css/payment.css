@@ -168,7 +168,7 @@ main #pay-button {margin-top:20px;}
 }
 
 #step-gateway .yellowbox:hover {
-    background-color: var(--gold--text);
+    background-color: var(--gold);
 }
 
 .big {font-size:50px; color:var(--gold);}

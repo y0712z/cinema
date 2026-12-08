@@ -312,7 +312,7 @@ document.getElementById("pay-button").addEventListener("click", function() {
         phoneError.textContent = "Please enter your phone number";
         valid = false;
         }
-        else if (!/^0\d{9,10}$/.test(phone)) {
+        else if (!/^01\d{8,9}$/.test(phone)) {
             phoneError.textContent = "Please enter a valid phone number.";
             valid = false;
         }

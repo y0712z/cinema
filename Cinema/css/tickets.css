@@ -346,7 +346,6 @@ footer {
 
 /* mobile/tablet*/
 @media (max-width: 1023px) {
-
     .summary-extra.expand + .summary-text {
         margin-top: 10px;
         padding-top: 20px;

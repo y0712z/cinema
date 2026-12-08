@@ -1,18 +1,4 @@
-/*      TABLE OF CONTENTS
-    1. Variables and base (mobile first)
-    2. Header
-    3. Mobile Menu (hamburger + sidebar)
-    4. Navigation links
-    5. Buttons
-    6. Footer
-    7. Tablet (min-width: 768px)
-    8. Dekstop (min-width: 1024px)
-*/
-
-/*
-    1. Variables and base (mobile first)
-
-*/
+/* 1. Variables and base (mobile first) */
 
 html,
 body {
@@ -25,7 +11,7 @@ body {
     box-sizing: border-box;
 }
 
-/* Dark Theme (Default) */
+/* Dark theme (default) */
 :root {
     --bg: #101018;
     --surface: #1C1C27;
@@ -36,31 +22,94 @@ body {
     --red: #B94753;
     --muted: #B7B1Bd;
     --line: #fdfcfc40;
-    --header-h:90px;
+    --header-h: 90px;
     --green: green;
     color-scheme: dark;
 }
 
-/* Light Theme when toggle sets it */
-:root[data-theme="light"]{
+/* Light theme (when the toggle sets it) */
+:root[data-theme="light"] {
     --bg: #FBF6EC;
-    --surface: 	#e8e0d5;
+    --surface: #e8e0d5;
     --gold: #E0A63A;
-    --gold-ink:#473506; 
+    --gold-ink: #473506;
     --gold-text: #b16e02;
     --text: #1F1A14;
     --red: #A63A46;
-    --muted: #5E5547; 
-    --line: #1f1a1440; 
+    --muted: #5E5547;
+    --line: #1f1a1440;
     --green: green;
     color-scheme: light;
 }
 
+body {
+    background-color: var(--bg);
+    margin: 0;
+    padding: 2em;
+}
+
+hr {
+    width: auto;
+    border: none;
+    border-top: 0.5px solid var(--line);
+    margin: 0.5em -2em;
+}
+
+/* 2. Header (logo, profile icon) */
+
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: var(--header-h);
+    box-sizing: border-box;
+    z-index: 10000;
+
+    background-color: var(--bg);
+    background-image: url("../Images/Logo and Icon/dark_logo.svg");
+    background-repeat: no-repeat;
+    background-position: 60px center;
+    background-size: 180px auto;
+}
+
 /* Logo for light version */
 :root[data-theme="light"] header {
-    background-image: url("../Images/Logo and Icon/light_logo.svg");}
+    background-image: url("../Images/Logo and Icon/light_logo.svg");
+}
 
-/* toogle button */
+/* Theme toggle is hidden on mobile (it shows in the sidebar) */
+.header-theme-toggle {
+    display: none;
+}
+
+/* Profile icon (gold circle) link to My Orders page */
+.profile-icon img {
+    margin: 0;
+    width: 42px;
+    height: 42px;
+    object-fit: contain;
+}
+
+a.profile-icon {
+    width: 45px;
+    height: 45px;
+    background: var(--gold);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0;
+    box-shadow: none;
+    overflow: hidden;
+}
+
+/* 3. Theme toggle (button and icon) */
+
 .theme-container {
     display: flex;
     flex-direction: row;
@@ -82,10 +131,10 @@ body {
     color: var(--text);
     font-size: 1em;
     font-weight: normal;
-    margin:0;
+    margin: 0;
 }
 
-/* toggle icon */
+/* Toggle icon changes with the theme */
 .theme-toggle::before {
     content: "";
     display: block;
@@ -99,40 +148,214 @@ body {
     background-position: 1px center;
 }
 
+/* 4. Mobile menu (hamburger and sidebar) */
+
+#menu-toggle {
+    background: none;
+    border: none;
+    margin: 10px 0 10px 15px;
+    cursor: pointer;
+}
+
+/* Hamburger icon (middle line) */
+.hamburger {
+    display: block;
+    position: relative;
+    width: 20px;
+    height: 2px;
+    background-color: var(--gold);
+}
+
+/* Hamburger first line and last line */
+.hamburger::before,
+.hamburger::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    width: 20px;
+    height: 2px;
+    background-color: var(--gold-text);
+}
+
+.hamburger::before {
+    top: -8px;
+}
+
+.hamburger::after {
+    top: 8px;
+}
+
+/* Sidebar (hidden on the left until opened) */
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 250px;
+    height: 100%;
+    z-index: 9999;
+
+    display: flex;
+    flex-direction: column;
+    padding: 60px 20px;
+    box-sizing: border-box;
+    background-color: var(--bg);
+
+    transform: translateX(-100%);
+    transition: transform 0.3 ease;
+}
+
+/* Show sidebar */
+.sidebar.open {
+    transform: translateX(0);
+}
+
+.sidebar ul {
+    margin-top: 50px;
+}
+
+.sidebar li {
+    padding: 15px;
+    margin-top: 20px;
+}
+
+/* 5. Navigation links (shared by nav and footer) */
+
+nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+nav a {
+    font-family: Arial, sans-serif;
+    color: var(--text);
+    text-decoration: none;
+}
+
+/* Link colours */
+nav a:link,
+nav a:visited,
+.footer-links a:link,
+.footer-links a:visited {
+    color: var(--text);
+    text-decoration: none;
+}
+
+nav a:hover,
+.footer-links a:hover {
+    color: var(--gold-text);
+}
+
+nav a:active,
+.footer-links a:active {
+    color: var(--red);
+}
+
+/* Horizontal navigation bar */
+.navbar {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+
+    width: 100%;
+    min-height: 40px;
+    box-sizing: border-box;
+    margin-top: -20px;
+    margin-bottom: 20px;
+    padding-top: var(--header-h);
+}
+
+.navbar ul {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.navbar li {
+    display: inline;
+    padding: 0;
+    font-size: 16px;
+    white-space: nowrap;
+}
+
+/* Extra nav links only show on tablet and desktop */
+.navbar .add-nav {
+    display: none;
+}
+
+/* 6. Buttons (sign up) */
+
+.signupbox {
+    margin: 10px 20px 10px 0;
+    padding: 15px 20px;
+
+    background-color: var(--gold);
+    color: var(--gold-ink);
+    font-family: Arial, sans-serif;
+    font-size: 1em;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 15px;
+}
+
+/* Sign up button with icon */
+.signup {
+    padding: 8px 12px 8px 30px;
+    background-image: url("../Images/Logo and Icon/signup_icon.png");
+    background-repeat: no-repeat;
+    background-position: 10px center;
+    background-size: 15px auto;
+}
+
+.signup:hover {
+    color: var(--red);
+    background-image: url("../Images/Logo and Icon/signup_hover.png");
+}
+
+/* 7. Popups (reminder, warning, success) */
+
 .popup-overlay {
-        display: none;
-        position: fixed;
-        inset: 0;
+    display: none;
+    position: fixed;
+    inset: 0;
 
-        background: rgba(0,0,0,0.7);
+    background: rgba(0, 0, 0, 0.7);
 
-        justify-content: center;
-        align-items: center;
+    justify-content: center;
+    align-items: center;
 
-        z-index: 20000;
+    z-index: 20000;
 }
 
 .popup-box {
-        background: var(--bg);
-        color: var(--text);
-        font-family: Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, sans-serif;
 
-        width: 350px;
-        padding: 35px;
-        border-radius: 15px;
+    width: 350px;
+    padding: 35px;
+    border-radius: 15px;
 
-        text-align: center;
+    text-align: center;
 
-        box-shadow: 0 5px 25px rgba(0,0,0,0.4);
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.4);
 
-        animation: popupAppear 0.3s ease;
+    animation: popupAppear 0.3s ease;
 }
 
-.popup-icon{
+/* Popup icon */
+.popup-icon {
     display: flex;
     justify-content: center;
     align-items: center;
-    
+
     margin: 0 auto;
 }
 
@@ -146,6 +369,7 @@ body {
     padding: 8px;
     box-sizing: border-box;
 }
+
 .popup-icon img.reminder {
     width: 45px;
     height: 45px;
@@ -157,6 +381,7 @@ body {
     height: 75px;
 }
 
+/* Popup text */
 .popup-box h2 {
     margin-bottom: 15px;
 }
@@ -173,6 +398,7 @@ body {
     font-weight: bold;
 }
 
+/* Popup button */
 .popup-box button {
     width: 100%;
     padding: 12px;
@@ -194,7 +420,7 @@ body {
     background-color: var(--green);
 }
 
-
+/* Popup fades and grows in */
 @keyframes popupAppear {
     from {
         opacity: 0;
@@ -207,370 +433,14 @@ body {
     }
 }
 
-body {
-    background-color: var(--bg);
-    margin: 0;
-    padding: 2em;
-}
-
-hr {
-    width: auto;
-    border: none;
-    border-top: 0.5px solid var(--line);
-    margin: 0.5em -2em;
-}
-
-/*
-    2. Header
-
-*/
-
-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: var(--header-h);
-    box-sizing: border-box;
-    z-index: 10000;
-
-    background-color: var(--bg);
-    background-image: url("../Images/Logo and Icon/dark_logo.svg"); 
-    background-repeat: no-repeat;
-    background-position: 60px center;
-    background-size: 180px auto; 
-}
-
-/*hide theme toggle for mobile*/
-.header-theme-toggle {
-    display: none;
-}
-
-.profile-icon img {
-    margin: 0;
-    width: 42px;
-    height: 42px;
-    object-fit: contain;
-}
-
-a.profile-icon {
-    width: 45px;
-    height: 45px;
-    background: var(--gold);
-    border-radius: 50%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 0;
-    box-shadow: none;
-    overflow: hidden;
-}
-
-/*
-    3. Mobile Menu (hamburger + sidebar)
-
-*/
-
-#menu-toggle {
-    background: none;
-    border: none;
-    margin: 10px 0 10px 15px;
-    cursor: pointer;
-}
-
-
-/* hamburger icon */
-.hamburger {
-    display: block;
-    position: relative;
-    width: 20px;
-    height: 2px;
-    background-color: var(--gold);
-}
-
-/* hamburger first line and last line */
-.hamburger::before,
-.hamburger::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    width: 20px;
-    height: 2px;
-    background-color: var(--gold-text);
-}
-
-.hamburger::before {
-    top: -8px;
-}
-
-.hamburger::after {
-    top: 8px;
-}
-
-/* sidebar */
-.sidebar{
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 250px;
-    height: 100%;
-    z-index: 9999;
-
-    display: flex;
-    flex-direction: column;
-    padding: 60px 20px;
-    box-sizing: border-box;
-    background-color: var(--bg);
-
-    /* hide sidebar on the left */
-    transform: translateX(-100%);
-    transition: transform 0.3 ease;
-}
-
-/* show sidebar */
-.sidebar.open {
-    transform: translateX(0);
-}
-
-.sidebar ul {
-    margin-top: 50px;
-}
-
-.sidebar li {
-    padding: 15px;
-    margin-top: 20px; 
-}
-
-/*
-    4. Navigation Links
-
-*/
-
-nav ul {
-    list-style: none;
-    padding: 0;
-    margin: 0; 
-}
-
-nav a {
-    font-family: Arial, sans-serif;
-    color: var(--text);
-    text-decoration: none;
-}
-
-/* link colours (shared by nav and footer) */
-nav a:link, 
-nav a:visited,
-.footer-links a:link, 
-.footer-links a:visited {
-    color: var(--text);
-    text-decoration: none;
-}
-
-nav a:hover, 
-.footer-links a:hover {
-    color: var(--gold-text);
-}
-
-nav a:active, 
-.footer-links a:active {
-    color: var(--red);
-}   
-
-/* horizontal navigation bar */
-.navbar {
-    display: flex; 
-    flex-direction: row;
-    justify-content: center; 
-    align-items: center;
-    gap: 15px;
- 
-    width: 100%;
-    min-height: 40px;
-    box-sizing: border-box;
-    margin-top: -20px;
-    margin-bottom: 20px;
-    padding-top: var(--header-h);
-}
- 
-.navbar ul {
-    display: flex;
-    flex-wrap: nowrap;
-    justify-content: center;
-    align-items: center;
-    gap: 10px;
-    list-style: none;
-    padding: 0;
-    margin: 0;
-}
-
-.navbar li {
-    display: inline;
-    padding: 0;
-    font-size: 16px;
-    white-space: nowrap;
-}
-
-.navbar .add-nav {
-    display: none;
-}
-
-/*
-    5. Buttons
-
-*/
-
-.signupbox {
-    margin: 10px 20px 10px 0;
-    padding: 15px 20px;
-
-    background-color: var(--gold); 
-    color: var(--gold-ink); 
-    font-family: Arial, sans-serif;
-    font-size: 1em; 
-    font-weight: 600; 
-    text-decoration: none;
-    border-radius: 15px; 
-}
-  
-/* sign up button with icon*/
-.signup {
-    padding: 8px 12px 8px 30px;
-    background-image: url("../Images/Logo and Icon/signup_icon.png");
-    background-repeat: no-repeat; 
-    background-position: 10px center; 
-    background-size: 15px auto; 
-}
-    
-.signup:hover {
-    color: var(--red); 
-    background-image: url("../Images/Logo and Icon/signup_hover.png");
-}
-
-/*
-    6. Footer
-
-*/
-
-footer {
-    display: grid;
-    grid-template-columns: 1fr;
-    grid-template-rows: auto;
-    gap: 30px;
-
-    width: 100%;
-    box-sizing: border-box;
-    padding: 170px 0 20px;
-    clear: both;
-
-    font-family: Arial, sans-serif;
-    text-align: center; 
-    
-    background-image: url("../Images/Logo and Icon/dark_logo.svg"); 
-    background-repeat: no-repeat;
-    background-position: center 37px; 
-    background-size: 300px auto; 
-}
-
-/* footer quick links */
-.footer-links {
-    grid-column: 1; 
-    width: 100%; 
-}
-
-.footer-links ul {
-    display: grid;
-    grid-template-columns: repeat(2, max-content);
-    grid-template-rows: repeat(3,auto); 
-    grid-auto-flow: column;
-    gap: 20px 60px;
-
-    justify-content: center;
-
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    text-align: center;
-}
-
-/* footer location */
-.footer-location {
-    grid-column: 1;
-    width: 100%; 
-    margin: 0;
-    }
-
-.footer-location h4 {
-    color: var(--gold); 
-    text-align: center;
-}
-
-.location-list {
-    display: flex; 
-    flex-direction: column;
-    gap: 25px;
-    text-align: left;
-}
-
-.location h4 {
-    flex: 1; 
-    min-width: 0;
-    margin: 0;
-    color: var(--text); 
-    text-align: left;
-}
-
-.location p {
-    margin: 5px 0 15px;
-    color: var(--muted);
-    font-size: 0.9em; 
-    line-height: 1.5; 
-}
-
-.location a {
-    color: var(--gold-text); 
-    font-size: 0.9em;
-    text-decoration: none; 
-}
-
-.location a:visited {
-    color: var(--gold-text);
-}
-
-.location a:hover {
-    color: var(--red);
-}
-
-footer hr {
-    grid-column: 1 / -1;
-    width: auto;            
-    margin: 0 -30px;         
-    left: 0;              
-    transform: none;        
-    border: none;
-    border-top: 0.5px solid var(--line);
-}
-
-/* copyright */
-.copyright { 
-    margin: 0;
-    padding: 0;
-    border-top: none;
-
-    color: var(--muted); 
-    font-size: 0.8em;
-    text-align: center;   
-}
+/* 8. Horizontal scroll (movie and hall rows with arrow buttons) */
 
 .scroll-wrapper {
     position: relative;
     width: 100%;
 }
 
+/* Arrow buttons (left and right) */
 .scroll-btn {
     z-index: 5;
     top: 160px;
@@ -596,6 +466,7 @@ footer hr {
     opacity: 80%;
 }
 
+/* Row that scrolls sideways */
 .horizontal-scroll {
     display: flex;
     flex-direction: row;
@@ -613,38 +484,153 @@ footer hr {
 }
 
 .scroll-btn:hover {
-        transform: translateY(-50%) scale(1.15);
-        transition: transform 0.3s ease;
+    transform: translateY(-50%) scale(1.15);
+    transition: transform 0.3s ease;
 }
 
+/* Halls row is taller, so its arrows sit lower */
 #hall-btn {
     top: 220px;
 }
 
+/* 9. Footer (logo, quick links, locations) */
 
-/*
-    7. Tablet (730px and up)
+footer {
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+    gap: 30px;
 
-*/
+    width: 100%;
+    box-sizing: border-box;
+    padding: 170px 0 20px;
+    clear: both;
 
-@media (min-width:730px)  {
+    font-family: Arial, sans-serif;
+    text-align: center;
+
+    background-image: url("../Images/Logo and Icon/dark_logo.svg");
+    background-repeat: no-repeat;
+    background-position: center 37px;
+    background-size: 300px auto;
+}
+
+/* Quick links */
+.footer-links {
+    grid-column: 1;
+    width: 100%;
+}
+
+.footer-links ul {
+    display: grid;
+    grid-template-columns: repeat(2, max-content);
+    grid-template-rows: repeat(3, auto);
+    grid-auto-flow: column;
+    gap: 20px 60px;
+
+    justify-content: center;
+
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    text-align: center;
+}
+
+/* Location */
+.footer-location {
+    grid-column: 1;
+    width: 100%;
+    margin: 0;
+}
+
+.footer-location h4 {
+    color: var(--gold);
+    text-align: center;
+}
+
+.location-list {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    text-align: left;
+}
+
+.location h4 {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    color: var(--text);
+    text-align: left;
+}
+
+.location p {
+    margin: 5px 0 15px;
+    color: var(--muted);
+    font-size: 0.9em;
+    line-height: 1.5;
+}
+
+.location a {
+    color: var(--gold-text);
+    font-size: 0.9em;
+    text-decoration: none;
+}
+
+.location a:visited {
+    color: var(--gold-text);
+}
+
+.location a:hover {
+    color: var(--red);
+}
+
+/* Line above the copyright */
+footer hr {
+    grid-column: 1 / -1;
+    width: auto;
+    margin: 0 -30px;
+    left: 0;
+    transform: none;
+    border: none;
+    border-top: 0.5px solid var(--line);
+}
+
+.copyright {
+    margin: 0;
+    padding: 0;
+    border-top: none;
+
+    color: var(--muted);
+    font-size: 0.8em;
+    text-align: center;
+}
+
+/* 10. Responsive (at the end so it overrides the normal styles) */
+
+/* --- Tablet and up (730px and up) --- */
+@media (min-width: 730px) {
 
     body {
         padding: 1em;
     }
 
-    .header-theme-toggle {
-    display: block;
-    margin-left: auto;      
-    margin-right: 15px;     
+    hr {
+        margin: 20px -1em;
     }
-    
-    /* horizontal navigation bar */
+
+    /* Theme toggle moves into the header */
+    .header-theme-toggle {
+        display: block;
+        margin-left: auto;
+        margin-right: 15px;
+    }
+
+    /* Horizontal navigation bar */
     .navbar {
         margin-top: 10px;
     }
 
-    .navbar ul{
+    .navbar ul {
         gap: 20px;
     }
 
@@ -656,23 +642,19 @@ footer hr {
         display: inline;
     }
 
-    hr {
-        margin: 20px -1em;
-    }
-
+    /* Footer */
     footer {
         margin-top: -70px;
         background-position: center 140px;
     }
 
     .footer-links {
-        grid-column: 1/-1;
-     }
+        grid-column: 1 / -1;
+    }
 
     .footer-links ul {
         gap: 35px;
         margin-top: 90px;
-
     }
 
     .footer-links li {
@@ -681,13 +663,13 @@ footer hr {
     }
 
     .footer-location {
-        grid-column: 1 / -1;   
+        grid-column: 1 / -1;
         justify-self: stretch;
         text-align: left;
     }
 
     .footer-location h4 {
-        text-align: center;    
+        text-align: center;
         margin-bottom: 30px;
     }
 
@@ -696,11 +678,11 @@ footer hr {
         grid-template-columns: auto auto;
         justify-content: center;
         gap: 60px;
-        margin-left: 50px;      
+        margin-left: 50px;
     }
 
     .location h4 {
-        text-align: left;     
+        text-align: left;
         margin-bottom: 10px;
     }
 
@@ -708,21 +690,17 @@ footer hr {
         margin: 20px -43px 0 -43px;
     }
 
-    .copyright { 
-    grid-column: 1 / -1; 
-    margin: 0;
-    padding: 0;
+    .copyright {
+        grid-column: 1 / -1;
+        margin: 0;
+        padding: 0;
     }
 }
 
-/*
-    8. Desktop / Laptop (1220px and up)
-
-*/
-
+/* --- Desktop / Laptop (1270px and up) --- */
 @media (min-width: 1270px) {
 
-      /* hide sidebar menu when there is enough space for navbar*/
+    /* Hide sidebar menu when there is enough space for the navbar */
     #menu-toggle,
     .sidebar {
         display: none;
@@ -732,7 +710,7 @@ footer hr {
         padding: 3em;
     }
 
-    /* header */
+    /* Header */
     header {
         background-position: 20px 10px;
         background-size: 250px auto;
@@ -743,22 +721,22 @@ footer hr {
 
     .header-theme-toggle {
         display: block;
-        margin-left:auto;
-        margin-right:0;
+        margin-left: auto;
+        margin-right: 0;
     }
 
-    /* navigation */
+    /* Navigation (centred in the header) */
     .navbar {
         position: fixed;
         top: 0;
         left: 50%;
         transform: translate(-50%);
-        z-index: 10001;   
-        
+        z-index: 10001;
+
         width: auto;
         height: 90px;
         min-height: 0;
-        margin:0;
+        margin: 0;
         padding: 0;
     }
 
@@ -775,7 +753,8 @@ footer hr {
     .navbar .add-nav {
         display: inline;
     }
-    
+
+    /* Sign up button */
     .signup,
     .signupbox {
         margin: 10px 25px 10px 15px;
@@ -785,17 +764,16 @@ footer hr {
         font-size: 1.1em;
     }
 
-    /* footer: logo | links | location */
+    /* Footer: logo | links | location */
     footer {
         grid-template-columns: minmax(0, 1.2fr)
-                                minmax(150px, 0.8fr)
-                                minmax(0, 2fr);
+                               minmax(150px, 0.8fr)
+                               minmax(0, 2fr);
         gap: 20px;
         box-sizing: border-box;
 
         background-position: 20px 175px;
         background-size: 255px auto;
-
     }
 
     .footer-links {

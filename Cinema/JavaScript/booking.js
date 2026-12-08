@@ -1,6 +1,8 @@
+// 1. Get selected tab and showtime status
 var tabParam = new URLSearchParams(window.location.search).get("tab");
 var selectedShowtimeStatus = "available";
 
+// 2. Store cinema location information
 var cinemaLocations = [
     {
         name: "Sunway Pyramid",
@@ -14,41 +16,43 @@ var cinemaLocations = [
     }
 ];
 
-
+// 3. Return to Movies Page
 function goBackToMovies() {
 
+    // Return to Coming Soon tab
     if (tabParam === "coming") {
         window.location.href = "movies.html?tab=coming";
     }
 
+    // Return to Now Showing tab
     else {
         window.location.href = "movies.html?tab=now";
     }
-
 }
 
-// Get selected movie name from URL
+// 4. Get selected movie information from URL
 var movieParam = new URLSearchParams(window.location.search).get("movie");
 
-// Find selected movie
-var selectedMovie = nowshowing.find(function(m) {
+// Find selected movie in Now Showing
+var selectedMovie = nowshowing.find(function (m) {
     return m.name === movieParam;
 });
 
-// If not found, search in Coming Soon
+// If movie is not found, search in Coming Soon
 if (!selectedMovie) {
-    selectedMovie = comingsoon.find(function(m) {
+    selectedMovie = comingsoon.find(function (m) {
         return m.name === movieParam;
     });
 }
 
+// 5. Store selected booking information
 var selectedCinema = "Sunway Pyramid";
 var selectedDate = getDateKey(new Date());
 var selectedTime = "";
 var selectedHallName = "";
 var selectedHallKey = "";
 
-// Get date in YYYY-MM-DD format
+// 6. Get date in YYYY-MM-DD format
 function getDateKey(date) {
     var year = date.getFullYear();
     var month = String(date.getMonth() + 1).padStart(2, "0");
@@ -57,15 +61,17 @@ function getDateKey(date) {
     return year + "-" + month + "-" + day;
 }
 
-// Generate the next 3 date buttons
+// 7. Generate the next 3 date buttons
 function generateDateButtons() {
 
     var dateList = document.querySelector(".date-list");
 
+    // Clear existing date buttons
     dateList.innerHTML = "";
 
     var today = new Date();
 
+    // Generate 3 consecutive dates
     for (var i = 0; i < 3; i++) {
 
         var currentDate = new Date(today);
@@ -94,6 +100,7 @@ function generateDateButtons() {
 
         button.className = "date";
 
+        // Set the first date as active
         if (i === 0) {
             button.classList.add("active");
         }
@@ -101,6 +108,7 @@ function generateDateButtons() {
         button.dataset.date = dateKey;
         button.setAttribute("onclick", "chooseDate(this)");
 
+        // Display day name and date
         button.innerHTML = `
             <span>${dayName}</span>
             <b>${dateLabel}</b>
@@ -113,8 +121,9 @@ function generateDateButtons() {
 // Generate date buttons when booking page loads
 generateDateButtons();
 
-// Display the selected movie information
+// 8. Display selected movie information
 var movieInfo = document.getElementById("movie-info");
+
 if (selectedMovie) {
 
     document.getElementById("movie-image").src = selectedMovie.image;
@@ -131,106 +140,131 @@ if (selectedMovie) {
     // Check movie status
     if (selectedMovie.status === "comingsoon") {
 
-    // Hide showtimes
-    document.getElementById("booking").style.display = "none";
-    document.getElementById("rating").style.display = "none";
-    document.getElementById("review-section").style.display = "none";
-    document.getElementById("movie-duration").style.display = "none";
-    document.getElementById("coming-date").textContent = "🔔In cinemas on " + selectedMovie.date;
-    document.getElementById("timeline-release-date").textContent =
-    "Release Date: " + selectedMovie.date;
-    // Show both cinema locations
-    document.getElementById("location-single").style.display = "none";
-    document.getElementById("location-all").style.display = "block";
-    
-    actionButton.textContent = "Remind Me";
+        // Hide booking and review sections
+        document.getElementById("booking").style.display = "none";
+        document.getElementById("rating").style.display = "none";
+        document.getElementById("review-section").style.display = "none";
+        document.getElementById("movie-duration").style.display = "none";
 
-    // Show Coming Soon sections
-    document.getElementById("countdown-section").style.display = "block";
-    document.getElementById("release").style.display = "grid";
+        // Display release date
+        document.getElementById("coming-date").textContent =
+            "🔔In cinemas on " + selectedMovie.date;
 
-    // Start countdown
-    startCountdown(selectedMovie.releaseDate);
-    updateReleaseTimeline(selectedMovie);
+        document.getElementById("timeline-release-date").textContent =
+            "Release Date: " + selectedMovie.date;
 
-    // Show both cinema locations
-    displayAllLocations();
+        // Show both cinema locations
+        document.getElementById("location-single").style.display = "none";
+        document.getElementById("location-all").style.display = "block";
+
+        actionButton.textContent = "Remind Me";
+
+        // Show Coming Soon sections
+        document.getElementById("countdown-section").style.display = "block";
+        document.getElementById("release").style.display = "grid";
+
+        // Start countdown and update release timeline
+        startCountdown(selectedMovie.releaseDate);
+        updateReleaseTimeline(selectedMovie);
+
+        // Display both cinema locations
+        displayAllLocations();
 
     } else if (selectedMovie.status === "prebook") {
-    actionButton.textContent = "Prebook";
-    document.getElementById("rating").style.display = "none";
-    document.getElementById("movie-duration").style.display = "none";
-    document.getElementById("review-section").style.display = "none";
-    document.getElementById("booking").style.display = "";
-    document.getElementById("countdown-section").style.display = "block";
-    document.getElementById("release").style.display = "grid";
-    document.getElementById("coming-date").textContent = "🔔In cinemas on " + selectedMovie.date;
-    document.getElementById("timeline-release-date").textContent =
-    "Release Date: " + selectedMovie.date;
-    document.getElementById("location-all").style.display = "none";
-    document.getElementById("location-single").style.display = "block";
 
-    displayShowtimes(
-        selectedMovie.name,
-        selectedCinema,
-        selectedDate
-    );
+        actionButton.textContent = "Prebook";
 
-    // Start countdown
-    startCountdown(selectedMovie.releaseDate);
-    updateReleaseTimeline(selectedMovie);
+        // Hide movie rating and review sections
+        document.getElementById("rating").style.display = "none";
+        document.getElementById("movie-duration").style.display = "none";
+        document.getElementById("review-section").style.display = "none";
 
-    displayLocation(selectedCinema);
+        // Show booking and countdown sections
+        document.getElementById("booking").style.display = "";
+        document.getElementById("countdown-section").style.display = "block";
+        document.getElementById("release").style.display = "grid";
 
-    } else {
-         document.getElementById("booking").style.display = "";
+        // Display release date
+        document.getElementById("coming-date").textContent =
+            "🔔In cinemas on " + selectedMovie.date;
 
-        document.getElementById("countdown-section").style.display = "none";
-        document.getElementById("release").style.display = "none";
-        actionButton.style.display = "block";
-        actionButton.textContent = "Book Tickets";
-        document.getElementById("location-all").style.display = "none"; 
+        document.getElementById("timeline-release-date").textContent =
+            "Release Date: " + selectedMovie.date;
+
+        // Display selected cinema location
+        document.getElementById("location-all").style.display = "none";
         document.getElementById("location-single").style.display = "block";
 
-    displayShowtimes(
-        selectedMovie.name,
-        selectedCinema,
-        selectedDate
-    );
+        // Display available showtimes
+        displayShowtimes(
+            selectedMovie.name,
+            selectedCinema,
+            selectedDate
+        );
 
-    // Display reviews for the selected movie
-    displayMovieReviews(selectedMovie.name);
+        // Start countdown and update release timeline
+        startCountdown(selectedMovie.releaseDate);
+        updateReleaseTimeline(selectedMovie);
 
-    // Reset timeline
-    updateReleaseTimeline(selectedMovie);
+        displayLocation(selectedCinema);
 
-    displayLocation(selectedCinema);
+    } else {
+
+        // Display normal movie booking section
+        document.getElementById("booking").style.display = "";
+
+        // Hide Coming Soon sections
+        document.getElementById("countdown-section").style.display = "none";
+        document.getElementById("release").style.display = "none";
+
+        actionButton.style.display = "block";
+        actionButton.textContent = "Book Tickets";
+
+        // Display selected cinema location
+        document.getElementById("location-all").style.display = "none";
+        document.getElementById("location-single").style.display = "block";
+
+        // Display available showtimes
+        displayShowtimes(
+            selectedMovie.name,
+            selectedCinema,
+            selectedDate
+        );
+
+        // Display reviews for the selected movie
+        displayMovieReviews(selectedMovie.name);
+
+        // Reset release timeline
+        updateReleaseTimeline(selectedMovie);
+
+        displayLocation(selectedCinema);
     }
 
 } else if (movieInfo) {
 
+    // Display message if movie cannot be found
     movieInfo.textContent = "Movie not found.";
-
 }
 
-// Scroll to booking section
+// 9. Scroll to booking section
 function goToBooking() {
 
     document.getElementById("booking").scrollIntoView({
         behavior: "smooth"
     });
-
 }
 
-// Choose Date
+// 10. Choose Date
 function chooseDate(button) {
 
     var dates = document.querySelectorAll(".date");
 
+    // Remove active status from all date buttons
     for (var i = 0; i < dates.length; i++) {
         dates[i].classList.remove("active");
     }
 
+    // Highlight selected date
     button.classList.add("active");
 
     // Get selected date
@@ -248,26 +282,30 @@ function chooseDate(button) {
     }
 }
 
-// Choose Cinema
+// 11. Choose Cinema
 function chooseCinema(button, cinemaName) {
 
     var cinemas = document.querySelectorAll(".cinema-card");
 
+    // Remove active status from all cinema buttons
     for (var i = 0; i < cinemas.length; i++) {
         cinemas[i].classList.remove("active");
     }
 
+    // Highlight selected cinema
     button.classList.add("active");
 
-     // Update selected cinema
+    // Update selected cinema
     selectedCinema = cinemaName;
     displayLocation(cinemaName);
 
-     document.getElementById("cinema-heading").textContent = cinemaName;
-     displayShowtimes(selectedMovie.name, selectedCinema, selectedDate);
+    document.getElementById("cinema-heading").textContent = cinemaName;
 
+    // Update showtimes based on selected cinema
+    displayShowtimes(selectedMovie.name, selectedCinema, selectedDate);
 }
 
+// 12. Display Available Showtimes
 function displayShowtimes(movieName, cinema, date) {
 
     var hallGroups = document.querySelectorAll(".hall-group");
@@ -278,10 +316,12 @@ function displayShowtimes(movieName, cinema, date) {
         var hallType = hallGroups[i].dataset.hall;
         var grid = hallGroups[i].querySelector(".showtime-grid");
 
+        // Clear previous showtime buttons
         grid.innerHTML = "";
 
         var movieData = showtimeData[movieName];
 
+        // Check whether showtime information exists
         if (!movieData ||
             !movieData[cinema] ||
             !movieData[cinema][date] ||
@@ -295,6 +335,7 @@ function displayShowtimes(movieName, cinema, date) {
 
         // Get the selected date
         var selectedDateParts = date.split("-");
+
         var showDate = new Date(
             Number(selectedDateParts[0]),
             Number(selectedDateParts[1]) - 1,
@@ -362,10 +403,13 @@ function displayShowtimes(movieName, cinema, date) {
                 "<b>" + availableTimes[j].time + "</b>" +
                 "<span>" + getStatusText(availableTimes[j].status) + "</span>";
 
+            // Disable sold-out showtimes
             if (availableTimes[j].status === "sold-out") {
                 button.disabled = true;
             } else {
-                button.onclick = function() {
+
+                // Select showtime when button is clicked
+                button.onclick = function () {
                     chooseShowtime(this);
                 };
             }
@@ -375,8 +419,7 @@ function displayShowtimes(movieName, cinema, date) {
     }
 }
 
-
-// Convert status into readable text
+// 13. Convert Showtime Status into Readable Text
 function getStatusText(status) {
 
     if (status === "available") {
@@ -388,9 +431,9 @@ function getStatusText(status) {
     }
 
     return "Sold out";
-
 }
 
+// 14. Display Selected Cinema Location
 function displayLocation(cinema) {
 
     var locationName = document.getElementById("location-name");
@@ -409,9 +452,7 @@ function displayLocation(cinema) {
         locationMap.href =
             "https://maps.app.goo.gl/gASpTRt8vBQXxhzL9";
 
-    } 
-
-    else if (cinema === "Sunway Square") {
+    } else if (cinema === "Sunway Square") {
 
         locationName.textContent = "📍Sunway Square";
 
@@ -425,6 +466,7 @@ function displayLocation(cinema) {
     }
 }
 
+// 15. Display All Cinema Locations
 function displayAllLocations() {
 
     var locationSingle = document.getElementById("location-single");
@@ -457,6 +499,7 @@ function displayAllLocations() {
     locationAll.style.display = "grid";
 }
 
+// 16. Choose Showtime
 function chooseShowtime(button) {
 
     // Get selected showtime
@@ -465,6 +508,7 @@ function chooseShowtime(button) {
     // Get selected hall
     var hallGroup = button.closest(".hall-group");
     var selectedHall = hallGroup.dataset.hall;
+
     selectedHallKey = selectedHall;
 
     // Get selected showtime status
@@ -489,7 +533,7 @@ function chooseShowtime(button) {
         hallName = "Dolby Atmos";
     }
 
-    //remeber hall name
+    // Remember selected hall name
     selectedHallName = hallName;
 
     document.getElementById("selected-details").textContent =
@@ -508,15 +552,19 @@ function chooseShowtime(button) {
     button.classList.add("selected");
 }
 
-// Clear Selected Showtime
+// 17. Clear Selected Showtime
 function clearShowtime() {
+
+    // Reset selected showtime information
     selectedTime = "";
     selectedHallName = "";
     selectedHallKey = "";
     selectedShowtimeStatus = "available";
 
+    // Hide selected showtime card
     document.getElementById("selected-showtime").style.display = "none";
 
+    // Remove highlight from all showtime buttons
     var allButtons = document.querySelectorAll(".showtime");
 
     for (var i = 0; i < allButtons.length; i++) {
@@ -524,15 +572,16 @@ function clearShowtime() {
     }
 }
 
+// 18. Choose Seats and Start Booking
 function chooseSeats() {
 
-    //start new booking
+    // Start new booking
     sessionStorage.removeItem("paymentCompleted");
     sessionStorage.removeItem("selectedSeats");
     sessionStorage.removeItem("ticketDetails");
     sessionStorage.removeItem("foodCart");
 
-    // Save movie and showtime
+    // Save movie and showtime information
     var booking = {
         movie: {
             title: selectedMovie.name,
@@ -548,14 +597,16 @@ function chooseSeats() {
 
     localStorage.setItem("booking", JSON.stringify(booking));
 
+    // Redirect to seat selection page
     window.location.href = "seats.html?hall=" + encodeURIComponent(selectedHallKey);
 }
 
-
+// 19. Countdown Timer
 var countdownInterval;
 
 function startCountdown(releaseDate) {
 
+    // Clear previous countdown
     clearInterval(countdownInterval);
 
     var targetDate = new Date(releaseDate).getTime();
@@ -566,11 +617,13 @@ function startCountdown(releaseDate) {
         return;
     }
 
+    // Update countdown display
     function updateCountdown() {
 
         var now = new Date().getTime();
         var distance = targetDate - now;
 
+        // Check whether release date has arrived
         if (distance <= 0) {
 
             document.getElementById("days").textContent = "00";
@@ -585,28 +638,34 @@ function startCountdown(releaseDate) {
             return;
         }
 
+        // Calculate remaining days, hours, minutes and seconds
         var days = Math.floor(distance / (1000 * 60 * 60 * 24));
         var hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
         var minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
         var seconds = Math.floor((distance % (1000 * 60)) / 1000);
 
+        // Display countdown values
         document.getElementById("days").textContent = String(days).padStart(2, "0");
         document.getElementById("hours").textContent = String(hours).padStart(2, "0");
         document.getElementById("minutes").textContent = String(minutes).padStart(2, "0");
         document.getElementById("seconds").textContent = String(seconds).padStart(2, "0");
     }
 
+    // Run countdown immediately
     updateCountdown();
 
+    // Update countdown every second
     countdownInterval = setInterval(updateCountdown, 1000);
 }
 
+// 20. Update Movie Release Timeline
 function updateReleaseTimeline(movie) {
 
     var bookingItem = document.getElementById("advance-booking");
     var bookingIcon = document.getElementById("booking-icon");
     var bookingStatus = document.getElementById("booking-status");
 
+    // Check whether advance booking is available
     if (movie.status === "prebook") {
 
         bookingItem.classList.add("completed");
@@ -620,6 +679,5 @@ function updateReleaseTimeline(movie) {
 
         bookingIcon.textContent = "🎟";
         bookingStatus.textContent = "Coming Soon";
-
     }
 }

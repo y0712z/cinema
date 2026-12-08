@@ -1,6 +1,4 @@
-/* =====================================
-   REVIEW SYSTEM
-===================================== */
+// 1. Review data and helpers
 
 // Get saved reviews
 function getSavedReviews() {
@@ -45,15 +43,13 @@ function standardiseReview(review) {
 // Make sure all reviews use the same format
 reviews = reviews.map(standardiseReview);
 
-/* =====================================
-   2. CREATE REVIEW CARD
-===================================== */
-
+// 2. Create review card
 function createReviewCard(review, index, clickable = true) {
 
     const card = document.createElement("div");
     card.classList.add("review-card");
 
+    // Go to the booking page when the card is clicked
     if (clickable) {
         card.classList.add("clickable");
 
@@ -81,7 +77,7 @@ function createReviewCard(review, index, clickable = true) {
 
     // Make text white
     avatar.style.color = "white";
-    
+
     // Username and date container
     const userDetails = document.createElement("div");
     userDetails.classList.add("review-user-details");
@@ -136,7 +132,7 @@ function createReviewCard(review, index, clickable = true) {
     card.appendChild(experience);
     card.appendChild(comment);
 
-    // Check review owner
+    // Show a delete button only on the user's own reviews
     const currentUser = getReviewUser();
 
     if (currentUser.username &&
@@ -147,12 +143,14 @@ function createReviewCard(review, index, clickable = true) {
         deleteBtn.textContent = "🗑";
         deleteBtn.classList.add("delete-review");
 
-        deleteBtn.addEventListener("click", function(event) {
+        deleteBtn.addEventListener("click", function (event) {
 
-             event.stopPropagation();
+            // Do not open the booking page when deleting
+            event.stopPropagation();
 
             if (confirm("Are you sure you want to delete this review?")) {
 
+                // Remove the review and save the new list
                 reviews.splice(index, 1);
 
                 localStorage.setItem(
@@ -160,6 +158,7 @@ function createReviewCard(review, index, clickable = true) {
                     JSON.stringify(reviews)
                 );
 
+                // Refresh the review lists
                 displayAllReviews();
 
                 if (currentReviewMovie !== "") {
@@ -174,11 +173,7 @@ function createReviewCard(review, index, clickable = true) {
     return card;
 }
 
-
-/* =====================================
-   3. UPDATE RATING SUMMARY
-===================================== */
-
+// 3. Update rating summary
 function updateRatingSummary(filteredReviews) {
 
     const averageElement = document.getElementById("average-rating");
@@ -194,7 +189,6 @@ function updateRatingSummary(filteredReviews) {
 
     const total = filteredReviews.length;
 
-
     // No reviews
     if (total === 0) {
 
@@ -207,18 +201,16 @@ function updateRatingSummary(filteredReviews) {
         return;
     }
 
-
     // Calculate average rating
     let totalRating = 0;
 
-    filteredReviews.forEach(function(review) {
+    filteredReviews.forEach(function (review) {
         totalRating += Number(review.rating);
     });
 
     const average = totalRating / total;
 
     averageElement.textContent = average.toFixed(1);
-
 
     // Display average stars
     const roundedRating = Math.round(average);
@@ -227,32 +219,29 @@ function updateRatingSummary(filteredReviews) {
         "★".repeat(roundedRating) +
         "☆".repeat(5 - roundedRating);
 
-
     // Display total reviews
     totalElement.textContent =
         total + (total === 1 ? " review" : " reviews");
 
-
-    // Calculate rating breakdown
+    // Calculate rating breakdown (5 stars down to 1 star)
     breakdownElement.innerHTML = "";
 
     for (let rating = 5; rating >= 1; rating--) {
 
-        const count = filteredReviews.filter(function(review) {
-
+        const count = filteredReviews.filter(function (review) {
             return Number(review.rating) === rating;
-
         }).length;
 
         const percentage = (count / total) * 100;
 
-
+        // One row for each rating
         const row = document.createElement("div");
         row.classList.add("rating-row");
 
         const label = document.createElement("span");
         label.textContent = rating + " ★";
 
+        // Bar that fills up to the percentage
         const bar = document.createElement("div");
         bar.classList.add("rating-bar");
 
@@ -266,7 +255,6 @@ function updateRatingSummary(filteredReviews) {
         const percentText = document.createElement("span");
         percentText.textContent = Math.round(percentage) + "%";
 
-
         row.appendChild(label);
         row.appendChild(bar);
         row.appendChild(percentText);
@@ -275,11 +263,7 @@ function updateRatingSummary(filteredReviews) {
     }
 }
 
-
-/* =====================================
-   4. BOOKING PAGE - SPECIFIC MOVIE
-===================================== */
-
+// 4. Booking page - specific movie
 function displayMovieReviews(movieName) {
 
     const reviewList = document.getElementById("movie-reviews");
@@ -292,20 +276,16 @@ function displayMovieReviews(movieName) {
 
     reviewList.innerHTML = "";
 
-
     // Get reviews for selected movie
-    const filteredReviews = reviews.filter(function(review) {
-
+    const filteredReviews = reviews.filter(function (review) {
         return review.movie === movieName;
     });
-
 
     // Update rating summary
     updateRatingSummary(filteredReviews);
 
-
-    // Display review cards
-    filteredReviews.forEach(function(review) {
+    // Display review cards (not clickable, user is already on the booking page)
+    filteredReviews.forEach(function (review) {
 
         const originalIndex = reviews.indexOf(review);
 
@@ -313,7 +293,6 @@ function displayMovieReviews(movieName) {
 
         reviewList.appendChild(card);
     });
-
 
     // Display message if there are no reviews
     if (filteredReviews.length === 0) {
@@ -326,12 +305,7 @@ function displayMovieReviews(movieName) {
     }
 }
 
-
-
-/* =====================================
-   5. HOMEPAGE - ALL REVIEWS
-===================================== */
-
+// 5. Homepage - all reviews
 function displayAllReviews() {
 
     const reviewList = document.getElementById("review-list");
@@ -343,7 +317,7 @@ function displayAllReviews() {
     reviewList.innerHTML = "";
 
     // Sort reviews from latest date to oldest date
-    const sortedReviews = [...reviews].sort(function(a, b) {
+    const sortedReviews = [...reviews].sort(function (a, b) {
 
         const dateA = new Date(a.date.split("/").reverse().join("-"));
         const dateB = new Date(b.date.split("/").reverse().join("-"));
@@ -351,7 +325,8 @@ function displayAllReviews() {
         return dateB - dateA;
     });
 
-    sortedReviews.forEach(function(review) {
+    // Display review cards
+    sortedReviews.forEach(function (review) {
 
         const originalIndex = reviews.indexOf(review);
 
@@ -360,6 +335,7 @@ function displayAllReviews() {
         reviewList.appendChild(card);
     });
 
+    // Display message if there are no reviews
     if (sortedReviews.length === 0) {
 
         const emptyMessage = document.createElement("p");
@@ -370,18 +346,15 @@ function displayAllReviews() {
     }
 }
 
+// 6. Initialise reviews
 
-/* =====================================
-   6. INITIALISE REVIEWS
-===================================== */
-
-// Homepage
+// Display reviews on the homepage
 displayAllReviews();
 
 const reviewContainer = document.getElementById("review-list");
 
 // Update reviews when localStorage changes
-window.addEventListener("storage", function(event) {
+window.addEventListener("storage", function (event) {
 
     if (event.key === "reviews") {
 
@@ -395,9 +368,7 @@ window.addEventListener("storage", function(event) {
     }
 });
 
-/* =====================================
-   7. HOMEPAGE - REVIEW SCROLL BUTTONS
-===================================== */
+// 7. Homepage review scroll buttons
 
 const reviewWrapper = document.getElementById("review-scroll");
 
@@ -408,7 +379,7 @@ if (reviewWrapper) {
     const nextBtn = reviewWrapper.querySelector(".scroll-btn.next");
 
     // Scroll left
-    prevBtn.addEventListener("click", function() {
+    prevBtn.addEventListener("click", function () {
 
         reviewList.scrollBy({
             left: -365,
@@ -418,7 +389,7 @@ if (reviewWrapper) {
     });
 
     // Scroll right
-    nextBtn.addEventListener("click", function() {
+    nextBtn.addEventListener("click", function () {
 
         reviewList.scrollBy({
             left: 365,
@@ -427,4 +398,3 @@ if (reviewWrapper) {
 
     });
 }
-

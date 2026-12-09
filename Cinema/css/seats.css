@@ -235,6 +235,7 @@
     height: auto;
     align-self: flex-start;
     margin-right: 12px;
+    border-radius: 8px;
 }
 
 .movie-info p {

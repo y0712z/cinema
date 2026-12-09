@@ -268,7 +268,7 @@ main #bank-popup .close-icon:hover {
 }
 
 .movie-box {display: flex; margin-bottom: 20px;} /* movie box */
-.movie-box img { width: 90px; height: auto; align-self:start; border: 8px; margin-right:12px;}
+.movie-box img { width: 90px; height: auto; align-self:start; border: 8px; margin-right:12px; border-radius: 8px;}
 .movie-info p { font-size: 13px; color:var(--muted); margin-bottom: 8px;}
 .movie-info .movie-name { font-size: 18px; font-weight: bold; color: var(--gold); margin-bottom: 8px;}
 

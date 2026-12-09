@@ -360,7 +360,7 @@ main h1 {
     display:flex; margin-bottom: 20px;
 }
 
-.movie-box img { width: 90px; height: auto; align-self: flex-start; margin-right:12px;}
+.movie-box img { width: 90px; height: auto; align-self: flex-start; margin-right:12px; border-radius: 8px;}
 
 .movie-info p { font-size: 13px; color:var(--muted); margin: 0 0 8px;}
 

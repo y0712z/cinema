@@ -150,19 +150,9 @@ body {
     font-weight: bold;
 }
 
-/* Reset and apply buttons (with a line above them) */
+/* Reset and apply buttons */
 .filter-actions {
     margin-top: 39px;
-}
-
-.filter-actions::before {
-    content: "";
-    position: absolute;
-    bottom: 120px;
-    margin-left: -20px;
-    width: 82.5%;
-    height: 0.5px;
-    background: var(--line);
 }
 
 .reset {

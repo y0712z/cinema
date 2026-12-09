@@ -6,6 +6,9 @@ var progressFill = document.getElementById("progress");
 var backButton = document.getElementById("backBtn");
 var nextButton = document.getElementById("nextBtn");
 
+//block future dates in step 3 of dob
+document.getElementById("dob").max = new Date().toISOString().split("T")[0];
+
 // Choose Sign Up or Login (delete..?)
 function chooseAuthTab(tab,button){
 
@@ -147,11 +150,31 @@ function checkStep2() {
     showError("password", "");
     showError("confirm", "");
 
+    var hasNumber =/\d/.test(password);
+    var hasSymbol = /[^A-Za-z0-9]/.test(password); // anything that is not a letter or number
+
+    //stronger password (min 8 + number + symbol + upper + lower)
     if (password.length < 8) {
         showError("password", "Use at least 8 characters");
         allGood = false;
     }
+    else if (!hasNumber) {
+        showError("password", "Add at least one number");
+        allGood = false;
+    }
+    else if (!hasSymbol) {
+        showError("password", "Add at least one symbol");
+        allGood = false;
+    }
+    else if (!/[A-Z]/.test(password)) {
+        showError("password", "Add at least one uppercase letter");
+        allGood = false;
+    }
+    else if (!/[a-z]/.test(password)) {
+        showError("password", "Add at least one lowercase letter");
+    }
 
+    //make sure password both match
     if (confirm !== password || confirm === "") {
         showError("confirm", "Passwords do not match");
         allGood = false;
@@ -161,6 +184,25 @@ function checkStep2() {
 }
 
 //check step 3 (username and dob and terms)
+//work out age from dob (minimum 13yo)
+function getAge(dob) {
+    var parts = dob.split("-");
+    var birthYear = parseInt(parts[0], 10);
+    var birthMonth = parseInt(parts[1], 10) - 1; // months start at 0
+    var birthDay = parseInt(parts[2], 10);
+
+    var today = new Date();
+    var age = today.getFullYear() - birthYear;
+
+    // haven't had birthday yet this year
+    if (today.getMonth() < birthMonth ||
+       (today.getMonth() === birthMonth && today.getDate() < birthDay)) {
+        age = age - 1;
+    }
+
+    return age;
+}
+
 function checkStep3() {
     var allGood = true;
     var username = document.getElementById("username").value.trim();
@@ -178,6 +220,10 @@ function checkStep3() {
 
     if (dob === "") {
         showError("dob", "Select your date of birth");
+        allGood = false;
+    }
+    else if (getAge(dob) < 13) {
+        showError("dob", "You must be at least 13 years old to sign up.");
         allGood = false;
     }
 

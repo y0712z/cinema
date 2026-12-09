@@ -241,6 +241,14 @@ label {
     cursor: pointer;
 }
 
+/*show hint for password requirement*/
+.hint {
+    display: block;
+    margin-top: 4px;
+    font-size: 12px;
+    color: #666;
+}
+
 .error {
     min-height: 1.2em;      /* reserves space so layout doesn't jump */
     margin: 4px 0 0;

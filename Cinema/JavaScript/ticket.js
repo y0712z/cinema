@@ -103,7 +103,7 @@ function getTotalTickets() {
     return total;
 }
 
-function counter(node, min, max, initial) {
+function counter(node, min, initial) {
     let count = initial;
 
     const qty = node.querySelector(".qty");
@@ -137,9 +137,6 @@ function counter(node, min, max, initial) {
 
     return;
 
-    }
-    else if (count + 1>max) {
-        count = max;
     }
     else {
         count += 1 ;
@@ -215,7 +212,7 @@ const counters = document.querySelectorAll(".counter");
 
 counters.forEach(function(node) {
     var type = node.closest(".ticket").querySelector("h3").textContent;
-    counter(node, 0, 10, getSavedQty(type));
+    counter(node, 0, getSavedQty(type));
 });
 
 //check if user chose the right amt of tickets

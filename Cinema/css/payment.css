@@ -4,7 +4,7 @@ main {
     background-color: var(--bg);
     color: var(--text);
     padding: 0px 20px 100px 20px;
-    margin-top:50px;
+    margin-top:25px;
     display: grid;
     gap: 30px;
     position: relative;
@@ -27,21 +27,29 @@ main .demo-note { /*demo setting */
     border-radius: 10px;
 }
 
+header {
+    border-bottom: 1px solid var(--line);
+}
+
 .back-button {
-    background: none;
-    border: 2px solid var(--muted);
-    border-radius: 50%;
-    color: var(--muted);
-    font-size: 25px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 10;
+
+    margin: 0 0 0 20px;
+    padding: 10px 16px;
+
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--line);
+    border-radius: 8px;
     cursor: pointer;
-    padding: 5px 10px;
-    position: absolute;
-    left: 0px;
-    top: 10px;
 }
 
 .back-button:hover {
-    border: 2px solid var(--gold);
+    border: 1px solid var(--gold);
     color: var(--gold-text);
 }
 
@@ -256,6 +264,7 @@ main #bank-popup .close-icon:hover {
     background-color: var(--surface);
     padding: 15px;
     border-radius:15px;
+    width:109%;
     align-self: start;
     margin-top: 20px;
 }
@@ -335,19 +344,38 @@ footer { background-image: none;}
 @media (max-width: 1023px) {
 
     main{
-        padding:7px 10px 0 13px;
+        padding: 0px 10px 0 13px;
+        padding-top: 0;
     }
+
     .back-button {
-        font-size: 20px;
-        padding: 3px 7px;
-        top: 5px;
-        left: -25px;
-    }
+        margin: 50px 0 -170px;
+        padding: 10px 20px;
+        font-size: 15px;
+        top: 0;
+        transition: border-color 0.2s, color 0.2s;
+    }   
+    
 }
 
 /* for computer: form on the left, summary on the right */
 @media (min-width: 1024px) {
-    main {padding: 5px 60px 40px 60px; grid-template-columns: 2fr 1fr; }
+    main {        
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 45px;
+        align-items: start;
+        margin: 10px auto;
+        padding: 0 110px 130px; 
+    }
+
+    .back-button {
+        margin: 29px 0 0 120.5px ;
+        padding: 10px 20px;
+        font-size: 16px;    
+    }
+
+
 }
 
 .hide{ display:none !important;}

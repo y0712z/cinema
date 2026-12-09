@@ -11,6 +11,10 @@
 }
 
 /*ticket page*/
+header {
+    border-bottom: 1px solid var(--line);
+}
+
 .page {
     width:100%;
     max-width: 767px;
@@ -43,20 +47,25 @@
 }
 
 .back-button {
-    background: none;
-    border: 2px solid var(--muted);
-    border-radius: 50%;
-    color: var(--muted);
-    font-size: 25px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 10;
+
+    margin: 80px 0 0;
+    padding: 10px 16px;
+
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+
     cursor: pointer;
-    padding: 5px 10px;
-    position: absolute;
-    margin-left: -40px;
-    top: 35px;
 }
 
 .back-button:hover {
-    border: 2px solid var(--gold);
+    border: 1px solid var(--gold);
     color: var(--gold-text);
 }
 
@@ -170,7 +179,7 @@
     padding: 15px;
     font-family: Arial;
     z-index: 1000;
-    max-height: 80vh;
+    width:100%;
     overflow-y: auto;
 }
 
@@ -347,6 +356,18 @@ footer {
 
 /* mobile/tablet*/
 @media (max-width: 1023px) {
+        
+    .booking-layout {
+        margin-top: -30px;
+    }
+
+    .back-button {
+        margin: 50px 0 -50px;
+        padding: 10px 20px;
+        font-size: 15px;
+        transition: border-color 0.2s, color 0.2s;
+    }
+
     .summary-extra.expand + .summary-text {
         margin-top: 10px;
         padding-top: 20px;
@@ -354,10 +375,10 @@ footer {
     }
 
     .back-button {
-        font-size: 20px;
-        padding: 3px 7px;
-        top: 5px;
-        left: 15px;
+        font-size: 15px;
+        margin: 50px 0 -50px;
+        padding: 10px 20px;
+        transition: border-color 0.2s, color 0.2s;
     }
 }
 
@@ -366,12 +387,18 @@ footer {
 @media (min-width: 1024px) {
 
    .booking-layout {
-    display: grid;
-    grid-template-columns: 2fr 1fr;       
-    gap: 20px;
-    align-items: flex-start;
-    padding: 5px 30px;           
-    margin-right: 30px;        
+        display: grid;
+        grid-template-columns: 2fr 1fr;       
+        gap: 30px;
+        align-items: flex-start;
+        padding: 0 70px 130px;           
+        margin: -20px auto;     
+    }
+
+    .back-button {
+        margin: 29px 0 0 120.5px ;
+        padding: 10px 20px;
+        font-size: 16px;    
     }
 
     .page {
@@ -399,8 +426,9 @@ footer {
     .summary-bar {
         position: sticky;          
         margin-top: 50px;
-        margin-left: 13px;
+        margin-left: -8px;
         max-height: 80vh;
+        width: 100%;
         overflow-y: auto;
         z-index: auto;
         background-color: var(--surface);

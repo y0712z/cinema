@@ -27,8 +27,10 @@
 </div>
     
 <body>
-     <header>
-        <!-- menu button for mobile -->
+    <!-- Header -->
+    <header>
+
+        <!-- Menu button for mobile -->
         <button id="menu-toggle" type="button" 
                 aria-label="Toggle menu"
                 aria-controls="sidebar"
@@ -36,11 +38,15 @@
             <span class="hamburger"></span>
         </button>
 
-        <!-- theme toggle for desktop -->
+        <!-- Theme toggle for desktop -->
         <button class = "theme-toggle header-theme-toggle" type="button"
-            aria-label="Toggle dark/light mode"></button>
+                aria-label="Toggle dark/light mode"></button>
 
-        <a href="signup.html" class="signupbox signup" id="accountLink">SIGN UP</a>
+        <!-- Sign up button -->
+        <a href="signup.html" class="signupbox signup" id="accountLink">
+            SIGN UP
+        </a>
+
     </header>
     
         <!--menu navigation-->
@@ -61,10 +67,12 @@
 
     <hr>
 
+    <button type="button" class="back-button" onclick="goBack()"> ← Back </button>
+
     <div class="booking-layout">
         
         <main class="page">
-            <button type="button" class="back-button" onclick="goBack()"> &lt; </button>
+           
             <h1> Choose Seats</h1>
                 <p class="subtitle">Select your preferred seats for the movie.</p>
             

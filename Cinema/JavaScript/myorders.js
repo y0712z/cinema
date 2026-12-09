@@ -777,6 +777,19 @@ $("chips").onclick = function (event) {
     if (event.target.classList.contains("chip")) {
         event.target.classList.toggle("on");
     }
+
+    //others open textbox, and close when switch off
+    if (event.target.id === "othersChip") {
+        const isOn = event.target.classList.contains("on");
+        $("othersInput").hidden = !isOn;
+
+        if (isOn) {
+            $("othersInput").focus();
+        }
+        else {
+            $("othersInput").value = "";
+        }
+    }
 };
 
 // "Post review" clicked
@@ -795,6 +808,8 @@ $("postBtn").onclick = function () {
         message.textContent = "Please select a movie you have watched";
         return;
     }
+
+    //if rating 0 error
     if (rating === 0) {
         message.textContent = "Please select a star rating";
         return;
@@ -803,6 +818,12 @@ $("postBtn").onclick = function () {
         message.textContent = "Please write a few words";
         return;
     }
+
+    //validate others chip
+    if ($("othersChip").classList.contains("on") && $("othersInput").value.trim() === "") {
+        message.textContent = "Please type what else stood out, or untick Others";
+        return;
+}
 
     // "reviews" is the shared array from reviews.js: one review per movie per user
     const already = reviews.some(r => r.username === me.username && r.movie === movie);
@@ -815,7 +836,14 @@ $("postBtn").onclick = function () {
     const tags = [];
 
     document.querySelectorAll(".chip.on").forEach(function (chip) {
-        tags.push(chip.textContent.trim());
+        if (chip.id === "othersChip") {
+            //Save what user typed
+            tags.push($("othersInput").value.trim());
+        }
+        else {
+            tags.push(chip.textContent.trim());
+        }
+        
     });
 
     reviews.push({
@@ -837,6 +865,9 @@ $("postBtn").onclick = function () {
     document.querySelectorAll(".chip.on").forEach(function (chip) {
         chip.classList.remove("on");
     });
+
+    $("othersInput").value = "";
+    $("othersInput").hidden = true;
     $("reviewText").value = "";
 
     message.className = "success";

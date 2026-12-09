@@ -41,6 +41,29 @@
         </div>
     </div>
 
+    <!-- Movie trailer popup -->
+    <div id="trailer-popup" class="trailer-popup">
+
+        <div class="trailer-content">
+
+            <!-- Close Button -->
+            <button class="close-trailer" onclick="closeTrailer()">
+                &times;
+            </button>
+
+            <!-- Video -->
+            <video id="movie-trailer" controls>
+
+                <source id="trailer-source" src="" type="video/mp4">
+
+                Your browser does not support video playback.
+
+            </video>
+
+        </div>
+
+    </div>
+
     <!-- Header -->
     <header>
 
@@ -127,20 +150,27 @@
                     
                     </div>
 
-                    <!-- Movie synopsis -->
-                    <div id="synopsis">
-                        <p id="movie-synopsis"></p>
+                    <div class="movie-synopsis">
+
+                        <p id="synopsis-mobile"></p>
+
+                        <p id="synopsis-tablet"></p>
+
                     </div>
 
                     <!-- Coming soon release date -->
                     <p id="coming-date"></p>
             
-                    <!-- Book tickets button -->
-                    <div class="movie-book" id="book-button">
-                        
+                    <!-- Buttons -->
+                    <div class="movie-action-buttons">
+                    
                         <button type="button" id="button-action" 
                                 onclick="goToBooking()">
                             Book Tickets 
+                        </button>
+
+                        <button id="watch-trailer" onclick="openTrailer()">
+                            <span>▶</span>  Watch Trailer
                         </button>
 
                     </div>

@@ -58,6 +58,14 @@ for (let i = 0; i < slideImages.length; i++) {
 
         }
 
+        // Redirect to movies page if the food promotion slide is selected (need to book tickets frist)
+        else if (params.has("page")) {
+
+            window.location.href =
+                "movies.html?";
+
+        }
+
         // Redirect to movies page if a hall is selected
         else if (params.has("hall")) {
 

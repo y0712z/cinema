@@ -91,6 +91,7 @@ var hall = hallSettings[hallName];
 
 // if the address has no hall (or a name that doesn't exist), use IMAX
 if (!hall) {
+    hallName = "Dolby";
     hall = hallSettings["Dolby"];
 }
 
@@ -120,28 +121,18 @@ var unavailableImage = "../Images/Seating/seat-unavailable.svg";
 
 // get seat layout and summary
 var seatLayout = document.getElementById("seat-layout");
-var summaryLine = document.querySelector(".summary-line");
+var summarySeats = document.getElementById("summary-seats");
+var seatCount = document.getElementById("seat-count");
 
 //show hall name on page
 document.querySelector(".hall-name").textContent = hall.name;
+document.querySelector(".seating-area").classList.add(hallName.toLowerCase().replace(" ", "-"));
 seatLayout.setAttribute("aria-label", hall.name + " seating");
-
-//set screen length based on the selected hall
-document.querySelector(".screen").style.width = hall.screenWidth;
-document.querySelector(".screen").style.margin = "0 auto";
 
 //keep smaller halls from stretching too much
 if (hall.maxWidth != "") {
     seatLayout.style.maxWidth = hall.maxWidth;
-    seatLayout.style.margin = "0 auto";
 }
-
-//move IMAX screen slightly to the left
-if (hallName == "IMAX") {
-    document.querySelector(".screen").style.transform = "translateX(-100px)";
-}
-
-
 // true if the page was refreshed (not with back button)
 function pageReloaded() {
     var navigation = performance.getEntriesByType("navigation")[0];
@@ -271,21 +262,61 @@ function activateSeats() {
 function updateSummary() {
 
     if (selectedSeats.length == 0) {
-        summaryLine.textContent = "Seats: none selected";
+        summarySeats.textContent = "Seats: none selected";
     } else {
-        summaryLine.textContent = "Seats: " + selectedSeats.join(", ");
+        summarySeats.textContent = "Seats: " + selectedSeats.join(", ");
     }
+
+    seatCount.textContent = selectedSeats.length;
+}
+
+// display movie and booking details
+if (booking && booking.movie) {
+
+    var m = booking.movie;
+
+    document.getElementById("summary-movie").textContent = m.title;
+
+    document.getElementById("summary-date").textContent = "Date: " + m.date;
+    document.getElementById("summary-time").textContent = "Show Time: " + m.time;
+    document.getElementById("summary-hall").textContent = "Venue: " + m.venue + ", " + m.hall;
+
+    document.querySelector(".summary-poster").src = m.poster;
+
+} else {
+
+    document.querySelector(".movie-box").style.display = "none";
+
+}
+
+// Expandable order summary
+function toggleOrder() {
+
+    var details = document.getElementById("order-details");
+    var arrow = document.getElementById("order-arrow");
+
+    details.classList.toggle("expand");
+    arrow.classList.toggle("expand");
 }
 
 showSeats();
 activateSeats();
 updateSummary();
 
-//save selected seats when going to a diff page
-var continueBtn = document.querySelector(".summary-btn");
+//check if a seat is selected before proceeding to ticket selection
+function checkSeats() {
 
-continueBtn.onclick = function () {
+    if (selectedSeats.length == 0) {
+        showPopup(
+            "Seat Selection Error",
+            "Please choose a seat before proceeding",
+            "../Images/Logo and Icon/warning_icon.svg",
+            "warning"
+        );
+        return false;
+    }
     sessionStorage.setItem("selectedSeats", JSON.stringify(selectedSeats));
+    return true;
 };
 
 // Back to previous page

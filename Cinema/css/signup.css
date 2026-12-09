@@ -358,6 +358,7 @@ label {
 }
 
 /* Hide the message box entirely when there's no text */
-.success:empty {
+p.success:empty {
     display: none;
 }
+

@@ -6,6 +6,17 @@ const totalPrice = document.querySelector("#total");
 //get movie and hall
 var booking = JSON.parse(localStorage.getItem("booking"));
 
+//hide child ticket for 18+ movies
+if (booking && booking.movie && booking.movie.age && booking.movie.age.includes("18")) {
+
+    for (var i = 0; i < tickets.length; i++) {
+
+        if (tickets[i].querySelector("h3").textContent == "Child") {
+            tickets[i].style.display = "none";
+        }
+    }
+}
+
 //hall
 var hall = booking.movie.hall;
 var hallPrices = {
@@ -228,14 +239,11 @@ function checkTickets() {
         );
         return false;
     }
-
     return true;
 }
 
 updateSummary();
 
-// get movie, date and showtime
-var booking = JSON.parse(localStorage.getItem("booking"));
 
 if (booking && booking.movie) {
     var m = booking.movie;

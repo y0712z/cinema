@@ -224,17 +224,18 @@
     height: auto;
     align-self: flex-start;
     margin-right: 12px;
+    border-radius: 8px;
 }
 
 .movie-info p {
-    margin: 0 0 4px;
+    margin: 0 0 8px;
     font-size: 13px;
     color: var(--muted);
 }
 
 .movie-info .movie-name {
     margin-bottom: 8px;
-    font-size: 16px;
+    font-size: 18px;
     font-weight: bold;
     color: var(--gold);
 }
@@ -346,7 +347,6 @@ footer {
 
 /* mobile/tablet*/
 @media (max-width: 1023px) {
-
     .summary-extra.expand + .summary-text {
         margin-top: 10px;
         padding-top: 20px;

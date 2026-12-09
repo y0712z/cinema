@@ -312,7 +312,7 @@ document.getElementById("pay-button").addEventListener("click", function() {
         phoneError.textContent = "Please enter your phone number";
         valid = false;
         }
-        else if (!/^0\d{9,10}$/.test(phone)) {
+        else if (!/^01\d{8,9}$/.test(phone)) {
             phoneError.textContent = "Please enter a valid phone number.";
             valid = false;
         }
@@ -321,7 +321,7 @@ document.getElementById("pay-button").addEventListener("click", function() {
             emailError.textContent = "Please enter your email address.";
             valid = false;
         }
-        else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+        else if (!/^[^\s@]+@gmail+\.com+$/.test(email)){
             emailError.textContent = "Please enter a valid email address.";
             valid = false;
         }

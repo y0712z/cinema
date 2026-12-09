@@ -3,12 +3,29 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lumière Cinema</title>
+    <title>Seat Selection</title>
     <link rel="stylesheet" href="../css/main.css">
     <link rel="stylesheet" href="../css/seats.css">
     <script src="..//JavaScript/main.js" defer></script>
     <script src="..//JavaScript/seats.js" defer></script>
 </head>
+
+<!-- popup-->
+<div id="customPopup" class="popup-overlay">
+
+    <div class="popup-box">
+        <div class="popup-icon">
+            <img id="popupIcon" src="" alt="Popup icon" >
+        </div>
+        
+            <h3 id="popupTitle"></h3>
+                <p id="popupMessage"></p>
+                <p span id="movie_popup" class="popup_name"></span></p>
+
+        <button onclick="closePopup()"><b>Got it!</b></button>
+    </div>
+</div>
+    
 <body>
      <header>
         <!-- menu button for mobile -->
@@ -33,7 +50,7 @@
                 <li><a href="movies.html">MOVIES</a></li>
                 <li><a href="halls.html">OUR HALLS</a></li> 
                 <li><a href="team.html">OUR TEAM</a></li>
-                <li><a href="myorders.html">YOUR ORDERS</a></li>
+                <li><a href="myorders.html">MY ORDERS</a></li>
                 <div class="theme-container">
                     <li><p class="theme-label">THEME: </p></li>
                     <li><button class="theme-toggle" type="button" 
@@ -48,22 +65,22 @@
         
         <main class="page">
             <button type="button" class="back-button" onclick="goBack()"> &lt; </button>
-
-            <div class="page-content">
-                <h1>Choose Seats</h1>
+            <h1> Choose Seats</h1>
                 <p class="subtitle">Select your preferred seats for the movie.</p>
             
                 <!-- view from seat pics -->
                 
+            <div class="seating-area">
                 <div class="screen-wrap">
                         <span class="hall-name">IMAX</span>
                         <div class="screen"></div>
                         <p class="screen-label">SCREEN</p>
                 </div>
+            
+                <section class="hall" id="seat-layout" aria-label="IMAX seating"></section>
+
             </div>
-            
-            <section class="hall" id="seat-layout" aria-label="IMAX seating"></section>
-            
+    
             <div class="legend">
                 <div class="legend-item"><img src="../Images/Seating/seat-available.svg" alt=""> Available</div>
                 <div class="legend-item"><img src="../Images/Seating/seat-selected.svg" alt=""> Selected</div>
@@ -71,15 +88,48 @@
             </div>
 
         </main>
-        <div class="summary-bar">  
+        <aside class="summary-bar">
 
             <div class="summary-content">
-                <div class="summary-text">
-                    <p class="summary-line">Seats: </p>
+
+                <h2>Order Summary</h2>
+
+                <!-- expandable details -->
+                <div id="order-details" class="summary-extra">
+
+                    <div class="movie-box">
+                        <img class="summary-poster" src="" alt="Movie Poster">
+
+                        <div class="movie-info">
+                            <p class="movie-name" id="summary-movie"></p>
+                            <p id="summary-date"></p>
+                            <p id="summary-time"></p>
+                            <p id="summary-hall"></p>
+                            <p id="summary-seats">Seats: none selected</p>
+                        </div>
+                    </div>
+
                 </div>
-            <a href="tickets.html" class="summary-btn">Continue</a>
+
+                <!-- selected seats and expand button -->
+                <div class="summary-text">
+                    <div class="subtotal" onclick="toggleOrder()">
+
+                        <span>Selected Seats</span>
+
+                        <div class="subtotal-right">
+                            <span class="price" id="seat-count">0</span>
+                            <button type="button" id="order-arrow">^</button>
+                        </div>
+
+                    </div>
+                </div>
+
+                <a href="tickets.html" class="summary-btn" onclick="return checkSeats()">Continue</a>
+
             </div>
-        </div>
+
+        </aside>
 
     </div>
 

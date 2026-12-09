@@ -873,7 +873,7 @@ $("postBtn").onclick = function () {
     message.className = "success";
     message.textContent = "Review posted. Thank you!";
 
-    // refresh the review lidts (function from reviews.js)
+    // Refresh the review lidts (function from reviews.js)
     displayAllReviews();
 
     if (currentReviewMovie !== "") {

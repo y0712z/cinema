@@ -1,17 +1,6 @@
-/*show light mode icons in light mode*/
-:root[data-theme="light"] .hall-light {
-    display: block;
-}
+/* 1. Base and page layout (mobile = base) */
 
-/*hide dark mode icons in light mode*/
-:root[data-theme="light"] .hall-dark {
-    display: none;
-}
-
-:root[data-theme="light"] .filter-icon {
-    background-image: url('../Images/Logo and Icon/dark_filter.svg');
-}
-
+/* Footer logo is not used on this page */
 footer {
     background-image: none;
 }
@@ -20,6 +9,8 @@ body {
     margin: 0 auto;
     font-family: Arial, sans-serif;
 }
+
+/* 2. Search bar and filter button */
 
 .search-row {
     display: flex;
@@ -70,6 +61,12 @@ body {
     background-size: contain;
 }
 
+/* Dark filter icon in light mode */
+:root[data-theme="light"] .filter-icon {
+    background-image: url('../Images/Logo and Icon/dark_filter.svg');
+}
+
+/* Number of selected filters (gold badge) */
 .filter-count {
     position: absolute;
     top: -6px;
@@ -86,9 +83,11 @@ body {
     align-items: center;
 }
 
-.filter-count[hidden]{
-    display:none;
+.filter-count[hidden] {
+    display: none;
 }
+
+/* 3. Filter panel (opens under the search bar) */
 
 .panel {
     display: none;
@@ -96,7 +95,7 @@ body {
     margin-left: -20px;
     width: 110%;
     height: 100%;
-    background: rgba(0,0,0,0.65);
+    background: rgba(0, 0, 0, 0.65);
     justify-content: center;
     align-items: center;
 }
@@ -125,6 +124,7 @@ body {
     margin-top: 0;
 }
 
+/* Option buttons */
 .filter-options {
     display: flex;
     flex-wrap: wrap;
@@ -141,6 +141,7 @@ body {
     transition: 0.2s;
 }
 
+/* Selected option turns gold */
 .filter-options button.selected,
 .filter-options button.active {
     background: var(--gold);
@@ -149,20 +150,10 @@ body {
     font-weight: bold;
 }
 
+/* Reset and apply buttons */
 .filter-actions {
     margin-top: 39px;
 }
-
-.filter-actions::before {
-    content: "";
-    position: absolute;
-    bottom: 120px;
-    margin-left: -20px;
-    width: 82.5%;
-    height: 0.5px;
-    background: var(--line);
-}
-
 
 .reset {
     margin-top: 30px;
@@ -173,7 +164,6 @@ body {
     font-weight: bold;
     border: none;
     text-decoration: underline;
-
 }
 
 .gold-button {
@@ -188,6 +178,8 @@ body {
     color: var(--gold-ink);
     border: none;
 }
+
+/* 4. Selected filters (chips under the search bar) */
 
 #selected-filters {
     display: flex;
@@ -225,6 +217,8 @@ body {
     font-size: 13px;
 }
 
+/* 5. Hall selection (cards with logos) */
+
 .hall-section {
     padding: 22px 4px;
     overflow: hidden;
@@ -258,14 +252,9 @@ body {
     font-size: 17px;
 }
 
-.halls-card:hover {
-        border: 2.5px solid var(--gold); 
-}
-
-.halls-card:active {
-        border: 2.5px solid var(--gold); 
-}
-
+/* Gold border on hover, press and when selected */
+.halls-card:hover,
+.halls-card:active,
 .halls-card.selected {
     border: 2.5px solid var(--gold);
 }
@@ -278,15 +267,27 @@ body {
     object-fit: cover;
 }
 
-.halls-card img:hover{
-        transform: scale(1.15);
-        transition: transform 0.6s ease;
-      
+.halls-card img:hover {
+    transform: scale(1.15);
+    transition: transform 0.6s ease;
 }
 
+/* Light logos are hidden in dark mode */
 .halls-card img.hall-light {
     display: none;
 }
+
+/* Show light mode icons in light mode */
+:root[data-theme="light"] .hall-light {
+    display: block;
+}
+
+/* Hide dark mode icons in light mode */
+:root[data-theme="light"] .hall-dark {
+    display: none;
+}
+
+/* 6. Movie tabs and gallery (Now showing, Coming soon) */
 
 .movie-section {
     padding: 10px 0;
@@ -316,27 +317,29 @@ body {
     border-bottom: 3px solid var(--gold);
 }
 
+/* Poster grid (2 per row on phones) */
 .movie-gallery {
     display: grid;
-    grid-template-columns: repeat(2,1fr);
+    grid-template-columns: repeat(2, 1fr);
     gap: 25px;
     width: 100%;
     max-width: 100%;
     padding: 30px 0;
     margin: 0 auto;
     box-sizing: border-box;
-
 }
 
-#moviepage{
+#moviepage {
     width: 100%;
     min-width: 0;
 }
 
+/* Coming soon list is hidden until its tab is chosen */
 #soon-list.movie-gallery {
     display: none;
 }
 
+/* Age rating icon on the poster */
 .poster img.age_icon {
     position: absolute;
     top: 5px;
@@ -348,51 +351,21 @@ body {
     object-fit: contain;
 }
 
-/* small screens: 2 per row so logos stay readable */
-@media (max-width:700px){
-  .halls_tab{ grid-template-columns:repeat(2, 1fr); }
+/* 7. Responsive (at the end so it overrides the normal styles) */
+
+/* --- Small screens (700px and down): 2 per row so logos stay readable --- */
+@media (max-width: 700px) {
+
+    .halls_tab {
+        grid-template-columns: repeat(2, 1fr);
+    }
 }
 
+/* --- Tablet and up (768px and up) --- */
 @media (min-width: 768px) {
 
-    /* Hall selection */
-    .hall-section {
-        padding: 25px 5px;
-    }
-
-    .hall-list {
-        gap: 15px;
-    }
-
-    .halls-card {
-        min-width: 175px;
-        height: 90px;
-    }
-
-    /* Movie tabs */
-    .movie-tabs {
-        gap: 35px;
-    }
-
-    .movie-tab {
-        font-size: 18px;
-        padding: 14px 15px;
-    }
-
-    /* Movie gallery */
-    .movie-gallery {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 25px;
-        max-width: 100%;
-        padding: 30px 10px;
-    }
-
-    #moviepage {
-        width: 100%;
-    }
-
-
-      main {
+    /* Page layout */
+    main {
         width: 100%;
         max-width: 1600px;
         margin: 0 auto;
@@ -405,6 +378,7 @@ body {
         box-sizing: border-box;
     }
 
+    /* Search and filter panel (centred) */
     .search-row {
         display: flex;
         justify-content: center;
@@ -436,12 +410,47 @@ body {
         box-sizing: border-box;
     }
 
-    
+    /* Hall selection */
+    .hall-section {
+        padding: 25px 5px;
+    }
+
+    .hall-list {
+        gap: 15px;
+    }
+
+    .halls-card {
+        min-width: 175px;
+        height: 90px;
+    }
+
+    /* Movie tabs */
+    .movie-tabs {
+        gap: 35px;
+    }
+
+    .movie-tab {
+        font-size: 18px;
+        padding: 14px 15px;
+    }
+
+    /* Movie gallery (3 per row) */
+    .movie-gallery {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 25px;
+        max-width: 100%;
+        padding: 30px 10px;
+    }
+
+    #moviepage {
+        width: 100%;
+    }
 }
 
-/* DESKTOP */
+/* --- Desktop (1270px and up) --- */
 @media (min-width: 1270px) {
 
+    /* Page layout */
     main {
         width: 100%;
         max-width: 1600px;
@@ -458,17 +467,17 @@ body {
         box-sizing: border-box;
     }
 
-    /* Search */
-.search-row {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 100%;
-    max-width: 970px;
-    gap: 15px;
-    margin: 40px auto 0;
-    box-sizing: border-box;
-}
+    /* Search and filter panel (centred, same width) */
+    .search-row {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+        max-width: 970px;
+        gap: 15px;
+        margin: 40px auto 0;
+        box-sizing: border-box;
+    }
 
     #search {
         flex: 1;
@@ -481,45 +490,33 @@ body {
         height: 50px;
     }
 
-.panel {
-    display: none;
-    width: 100%;
-    max-width: 970px;
-    height: auto;
-    margin: 15px auto 0;
-    padding: 0;
-    background: transparent;
-    justify-content: center;
-    align-items: center;
-    box-sizing: border-box;
-}
+    .panel {
+        display: none;
+        width: 100%;
+        max-width: 970px;
+        height: auto;
+        margin: 15px auto 0;
+        padding: 0;
+        background: transparent;
+        justify-content: center;
+        align-items: center;
+        box-sizing: border-box;
+    }
 
-.filter-content {
-    width: 100%;
-    max-width: none;
-    max-height: 85vh;
-    overflow-y: auto;
-    padding: 25px;
-    box-sizing: border-box;
+    .filter-content {
+        width: 100%;
+        max-width: none;
+        max-height: 85vh;
+        overflow-y: auto;
+        padding: 25px;
+        box-sizing: border-box;
 
-    border: 1px solid var(--line);
-    border-radius: 16px;
-    background: var(--surface);
-    scrollbar-width: none;
-}
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        background: var(--surface);
+        scrollbar-width: none;
+    }
 
-.search-row,
-.panel {
-    width: 100%;
-    max-width: 970px;
-    margin-left: auto;
-    margin-right: auto;
-}
-
-.filter-content {
-    width: 100%;
-}
-    
     /* Hall selection */
     .hall-section {
         padding: 30px 5px;
@@ -527,7 +524,7 @@ body {
 
     .hall-list {
         gap: 20px;
-    scrollbar-width: none;
+        scrollbar-width: none;
     }
 
     .halls-card {
@@ -539,14 +536,24 @@ body {
         font-size: 19px;
     }
 
+    .halls-card img:hover {
+        transform: scale(1.06);
+        transition: transform 0.6s ease;
+    }
+
     /* Movie tabs */
-  .movie-tabs {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 45px;
-}
-    /* Movie gallery */
+    .movie-tabs {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 45px;
+    }
+
+    /* Movie gallery (5 per row) */
+    .movie-section {
+        width: 100%;
+    }
+
     .movie-gallery {
         width: 100%;
         max-width: none;
@@ -561,19 +568,9 @@ body {
         width: 100%;
         max-width: none;
     }
-
-    .movie-section {
-        width: 100%;
-    }
-        .halls-card img:hover{
-        transform: scale(1.06);
-        transition: transform 0.6s ease;
-      
-}
-    
-
 }
 
+/* --- Large desktop (1400px and up) --- */
 @media (min-width: 1400px) {
 
     main {
@@ -585,5 +582,4 @@ body {
         grid-template-columns: repeat(5, minmax(0, 1fr));
         gap: 40px;
     }
-
 }

@@ -1,6 +1,4 @@
-/* =====================================
-   REVIEW SYSTEM
-===================================== */
+// 1. Review data and helpers
 
 // Get saved reviews
 function getSavedReviews() {
@@ -18,6 +16,336 @@ var reviews = getSavedReviews();
 
 // Current movie displayed on booking page
 var currentReviewMovie = "";
+
+// 2. Sample reviews for display only
+
+const sampleReviews = [
+
+    {
+        username: "Sarah",
+        movie: "Interstellar",
+        rating: 5,
+        experiences: ["Amazing", "Emotional"],
+        comment: "An incredible movie! The storyline was beautiful.",
+        date: "05/12/2026"
+    },
+
+    {
+        username: "Daniel",
+        movie: "Interstellar",
+        rating: 5,
+        experiences: ["Mind-blowing", "Exciting"],
+        comment: "The visuals and soundtrack were absolutely amazing!",
+        date: "04/12/2026"
+    },
+
+    {
+        username: "Emily",
+        movie: "Inside Out 2",
+        rating: 4,
+        experiences: ["Funny", "Heartwarming"],
+        comment: "A lovely movie with a meaningful message.",
+        date: "03/12/2026"
+    },
+
+    {
+        username: "Michael",
+        movie: "Moana 2",
+        rating: 4,
+        experiences: ["Fun", "Family-friendly"],
+        comment: "Really enjoyed watching this with my family!",
+        date: "02/12/2026"
+    },
+
+    {
+        username: "dumplinglvr",
+        movie: "Moana 2",
+        rating: 4,
+        experiences: ["Amazing", "Emotional", "Family-friendly"],
+        comment: "I LOVE MOANA I AM THE WATER",
+        date: "08/12/2026"
+    },
+
+    {
+        username: "Evanwatchesmovies",
+        movie: "Mission: Impossible-Dead Reckoning",
+        rating: 5,
+        experiences: ["Emotional", "Stunning Visuals", "Mind-blowing"],
+        comment: "seven movies in and i'm still hooting and hollering every time there's a mask reveal",
+        date: "08/12/2026"
+    },
+
+    {
+        username: "Felipe F.",
+        movie: "Mission: Impossible-Dead Reckoning",
+        rating: 3,
+        experiences: ["Stunning Visuals","Exciting"],
+        comment: "The only reason i watched this was because i didnt have to pay for my ticket.",
+        date: "05/12/2026"
+    },
+
+    {
+        username: "sophiethefirst",
+        movie: "Mission: Impossible-Dead Reckoning",
+        rating: 4,
+        experiences: ["Stunning Visuals","Exciting"],
+        comment: "tom cruise vs chat gpt. there's nothing more exciting than watching tom cruise running around and kicking ass for 2 hours and 40 minutes.",
+        date: "07/12/2026"
+    },
+
+    {
+        username: "Jayyyyy",
+        movie: "Mission: Impossible-Dead Reckoning",
+        rating: 4,
+        experiences: ["Exciting"],
+        comment: "“if theres a nuclear bomb i need to know about it” real dialogue from tom cruise finding out about oppenheimer taking imax screens",
+        date: "07/12/2026"
+    },
+
+    {
+        username: "Reecespuff",
+        movie: "Mission: Impossible-Dead Reckoning",
+        rating: 4,
+        experiences: ["Exciting"],
+        comment: "The missions are, in fact possible",
+        date: "05/12/2026"
+    },
+
+    {
+        username: "Pro Movie Watcher",
+        movie: "Mission: Impossible-Dead Reckoning",
+        rating: 5,
+        experiences: ["Exciting"],
+        comment: "The Venice chase scene and subsequent alley fight scene is hall of fame worthy— the walls closing in on Ethan literally and symbolically.",
+        date: "08/12/2026"
+    },
+
+    {
+        username: "Realkino",
+        movie: "Sunshine Women's Choir",
+        rating: 1,
+        experiences: ["Disapointing"],
+        comment: "An absolute giant step backward for the Taiwanese cinema 🗣️ It's like a cheesy formulaic melodrama from decades ago, relying on every predictable, manipulative tear jerker trope in the book.",
+        date: "08/12/2026"
+    },
+
+    {
+        username: "starlordboy",
+        movie: "Sunshine Women's Choir",
+        rating: 4,
+        experiences: ["Tear-jerker"],
+        comment: "I genuinely can't remember the last time I cried this hard watching a film. The cast was spectacular and the song selection was so good. A beautiful and deeply moving film overall.",
+        date: "04/12/2026"
+    },
+
+    {
+        username: "shane",
+        movie: "Sunshine Women's Choir",
+        rating: 3,
+        experiences: ["Emotional"],
+        comment: "I won't lie and act like I didn't find it moving at several parts, but ultimately I thought it lacked the thematic weight to linger with you after the tears have dried",
+        date: "04/12/2026"
+    },
+
+    
+    {
+        username: "rachelS",
+        movie: "Sunshine Women's Choir",
+        rating: 3,
+        experiences: ["Emotional"],
+        comment: "try not to cry challenge with a mid plot and i failed",
+        date: "04/12/2026"
+    },
+
+    {
+        username: "cerys",
+        movie: "Obsession",
+        rating: 5,
+        experiences: ["Psychologically terrifying", "Gory"],
+        comment: "absolutely nothing can prepare you for inde navarrette's performance",
+        date: "07/12/2026"
+    },
+
+    {
+        username: "Paul Thomas",
+        movie: "Obsession",
+        rating: 4,
+        experiences: ["Thought-provoking", "Gory"],
+        comment: "one man has a crush and makes it everyone's problem",
+        date: "05/12/2026"
+    },
+    
+    {
+        username: "hugemammoth",
+        movie: "Obsession",
+        rating: 5,
+        experiences: ["Thriller"],
+        comment: "I loved that bit where Nikki gets mad and she just straight up does this face: ☹️",
+        date: "05/12/2026"
+    },
+       
+    {
+        username: "nikkikc",
+        movie: "Obsession",
+        rating: 5,
+        experiences: ["Thriller"],
+        comment: "Amazing movie about violating someone's  autonomy and the utter horror that you deserve when you do that 😀",
+        date: "06/12/2026"
+    },
+        
+    {
+        username: "Ferbing",
+        movie: "Spider-Man: Brand New Day",
+        rating: 5,
+        experiences: ["Epic", "Action-packed"],
+        comment: "I loved how they included all the Spider-Man comic references, especially introducing organic web-shooters for Tom's Spider-Man. And seeing Hulk's rage again was amazing. It's been a while since I've seen him like that!",
+        date: "06/12/2026"
+    },
+
+    {
+        username: "ellie",
+        movie: "Spider-Man: Brand New Day",
+        rating: 5,
+        experiences: ["Epic", "Action-packed", "Amazing"],
+        comment: "SUPERHERO MOVIES ARE SO BACK ILOVEIT",
+        date: "05/12/2026"
+    },
+
+    {
+        username: "jesrick",
+        movie: "Spider-Man: Brand New Day",
+        rating: 5,
+        experiences: ["Amazing"],
+        comment: "Got what I signed up for: web slinging fun. When the formula works, it works. Funny, emotional, soundtrack was great, and fun comic book action fun.",
+        date: "05/12/2026"
+    },
+    
+    {
+        username: "dylanw1111",
+        movie: "Spider-Man: Brand New Day",
+        rating: 5,
+        experiences: ["Amazing"],
+        comment: "why couldn't spiderman show his friends those 3 other films so that they could remember him... is he dumb or something",
+        date: "07/12/2026"
+    },
+        
+    {
+        username: "frejaneill",
+        movie: "Spider-Man: Brand New Day",
+        rating: 5,
+        experiences: ["Amazing","Action-packed"],
+        comment: "I love Peter Parker but also I want him to be sad and to suffer. The sadder he is, the more I like the movie. This is the saddest he's been since the Raimi movies.",
+        date: "07/12/2026"
+    },
+        
+    {
+        username: "Alucard",
+        movie: "Spider-Man: Brand New Day",
+        rating: 4,
+        experiences: ["Action-packed"],
+        comment: "Spider-Man: Brand New Problems",
+        date: "08/12/2026"
+    },
+            
+    {
+        username: "Sammy W.",
+        movie: "Spider-Man: Brand New Day",
+        rating: 5,
+        experiences: ["Stunning visuals","Action-packed"],
+        comment: "The MCU Spider-Man film I've always wanted. Bursting with sincerity and earnestness. The film crew perfectly understood that what makes Spidey relatable isn't that he's Superhuman but that he's super human.",
+        date: "08/12/2026"
+    },
+
+    {
+        username: "paddingtonthebear.",
+        movie: "Spider-Man: Brand New Day",
+        rating: 4,
+        experiences: ["Emotional","Action-packed"],
+        comment: "Cried so much because of how much Spider-Man means to me.",
+        date: "08/12/2026"
+    },
+    
+    {
+        username: "alor",
+        movie: "Spider-Man: Brand New Day",
+        rating: 5,
+        experiences: ["Amazing","Action-packed"],
+        comment: "This is the most Peter Parker Peter Parker has felt in years",
+        date: "08/12/2026"
+    },
+   
+    {
+        username: "fujifilmlover",
+        movie: "Spider-Man: Brand New Day",
+        rating: 5,
+        experiences: ["Amazing","Action-packed"],
+        comment: "This is THE Tom holland Spider-Man Movie. I really loved it yall 😭. Spider-Man kind of transcends generations and I am really thankful to care about him.",
+        date: "08/12/2026"
+    },
+       
+    {
+        username: "anot",
+        movie: "Clayface",
+        rating: 4,
+        experiences: ["Body Horror","Action-packed"],
+        comment: "Imagine Batman having to deal with this on a random Wednesday",
+        date: "08/12/2026"
+    },
+           
+    {
+        username: "yashley",
+        movie: "Clayface",
+        rating: 5,
+        experiences: ["Body Horror","Stunning-visuals"],
+        comment: "Bro got a skincare routine from hell",
+        date: "08/12/2026"
+    },
+               
+    {
+        username: "jereturnedpretter",
+        movie: "Clayface",
+        rating: 4,
+        experiences: ["Gory"],
+        comment: "This will probably reek of baby's first horror movie for some but I was a fan. Final act goes hard with the body horror and the way they utilize Hage's shapeshifting and acting chops.",
+        date: "03/12/2026"
+    },
+                   
+    {
+        username: "Joemama",
+        movie: "Clayface",
+        rating: 4,
+        experiences: ["Satisfying","Cool"],
+        comment: "That entire last act of the film was incredible, such a creative sequence with satisfying kills. Cannot wait to watch again",
+        date: "07/12/2026"
+    },
+                       
+    {
+        username: "chelseaFc",
+        movie: "Clayface",
+        rating: 5,
+        experiences: ["Body-horror"],
+        comment: "To be completely honest, I'm in love with the movie, Clayface. I'm still kinda blown away by how good this movie was.",
+        date: "05/12/2026"
+    },
+                
+    {
+        username: "Kitlazer",
+        movie: "Clayface",
+        rating: 3,
+        experiences: ["Body-horror","Uncomfortable"],
+        comment: "It doesn't always work but there are some really clever sequences here, great squirmy body horror, and it's basically always fun.",
+        date: "07/12/2026"
+    },
+                    
+    {
+        username: "Troybolting",
+        movie: "Clayface",
+        rating: 5,
+        experiences: ["Gory","Uncomfortable"],
+        comment: "Gross, disgusting, nasty, give me 15 more of them right now",
+        date: "07/12/2026"
+    },
+];
 
 // Get current logged-in user
 function getReviewUser() {
@@ -45,15 +373,13 @@ function standardiseReview(review) {
 // Make sure all reviews use the same format
 reviews = reviews.map(standardiseReview);
 
-/* =====================================
-   2. CREATE REVIEW CARD
-===================================== */
-
+// 3. Create review card
 function createReviewCard(review, index, clickable = true) {
 
     const card = document.createElement("div");
     card.classList.add("review-card");
 
+    // Go to the booking page when the card is clicked
     if (clickable) {
         card.classList.add("clickable");
 
@@ -81,7 +407,7 @@ function createReviewCard(review, index, clickable = true) {
 
     // Make text white
     avatar.style.color = "white";
-    
+
     // Username and date container
     const userDetails = document.createElement("div");
     userDetails.classList.add("review-user-details");
@@ -136,23 +462,24 @@ function createReviewCard(review, index, clickable = true) {
     card.appendChild(experience);
     card.appendChild(comment);
 
-    // Check review owner
+    // Show a delete button only on the user's own reviews
     const currentUser = getReviewUser();
 
-    if (currentUser.username &&
-        review.username === currentUser.username) {
+    if (currentUser.username && reviews.includes(review)) {
 
         const deleteBtn = document.createElement("button");
 
         deleteBtn.textContent = "🗑";
         deleteBtn.classList.add("delete-review");
 
-        deleteBtn.addEventListener("click", function(event) {
+        deleteBtn.addEventListener("click", function (event) {
 
-             event.stopPropagation();
+            // Do not open the booking page when deleting
+            event.stopPropagation();
 
             if (confirm("Are you sure you want to delete this review?")) {
 
+                // Remove the review and save the new list
                 reviews.splice(index, 1);
 
                 localStorage.setItem(
@@ -160,6 +487,7 @@ function createReviewCard(review, index, clickable = true) {
                     JSON.stringify(reviews)
                 );
 
+                // Refresh the review lists
                 displayAllReviews();
 
                 if (currentReviewMovie !== "") {
@@ -174,11 +502,7 @@ function createReviewCard(review, index, clickable = true) {
     return card;
 }
 
-
-/* =====================================
-   3. UPDATE RATING SUMMARY
-===================================== */
-
+// 4. Update rating summary
 function updateRatingSummary(filteredReviews) {
 
     const averageElement = document.getElementById("average-rating");
@@ -194,7 +518,6 @@ function updateRatingSummary(filteredReviews) {
 
     const total = filteredReviews.length;
 
-
     // No reviews
     if (total === 0) {
 
@@ -207,18 +530,16 @@ function updateRatingSummary(filteredReviews) {
         return;
     }
 
-
     // Calculate average rating
     let totalRating = 0;
 
-    filteredReviews.forEach(function(review) {
+    filteredReviews.forEach(function (review) {
         totalRating += Number(review.rating);
     });
 
     const average = totalRating / total;
 
     averageElement.textContent = average.toFixed(1);
-
 
     // Display average stars
     const roundedRating = Math.round(average);
@@ -227,32 +548,29 @@ function updateRatingSummary(filteredReviews) {
         "★".repeat(roundedRating) +
         "☆".repeat(5 - roundedRating);
 
-
     // Display total reviews
     totalElement.textContent =
         total + (total === 1 ? " review" : " reviews");
 
-
-    // Calculate rating breakdown
+    // Calculate rating breakdown (5 stars down to 1 star)
     breakdownElement.innerHTML = "";
 
     for (let rating = 5; rating >= 1; rating--) {
 
-        const count = filteredReviews.filter(function(review) {
-
+        const count = filteredReviews.filter(function (review) {
             return Number(review.rating) === rating;
-
         }).length;
 
         const percentage = (count / total) * 100;
 
-
+        // One row for each rating
         const row = document.createElement("div");
         row.classList.add("rating-row");
 
         const label = document.createElement("span");
         label.textContent = rating + " ★";
 
+        // Bar that fills up to the percentage
         const bar = document.createElement("div");
         bar.classList.add("rating-bar");
 
@@ -266,7 +584,6 @@ function updateRatingSummary(filteredReviews) {
         const percentText = document.createElement("span");
         percentText.textContent = Math.round(percentage) + "%";
 
-
         row.appendChild(label);
         row.appendChild(bar);
         row.appendChild(percentText);
@@ -275,11 +592,7 @@ function updateRatingSummary(filteredReviews) {
     }
 }
 
-
-/* =====================================
-   4. BOOKING PAGE - SPECIFIC MOVIE
-===================================== */
-
+// 5. Booking page - specific movie
 function displayMovieReviews(movieName) {
 
     const reviewList = document.getElementById("movie-reviews");
@@ -292,20 +605,18 @@ function displayMovieReviews(movieName) {
 
     reviewList.innerHTML = "";
 
-
     // Get reviews for selected movie
-    const filteredReviews = reviews.filter(function(review) {
+    const allReviews = [...reviews, ...sampleReviews];
 
+    const filteredReviews = allReviews.filter(function (review) {
         return review.movie === movieName;
     });
-
 
     // Update rating summary
     updateRatingSummary(filteredReviews);
 
-
-    // Display review cards
-    filteredReviews.forEach(function(review) {
+    // Display review cards (not clickable, user is already on the booking page)
+    filteredReviews.forEach(function (review) {
 
         const originalIndex = reviews.indexOf(review);
 
@@ -313,7 +624,6 @@ function displayMovieReviews(movieName) {
 
         reviewList.appendChild(card);
     });
-
 
     // Display message if there are no reviews
     if (filteredReviews.length === 0) {
@@ -326,12 +636,7 @@ function displayMovieReviews(movieName) {
     }
 }
 
-
-
-/* =====================================
-   5. HOMEPAGE - ALL REVIEWS
-===================================== */
-
+// 6. Homepage - all reviews
 function displayAllReviews() {
 
     const reviewList = document.getElementById("review-list");
@@ -343,7 +648,9 @@ function displayAllReviews() {
     reviewList.innerHTML = "";
 
     // Sort reviews from latest date to oldest date
-    const sortedReviews = [...reviews].sort(function(a, b) {
+    const allReviews = [...reviews, ...sampleReviews];
+
+    const sortedReviews = allReviews.sort(function (a, b) {
 
         const dateA = new Date(a.date.split("/").reverse().join("-"));
         const dateB = new Date(b.date.split("/").reverse().join("-"));
@@ -351,7 +658,8 @@ function displayAllReviews() {
         return dateB - dateA;
     });
 
-    sortedReviews.forEach(function(review) {
+    // Display review cards
+    sortedReviews.forEach(function (review) {
 
         const originalIndex = reviews.indexOf(review);
 
@@ -360,6 +668,7 @@ function displayAllReviews() {
         reviewList.appendChild(card);
     });
 
+    // Display message if there are no reviews
     if (sortedReviews.length === 0) {
 
         const emptyMessage = document.createElement("p");
@@ -370,18 +679,15 @@ function displayAllReviews() {
     }
 }
 
+// 7. Initialise reviews
 
-/* =====================================
-   6. INITIALISE REVIEWS
-===================================== */
-
-// Homepage
+// Display reviews on the homepage
 displayAllReviews();
 
 const reviewContainer = document.getElementById("review-list");
 
 // Update reviews when localStorage changes
-window.addEventListener("storage", function(event) {
+window.addEventListener("storage", function (event) {
 
     if (event.key === "reviews") {
 
@@ -395,9 +701,7 @@ window.addEventListener("storage", function(event) {
     }
 });
 
-/* =====================================
-   7. HOMEPAGE - REVIEW SCROLL BUTTONS
-===================================== */
+// 8. Homepage review scroll buttons
 
 const reviewWrapper = document.getElementById("review-scroll");
 
@@ -408,7 +712,7 @@ if (reviewWrapper) {
     const nextBtn = reviewWrapper.querySelector(".scroll-btn.next");
 
     // Scroll left
-    prevBtn.addEventListener("click", function() {
+    prevBtn.addEventListener("click", function () {
 
         reviewList.scrollBy({
             left: -365,
@@ -418,7 +722,7 @@ if (reviewWrapper) {
     });
 
     // Scroll right
-    nextBtn.addEventListener("click", function() {
+    nextBtn.addEventListener("click", function () {
 
         reviewList.scrollBy({
             left: 365,
@@ -427,4 +731,5 @@ if (reviewWrapper) {
 
     });
 }
+
 

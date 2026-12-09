@@ -70,27 +70,71 @@
                                 <label for="resetEmail">Email <span class="required">*</span></label>
                                 <input class="input" type="email" id="resetEmail" placeholder="name@example.com">
                                 <p class="error" id="resetEmailError"></p>
+                                
+                                <!--send verification code-->
+                                <button type="button" class="button" id="sendCodeBtn">
+                                    Send Verification Code
+                                </button>
 
-                                <!--New password-->
-                                <label for="resetPassword">New password <span class="required">*</span></label>
-                                <div class="password">
-                                    <input class="input" type="password" placeholder="Enter new password" id="resetPassword">
-                                    <button type="button" class="show_pass" id="showResetPassword">Show</button>
-                                </div>
-                                <p class="error" id="resetPasswordError"></p>
+                                <!--new password (hidden until verified)-->
+                                <div id="newPasswordSection" hidden>
+                                    <label for="resetPassword">New password <span class="required">*</span></label>
+                                    <div class="password">
+                                        <input class="input" type="password" placeholder="Enter new password" id="resetPassword">
+                                        <button type="button" class="show_pass" id="showResetPassword">Show</button>
+                                    </div>
+                                    <p class="error" id="resetPasswordError"></p>
 
-                                <!--Confirm new password-->
-                                <label for="resetConfirm">Confirm new password <span class="required">*</span></label>
-                                <div class="password">
-                                    <input class="input" type="password" placeholder="Confirm new passsword" id="resetConfirm">
-                                    <button type="button" class="show_pass" id="showResetConfirm">Show</button>
-                                </div>
-                                <p class="error" id="resetConfirmError"></p>
+                                    <!--Confirm new password-->
+                                    <label for="resetConfirm">Confirm new password <span class="required">*</span></label>
+                                    <div class="password">
+                                        <input class="input" type="password" placeholder="Confirm new passsword" id="resetConfirm">
+                                        <button type="button" class="show_pass" id="showResetConfirm">Show</button>
+                                    </div>
+                                    <p class="error" id="resetConfirmError"></p>
 
-                                <div class="buttons">
-                                    <button type="button" class="button back" id="backToLogin">Back</button>
-                                    <button type="button" class="button" id="resetBtn">Reset Password</button>
+                                    <div class="buttons">
+                                        <button type="button" class="button back" id="backToLogin">Back</button>
+                                        <button type="button" class="button" id="resetBtn">Reset Password</button>
+                                    </div>
                                 </div>
+                            </div>
+
+                            <div id="verificationPopup" class="verification-popup" hidden>
+
+                                <div class="verification-box">
+                                    
+                                    <!-- Close button -->
+                                    <button type="button" class="verification-close" id="closeVerification">
+                                        &times;
+                                    </button>
+
+                                    <h2>Email Verification</h2>
+                                    <p class="verification-subtitle">
+                                        A verification code has been sent to your email address.
+                                    </p>
+
+                                    <!-- Demo code -->
+                                    <div class="demo-code">
+                                        <span>DEMO VERIFICATION CODE</span>
+                                        <h3>123456</h3>
+                                        <p>For demonstration purposes only</p>
+                                    </div>
+                                    
+                                    <!-- Verification input -->
+                                    <label for="verificationCode">Verification Code</label>
+                                    <input type="text" id="verificationCode"
+                                        maxlength="6" inputmode="numeric"
+                                        placeholder="Enter 6-digit code">
+
+                                    <p class="error" id="verificationError"></p>
+
+                                    <button type="button" class="verify-button" id="verifyCodeBtn">Verify</button>
+
+                                    <button type="button" id="cancelVerification">Cancel</button>
+
+                                </div>
+
                             </div>
                     </div>
                 </div>

@@ -1,5 +1,10 @@
 var loginButton = document.getElementById("loginBtn");
 
+// Demo email verification
+var demoVerificationCode = "123456";
+var resetVerified = false;
+var verifiedEmail = "";
+
 //saved users (same users key that signup.js uses)
 function getUsers() {
     var saved = localStorage.getItem("users");
@@ -83,27 +88,134 @@ document.getElementById("showLoginPassword").addEventListener("click", function(
     togglePassword("loginPassword", "showLoginPassword");
 });
 
-//reset password
+// Show reset password form
 function showReset() {
+
+    var email = document.getElementById("loginEmail").value.trim().toLowerCase();
+
+    // Check whether email is entered
+    if (email === "") {
+
+        document.getElementById("loginSuccess").textContent =
+            "Please enter your email address first.";
+
+        return;
+    }
+
+    // Hide login and show reset form
     document.getElementById("loginForm").hidden = true;
     document.getElementById("resetForm").hidden = false;
 
-    //pre-fill the email if they already typed it
-    document.getElementById("resetEmail").value = document.getElementById("loginEmail").value.trim();
-}
+    // Automatically load email from login
+    document.getElementById("resetEmail").value = email;
 
-function showLogin() {
-    document.getElementById("resetForm").hidden = true;
-    document.getElementById("loginForm").hidden = false;
+    document.getElementById("sendCodeBtn").hidden = false;
 
-    document.getElementById("resetPassword").value = "";
-    document.getElementById("resetConfirm").value = "";
+    // Hide password section until verified
+    document.getElementById("newPasswordSection").hidden = true;
+
+    // Reset verification status
+    resetVerified = false;
+    verifiedEmail = "";
+
+    // Clear previous errors
     showError("resetEmail", "");
     showError("resetPassword", "");
     showError("resetConfirm", "");
 }
 
+// Send demo verification code
+function sendVerificationCode() {
+
+    var email = document.getElementById("resetEmail").value.trim().toLowerCase();
+    showError("resetEmail", "");
+
+    // Check whether account exists
+    var users = getUsers();
+    var found = false;
+
+    for (var i = 0; i < users.length; i++) {
+        if (users[i].email === email) {
+            found = true;
+            break;
+        }
+    }
+
+    if (!found) {
+        showError("resetEmail", "No account found with this email");
+        return;
+    }
+
+    // Save email for verification
+    verifiedEmail = email;
+
+    // Clear previous verification input and error
+    document.getElementById("verificationCode").value = "";
+    showError("verification", "");
+
+    // Show verification popup
+    document.getElementById("verificationPopup").hidden = false;
+}
+
+// Verify demo code
+function verifyCode() {
+
+    var code = document.getElementById("verificationCode").value.trim();
+    showError("verification", "");
+
+    if (code === "") {
+        showError("verification", "Enter the verification code");
+        return;
+    }
+
+    if (code !== demoVerificationCode) {
+        showError("verification", "Incorrect verification code. Please try again.");
+        return;
+    }
+
+    // Verification successful
+    resetVerified = true;
+
+    // Close popup
+    document.getElementById("verificationPopup").hidden = true;
+
+    // Hide Send Verification Code button
+    document.getElementById("sendCodeBtn").hidden = true;
+
+    // Show new password section
+    document.getElementById("newPasswordSection").hidden = false;
+
+}
+
+function showLogin() {
+
+    document.getElementById("resetForm").hidden = true;
+    document.getElementById("loginForm").hidden = false;
+
+    // Clear password fields
+    document.getElementById("resetPassword").value = "";
+    document.getElementById("resetConfirm").value = "";
+
+    // Hide password section
+    document.getElementById("newPasswordSection").hidden = true;
+
+    // Close verification popup
+    document.getElementById("verificationPopup").hidden = true;
+    document.getElementById("sendCodeBtn").hidden = false;
+
+    // Reset verification
+    resetVerified = false;
+    verifiedEmail = "";
+
+    // Clear errors
+    showError("resetEmail", "");
+    showError("resetPassword", "");
+    showError("resetConfirm", "");
+}
+
+// Reset password
 function resetPassword() {
+
     var email = document.getElementById("resetEmail").value.trim().toLowerCase();
     var newPassword = document.getElementById("resetPassword").value;
     var confirm = document.getElementById("resetConfirm").value;
@@ -113,16 +225,19 @@ function resetPassword() {
     showError("resetPassword", "");
     showError("resetConfirm", "");
 
-    if (email === "") {
-        showError("resetEmail", "Enter your email");
-        allGood = false;
+    // Check email verification
+    if (!resetVerified || email !== verifiedEmail) {
+        showError("resetEmail", "Please verify your email first");
+        return;
     }
 
+    // Check password length
     if (newPassword.length < 8) {
         showError("resetPassword", "Use at least 8 characters");
         allGood = false;
     }
 
+    // Check password confirmation
     if (confirm !== newPassword || confirm === "") {
         showError("resetConfirm", "Passwords do not match");
         allGood = false;
@@ -132,13 +247,14 @@ function resetPassword() {
         return;
     }
 
-    //find the account
+    // Find the account
     var users = getUsers();
     var index = -1;
 
     for (var i = 0; i < users.length; i++) {
         if (users[i].email === email) {
             index = i;
+            break;
         }
     }
 
@@ -147,18 +263,22 @@ function resetPassword() {
         return;
     }
 
-    //save the new password
+    // Save new password
     users[index].password = newPassword;
     localStorage.setItem("users", JSON.stringify(users));
 
-    //back to login with a success message
+    // Back to login
     showLogin();
+
     document.getElementById("loginEmail").value = email;
     document.getElementById("loginPassword").value = "";
-    document.getElementById("loginSuccess").textContent = "Password updated. Please log in with your new password.";
+    document.getElementById("loginSuccess").textContent =
+        "Password updated. Please log in with your new password.";
 }
 
 //buttons
+
+// Back to login
 document.getElementById("backToLogin").addEventListener("click", showLogin);
 document.getElementById("resetBtn").addEventListener("click", resetPassword);
 
@@ -175,3 +295,30 @@ document.getElementById("forgotLink").addEventListener("click", function (event)
     document.getElementById("loginSuccess").textContent = "";
     showReset();
 });
+
+// Send verification code
+document.getElementById("sendCodeBtn").addEventListener("click", sendVerificationCode);
+
+// Verify code
+document.getElementById("verifyCodeBtn").addEventListener("click", verifyCode);
+
+// Close popup using X button
+document.getElementById("closeVerification").addEventListener("click", closeVerification);
+
+// Close popup using Cancel button
+document.getElementById("cancelVerification").addEventListener("click", closeVerification);
+
+
+// Function to close verification popup
+function closeVerification() {
+
+    // Close popup
+    document.getElementById("verificationPopup").hidden = true;
+
+    // Clear verification input
+    document.getElementById("verificationCode").value = "";
+
+    // Clear error message
+    showError("verification", "");
+
+}

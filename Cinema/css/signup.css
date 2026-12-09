@@ -221,6 +221,29 @@ label {
     border-color: var(--gold);
 }
 
+.phone-input {
+    display: flex;
+    align-items: center;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.phone-prefix {
+    padding: 12px;
+    background-color: var(--gold);
+    font-weight: bold;
+    color: var(--gold-ink);
+    border-right: 1px solid var(--line);
+}
+
+.phone-input input {
+    border: none;
+    outline: none;
+    flex: 1;
+    min-width: 0;
+}
+
 /* Password field + show/hide button */
 .password {
     display: flex;
@@ -357,6 +380,141 @@ label {
 .reset_title {
     margin: 0;
     font-size: 22px;
+}
+
+/* Email Verification Popup */
+.verification-popup {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.65);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+    z-index: 9999;
+}
+
+.verification-popup[hidden] {
+    display: none;
+}
+
+/* Popup box */
+.verification-box {
+    position: relative;
+    background: var(--surface);
+    width: 100%;
+    max-width: 420px;
+    padding: 35px;
+    border-radius: 16px;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+/* Close button */
+.verification-close {
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    background: none;
+    border: none;
+    font-size: 28px;
+    color: var(--line);
+    cursor: pointer;
+}
+
+.verification-box h2 {
+    font-size: 23px;
+    margin-bottom: 10px;
+    color: var(--text);
+}
+
+.verification-subtitle {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 22px;
+}
+
+/* Demo code */
+.demo-code {
+    background: transparent;
+    border: 1px dashed var(--gold);
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 22px;
+}
+
+.demo-code span {
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    color: var(--gold);
+}
+
+.demo-code h3 {
+    font-size: 30px;
+    letter-spacing: 8px;
+    color: var(--gold);
+    margin: 8px 0;
+}
+
+.demo-code p {
+    font-size: 11px;
+    color: var(--muted);
+    margin: 0;
+}
+
+/* Verification input */
+.verification-box label {
+    display: block;
+    text-align: left;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.verification-box input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    font-size: 16px;
+    text-align: center;
+    letter-spacing: 5px;
+    outline: none;
+    margin-top: 10px;
+    background: transparent;
+}
+
+.verification-box input:focus {
+    border-color: var(--gold);
+}
+
+/* Verify button */
+.verify-button {
+    width: 100%;
+    padding: 13px;
+    margin: 10px 0;
+    background: var(--gold);
+    color: var(--gold-ink);
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.verify-button:hover {
+    background: var(--gold);
+}
+
+#cancelVerification {
+    border: none;
+    background-color: var(--surface);
+    color: var(--muted);
+    cursor: pointer;
 }
 
 .success {

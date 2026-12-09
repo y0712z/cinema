@@ -6,8 +6,15 @@ var progressFill = document.getElementById("progress");
 var backButton = document.getElementById("backBtn");
 var nextButton = document.getElementById("nextBtn");
 
+// Get today's date using Malaysia's local date
+var today = new Date();
+
+var todayDate = today.getFullYear() + "-" +
+    String(today.getMonth() + 1).padStart(2, "0") + "-" +
+    String(today.getDate()).padStart(2, "0");
+
 //block future dates in step 3 of dob
-document.getElementById("dob").max = new Date().toISOString().split("T")[0];
+document.getElementById("dob").max = todayDate;
 
 // Choose Sign Up or Login (delete..?)
 function chooseAuthTab(tab,button){
@@ -107,6 +114,23 @@ function emailAlreadyUsed(email) {
     return false;
 }
 
+function phoneAlreadyUsed(phone) {
+    var users = getUsers();
+    for (var i = 0; i < users.length; i++) {
+        if (users[i].phone === phone) {
+            return true;
+        }
+    }
+    return false;
+}
+
+// Allow only numbers in phone input
+document.getElementById("phone").addEventListener("input", function() {
+
+    this.value = this.value.replace(/\D/g, "").slice(0, 10);
+
+});
+
 //checking what user typed and error checking
 function showError (fieldName, message) {
     document.getElementById(fieldName + "Error").textContent = message;
@@ -116,10 +140,10 @@ function showError (fieldName, message) {
 function checkStep1() {
     var allGood = true;
     var email = document.getElementById("email").value.trim().toLowerCase();
+    // Malaysian phone number validation
     var phone = document.getElementById("phone").value.trim();
     
-    phone = phone.replaceAll(" ", "").replaceAll("-", ""); //ignore spaces and dash
-
+    phone = phone.replace(/\s/g, "");
     showError("email", "");
     showError("phone", "");
 
@@ -133,8 +157,14 @@ function checkStep1() {
         allGood = false;
     }
 
-    if (!/^\d+$/.test(phone) || phone.length < 9 || phone.length > 12) {
-        showError("phone", "Enter a valid phone number (digits only, 9 to 12 digits)");
+    // Malaysian mobile number must start with 1
+    if (!/^1[0-9]{8,9}$/.test(phone)) {
+        showError("phone", "Enter a valid Malaysian phone number");
+        allGood = false;
+    }
+
+    else if (phoneAlreadyUsed("60" + phone)) {
+        showError("phone", "This phone number is already registered");
         allGood = false;
     }
 
@@ -172,6 +202,7 @@ function checkStep2() {
     }
     else if (!/[a-z]/.test(password)) {
         showError("password", "Add at least one lowercase letter");
+        allGood = false;
     }
 
     //make sure password both match
@@ -213,8 +244,13 @@ function checkStep3() {
     showError("dob", "");
     showError("terms", "");
 
-    if (username.length < 3) {
-        showError("username", "Username must be at least 3 characters");
+    if (username.length < 3 || username.length > 20) {
+        showError("username", "Username must be between 3 and 20 characters");
+        allGood = false;
+    }
+
+    else if (!/^[a-zA-Z0-9_]+$/.test(username)) {
+        showError("username", "Only letters, numbers and underscores are allowed");
         allGood = false;
     }
 
@@ -240,7 +276,7 @@ function checkStep3() {
 function finish () {
     var newUser = {
         email: document.getElementById("email").value.trim().toLowerCase(),
-        phone: document.getElementById("phone").value.trim().replaceAll(" ", "").replaceAll("-", ""),
+        phone: "60" + document.getElementById("phone").value.replace(/[\s-]/g, ""),
         password: document.getElementById("password").value,
         username: document.getElementById("username").value.trim(),
         dob: document.getElementById("dob").value

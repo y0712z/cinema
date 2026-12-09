@@ -181,7 +181,7 @@ const sampleReviews = [
         movie: "Mission: Impossible-Dead Reckoning",
         rating: 4,
         experiences: ["Exciting"],
-        comment: "“if theres a nuclear bomb i need to know about it” real dialogue from tom cruise finding out about oppenheimer taking imax screens",
+        comment: "if theres a nuclear bomb i need to know about it” real dialogue from tom cruise finding out about oppenheimer taking imax screens",
         date: "07/12/2026"
     },
 
@@ -423,7 +423,7 @@ const sampleReviews = [
     {
         username: "Troybolting",
         movie: "Clayface",
-        rating: 5,
+        rating: 3,
         experiences: ["Gory","Uncomfortable"],
         comment: "Gross, disgusting, nasty, give me 15 more of them right now",
         date: "07/12/2026"

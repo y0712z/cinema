@@ -45,22 +45,266 @@ function inHall(movie) {
 
 // Movie List
 var nowshowing = [
-    { name: "Spider-Man: Brand New Day", type: "Action", duration: "2h 25m", rating:"5.0", language:"English", age:"../Images/Logo and Icon/age_p13.png", ageRating: "P13", image:"../Images/Movies/now_showing/spiderman_poster.jpg", synopsis: "Peter Parker faces new enemies while fighting to protect the city he loves.", status:"nowshowing"},
-    { name: "Avengers: Infinity War", type: "Action", duration: "2h 45m", rating:"4.7", language:"English", age:"../Images/Logo and Icon/age_p13.png", ageRating: "P13", image:"../Images/Movies/now_showing/avengers.jpg", synopsis: "The Avengers unite to stop Thanos from destroying the universe and must risk everything to defeat him.", status:"nowshowing"},
-    { name: "Mikael: Pemburu Dua Alam", type: "Action", duration: "2h", rating:"4.5", language:"Malay", age:"../Images/Logo and Icon/age_p13.png", ageRating: "P13", image:"../Images/Movies/now_showing/mikael.jpg", synopsis: "Mikael investigates a mysterious murder and battles supernatural forces to protect the human world.", status:"nowshowing"},
-    { name: "Mission: Impossible-Dead Reckoning", type: "Action", duration: "2h 43m", language:"English", age:"../Images/Logo and Icon/age_p13.png", ageRating: "P13", rating:"4.9", image:"../Images/Movies/now_showing/mission_impossible_poster.jpg", synopsis: "Ethan Hunt races against time to stop a powerful AI from threatening humanity.", status:"nowshowing"},
-    { name: "The Shadow's Edge", type: "Thriller", duration: "2h 21m", rating:"5.0", language:"Mandarin", age:"../Images/Logo and Icon/age_p13.png", ageRating: "P13", image:"../Images/Movies/now_showing/shadow_edge.jpg", synopsis:"A skilled detective teams up with a retired tracker to hunt down a dangerous criminal gang using advanced technology and deception.", status:"nowshowing"},
-    { name: "Resident Evil", type: "Thriller", duration: "1h 34m", rating:"4.6", language:"English", age:"../Images/Logo and Icon/age_18.png", ageRating: "18", image:"../Images/Movies/now_showing/resident_evil_poster.jpg", synopsis:"A deadly virus outbreak unleashes terrifying creatures, forcing survivors to fight for their lives against a dangerous biological threat.", status:"nowshowing"},
-    { name: "Inside Out 2", type: "Animation", duration: "1h 36m", rating:"4.6", language:"English", age:"../Images/Logo and Icon/age_u.png", ageRating: "U", image:"../Images/Movies/now_showing/inside_out.jpg", synopsis:"Joy and the other emotions face new challenges as Riley experiences unexpected changes during her teenage years.", status:"nowshowing"},
-    { name: "Minions & Monsters", type: "Animation", duration: "1h 29m", rating:"4.5", language:"English", age:"../Images/Logo and Icon/age_u.png", ageRating: "U", image:"../Images/Movies/now_showing/minions.jpg", synopsis:"The Minions become Hollywood stars but accidentally unleash monsters, forcing them to work together to save the world.", status:"nowshowing"},
-    { name: "Moana 2", type: "Animation", duration: "1h 40m", rating:"5.0", language:"English", age:"../Images/Logo and Icon/age_u.png", ageRating: "U", image:"../Images/Movies/now_showing/moana.jpg", synopsis: "Moana sets sail on a new adventure across the ocean to reunite the people of the sea.", status:"nowshowing"},
-    { name: "Toy Story 5", type: "Animation", duration: "1h 42m", rating:"4.5", language:"English", age:"../Images/Logo and Icon/age_u.png", ageRating: "U", image:"../Images/Movies/now_showing/toy_story_poster.jpg", synopsis: "Woody and Buzz team up to rescue a lost toy and discover the true meaning of friendship.", status:"nowshowing"},
-    { name: "Dear You", type: "Drama", duration: "1h 58m", rating:"4.2", language:"Mandarin", age:"../Images/Logo and Icon/age_u.png", ageRating: "U", image:"../Images/Movies/now_showing/dear_you.jpg", synopsis: "A touching story of love and loss in modern China.", status:"nowshowing"},
-    { name: "Hi, Mom", type: "Drama", duration: "2h 8m", rating:"4.4", language:"Mandarin", age:"../Images/Logo and Icon/age_p13.png", ageRating: "P13", image:"../Images/Movies/now_showing/hi_mom.webp", synopsis: "A heartwarming tale of a daughter's journey to understand her mother's sacrifices.", status:"nowshowing"},
-    { name: "My Love", type: "Drama", duration: "2h 25m", rating:"4.6", language:"Mandarin", age:"../Images/Logo and Icon/age_p13.png", ageRating: "P13", image:"../Images/Movies/now_showing/my_love.webp", synopsis: "A passionate love story set against the backdrop of a bustling city.", status:"nowshowing"},
-    { name: "Sunshine Women's Choir", type: "Drama", duration: "2h 14m", rating:"5.0", language:"Mandarin", age:"../Images/Logo and Icon/age_p13.png", ageRating: "P13", image:"../Images/Movies/now_showing/sunshine_women_choir.jpg", synopsis: "The inspiring story of a women's choir that brings hope and unity to their community.", status:"nowshowing"},
-    { name: "Clayface", type: "Thriller", duration: "1h 50m", rating:"4.8", language:"English", age:"../Images/Logo and Icon/age_18.png", ageRating: "18", image:"../Images/Movies/now_showing/clayface.webp", synopsis: "A detective investigates a series of gruesome murders linked to a mysterious figure known as Clayface.", status:"nowshowing"},
-    { name: "Obsession", type: "Thriller", duration: "1h 48m", rating:"4.7", language:"English", age:"../Images/Logo and Icon/age_18.png", ageRating: "18", image:"../Images/Movies/now_showing/obsession.jpg", synopsis:"A psychological thriller that delves into the dark depths of human desire and obsession.", status:"nowshowing"},
+
+    // 1. Spider-Man: Brand New Day
+    {
+        name: "Spider-Man: Brand New Day",
+        type: "Action",
+        duration: "2h 25m",
+        language: "English",
+        age: "../Images/Logo and Icon/age_p13.png",
+        ageRating: "P13",
+        image: "../Images/Movies/now_showing/spiderman_poster.jpg",
+        status: "nowshowing",
+
+        trailer: "../Videos/spiderman.mp4",
+        
+        synopsisMobile: "Peter Parker faces new enemies while fighting to protect the city he loves.",
+
+        synopsisTablet: "Peter Parker returns to face a new chapter in his life as Spider-Man. With new enemies threatening New York City, he must use his courage, intelligence and determination to protect the people around him. As unexpected challenges arise, Peter struggles to balance his responsibilities as a hero with the personal sacrifices that come with being Spider-Man."
+    },
+
+    // 2. Avengers: Infinity War
+    {
+        name: "Avengers: Infinity War",
+        type: "Action",
+        duration: "2h 45m",
+        language: "English",
+        age: "../Images/Logo and Icon/age_p13.png",
+        ageRating: "P13",
+        image: "../Images/Movies/now_showing/avengers.jpg",
+        status: "nowshowing",
+
+        synopsisMobile: "The Avengers unite to stop Thanos from destroying the universe and must risk everything to defeat him.",
+
+        synopsisTablet: "The Avengers and their allies face their greatest challenge yet when the powerful Thanos begins collecting the Infinity Stones. With the fate of the universe at stake, heroes from different corners of the galaxy must work together to stop his devastating plan. As the threat grows stronger, they are forced to make difficult sacrifices in a battle that could change everything."
+    },
+
+    // 3. Mikael: Pemburu Dua Alam
+    {
+        name: "Mikael: Pemburu Dua Alam",
+        type: "Action",
+        duration: "2h",
+        language: "Malay",
+        age: "../Images/Logo and Icon/age_p13.png",
+        ageRating: "P13",
+        image: "../Images/Movies/now_showing/mikael.jpg",
+        status: "nowshowing",
+
+        synopsisMobile: "Mikael investigates a mysterious murder and battles supernatural forces to protect the human world.",
+
+        synopsisTablet: "Mikael finds himself drawn into a mysterious murder investigation that reveals the existence of dangerous supernatural forces. As he uncovers secrets connecting the human world with another mysterious realm, he faces powerful enemies and unexpected dangers. Determined to protect humanity, Mikael must rely on his courage and investigative skills to confront the darkness threatening both worlds."
+    },
+
+    // 4. Mission: Impossible - Dead Reckoning
+    {
+        name: "Mission: Impossible-Dead Reckoning",
+        type: "Action",
+        duration: "2h 43m",
+        language: "English",
+        age: "../Images/Logo and Icon/age_p13.png",
+        ageRating: "P13",
+        rating: "4.9",
+        image: "../Images/Movies/now_showing/mission_impossible_poster.jpg",
+        status: "nowshowing",
+
+        synopsisMobile: "Ethan Hunt races against time to stop a powerful AI from threatening humanity.",
+
+        synopsisTablet: "Ethan Hunt and his IMF team embark on a dangerous mission to stop a powerful artificial intelligence known as the Entity from falling into the wrong hands. As the threat spreads across the world, Ethan faces impossible decisions, unexpected enemies and dangerous challenges. With the future of humanity at stake, he must risk everything to prevent a global catastrophe."
+    },
+
+    // 5. The Shadow's Edge
+    {
+        name: "The Shadow's Edge",
+        type: "Thriller",
+        duration: "2h 21m",
+        language: "Mandarin",
+        age: "../Images/Logo and Icon/age_p13.png",
+        ageRating: "P13",
+        image: "../Images/Movies/now_showing/shadow_edge.jpg",
+        status: "nowshowing",
+
+        synopsisMobile: "A skilled detective teams up with a retired tracker to hunt down a dangerous criminal gang.",
+
+        synopsisTablet: "When a dangerous criminal gang uses advanced technology and clever deception to evade the authorities, a skilled detective seeks help from a retired tracking expert. Together, they begin a challenging investigation to uncover the criminals' identities and movements. As the pursuit becomes increasingly dangerous, both men must rely on their experience, intelligence and instincts to bring the gang to justice."
+    },
+
+    // 6. Resident Evil
+    {
+        name: "Resident Evil",
+        type: "Thriller",
+        duration: "1h 34m",
+        language: "English",
+        age: "../Images/Logo and Icon/age_18.png",
+        ageRating: "18",
+        image: "../Images/Movies/now_showing/resident_evil_poster.jpg",
+        status: "nowshowing",
+
+        synopsisMobile: "A deadly virus outbreak unleashes terrifying creatures, forcing survivors to fight for their lives.",
+
+        synopsisTablet: "A mysterious biological outbreak spreads rapidly, transforming ordinary people into terrifying creatures and plunging the world into chaos. As the infection threatens everyone in its path, a group of survivors struggles to find safety while facing increasingly dangerous threats. With limited resources and danger surrounding them, they must fight to stay alive and uncover the truth behind the deadly virus."
+    },
+
+    // 7. Inside Out 2
+    {
+        name: "Inside Out 2",
+        type: "Animation",
+        duration: "1h 36m",
+        language: "English",
+        age: "../Images/Logo and Icon/age_u.png",
+        ageRating: "U",
+        image: "../Images/Movies/now_showing/inside_out.jpg",
+        status: "nowshowing",
+
+        synopsisMobile: "Joy and the other emotions face new challenges as Riley experiences unexpected changes during her teenage years.",
+
+        synopsisTablet: "As Riley enters her teenage years, her mind begins to experience unexpected changes that bring several new emotions into her headquarters. Joy, Sadness, Anger, Fear and Disgust struggle to adjust as Anxiety and other unfamiliar feelings arrive. With Riley facing new friendships, challenges and experiences, the emotions must learn to work together and understand what growing up truly means."
+    },
+
+    // 8. Minions & Monsters
+    {
+        name: "Minions & Monsters",
+        type: "Animation",
+        duration: "1h 29m",
+        language: "English",
+        age: "../Images/Logo and Icon/age_u.png",
+        ageRating: "U",
+        image: "../Images/Movies/now_showing/minions.jpg",
+        status: "nowshowing",
+
+        synopsisMobile: "The Minions become Hollywood stars but accidentally unleash monsters, forcing them to work together to save the world.",
+
+        synopsisTablet: "The mischievous Minions finally find themselves enjoying the excitement of Hollywood and the dream of becoming movie stars. However, their latest adventure takes an unexpected turn when they accidentally unleash terrifying monsters into the world. With chaos spreading everywhere, the Minions must put aside their usual mischief and work together to stop the creatures before everything falls apart."
+    },
+
+    // 9. Moana 2
+    {
+        name: "Moana 2",
+        type: "Animation",
+        duration: "1h 40m",
+        language: "English",
+        age: "../Images/Logo and Icon/age_u.png",
+        ageRating: "U",
+        image: "../Images/Movies/now_showing/moana.jpg",
+        status: "nowshowing",
+
+        synopsisMobile: "Moana sets sail on a new adventure across the ocean to reunite the people of the sea.",
+
+        synopsisTablet: "After receiving an unexpected call from her ancestors, Moana sets out on another daring journey across the vast ocean. Joined by an unlikely crew, she travels into dangerous and unfamiliar waters in search of a way to reconnect her people with others across the sea. Along the way, Moana faces new challenges, discovers hidden secrets and learns more about her responsibilities as a leader."
+    },
+
+    // 10. Toy Story 5
+    {
+        name: "Toy Story 5",
+        type: "Animation",
+        duration: "1h 42m",
+        language: "English",
+        age: "../Images/Logo and Icon/age_u.png",
+        ageRating: "U",
+        image: "../Images/Movies/now_showing/toy_story_poster.jpg",
+        status: "nowshowing",
+
+        synopsisMobile: "Woody and Buzz team up to rescue a lost toy and discover the true meaning of friendship.",
+
+        synopsisTablet: "Woody, Buzz Lightyear and their beloved friends return for another exciting adventure filled with friendship, teamwork and unexpected challenges. When a toy goes missing, the group must come together to find a way to bring everyone back safely. Along the journey, they discover that friendship means supporting one another, embracing change and remembering the special bond between toys and their owners."
+    },
+
+    // 11. Dear You
+    {
+        name: "Dear You",
+        type: "Drama",
+        duration: "1h 58m",
+        language: "Mandarin",
+        age: "../Images/Logo and Icon/age_u.png",
+        ageRating: "U",
+        image: "../Images/Movies/now_showing/dear_you.jpg",
+        status: "nowshowing",
+
+        synopsisMobile: "A touching story of love and loss in modern China.",
+
+        synopsisTablet: "Set against the backdrop of modern China, Dear You explores the complicated relationships and emotional experiences that shape people's lives. Through moments of love, loss and personal discovery, the characters learn about the importance of understanding one another and appreciating the people around them. As their lives become intertwined, they are reminded that meaningful connections can leave a lasting impact."
+    },
+
+    // 12. Hi, Mom
+    {
+        name: "Hi, Mom",
+        type: "Drama",
+        duration: "2h 8m",
+        language: "Mandarin",
+        age: "../Images/Logo and Icon/age_p13.png",
+        ageRating: "P13",
+        image: "../Images/Movies/now_showing/hi_mom.webp",
+        status: "nowshowing",
+
+        synopsisMobile: "A daughter travels back in time and discovers the sacrifices behind her mother's love.",
+
+        synopsisTablet: "After experiencing a heartbreaking loss, a young woman unexpectedly finds herself transported back to the past, where she meets her mother as a young woman. Hoping to make her mother's life happier, she attempts to change the course of events while discovering more about her family's history. Through humorous and emotional moments, she gradually understands the sacrifices, dreams and unconditional love behind motherhood."
+    },
+
+    // 13. My Love
+    {
+        name: "My Love",
+        type: "Drama",
+        duration: "2h 25m",
+        language: "Mandarin",
+        age: "../Images/Logo and Icon/age_p13.png",
+        ageRating: "P13",
+        image: "../Images/Movies/now_showing/my_love.webp",
+        status: "nowshowing",
+
+        synopsisMobile: "A passionate love story set against the backdrop of a bustling city.",
+
+        synopsisTablet: "Set against the busy atmosphere of a bustling city, My Love follows a passionate relationship shaped by affection, ambition and unexpected challenges. As two people navigate the different stages of their lives, they experience the excitement of falling in love alongside the difficulties of maintaining a meaningful relationship. Their journey explores how time, personal growth and difficult choices can influence the meaning of true love."
+    },
+
+    // 14. Sunshine Women's Choir
+    {
+        name: "Sunshine Women's Choir",
+        type: "Drama",
+        duration: "2h 14m",
+        language: "Mandarin",
+        age: "../Images/Logo and Icon/age_p13.png",
+        ageRating: "P13",
+        image: "../Images/Movies/now_showing/sunshine_women_choir.jpg",
+        status: "nowshowing",
+
+        synopsisMobile: "A women's choir discovers friendship, confidence and hope through the power of singing together.",
+
+        synopsisTablet: "A group of women from different backgrounds come together to form a choir, discovering a shared passion that brings new meaning to their lives. Despite facing personal struggles, differences and challenges along the way, they gradually develop strong friendships through music. As their voices unite, the choir becomes a source of encouragement, confidence and hope, reminding everyone that togetherness can overcome many difficulties."
+    },
+
+    // 15. Clayface
+    {
+        name: "Clayface",
+        type: "Thriller",
+        duration: "1h 50m",
+        language: "English",
+        age: "../Images/Logo and Icon/age_18.png",
+        ageRating: "18",
+        image: "../Images/Movies/now_showing/clayface.webp",
+        status: "nowshowing",
+
+        synopsisMobile: "A detective investigates gruesome murders linked to a mysterious figure known as Clayface.",
+
+        synopsisTablet: "A series of disturbing murders leads a detective into a mysterious investigation surrounding a frightening figure known as Clayface. As the investigation develops, strange discoveries reveal a disturbing connection between the crimes and an unusual individual with extraordinary abilities. With danger growing and the truth becoming increasingly difficult to uncover, the detective must confront a mystery that challenges everything they understand about identity and humanity."
+    },
+
+    // 16. Obsession
+    {
+        name: "Obsession",
+        type: "Thriller",
+        duration: "1h 48m",
+        language: "English",
+        age: "../Images/Logo and Icon/age_18.png",
+        ageRating: "18",
+        image: "../Images/Movies/now_showing/obsession.jpg",
+        status: "nowshowing",
+
+        synopsisMobile: "A psychological thriller exploring the dangerous consequences of desire, fixation and obsession.",
+
+        synopsisTablet: "Obsession explores the darker side of human desire through a psychological thriller filled with tension and uncertainty. As an intense fixation begins to take control, the boundaries between passion, control and destructive behaviour become increasingly difficult to recognise. With emotions growing stronger and consequences becoming more dangerous, the story examines how an overwhelming desire can affect decisions, relationships and the lives of those involved."
+    }
+
 ];
 
 // 3. Display Now Showing movies on the homepage
@@ -77,7 +321,7 @@ function showNowshowing(type) {
                     '<h5>' + m.name + '</h5>' +
                     '<h6 class="duration_rating">' +
                         '<span class="duration">' + m.type + ' · ' + m.duration + '</span>' +
-                        '<span class="rating">★ ' + m.rating + '</span>' +
+                        '<span class="rating">★ ' + getMovieRating(m.name) + '</span>' +
                     '</h6>' +
                     '<div class="movie_buttons">' +
                         '<button class="book" data-index="' + i + '">' +
@@ -90,6 +334,17 @@ function showNowshowing(type) {
     }
 
     document.getElementById("home-movie-list").innerHTML = html;
+}
+
+// Display shorter synopsis for phone and longer synopsis for tablet and up 
+function displaySynopsis(movie) {
+
+    document.getElementById("synopsis-tablet").textContent =
+        movie.synopsisTablet;
+
+    document.getElementById("synopsis-mobile").textContent =
+        movie.synopsisMobile;
+
 }
 
 // 4. Now Showing category tabs
@@ -317,7 +572,7 @@ function displayMoviePage(type) {
                     '<h5>' + m.name + '</h5>' +
                     '<h6 class="duration_rating">' +
                         '<span class="duration">' + m.type + '<br>' + m.language + ' · ' + m.duration + '</span>' +
-                        '<span class="rating">★ ' + m.rating + '</span>' +
+                        '<span class="rating">★ ' + getMovieRating(m.name) + '</span>' +
                     '</h6>' +
                     '</div>';
         }
@@ -493,7 +748,8 @@ function getFilteredMovies() {
     // Sort movies
     if (currentMovieTab === "now" && filterSort === "rating") {
         result.sort(function(a, b) {
-            return Number(b.rating) - Number(a.rating);
+            return Number(getMovieRating(b.name)) -
+               Number(getMovieRating(a.name));
         });
 
     } else {

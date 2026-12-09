@@ -118,10 +118,67 @@ function generateDateButtons() {
     }
 }
 
-// Generate date buttons when booking page loads
+// 8. Generate date buttons when booking page loads
 generateDateButtons();
 
-// 8. Display selected movie information
+// 9. Trailer Popup
+
+// Open trailer popup
+function openTrailer() {
+
+    var popup = document.getElementById("trailer-popup");
+    var video = document.getElementById("movie-trailer");
+
+    // Show popup
+    popup.style.display = "flex";
+
+    // Play trailer
+    video.play();
+
+}
+
+// Close trailer popup
+function closeTrailer() {
+
+    var popup = document.getElementById("trailer-popup");
+    var video = document.getElementById("movie-trailer");
+
+    // Stop video
+    video.pause();
+    video.currentTime = 0;
+
+    // Hide popup
+    popup.style.display = "none";
+
+}
+
+// Close popup when clicking outside
+document.getElementById("trailer-popup")
+    .addEventListener("click", function(event) {
+
+        if (event.target === this) {
+            closeTrailer();
+        }
+
+});
+
+// Display selected movie trailer
+function displayTrailer(movie) {
+
+    var video = document.getElementById("movie-trailer");
+
+    // Stop previous video
+    video.pause();
+
+    // Change video source
+    video.src = movie.trailer || "";
+
+    // Load new trailer
+    video.load();
+
+}
+
+// 9. Display selected movie information
 var movieInfo = document.getElementById("movie-info");
 
 if (selectedMovie) {
@@ -132,8 +189,10 @@ if (selectedMovie) {
     document.getElementById("movie-duration").textContent = selectedMovie.duration + " · ";
     document.getElementById("movie-language").textContent = selectedMovie.language;
     document.getElementById("movie-age").src = selectedMovie.age;
-    document.getElementById("movie-rating").textContent = "★ " + selectedMovie.rating;
-    document.getElementById("movie-synopsis").textContent = selectedMovie.synopsis;
+    document.getElementById("movie-rating").textContent = "★ " + getMovieRating(selectedMovie.name);
+
+    // Display movie trailer
+    displayTrailer(selectedMovie);
 
     var actionButton = document.getElementById("button-action");
 
@@ -231,6 +290,9 @@ if (selectedMovie) {
             selectedDate
         );
 
+        // Display synopsis
+        displaySynopsis(selectedMovie);
+
         // Display reviews for the selected movie
         displayMovieReviews(selectedMovie.name);
 
@@ -246,7 +308,7 @@ if (selectedMovie) {
     movieInfo.textContent = "Movie not found.";
 }
 
-// 9. Scroll to booking section
+// 10. Scroll to booking section
 function goToBooking() {
 
     document.getElementById("booking").scrollIntoView({
@@ -254,7 +316,7 @@ function goToBooking() {
     });
 }
 
-// 10. Choose Date
+// 11. Choose Date
 function chooseDate(button) {
 
     var dates = document.querySelectorAll(".date");
@@ -282,7 +344,7 @@ function chooseDate(button) {
     }
 }
 
-// 11. Choose Cinema
+// 12. Choose Cinema
 function chooseCinema(button, cinemaName) {
 
     var cinemas = document.querySelectorAll(".cinema-card");
@@ -305,7 +367,7 @@ function chooseCinema(button, cinemaName) {
     displayShowtimes(selectedMovie.name, selectedCinema, selectedDate);
 }
 
-// 12. Display Available Showtimes
+// 13. Display Available Showtimes
 function displayShowtimes(movieName, cinema, date) {
 
     var hallGroups = document.querySelectorAll(".hall-group");
@@ -419,7 +481,7 @@ function displayShowtimes(movieName, cinema, date) {
     }
 }
 
-// 13. Convert Showtime Status into Readable Text
+// 14. Convert Showtime Status into Readable Text
 function getStatusText(status) {
 
     if (status === "available") {
@@ -433,7 +495,7 @@ function getStatusText(status) {
     return "Sold out";
 }
 
-// 14. Display Selected Cinema Location
+// 15. Display Selected Cinema Location
 function displayLocation(cinema) {
 
     var locationName = document.getElementById("location-name");
@@ -466,7 +528,7 @@ function displayLocation(cinema) {
     }
 }
 
-// 15. Display All Cinema Locations
+// 16. Display All Cinema Locations
 function displayAllLocations() {
 
     var locationSingle = document.getElementById("location-single");
@@ -499,7 +561,7 @@ function displayAllLocations() {
     locationAll.style.display = "grid";
 }
 
-// 16. Choose Showtime
+// 17. Choose Showtime
 function chooseShowtime(button) {
 
     // Get selected showtime
@@ -552,7 +614,7 @@ function chooseShowtime(button) {
     button.classList.add("selected");
 }
 
-// 17. Clear Selected Showtime
+// 18. Clear Selected Showtime
 function clearShowtime() {
 
     // Reset selected showtime information
@@ -572,7 +634,7 @@ function clearShowtime() {
     }
 }
 
-// 18. Choose Seats and Start Booking
+// 19. Choose Seats and Start Booking
 function chooseSeats() {
 
     // Start new booking
@@ -602,7 +664,7 @@ function chooseSeats() {
     window.location.href = "seats.html?hall=" + encodeURIComponent(selectedHallKey);
 }
 
-// 19. Countdown Timer
+//20. Countdown Timer
 var countdownInterval;
 
 function startCountdown(releaseDate) {
@@ -659,7 +721,7 @@ function startCountdown(releaseDate) {
     countdownInterval = setInterval(updateCountdown, 1000);
 }
 
-// 20. Update Movie Release Timeline
+// 21. Update Movie Release Timeline
 function updateReleaseTimeline(movie) {
 
     var bookingItem = document.getElementById("advance-booking");

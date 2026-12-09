@@ -45,22 +45,22 @@ function inHall(movie) {
 
 // Movie List
 var nowshowing = [
-    { name: "Spider-Man: Brand New Day", type: "Action", duration: "2h 25m", rating:"5.0", language:"English", age:"../Images/Logo and Icon/age_p13.png", ageRating: "P13", image:"../Images/Movies/now_showing/spiderman_poster.jpg", synopsis: "Peter Parker faces new enemies while fighting to protect the city he loves.", status:"nowshowing"},
-    { name: "Avengers: Infinity War", type: "Action", duration: "2h 45m", rating:"4.7", language:"English", age:"../Images/Logo and Icon/age_p13.png", ageRating: "P13", image:"../Images/Movies/now_showing/avengers.jpg", synopsis: "The Avengers unite to stop Thanos from destroying the universe and must risk everything to defeat him.", status:"nowshowing"},
-    { name: "Mikael: Pemburu Dua Alam", type: "Action", duration: "2h", rating:"4.5", language:"Malay", age:"../Images/Logo and Icon/age_p13.png", ageRating: "P13", image:"../Images/Movies/now_showing/mikael.jpg", synopsis: "Mikael investigates a mysterious murder and battles supernatural forces to protect the human world.", status:"nowshowing"},
+    { name: "Spider-Man: Brand New Day", type: "Action", duration: "2h 25m", language:"English", age:"../Images/Logo and Icon/age_p13.png", ageRating: "P13", image:"../Images/Movies/now_showing/spiderman_poster.jpg", synopsis: "Peter Parker faces new enemies while fighting to protect the city he loves.", status:"nowshowing"},
+    { name: "Avengers: Infinity War", type: "Action", duration: "2h 45m", language:"English", age:"../Images/Logo and Icon/age_p13.png", ageRating: "P13", image:"../Images/Movies/now_showing/avengers.jpg", synopsis: "The Avengers unite to stop Thanos from destroying the universe and must risk everything to defeat him.", status:"nowshowing"},
+    { name: "Mikael: Pemburu Dua Alam", type: "Action", duration: "2h", language:"Malay", age:"../Images/Logo and Icon/age_p13.png", ageRating: "P13", image:"../Images/Movies/now_showing/mikael.jpg", synopsis: "Mikael investigates a mysterious murder and battles supernatural forces to protect the human world.", status:"nowshowing"},
     { name: "Mission: Impossible-Dead Reckoning", type: "Action", duration: "2h 43m", language:"English", age:"../Images/Logo and Icon/age_p13.png", ageRating: "P13", rating:"4.9", image:"../Images/Movies/now_showing/mission_impossible_poster.jpg", synopsis: "Ethan Hunt races against time to stop a powerful AI from threatening humanity.", status:"nowshowing"},
-    { name: "The Shadow's Edge", type: "Thriller", duration: "2h 21m", rating:"5.0", language:"Mandarin", age:"../Images/Logo and Icon/age_p13.png", ageRating: "P13", image:"../Images/Movies/now_showing/shadow_edge.jpg", synopsis:"A skilled detective teams up with a retired tracker to hunt down a dangerous criminal gang using advanced technology and deception.", status:"nowshowing"},
-    { name: "Resident Evil", type: "Thriller", duration: "1h 34m", rating:"4.6", language:"English", age:"../Images/Logo and Icon/age_18.png", ageRating: "18", image:"../Images/Movies/now_showing/resident_evil_poster.jpg", synopsis:"A deadly virus outbreak unleashes terrifying creatures, forcing survivors to fight for their lives against a dangerous biological threat.", status:"nowshowing"},
-    { name: "Inside Out 2", type: "Animation", duration: "1h 36m", rating:"4.6", language:"English", age:"../Images/Logo and Icon/age_u.png", ageRating: "U", image:"../Images/Movies/now_showing/inside_out.jpg", synopsis:"Joy and the other emotions face new challenges as Riley experiences unexpected changes during her teenage years.", status:"nowshowing"},
-    { name: "Minions & Monsters", type: "Animation", duration: "1h 29m", rating:"4.5", language:"English", age:"../Images/Logo and Icon/age_u.png", ageRating: "U", image:"../Images/Movies/now_showing/minions.jpg", synopsis:"The Minions become Hollywood stars but accidentally unleash monsters, forcing them to work together to save the world.", status:"nowshowing"},
-    { name: "Moana 2", type: "Animation", duration: "1h 40m", rating:"5.0", language:"English", age:"../Images/Logo and Icon/age_u.png", ageRating: "U", image:"../Images/Movies/now_showing/moana.jpg", synopsis: "Moana sets sail on a new adventure across the ocean to reunite the people of the sea.", status:"nowshowing"},
-    { name: "Toy Story 5", type: "Animation", duration: "1h 42m", rating:"4.5", language:"English", age:"../Images/Logo and Icon/age_u.png", ageRating: "U", image:"../Images/Movies/now_showing/toy_story_poster.jpg", synopsis: "Woody and Buzz team up to rescue a lost toy and discover the true meaning of friendship.", status:"nowshowing"},
-    { name: "Dear You", type: "Drama", duration: "1h 58m", rating:"4.2", language:"Mandarin", age:"../Images/Logo and Icon/age_u.png", ageRating: "U", image:"../Images/Movies/now_showing/dear_you.jpg", synopsis: "A touching story of love and loss in modern China.", status:"nowshowing"},
-    { name: "Hi, Mom", type: "Drama", duration: "2h 8m", rating:"4.4", language:"Mandarin", age:"../Images/Logo and Icon/age_p13.png", ageRating: "P13", image:"../Images/Movies/now_showing/hi_mom.webp", synopsis: "A heartwarming tale of a daughter's journey to understand her mother's sacrifices.", status:"nowshowing"},
-    { name: "My Love", type: "Drama", duration: "2h 25m", rating:"4.6", language:"Mandarin", age:"../Images/Logo and Icon/age_p13.png", ageRating: "P13", image:"../Images/Movies/now_showing/my_love.webp", synopsis: "A passionate love story set against the backdrop of a bustling city.", status:"nowshowing"},
-    { name: "Sunshine Women's Choir", type: "Drama", duration: "2h 14m", rating:"5.0", language:"Mandarin", age:"../Images/Logo and Icon/age_p13.png", ageRating: "P13", image:"../Images/Movies/now_showing/sunshine_women_choir.jpg", synopsis: "The inspiring story of a women's choir that brings hope and unity to their community.", status:"nowshowing"},
-    { name: "Clayface", type: "Thriller", duration: "1h 50m", rating:"4.8", language:"English", age:"../Images/Logo and Icon/age_18.png", ageRating: "18", image:"../Images/Movies/now_showing/clayface.webp", synopsis: "A detective investigates a series of gruesome murders linked to a mysterious figure known as Clayface.", status:"nowshowing"},
-    { name: "Obsession", type: "Thriller", duration: "1h 48m", rating:"4.7", language:"English", age:"../Images/Logo and Icon/age_18.png", ageRating: "18", image:"../Images/Movies/now_showing/obsession.jpg", synopsis:"A psychological thriller that delves into the dark depths of human desire and obsession.", status:"nowshowing"},
+    { name: "The Shadow's Edge", type: "Thriller", duration: "2h 21m", language:"Mandarin", age:"../Images/Logo and Icon/age_p13.png", ageRating: "P13", image:"../Images/Movies/now_showing/shadow_edge.jpg", synopsis:"A skilled detective teams up with a retired tracker to hunt down a dangerous criminal gang using advanced technology and deception.", status:"nowshowing"},
+    { name: "Resident Evil", type: "Thriller", duration: "1h 34m", language:"English", age:"../Images/Logo and Icon/age_18.png", ageRating: "18", image:"../Images/Movies/now_showing/resident_evil_poster.jpg", synopsis:"A deadly virus outbreak unleashes terrifying creatures, forcing survivors to fight for their lives against a dangerous biological threat.", status:"nowshowing"},
+    { name: "Inside Out 2", type: "Animation", duration: "1h 36m", language:"English", age:"../Images/Logo and Icon/age_u.png", ageRating: "U", image:"../Images/Movies/now_showing/inside_out.jpg", synopsis:"Joy and the other emotions face new challenges as Riley experiences unexpected changes during her teenage years.", status:"nowshowing"},
+    { name: "Minions & Monsters", type: "Animation", duration: "1h 29m", language:"English", age:"../Images/Logo and Icon/age_u.png", ageRating: "U", image:"../Images/Movies/now_showing/minions.jpg", synopsis:"The Minions become Hollywood stars but accidentally unleash monsters, forcing them to work together to save the world.", status:"nowshowing"},
+    { name: "Moana 2", type: "Animation", duration: "1h 40m", language:"English", age:"../Images/Logo and Icon/age_u.png", ageRating: "U", image:"../Images/Movies/now_showing/moana.jpg", synopsis: "Moana sets sail on a new adventure across the ocean to reunite the people of the sea.", status:"nowshowing"},
+    { name: "Toy Story 5", type: "Animation", duration: "1h 42m", language:"English", age:"../Images/Logo and Icon/age_u.png", ageRating: "U", image:"../Images/Movies/now_showing/toy_story_poster.jpg", synopsis: "Woody and Buzz team up to rescue a lost toy and discover the true meaning of friendship.", status:"nowshowing"},
+    { name: "Dear You", type: "Drama", duration: "1h 58m", language:"Mandarin", age:"../Images/Logo and Icon/age_u.png", ageRating: "U", image:"../Images/Movies/now_showing/dear_you.jpg", synopsis: "A touching story of love and loss in modern China.", status:"nowshowing"},
+    { name: "Hi, Mom", type: "Drama", duration: "2h 8m", language:"Mandarin", age:"../Images/Logo and Icon/age_p13.png", ageRating: "P13", image:"../Images/Movies/now_showing/hi_mom.webp", synopsis: "A heartwarming tale of a daughter's journey to understand her mother's sacrifices.", status:"nowshowing"},
+    { name: "My Love", type: "Drama", duration: "2h 25m", language:"Mandarin", age:"../Images/Logo and Icon/age_p13.png", ageRating: "P13", image:"../Images/Movies/now_showing/my_love.webp", synopsis: "A passionate love story set against the backdrop of a bustling city.", status:"nowshowing"},
+    { name: "Sunshine Women's Choir", type: "Drama", duration: "2h 14m", language:"Mandarin", age:"../Images/Logo and Icon/age_p13.png", ageRating: "P13", image:"../Images/Movies/now_showing/sunshine_women_choir.jpg", synopsis: "The inspiring story of a women's choir that brings hope and unity to their community.", status:"nowshowing"},
+    { name: "Clayface", type: "Thriller", duration: "1h 50m", language:"English", age:"../Images/Logo and Icon/age_18.png", ageRating: "18", image:"../Images/Movies/now_showing/clayface.webp", synopsis: "A detective investigates a series of gruesome murders linked to a mysterious figure known as Clayface.", status:"nowshowing"},
+    { name: "Obsession", type: "Thriller", duration: "1h 48m", language:"English", age:"../Images/Logo and Icon/age_18.png", ageRating: "18", image:"../Images/Movies/now_showing/obsession.jpg", synopsis:"A psychological thriller that delves into the dark depths of human desire and obsession.", status:"nowshowing"},
 ];
 
 // 3. Display Now Showing movies on the homepage
@@ -77,7 +77,7 @@ function showNowshowing(type) {
                     '<h5>' + m.name + '</h5>' +
                     '<h6 class="duration_rating">' +
                         '<span class="duration">' + m.type + ' · ' + m.duration + '</span>' +
-                        '<span class="rating">★ ' + m.rating + '</span>' +
+                        '<span class="rating">★ ' + getMovieRating(m.name) + '</span>' +
                     '</h6>' +
                     '<div class="movie_buttons">' +
                         '<button class="book" data-index="' + i + '">' +
@@ -317,7 +317,7 @@ function displayMoviePage(type) {
                     '<h5>' + m.name + '</h5>' +
                     '<h6 class="duration_rating">' +
                         '<span class="duration">' + m.type + '<br>' + m.language + ' · ' + m.duration + '</span>' +
-                        '<span class="rating">★ ' + m.rating + '</span>' +
+                        '<span class="rating">★ ' + getMovieRating(m.name) + '</span>' +
                     '</h6>' +
                     '</div>';
         }
@@ -493,7 +493,8 @@ function getFilteredMovies() {
     // Sort movies
     if (currentMovieTab === "now" && filterSort === "rating") {
         result.sort(function(a, b) {
-            return Number(b.rating) - Number(a.rating);
+            return Number(getMovieRating(b.name)) -
+               Number(getMovieRating(a.name));
         });
 
     } else {

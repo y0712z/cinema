@@ -638,6 +638,49 @@ textarea {
     cursor: pointer;
 }
 
+/* Text box that opens when "Others" is selected */
+#othersInput {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    margin: 4px 0 8px;
+    padding: 14px 16px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    animation: othersOpen 0.2s ease;
+}
+
+#othersInput::placeholder {
+    color: var(--muted);
+}
+
+#othersInput:focus {
+    outline: none;
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--gold) 25%, transparent);
+}
+
+#othersInput[hidden] {
+    display: none;
+}
+
+/* Small fade and slide when the box opens */
+@keyframes othersOpen {
+    from {
+        opacity: 0;
+        transform: translateY(-6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
 .chip.on {
     background: var(--gold);
     border-color: var(--gold);

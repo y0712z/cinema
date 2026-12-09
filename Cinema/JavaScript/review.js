@@ -22,30 +22,30 @@ var currentReviewMovie = "";
 const sampleReviews = [
 
     {
-        username: "Sarah",
-        movie: "Interstellar",
-        rating: 5,
-        experiences: ["Amazing", "Emotional"],
-        comment: "An incredible movie! The storyline was beautiful.",
-        date: "05/12/2026"
+        username: "Joshua",
+        movie: "Mission: Impossible-Dead Reckoning",
+        rating: 4,
+        experiences: ["Great visuals", "Powerful sound"],
+        comment: "i love tom cruise🥰🥰🥰",
+        date: "03/11/2026"
     },
 
     {
-        username: "Daniel",
-        movie: "Interstellar",
+        username: "Peter",
+        movie: "Spider-Man: Brand New Day",
         rating: 5,
-        experiences: ["Mind-blowing", "Exciting"],
-        comment: "The visuals and soundtrack were absolutely amazing!",
-        date: "04/12/2026"
+        experiences: ["Great visuals", "Emotional", "Rewatchable"],
+        comment: "It's sooooo nice to see Peter facing life on his own after everything that happened. Tom Holland did a great job showing a more mature and emotional side of Spider-Man. 😭😭",
+        date: "03/11/2026"
     },
 
     {
         username: "Emily",
-        movie: "Inside Out 2",
+        movie: "Mikael: Pemburu Dua Alam",
         rating: 4,
-        experiences: ["Funny", "Heartwarming"],
-        comment: "A lovely movie with a meaningful message.",
-        date: "03/12/2026"
+        experiences: ["Great visuals", "Powerful sound"],
+        comment: "Honestly, quite an entertaining movie! The mix of action, horror and comedy makes it fun to watch. Some parts could be better, but overall, it's a fun local movie worth giving a try!",
+        date: "05/11/2026"
     },
 
     {
@@ -53,8 +53,91 @@ const sampleReviews = [
         movie: "Moana 2",
         rating: 4,
         experiences: ["Fun", "Family-friendly"],
-        comment: "Really enjoyed watching this with my family!",
-        date: "02/12/2026"
+        comment: "Really enjoyed watching this with my family!😁",
+        date: "08/11/2026"
+    },
+
+    {
+        username: "rphlohchuantuck",
+        movie: "The Shadow's Edge",
+        rating: 4,
+        experiences: ["Rewatchable", "Powerful sound"],
+        comment: "Such a tragic piece! The plot is tight and twisted, absolute masterpiece.",
+        date: "08/11/2026"
+    },
+
+    {
+        username: "muzotime_UZBEK",
+        movie: "The Shadow's Edge",
+        rating: 5,
+        experiences: ["Impressive", "Powerful sound"],
+        comment: "Chan's Still Got It!!! Tbh, I wasn't expecting much from another Jackie Chan movie with him at 71, but 'The Shadow's Edge' genuinely surprised me.",
+        date: "08/11/2026"
+    },
+    
+    {
+        username: "noonaella",
+        movie: "The Shadow's Edge",
+        rating: 5,
+        experiences: ["Emotional", "Great visuals", "Impressive"],
+        comment: "Everything was perfect, every detail of the scene, the storyline, and the tensions were truly palpable. Their fighting scenes incredibly amazing. And I can feel the emotion. Especially the sad scenes, really touched my heart, made me cry along, for real. Big applause to all the casts and crews 👏 Great Job 👍💯",
+        date: "10/11/2026"
+    },
+    
+    {
+        username: "TheFilmCasual",
+        movie: "The Shadow's Edge",
+        rating: 4,
+        experiences: ["Great visuals"],
+        comment: "Jackie Chan Returns!!!! I really like the cinematography here. The long shots and sky shots enhanced the film. The quick pace of the cuts was good as well. 👍👍👍",
+        date: "09/11/2026"
+    },
+    
+    {
+        username: "Rey-11",
+        movie: "Inside Out 2",
+        rating: 1,
+        experiences: ["Disappointing"],
+        comment: "Basically boring, pointless, and much less fun. The changes in voice actors were jarring, and the additions were messy and for the most part useless.",
+        date: "10/11/2026"
+    },
+    
+    {
+        username: "Mycinephile",
+        movie: "Inside Out 2",
+        rating: 4,
+        experiences: ["Emotional", "Family-friendly"],
+        comment: "Good job Pixar! Even though the conflict shown is not as complex as the first film, but it still made my tears almost slide through my eyes.",
+        date: "12/11/2026"
+    },
+
+    {
+        username: "lsteff-58386",
+        movie: "Inside Out 2",
+        rating: 3,
+        experiences: ["Great animation"],
+        comment: "Not a bad film, the animation was still great, same with the voice acting, it just lacked the extra magic of the first and didn't quite evoke the same feelings.",
+        date: "12/11/2026"
+    },
+
+    
+    {
+        username: "uemail-44080",
+        movie: "Inside Out 2",
+        rating: 5,
+        experiences: ["Emotional"],
+        comment: "This movie has highlighted what I have been going through for the past year and showing how wrong it was to shut the grief out. Emotions are meant to be felt. Life is overwhelming BUT Life is meant to be lived.",
+        date: "13/11/2026"
+    },
+
+    
+    {
+        username: "miggykabigting-91620",
+        movie: "Inside Out 2",
+        rating: 5,
+        experiences: ["Emotional", "Fantastic"],
+        comment: "It is ABSOLUTELY FANTASTIC and INSTANT CLASSIC Pixar masterpiece ever. An emotional rollercoaster from beginning til the end.",
+        date: "17/11/2026"
     },
 
     {
@@ -98,7 +181,7 @@ const sampleReviews = [
         movie: "Mission: Impossible-Dead Reckoning",
         rating: 4,
         experiences: ["Exciting"],
-        comment: "“if theres a nuclear bomb i need to know about it” real dialogue from tom cruise finding out about oppenheimer taking imax screens",
+        comment: "if theres a nuclear bomb i need to know about it” real dialogue from tom cruise finding out about oppenheimer taking imax screens",
         date: "07/12/2026"
     },
 
@@ -340,7 +423,7 @@ const sampleReviews = [
     {
         username: "Troybolting",
         movie: "Clayface",
-        rating: 5,
+        rating: 3,
         experiences: ["Gory","Uncomfortable"],
         comment: "Gross, disgusting, nasty, give me 15 more of them right now",
         date: "07/12/2026"
@@ -465,7 +548,9 @@ function createReviewCard(review, index, clickable = true) {
     // Show a delete button only on the user's own reviews
     const currentUser = getReviewUser();
 
-    if (currentUser.username && reviews.includes(review)) {
+    if (currentUser.username &&
+        review.username === currentUser.username &&
+        reviews.includes(review)) {
 
         const deleteBtn = document.createElement("button");
 
@@ -592,6 +677,28 @@ function updateRatingSummary(filteredReviews) {
     }
 }
 
+// Get average rating for a movie
+function getMovieRating(movieName) {
+
+    const allReviews = [...reviews, ...sampleReviews];
+
+    const filteredReviews = allReviews.filter(function (review) {
+        return review.movie === movieName;
+    });
+
+    if (filteredReviews.length === 0) {
+        return "0.0";
+    }
+
+    let totalRating = 0;
+
+    filteredReviews.forEach(function (review) {
+        totalRating += Number(review.rating);
+    });
+
+    return (totalRating / filteredReviews.length).toFixed(1);
+}
+
 // 5. Booking page - specific movie
 function displayMovieReviews(movieName) {
 
@@ -610,6 +717,15 @@ function displayMovieReviews(movieName) {
 
     const filteredReviews = allReviews.filter(function (review) {
         return review.movie === movieName;
+    });
+
+    // Sort reviews from latest date to oldest date
+    const sortedReviews = filteredReviews.sort(function (a, b) {
+
+        const dateA = new Date(a.date.split("/").reverse().join("-"));
+        const dateB = new Date(b.date.split("/").reverse().join("-"));
+
+    return dateB - dateA;
     });
 
     // Update rating summary

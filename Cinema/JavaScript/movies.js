@@ -75,6 +75,8 @@ var nowshowing = [
         image: "../Images/Movies/now_showing/avengers.jpg",
         status: "nowshowing",
 
+        trailer: "../Videos/avengers.mp4",
+
         synopsisMobile: "The Avengers unite to stop Thanos from destroying the universe and must risk everything to defeat him.",
 
         synopsisTablet: "The Avengers and their allies face their greatest challenge yet when the powerful Thanos begins collecting the Infinity Stones. With the fate of the universe at stake, heroes from different corners of the galaxy must work together to stop his devastating plan. As the threat grows stronger, they are forced to make difficult sacrifices in a battle that could change everything."
@@ -90,6 +92,8 @@ var nowshowing = [
         ageRating: "P13",
         image: "../Images/Movies/now_showing/mikael.jpg",
         status: "nowshowing",
+
+        trailer: "../Videos/mikael.webm",
 
         synopsisMobile: "Mikael investigates a mysterious murder and battles supernatural forces to protect the human world.",
 
@@ -108,6 +112,8 @@ var nowshowing = [
         image: "../Images/Movies/now_showing/mission_impossible_poster.jpg",
         status: "nowshowing",
 
+        trailer: "../Videos/mission.mp4",
+
         synopsisMobile: "Ethan Hunt races against time to stop a powerful AI from threatening humanity.",
 
         synopsisTablet: "Ethan Hunt and his IMF team embark on a dangerous mission to stop a powerful artificial intelligence known as the Entity from falling into the wrong hands. As the threat spreads across the world, Ethan faces impossible decisions, unexpected enemies and dangerous challenges. With the future of humanity at stake, he must risk everything to prevent a global catastrophe."
@@ -124,6 +130,8 @@ var nowshowing = [
         image: "../Images/Movies/now_showing/shadow_edge.jpg",
         status: "nowshowing",
 
+        trailer: "../Videos/shadow.mp4",
+        
         synopsisMobile: "A skilled detective teams up with a retired tracker to hunt down a dangerous criminal gang.",
 
         synopsisTablet: "When a dangerous criminal gang uses advanced technology and clever deception to evade the authorities, a skilled detective seeks help from a retired tracking expert. Together, they begin a challenging investigation to uncover the criminals' identities and movements. As the pursuit becomes increasingly dangerous, both men must rely on their experience, intelligence and instincts to bring the gang to justice."
@@ -139,6 +147,8 @@ var nowshowing = [
         ageRating: "18",
         image: "../Images/Movies/now_showing/resident_evil_poster.jpg",
         status: "nowshowing",
+
+        trailer: "../Videos/re.webm",
 
         synopsisMobile: "A deadly virus outbreak unleashes terrifying creatures, forcing survivors to fight for their lives.",
 
@@ -156,6 +166,8 @@ var nowshowing = [
         image: "../Images/Movies/now_showing/inside_out.jpg",
         status: "nowshowing",
 
+        trailer: "../Videos/inside.mp4",
+
         synopsisMobile: "Joy and the other emotions face new challenges as Riley experiences unexpected changes during her teenage years.",
 
         synopsisTablet: "As Riley enters her teenage years, her mind begins to experience unexpected changes that bring several new emotions into her headquarters. Joy, Sadness, Anger, Fear and Disgust struggle to adjust as Anxiety and other unfamiliar feelings arrive. With Riley facing new friendships, challenges and experiences, the emotions must learn to work together and understand what growing up truly means."
@@ -171,6 +183,8 @@ var nowshowing = [
         ageRating: "U",
         image: "../Images/Movies/now_showing/minions.jpg",
         status: "nowshowing",
+
+        trailer: "../Videos/minions.mp4",
 
         synopsisMobile: "The Minions become Hollywood stars but accidentally unleash monsters, forcing them to work together to save the world.",
 
@@ -188,6 +202,8 @@ var nowshowing = [
         image: "../Images/Movies/now_showing/moana.jpg",
         status: "nowshowing",
 
+        trailer: "../Videos/moana.mp4",
+
         synopsisMobile: "Moana sets sail on a new adventure across the ocean to reunite the people of the sea.",
 
         synopsisTablet: "After receiving an unexpected call from her ancestors, Moana sets out on another daring journey across the vast ocean. Joined by an unlikely crew, she travels into dangerous and unfamiliar waters in search of a way to reconnect her people with others across the sea. Along the way, Moana faces new challenges, discovers hidden secrets and learns more about her responsibilities as a leader."
@@ -203,6 +219,8 @@ var nowshowing = [
         ageRating: "U",
         image: "../Images/Movies/now_showing/toy_story_poster.jpg",
         status: "nowshowing",
+
+        trailer: "../Videos/toy.mp4",
 
         synopsisMobile: "Woody and Buzz team up to rescue a lost toy and discover the true meaning of friendship.",
 
@@ -220,6 +238,8 @@ var nowshowing = [
         image: "../Images/Movies/now_showing/dear_you.jpg",
         status: "nowshowing",
 
+        trailer: "../Videos/you.webm",
+
         synopsisMobile: "A touching story of love and loss in modern China.",
 
         synopsisTablet: "Set against the backdrop of modern China, Dear You explores the complicated relationships and emotional experiences that shape people's lives. Through moments of love, loss and personal discovery, the characters learn about the importance of understanding one another and appreciating the people around them. As their lives become intertwined, they are reminded that meaningful connections can leave a lasting impact."
@@ -235,6 +255,8 @@ var nowshowing = [
         ageRating: "P13",
         image: "../Images/Movies/now_showing/hi_mom.webp",
         status: "nowshowing",
+
+        trailer: "../Videos/hi.mkv",
 
         synopsisMobile: "A daughter travels back in time and discovers the sacrifices behind her mother's love.",
 
@@ -252,6 +274,8 @@ var nowshowing = [
         image: "../Images/Movies/now_showing/my_love.webp",
         status: "nowshowing",
 
+        trailer: "../Videos/love.mkv",
+
         synopsisMobile: "A passionate love story set against the backdrop of a bustling city.",
 
         synopsisTablet: "Set against the busy atmosphere of a bustling city, My Love follows a passionate relationship shaped by affection, ambition and unexpected challenges. As two people navigate the different stages of their lives, they experience the excitement of falling in love alongside the difficulties of maintaining a meaningful relationship. Their journey explores how time, personal growth and difficult choices can influence the meaning of true love."
@@ -268,6 +292,8 @@ var nowshowing = [
         image: "../Images/Movies/now_showing/sunshine_women_choir.jpg",
         status: "nowshowing",
 
+        trailer: "../Videos/choir.webm",
+
         synopsisMobile: "A women's choir discovers friendship, confidence and hope through the power of singing together.",
 
         synopsisTablet: "A group of women from different backgrounds come together to form a choir, discovering a shared passion that brings new meaning to their lives. Despite facing personal struggles, differences and challenges along the way, they gradually develop strong friendships through music. As their voices unite, the choir becomes a source of encouragement, confidence and hope, reminding everyone that togetherness can overcome many difficulties."
@@ -283,6 +309,8 @@ var nowshowing = [
         ageRating: "18",
         image: "../Images/Movies/now_showing/clayface.webp",
         status: "nowshowing",
+        
+        trailer: "../Videos/clayface.mp4",
 
         synopsisMobile: "A detective investigates gruesome murders linked to a mysterious figure known as Clayface.",
 
@@ -299,6 +327,8 @@ var nowshowing = [
         ageRating: "18",
         image: "../Images/Movies/now_showing/obsession.jpg",
         status: "nowshowing",
+
+        trailer: "../Videos/obsession.webm",
 
         synopsisMobile: "A psychological thriller exploring the dangerous consequences of desire, fixation and obsession.",
 

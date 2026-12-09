@@ -17,6 +17,47 @@ var reviews = getSavedReviews();
 // Current movie displayed on booking page
 var currentReviewMovie = "";
 
+// 2. Sample reviews for display only
+
+const sampleReviews = [
+
+    {
+        username: "Sarah",
+        movie: "Interstellar",
+        rating: 5,
+        experiences: ["Amazing", "Emotional"],
+        comment: "An incredible movie! The storyline was beautiful.",
+        date: "05/12/2026"
+    },
+
+    {
+        username: "Daniel",
+        movie: "Interstellar",
+        rating: 5,
+        experiences: ["Mind-blowing", "Exciting"],
+        comment: "The visuals and soundtrack were absolutely amazing!",
+        date: "04/12/2026"
+    },
+
+    {
+        username: "Emily",
+        movie: "Inside Out 2",
+        rating: 4,
+        experiences: ["Funny", "Heartwarming"],
+        comment: "A lovely movie with a meaningful message.",
+        date: "03/12/2026"
+    },
+
+    {
+        username: "Michael",
+        movie: "Moana 2",
+        rating: 4,
+        experiences: ["Fun", "Family-friendly"],
+        comment: "Really enjoyed watching this with my family!",
+        date: "02/12/2026"
+    }
+];
+
 // Get current logged-in user
 function getReviewUser() {
     return isLoggedIn ? me : {};
@@ -43,7 +84,7 @@ function standardiseReview(review) {
 // Make sure all reviews use the same format
 reviews = reviews.map(standardiseReview);
 
-// 2. Create review card
+// 3. Create review card
 function createReviewCard(review, index, clickable = true) {
 
     const card = document.createElement("div");
@@ -135,8 +176,7 @@ function createReviewCard(review, index, clickable = true) {
     // Show a delete button only on the user's own reviews
     const currentUser = getReviewUser();
 
-    if (currentUser.username &&
-        review.username === currentUser.username) {
+    if (currentUser.username && reviews.includes(review)) {
 
         const deleteBtn = document.createElement("button");
 
@@ -173,7 +213,7 @@ function createReviewCard(review, index, clickable = true) {
     return card;
 }
 
-// 3. Update rating summary
+// 4. Update rating summary
 function updateRatingSummary(filteredReviews) {
 
     const averageElement = document.getElementById("average-rating");
@@ -263,7 +303,7 @@ function updateRatingSummary(filteredReviews) {
     }
 }
 
-// 4. Booking page - specific movie
+// 5. Booking page - specific movie
 function displayMovieReviews(movieName) {
 
     const reviewList = document.getElementById("movie-reviews");
@@ -277,7 +317,9 @@ function displayMovieReviews(movieName) {
     reviewList.innerHTML = "";
 
     // Get reviews for selected movie
-    const filteredReviews = reviews.filter(function (review) {
+    const allReviews = [...reviews, ...sampleReviews];
+
+    const filteredReviews = allReviews.filter(function (review) {
         return review.movie === movieName;
     });
 
@@ -305,7 +347,7 @@ function displayMovieReviews(movieName) {
     }
 }
 
-// 5. Homepage - all reviews
+// 6. Homepage - all reviews
 function displayAllReviews() {
 
     const reviewList = document.getElementById("review-list");
@@ -317,7 +359,9 @@ function displayAllReviews() {
     reviewList.innerHTML = "";
 
     // Sort reviews from latest date to oldest date
-    const sortedReviews = [...reviews].sort(function (a, b) {
+    const allReviews = [...reviews, ...sampleReviews];
+
+    const sortedReviews = allReviews.sort(function (a, b) {
 
         const dateA = new Date(a.date.split("/").reverse().join("-"));
         const dateB = new Date(b.date.split("/").reverse().join("-"));
@@ -346,7 +390,7 @@ function displayAllReviews() {
     }
 }
 
-// 6. Initialise reviews
+// 7. Initialise reviews
 
 // Display reviews on the homepage
 displayAllReviews();
@@ -368,7 +412,7 @@ window.addEventListener("storage", function (event) {
     }
 });
 
-// 7. Homepage review scroll buttons
+// 8. Homepage review scroll buttons
 
 const reviewWrapper = document.getElementById("review-scroll");
 
@@ -398,3 +442,5 @@ if (reviewWrapper) {
 
     });
 }
+
+

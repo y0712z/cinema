@@ -1,0 +1,158 @@
+/* =========================================================
+   Print stylesheet: gives a clean, black-on-white, ink-friendly
+   one-document version of the portfolio (File > Print).
+   ========================================================= */
+@page {
+    size: A4;
+    margin: 16mm;
+}
+
+:root,
+[data-theme="light"] {
+    --bg: #fff;
+    --surface: #fff;
+    --surface_2: #f2f2f2;
+    --line: #bbb;
+    --text: #000;
+    --muted: #333;
+    --gold_text: #000;
+}
+
+html {
+    font-size: 11pt;
+}
+
+body {
+    background: #fff !important;
+    color: #000 !important;
+    line-height: 1.4;
+}
+
+/* hide everything that is only useful on screen */
+.skip_link,
+.topbar,
+.filmstrip,
+.poster,
+.hero_buttons,
+.filters,
+.contact_row,
+.copy_note,
+.credits,
+.award_icon {
+    display: none !important;
+}
+
+.hero {
+    background: none !important;
+}
+
+.hero_grid,
+.about_grid {
+    display: block;
+    padding: 0 0 8mm;
+}
+
+.section {
+    padding: 0 0 8mm;
+    max-width: none;
+}
+
+.js .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+}
+
+.hero h1 {
+    font-size: 28pt;
+}
+
+.section_title {
+    margin-bottom: 4mm;
+    padding-bottom: 2mm;
+    border-bottom: 2px solid #000;
+    font-size: 16pt;
+}
+
+/* cards become plain bordered boxes and never split across pages */
+.facts,
+.tl_item,
+.skill_card,
+.project,
+.award,
+.doc,
+.contact_card {
+    background: #fff !important;
+    border: 1px solid #999 !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+}
+
+.timeline {
+    border-left: 2px solid #000;
+}
+
+.tl_item::before {
+    background: #000;
+    border-color: #fff;
+}
+
+.skills_grid,
+.project_grid,
+.award_grid,
+.doc_list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5mm;
+}
+
+.project_art {
+    display: none;
+}
+
+/* keep the skill bars visible on paper */
+.bar {
+    background: #ddd !important;
+    border: 1px solid #888;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+}
+
+.bar_fill {
+    background: #000 !important;
+    animation: none !important;
+    transform: none !important;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+}
+
+.ring {
+    animation: none !important;
+    --p: var(--level);
+    background:
+        radial-gradient(closest-side, #fff 76%, transparent 78%),
+        conic-gradient(#000 calc(var(--p) * 1%), #ddd 0) !important;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+}
+
+/* print the address of every link so the reader can still find it */
+a[href^="http"]::after,
+a[href^="mailto"]::after {
+    content: " (" attr(href) ")";
+    font-size: 9pt;
+    word-break: break-all;
+}
+
+a {
+    color: #000 !important;
+    text-decoration: underline;
+}
+
+.nav a::after {
+    content: none;
+}
+
+h2,
+h3 {
+    break-after: avoid;
+}

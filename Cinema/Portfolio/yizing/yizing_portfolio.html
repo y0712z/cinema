@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Koo Yi Zing | Portfolio</title>
+    <meta name="description" content="Portfolio of Koo Yi Zing, front-end web developer on the Cineverse team.">
+    <link rel="stylesheet" href="yizing_portfolio.css">
+    <link rel="stylesheet" href="yizing_portfolio_print.css" media="print">
+    <script>document.documentElement.classList.add("js");</script>
+    <script src="yizing_portfolio.js" defer></script>
+</head>
+<body>
+    <a class="skip_link" href="#main">Skip to content</a>
+    <div class="reel_progress" id="reel_progress" aria-hidden="true"></div>
+
+    <header class="topbar">
+        <a class="back_link" href="team.html">&larr; Team</a>
+        <nav class="nav" aria-label="Portfolio sections">
+            <a href="#about">Synopsis</a>
+            <a href="#education">Education</a>
+            <a href="#skills">Skills</a>
+            <a href="#languages">Languages</a>
+            <a href="#learning">Learning</a>
+            <a href="#projects">Projects</a>
+            <a href="#achievements">Awards</a>
+            <a href="#experience">Experience</a>
+            <a href="#documents">Documents</a>
+            <a href="#contact">Contact</a>
+        </nav>
+        <button class="theme_toggle" id="theme_toggle" type="button" aria-label="Switch to light mode">Light mode</button>
+    </header>
+
+    <main id="main">
+
+        <!-- HERO: the title card -->
+        <section class="hero" id="hero">
+            <div class="filmstrip" aria-hidden="true"></div>
+            <div class="hero_grid">
+                <div class="hero_text">
+                    <p class="now_showing">Now showing</p>
+                    <h1>Koo Yi Zing</h1>
+                    <p class="role">Front-End Web Developer &middot; Cineverse Team</p>
+                    <p class="tagline">Turning ideas into fast, accessible and good-looking websites that work on every screen.</p>
+                    <div class="hero_buttons">
+                        <a class="btn btn_gold" href="cv/Aisyah-Rahman-CV.pdf" download>Download CV (PDF)</a>
+                        <a class="btn btn_outline" href="#projects">See my projects</a>
+                    </div>
+                    <ul class="stats" aria-label="Quick facts">
+                        <li><b class="count" data-target="3">0</b><span>Featured projects</span></li>
+                        <li><b class="count" data-target="3">0</b><span>Awards</span></li>
+                        <li><b class="count" data-target="18">0</b><span>Months of coding</span></li>
+                    </ul>
+                </div>
+
+                <div class="poster">
+                    <div class="poster_sun" aria-hidden="true"></div>
+                    <div class="poster_person">
+                        <img src="yizing_photo.jpeg" alt="Portrait of Koo Yi Zing" width="640" height="640">
+                    </div>
+                    <div class="poster_credits" aria-hidden="true"><span>Starring</span><b>Koo Yi Zing</b></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT -->
+        <section class="section reveal" id="about">
+            <h2 class="section_title"><span>01</span> Synopsis</h2>
+            <div class="about_grid">
+                <div class="bio">
+                    <p>I am a second-year computer science student who loves building websites that are quick, accessible and easy to use. I work with HTML, CSS and JavaScript, and I care about clean layouts that look right on a phone, a tablet and a desktop.</p>
+                    <p>In our Cineverse team project I am responsible for the booking pages, the cinema hall logos and the responsive layouts. I enjoy turning a rough idea into a working page and then polishing the small details.</p>
+                </div>
+                <dl class="facts">
+                    <div><dt>Location</dt><dd>Selangor, Malaysia</dd></div>
+                    <div><dt>Languages</dt><dd>English, Bahasa Melayu, Mandarin, Hokkien</dd></div>
+                    <div><dt>Interests</dt><dd>UI design, movies, accessibility</dd></div>
+                    <div><dt>Email</dt><dd><a href="mailto:kyzing.0712@gmail.com">kyzing.0712@gmail.com</a></dd></div>
+                </dl>
+            </div>
+        </section>
+
+        <!-- EDUCATION -->
+        <section class="section reveal" id="education">
+            <h2 class="section_title"><span>02</span> Education</h2>
+            <ol class="timeline">
+                <li class="tl_item">
+                    <span class="tl_date">Sep 2025 &ndash; Present</span>
+                    <h3>Bachelor of Computer Science (Hons)</h3>
+                    <p class="tl_place">Cineverse Institute of Technology</p>
+                    <p>CGPA 3.78. Modules: Web Fundamentals, Data Structures, Database Systems.</p>
+                </li>
+                <li class="tl_item">
+                    <span class="tl_date">Jan 2024 &ndash; Aug 2025</span>
+                    <h3>Foundation in Information Technology</h3>
+                    <p class="tl_place">Cineverse Institute of Technology</p>
+                    <p>CGPA 3.85. Dean&rsquo;s List in two semesters.</p>
+                </li>
+                <li class="tl_item">
+                    <span class="tl_date">2023</span>
+                    <h3>Malaysian Certificate of Education (SPM)</h3>
+                    <p class="tl_place">Secondary school</p>
+                    <p>6A, 3B. Prefect and IT club member.</p>
+                </li>
+            </ol>
+        </section>
+
+        <!-- SKILLS -->
+        <section class="section reveal" id="skills">
+            <h2 class="section_title"><span>03</span> Skills</h2>
+            <div class="skills_grid">
+                <div class="skill_card">
+                    <h3>Front-end</h3>
+                    <ul class="bars">
+                        <li style="--level: 90; --i: 0"><div class="bar_head"><span>HTML5</span><span>90%</span></div><div class="bar"><span class="bar_fill"></span></div></li>
+                        <li style="--level: 85; --i: 1"><div class="bar_head"><span>CSS3 (Grid and Flexbox)</span><span>85%</span></div><div class="bar"><span class="bar_fill"></span></div></li>
+                        <li style="--level: 70; --i: 2"><div class="bar_head"><span>JavaScript</span><span>70%</span></div><div class="bar"><span class="bar_fill"></span></div></li>
+                        <li style="--level: 85; --i: 3"><div class="bar_head"><span>Responsive design</span><span>85%</span></div><div class="bar"><span class="bar_fill"></span></div></li>
+                    </ul>
+                </div>
+                <div class="skill_card">
+                    <h3>Tools</h3>
+                    <ul class="bars">
+                        <li style="--level: 90; --i: 0"><div class="bar_head"><span>VS Code</span><span>90%</span></div><div class="bar"><span class="bar_fill"></span></div></li>
+                        <li style="--level: 70; --i: 1"><div class="bar_head"><span>Git and GitHub</span><span>70%</span></div><div class="bar"><span class="bar_fill"></span></div></li>
+                        <li style="--level: 60; --i: 2"><div class="bar_head"><span>Figma</span><span>60%</span></div><div class="bar"><span class="bar_fill"></span></div></li>
+                        <li style="--level: 65; --i: 3"><div class="bar_head"><span>Accessibility checks</span><span>65%</span></div><div class="bar"><span class="bar_fill"></span></div></li>
+                    </ul>
+                </div>
+                <div class="skill_card">
+                    <h3>Working style</h3>
+                    <ul class="rings">
+                        <li style="--level: 90"><div class="ring"><b>90%</b></div><span>Teamwork</span></li>
+                        <li style="--level: 80"><div class="ring"><b>80%</b></div><span>Communication</span></li>
+                        <li style="--level: 85"><div class="ring"><b>85%</b></div><span>Problem solving</span></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- LANGUAGES -->
+        <section class="section reveal" id="languages">
+            <h2 class="section_title"><span>04</span> Languages</h2>
+            <p class="section_intro">The languages I use to study, work in a team and write code comments. Press the button on a ticket to switch the subtitles on.</p>
+            <div class="lang_grid">
+                <article class="ticket">
+                    <div class="ticket_main">
+                        <p class="ticket_label">Audio track 1</p>
+                        <h3 lang="ms">Bahasa Melayu</h3>
+                        <p class="ticket_level">Native</p>
+                        <div class="dots" role="img" aria-label="Proficiency: 5 out of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
+                        <p class="ticket_use">Home, friends, family and most of my team chats.</p>
+                    </div>
+                    <div class="ticket_stub">
+                        <button class="subtitle_btn" type="button" aria-pressed="false">English subtitles</button>
+                        <p class="subtitle" lang="ms" data-original="Apa khabar? Saya Aisyah." data-alt="How are you? I am Aisyah." data-alt-lang="en">Apa khabar? Saya Aisyah.</p>
+                    </div>
+                </article>
+                <article class="ticket">
+                    <div class="ticket_main">
+                        <p class="ticket_label">Audio track 2</p>
+                        <h3 lang="en">English</h3>
+                        <p class="ticket_level">Fluent</p>
+                        <div class="dots" role="img" aria-label="Proficiency: 4 out of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>
+                        <p class="ticket_use">Lectures, assignments, documentation and presentations.</p>
+                    </div>
+                    <div class="ticket_stub">
+                        <button class="subtitle_btn" type="button" aria-pressed="false">Sarikata Melayu</button>
+                        <p class="subtitle" lang="en" data-original="Hello! I build responsive websites." data-alt="Helo! Saya membina laman web responsif." data-alt-lang="ms">Hello! I build responsive websites.</p>
+                    </div>
+                </article>
+                <article class="ticket">
+                    <div class="ticket_main">
+                        <p class="ticket_label">Audio track 3</p>
+                        <h3 lang="zh-Hans">Mandarin</h3>
+                        <p class="ticket_level">Fluent</p>
+                        <div class="dots" role="img" aria-label="Proficiency: 4 out of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>
+                        <p class="ticket_use">Family, friends and the Chinese community around me.</p>
+                    </div>
+                    <div class="ticket_stub">
+                        <button class="subtitle_btn" type="button" aria-pressed="false">English subtitles</button>
+                        <p class="subtitle" lang="zh-Hans" data-original="你好！很高兴认识你。" data-alt="Hello! Nice to meet you." data-alt-lang="en">你好！很高兴认识你。</p>
+                    </div>
+                </article>
+                <article class="ticket">
+                    <div class="ticket_main">
+                        <p class="ticket_label">Audio track 4</p>
+                        <h3 lang="nan">Hokkien</h3>
+                        <p class="ticket_level">Conversational</p>
+                        <div class="dots" role="img" aria-label="Proficiency: 3 out of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div>
+                        <p class="ticket_use">Everyday talk with relatives and at community events.</p>
+                    </div>
+                    <div class="ticket_stub">
+                        <button class="subtitle_btn" type="button" aria-pressed="false">English subtitles</button>
+                        <p class="subtitle" lang="nan" data-original="Lí hó! Lí chia̍h-pá--bōe?" data-alt="Hello! Have you eaten yet?" data-alt-lang="en">Lí hó! Lí chia̍h-pá--bōe?</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- LEARNING -->
+        <section class="section reveal" id="learning">
+            <h2 class="section_title"><span>05</span> Coming soon</h2>
+            <p class="section_intro">What I am learning next. Each trailer shows how far along I am.</p>
+            <div class="trailer_grid">
+                <article class="trailer" style="--progress: 55">
+                    <p class="trailer_tag">In progress</p>
+                    <h3>Advanced JavaScript</h3>
+                    <p>Async code, fetch and working with APIs, so my pages can load real data.</p>
+                    <div class="trailer_bar" role="img" aria-label="55% complete"><span></span></div>
+                </article>
+                <article class="trailer" style="--progress: 40">
+                    <p class="trailer_tag">In progress</p>
+                    <h3>Git team workflow</h3>
+                    <p>Branches, pull requests and resolving merge conflicts with my Cineverse teammates.</p>
+                    <div class="trailer_bar" role="img" aria-label="40% complete"><span></span></div>
+                </article>
+                <article class="trailer" style="--progress: 25">
+                    <p class="trailer_tag">Up next</p>
+                    <h3>Figma prototyping</h3>
+                    <p>Clickable prototypes and design systems before I write any code.</p>
+                    <div class="trailer_bar" role="img" aria-label="25% complete"><span></span></div>
+                </article>
+                <article class="trailer" style="--progress: 15">
+                    <p class="trailer_tag">Up next</p>
+                    <h3>WCAG accessibility audits</h3>
+                    <p>Testing with a screen reader and keyboard, and fixing what I find.</p>
+                    <div class="trailer_bar" role="img" aria-label="15% complete"><span></span></div>
+                </article>
+            </div>
+        </section>
+
+        <!-- PROJECTS -->
+        <section class="section reveal" id="projects">
+            <h2 class="section_title"><span>06</span> Featured projects</h2>
+            <div class="filters" role="group" aria-label="Filter projects">
+                <button class="chip is_active" type="button" data-filter="all" aria-pressed="true">All</button>
+                <button class="chip" type="button" data-filter="web" aria-pressed="false">Web pages</button>
+                <button class="chip" type="button" data-filter="design" aria-pressed="false">Design</button>
+            </div>
+            <div class="project_grid">
+                <article class="project" data-cat="web">
+                    <div class="project_art art_red" aria-hidden="true"></div>
+                    <div class="project_body">
+                        <h3>Cineverse Booking Page</h3>
+                        <p>A responsive cinema booking site with search, filters, reviews, showtimes and dark and light mode.</p>
+                        <ul class="tags"><li>HTML</li><li>CSS Grid</li><li>JavaScript</li></ul>
+                        <div class="links">
+                            <a href="projects/cineverse-booking/index.html" target="_blank" rel="noopener">Live demo</a>
+                            <a href="projects/cineverse-booking.zip" download>Source code (ZIP)</a>
+                        </div>
+                    </div>
+                </article>
+                <article class="project" data-cat="web design">
+                    <div class="project_art art_navy" aria-hidden="true"></div>
+                    <div class="project_body">
+                        <h3>Movie Header Component</h3>
+                        <p>A movie header with a blurred poster background, an age rating icon and a layout that adapts to phones.</p>
+                        <ul class="tags"><li>HTML</li><li>Flexbox</li><li>CSS</li></ul>
+                        <div class="links">
+                            <a href="projects/movie-header/movie_header.html" target="_blank" rel="noopener">Live demo</a>
+                            <a href="projects/movie-header/movie_header.css" target="_blank" rel="noopener">View CSS</a>
+                        </div>
+                    </div>
+                </article>
+                <article class="project" data-cat="design">
+                    <div class="project_art art_teal" aria-hidden="true"></div>
+                    <div class="project_body">
+                        <h3>Cinema Hall Logo Set</h3>
+                        <p>Four original SVG logos for the Dolby Atmos, IMAX, ScreenX and Junior halls in light and dark versions.</p>
+                        <ul class="tags"><li>SVG</li><li>Branding</li></ul>
+                        <div class="links">
+                            <a href="projects/hall-logos/index.html" target="_blank" rel="noopener">View gallery</a>
+                            <a href="projects/hall-logos.zip" download>Download SVGs</a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- ACHIEVEMENTS -->
+        <section class="section reveal" id="achievements">
+            <h2 class="section_title"><span>07</span> Awards and achievements</h2>
+            <div class="award_grid">
+                <article class="award">
+                    <div class="award_icon" aria-hidden="true">&#9733;</div>
+                    <h3>Web Development Hackathon</h3>
+                    <p>2nd runner-up &middot; 2026</p>
+                    <a href="docs/certificate-hackathon.pdf" target="_blank" rel="noopener">View certificate (PDF)</a>
+                </article>
+                <article class="award">
+                    <div class="award_icon" aria-hidden="true">&#9733;</div>
+                    <h3>Dean&rsquo;s List</h3>
+                    <p>Foundation, Semester 2 &middot; 2025</p>
+                    <a href="docs/certificate-deans-list.pdf" target="_blank" rel="noopener">View certificate (PDF)</a>
+                </article>
+                <article class="award">
+                    <div class="award_icon" aria-hidden="true">&#9733;</div>
+                    <h3>Responsive Web Design Certification</h3>
+                    <p>Online course &middot; 2025</p>
+                    <a href="docs/certificate-responsive-web-design.pdf" target="_blank" rel="noopener">View certificate (PDF)</a>
+                </article>
+            </div>
+        </section>
+
+        <!-- EXPERIENCE + LINKEDIN -->
+        <section class="section reveal" id="experience">
+            <h2 class="section_title"><span>08</span> Experience &amp; LinkedIn</h2>
+            <div class="linkedin_card">
+                <div class="li_badge" aria-hidden="true">in</div>
+                <div class="li_text">
+                    <h3>Professional profile</h3>
+                    <p>Work experience, endorsements and recommendations are kept up to date on LinkedIn.</p>
+                </div>
+                <a class="btn btn_gold" href="https://www.linkedin.com/in/yi-zing-koo-89873840b/" target="_blank" rel="noopener">View LinkedIn profile</a>
+            </div>
+            <div class="exp_groups" id="exp_groups" hidden></div>
+        </section>
+
+        <!-- DOCUMENTS -->
+        <section class="section reveal" id="documents">
+            <h2 class="section_title"><span>09</span> Documents</h2>
+            <ul class="doc_list">
+                <li><a class="doc" href="cv/Aisyah-Rahman-CV.pdf" download><span class="doc_icon">PDF</span><span><b>Curriculum Vitae</b><small>Contact, education, skills, projects and achievements</small></span></a></li>
+                <li><a class="doc" href="docs/fia_transcript.pdf" target="_blank" rel="noopener"><span class="doc_icon">PDF</span><span><b>Academic transcript</b><small>Foundation in Arts</small></span></a></li>
+                <li><a class="doc" href="docs/project-report.pdf" target="_blank" rel="noopener"><span class="doc_icon">PDF</span><span><b>Project report</b><small>Cineverse Booking Page: design and testing</small></span></a></li>
+            </ul>
+        </section>
+
+        <!-- CONTACT -->
+        <section class="section reveal contact" id="contact">
+            <h2 class="section_title"><span>10</span> Get in touch</h2>
+            <div class="contact_layout">
+            <div class="contact_card">
+                <p>Have a project in mind or want to work together? Send me a message.</p>
+                <div class="contact_row">
+                    <a class="btn btn_gold" href="mailto:aisyah.rahman@example.com">Email me</a>
+                    <button class="btn btn_outline" type="button" id="copy_email">Copy email address</button>
+                    <a class="btn btn_outline" href="https://www.linkedin.com/in/yi-zing-koo-89873840b/" target="_blank" rel="noopener">LinkedIn</a>
+                    <a class="btn btn_outline" href="tel:+60123456789">Call +60 12-345 6789</a>
+                </div>
+                <p class="copy_note" id="copy_note" role="status"></p>
+            </div>
+
+            <form class="contact_form" id="contact_form" novalidate>
+                <h3>Send a Message</h3>
+                <div class="form_row">
+                    <div class="field">
+                        <label for="cf_name">Name *</label>
+                        <input id="cf_name" name="name" type="text" placeholder="Your full name" autocomplete="name" required>
+                    </div>
+                    <div class="field">
+                        <label for="cf_email">Email *</label>
+                        <input id="cf_email" name="email" type="email" placeholder="your.email@example.com" autocomplete="email" required>
+                    </div>
+                </div>
+                <div class="form_row">
+                <div class="field">
+                    <label for="cf_phone">Phone Number (Optional)</label>
+                    <div class="phone_row">
+                        <select id="cf_code" name="code" aria-label="Country code">
+                                <option value="+60" selected>MY +60</option>
+                                <option value="+65">SG +65</option>
+                                <option value="+62">ID +62</option>
+                                <option value="+673">BN +673</option>
+                                <option value="+66">TH +66</option>
+                                <option value="+63">PH +63</option>
+                                <option value="+84">VN +84</option>
+                                <option value="+86">CN +86</option>
+                                <option value="+852">HK +852</option>
+                                <option value="+81">JP +81</option>
+                                <option value="+82">KR +82</option>
+                                <option value="+91">IN +91</option>
+                                <option value="+92">PK +92</option>
+                                <option value="+880">BD +880</option>
+                                <option value="+61">AU +61</option>
+                                <option value="+64">NZ +64</option>
+                                <option value="+44">GB +44</option>
+                                <option value="+49">DE +49</option>
+                                <option value="+33">FR +33</option>
+                                <option value="+971">AE +971</option>
+                                <option value="+1">US +1</option>
+                        </select>
+                        <input id="cf_phone" name="phone" type="tel" inputmode="tel" placeholder="123456789" autocomplete="tel-national">
+                    </div>
+                    <small>We support phone numbers from all countries worldwide</small>
+                </div>
+                <div class="field">
+                    <label for="cf_subject">Subject</label>
+                    <input id="cf_subject" name="subject" type="text" placeholder="Brief subject of your inquiry">
+                </div>
+                </div>
+                <div class="field">
+                    <label for="cf_message">Message *</label>
+                    <textarea id="cf_message" name="message" rows="6" placeholder="Please describe how I can help you..." required></textarea>
+                </div>
+                <button class="btn btn_gold form_submit" type="submit">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg>
+                    Send Message
+                </button>
+                <p class="form_note" id="form_note" role="status"></p>
+            </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="credits">
+        <p>The End &middot; Directed by Aisyah Rahman &middot; Cineverse Team</p>
+    </footer>
+
+</body>
+</html>

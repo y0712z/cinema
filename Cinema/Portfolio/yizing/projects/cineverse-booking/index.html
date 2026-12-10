@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cineverse · Movies</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <a class="logo" href="#movies">CINEVERSE.</a>
+
+  <div class="searchwrap" id="searchWrap">
+    <label class="search">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <input id="search" type="search" placeholder="Search movies or genres" autocomplete="off" aria-label="Search movies">
+    </label>
+    <button class="filterbtn" id="filterBtn" type="button" aria-expanded="false" aria-controls="filters" aria-label="Filters">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/><circle cx="16" cy="7" r="2.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8" cy="17" r="2.2" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+      <span class="badge" id="filterCount" hidden>0</span>
+    </button>
+  </div>
+
+  <a class="back" id="backLink" href="#movies" hidden>&larr; All movies</a>
+
+  <button class="theme" type="button" id="theme" aria-label="Switch to light mode">Light mode</button>
+  <button class="btn-gold signin" type="button">Sign in</button>
+</header>
+
+<!-- HOME: filters, hall types, gallery -->
+<div id="viewHome">
+  <section class="filters" id="filters" hidden aria-label="Filters"></section>
+
+  <nav class="htabs" id="htabs" aria-label="Hall types"></nav>
+
+  <section class="galwrap" aria-label="Movies">
+    <div class="galhead"><h1>Now showing</h1><span id="count"></span></div>
+    <div class="active" id="active"></div>
+    <div class="gallery" id="gallery"></div>
+  </section>
+</div>
+
+<!-- BOOKING: opens when a movie is clicked -->
+<div id="viewBooking" hidden>
+  <section class="film" aria-label="Selected film">
+    <div class="poster lg" id="poster" role="img" aria-label="Film poster"></div>
+    <div class="filminfo">
+      <h1 id="filmTitle"></h1>
+      <p id="filmMeta"></p>
+      <div class="tags" id="filmTags"></div>
+      <p class="synopsis" id="filmAbout"></p>
+      <button class="btn-gold" type="button" id="jumpBook">Book tickets &darr;</button>
+    </div>
+  </section>
+
+  <section class="reviews" id="reviews" aria-label="Reviews"></section>
+
+  <div id="showtimes"></div>
+  <div class="dates" role="tablist" aria-label="Choose a date" id="dates"></div>
+
+  <main class="layout">
+    <aside class="side" aria-label="Cinemas">
+      <h2>Klang Valley</h2>
+      <ul class="cinemas" id="cinemas"></ul>
+    </aside>
+
+    <section aria-live="polite">
+      <div class="main-head">
+        <h2 id="cinemaTitle"></h2>
+        <div class="legend" aria-label="Seat availability key">
+          <span class="a"><i></i>Available</span>
+          <span class="s"><i></i>Selling fast</span>
+          <span class="x"><i></i>Sold out</span>
+        </div>
+      </div>
+      <div id="formats"></div>
+      <article class="details" id="details" aria-label="Cinema details"></article>
+    </section>
+  </main>
+</div>
+
+<div class="bar" id="bar" role="region" aria-label="Your selection">
+  <div class="sum"><b id="sumTitle"></b><span id="sumMeta"></span></div>
+  <button class="clear" type="button" id="clear">Clear</button>
+  <button class="btn-gold" type="button" id="go">Choose seats</button>
+</div>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script src="logos.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

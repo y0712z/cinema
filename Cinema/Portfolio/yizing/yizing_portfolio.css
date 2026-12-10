@@ -1,0 +1,1407 @@
+/* =========================================================
+   Cineverse portfolio: screen styles
+   Techniques: custom properties, Grid, Flexbox, animations,
+   transitions, conic-gradient rings, clamp(), scroll-driven
+   animation (with a safe fallback).
+   ========================================================= */
+
+/* ---------- 1. CUSTOM PROPERTIES (theme) ---------- */
+:root {
+    --bg: #0F0F17;
+    --surface: #1C1C27;
+    --surface_2: #262634;
+    --line: #2E2E3E;
+    --text: #F7F4EF;
+    --muted: #9A9AAB;
+    --gold: #E8B66A;
+    --gold_text: #E8B66A;
+    --rose: #B94654;
+    --teal: #3FB5A8;
+    --radius: 18px;
+    --gap: clamp(16px, 3vw, 32px);
+    --max_width: 1120px;
+    --font_display: Georgia, "Times New Roman", serif;
+    --font_body: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+    --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+[data-theme="light"] {
+    --bg: #F7F4EF;
+    --surface: #FFFFFF;
+    --surface_2: #EFEAE0;
+    --line: #DCD5C6;
+    --text: #1B1B26;
+    --muted: #5E5E70;
+    --gold_text: #8A5A0C;
+    --teal: #1F7A72;
+}
+
+/* ---------- 2. BASE ---------- */
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    margin: 0;
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: var(--font_body);
+    line-height: 1.6;
+    transition: background-color 0.4s, color 0.4s;
+}
+
+a {
+    color: var(--gold_text);
+}
+
+
+:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 3px;
+}
+
+.skip_link {
+    position: absolute;
+    left: 16px;
+    top: -60px;
+    z-index: 100;
+    padding: 10px 16px;
+    background: var(--gold);
+    color: #0F0F17;
+    border-radius: 8px;
+    transition: top 0.2s;
+}
+
+.skip_link:focus {
+    top: 12px;
+}
+
+/* ---------- 3. TOP BAR (Flexbox) ---------- */
+.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 12px var(--gap);
+    background: color-mix(in srgb, var(--bg) 85%, transparent);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+}
+
+.back_link {
+    flex: none;
+    padding: 8px 14px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 600;
+    transition: border-color 0.2s, transform 0.2s;
+}
+
+.back_link:hover {
+    border-color: var(--gold);
+    transform: translateX(-3px);
+}
+
+.nav {
+    display: flex;
+    flex: 1;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.nav a {
+    flex: none;
+    padding: 8px 14px;
+    border-radius: 20px;
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.nav a:hover,
+.nav a[aria-current="true"] {
+    background: var(--surface_2);
+    color: var(--text);
+}
+
+.theme_toggle {
+    flex: none;
+    padding: 8px 14px;
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.2s;
+}
+
+.theme_toggle:hover {
+    border-color: var(--gold);
+}
+
+/* ---------- 4. HERO (Grid + projector spotlight) ---------- */
+.hero {
+    --mx: 75%;
+    --my: 35%;
+    background:
+        radial-gradient(520px circle at var(--mx) var(--my), color-mix(in srgb, var(--gold) 22%, transparent), transparent 60%),
+        var(--bg);
+}
+
+.filmstrip {
+    height: 26px;
+    background:
+        repeating-linear-gradient(90deg, var(--surface_2) 0 16px, transparent 16px 30px) center / 100% 12px no-repeat,
+        #000;
+    animation: strip_move 8s linear infinite;
+}
+
+@keyframes strip_move {
+    from { background-position: 0 center, 0 0; }
+    to { background-position: -30px center, 0 0; }
+}
+
+.hero_grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+    align-items: center;
+    gap: var(--gap);
+    max-width: var(--max_width);
+    margin: 0 auto;
+    padding: clamp(32px, 6vw, 72px) var(--gap);
+}
+
+.now_showing {
+    margin: 0 0 8px;
+    color: var(--gold_text);
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-size: 14px;
+    animation: flicker 3s infinite;
+}
+
+@keyframes flicker {
+    0%, 100% { opacity: 1; }
+    92% { opacity: 1; }
+    94% { opacity: 0.4; }
+    96% { opacity: 1; }
+    98% { opacity: 0.6; }
+}
+
+.hero h1 {
+    margin: 0;
+    font-family: var(--font_display);
+    font-size: clamp(40px, 7vw, 76px);
+    line-height: 1.05;
+}
+
+.role {
+    margin: 10px 0 0;
+    color: var(--gold_text);
+    font-weight: 600;
+    font-size: clamp(16px, 2vw, 20px);
+}
+
+.tagline {
+    max-width: 52ch;
+    color: var(--muted);
+    font-size: 18px;
+}
+
+.hero_buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 24px 0;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    padding: 0 24px;
+    border-radius: 12px;
+    font: inherit;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.2s var(--ease), box-shadow 0.2s, background-color 0.2s;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+}
+
+.btn_gold {
+    background: var(--gold);
+    color: #0F0F17;
+    border: 0;
+}
+
+.btn_gold:hover {
+    box-shadow: 0 8px 24px color-mix(in srgb, var(--gold) 45%, transparent);
+}
+
+.btn_outline {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--muted);
+}
+
+.btn_outline:hover {
+    border-color: var(--gold);
+}
+
+.stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 32px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.stats li {
+    display: flex;
+    flex-direction: column;
+}
+
+.stats b {
+    color: var(--gold_text);
+    font-family: var(--font_display);
+    font-size: 34px;
+    line-height: 1.1;
+}
+
+.stats span {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* the film poster */
+.poster {
+    position: relative;
+    justify-self: center;
+    width: min(100%, 320px);
+    aspect-ratio: 2 / 3;
+    overflow: hidden;
+    border-radius: var(--radius);
+    background: linear-gradient(160deg, #22305A, #5B3A6E 55%, #B94654);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    transform: rotate(2deg);
+    transition: transform 0.5s var(--ease);
+}
+
+.poster:hover {
+    transform: rotate(0) scale(1.03);
+}
+
+.poster_sun {
+    position: absolute;
+    top: 14%;
+    left: 50%;
+    width: 46%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--gold);
+    transform: translateX(-50%);
+    animation: sun_pulse 5s ease-in-out infinite;
+}
+
+@keyframes sun_pulse {
+    50% { box-shadow: 0 0 60px 10px color-mix(in srgb, var(--gold) 55%, transparent); }
+}
+
+/* your photo: same size and position as the sample silhouette */
+.poster_person {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    overflow: hidden;
+    inset: 0; 
+}
+
+.poster_person img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;   /* change to "center 15%" if your face is cut off */
+}
+
+/* soft dark fade so the name stays readable on top of the photo */
+.poster_person::after {
+    content: "";
+    position: absolute;
+    inset: 55% 0 0;
+    background: linear-gradient(to top, rgba(8, 8, 14, 0.8), transparent);
+    pointer-events: none;
+}
+
+.poster_credits {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 14px;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: #F7F4EF;
+    text-align: center;
+}
+
+.poster_credits span {
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    opacity: 0.8;
+}
+
+.poster_credits b {
+    font-family: var(--font_display);
+    font-size: 20px;
+}
+
+/* ---------- 5. SECTIONS ---------- */
+.section {
+    max-width: var(--max_width);
+    margin: 0 auto;
+    padding: clamp(40px, 6vw, 72px) var(--gap);
+}
+
+.section_title {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    margin: 0 0 28px;
+    font-family: var(--font_display);
+    font-size: clamp(28px, 4vw, 40px);
+}
+
+.section_title span {
+    color: var(--gold_text);
+    font-family: var(--font_body);
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+}
+
+/* scroll reveal (only hidden when JavaScript is running) */
+.js .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
+}
+
+.js .reveal.in_view {
+    opacity: 1;
+    transform: none;
+}
+
+/* ---------- 6. ABOUT (Grid) ---------- */
+.about_grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    gap: var(--gap);
+    align-items: start;
+}
+
+.bio p {
+    margin: 0 0 16px;
+    font-size: 18px;
+}
+
+.facts {
+    display: grid;
+    gap: 14px;
+    margin: 0;
+    padding: 24px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+}
+
+.facts dt {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.facts dd {
+    margin: 0;
+    font-weight: 600;
+}
+
+/* ---------- 7. EDUCATION (timeline) ---------- */
+.timeline {
+    position: relative;
+    margin: 0;
+    padding: 0 0 0 32px;
+    list-style: none;
+    border-left: 2px solid var(--line);
+}
+
+.tl_item {
+    position: relative;
+    margin-bottom: 28px;
+    padding: 20px 24px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    transition: transform 0.25s var(--ease), border-color 0.25s;
+}
+
+.tl_item::before {
+    content: "";
+    position: absolute;
+    left: -42px;
+    top: 26px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--gold);
+    border: 4px solid var(--bg);
+}
+
+.tl_item:hover {
+    transform: translateX(6px);
+    border-color: var(--gold);
+}
+
+.tl_date {
+    color: var(--gold_text);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.tl_item h3 {
+    margin: 4px 0 0;
+    font-size: 20px;
+}
+
+.tl_place {
+    margin: 0 0 6px;
+    color: var(--muted);
+    font-weight: 600;
+}
+
+.tl_item p:last-child {
+    margin: 0;
+}
+
+/* ---------- 8. SKILLS (CSS-only progress bars and rings) ---------- */
+.skills_grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--gap);
+}
+
+.skill_card {
+    padding: 26px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+}
+
+.skill_card h3 {
+    margin: 0 0 20px;
+    font-size: 20px;
+}
+
+.bars {
+    display: grid;
+    gap: 18px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.bar_head {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 6px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.bar_head span:last-child {
+    color: var(--gold_text);
+}
+
+.bar {
+    height: 12px;
+    overflow: hidden;
+    border-radius: 99px;
+    background: var(--line);
+}
+
+.bar_fill {
+    display: block;
+    width: calc(var(--level) * 1%);
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, var(--rose), var(--gold));
+    transform-origin: left;
+    animation: bar_grow 1.4s var(--ease) both;
+    animation-delay: calc(var(--i, 0) * 150ms);
+}
+
+@keyframes bar_grow {
+    from { transform: scaleX(0); }
+}
+
+/* if the browser supports it, the bars fill when scrolled into view */
+@supports (animation-timeline: view()) {
+    .bar_fill {
+        animation: bar_grow linear both;
+        animation-timeline: view();
+        animation-range: entry 10% entry 80%;
+    }
+}
+
+.rings {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    text-align: center;
+}
+
+.rings li {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+@property --p {
+    syntax: "<number>";
+    initial-value: 0;
+    inherits: false;
+}
+
+.ring {
+    --p: var(--level);
+    display: grid;
+    place-items: center;
+    width: 84px;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background:
+        radial-gradient(closest-side, var(--surface) 76%, transparent 78%),
+        conic-gradient(var(--gold) calc(var(--p) * 1%), var(--line) 0);
+    animation: ring_fill 1.6s var(--ease) both;
+}
+
+.ring b {
+    color: var(--gold_text);
+    font-size: 16px;
+}
+
+@keyframes ring_fill {
+    from { --p: 0; }
+}
+
+/* ---------- 9. PROJECTS (Grid + filter) ---------- */
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 24px;
+}
+
+.chip {
+    min-height: 40px;
+    padding: 0 18px;
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--muted);
+    border-radius: 20px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.chip:hover {
+    border-color: var(--gold);
+}
+
+.chip.is_active {
+    background: var(--gold);
+    color: #0F0F17;
+    border-color: var(--gold);
+}
+
+.project_grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: var(--gap);
+}
+
+.project {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    animation: card_in 0.5s var(--ease) both;
+    transition: transform 0.3s var(--ease), box-shadow 0.3s, border-color 0.3s;
+}
+
+.project:hover {
+    transform: translateY(-8px);
+    border-color: var(--gold);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.3);
+}
+
+@keyframes card_in {
+    from { opacity: 0; transform: scale(0.96); }
+}
+
+.project[hidden] {
+    display: none;
+}
+
+.project_art {
+    position: relative;
+    height: 150px;
+    overflow: hidden;
+}
+
+.project_art::before {
+    content: "";
+    position: absolute;
+    top: 18%;
+    left: 50%;
+    width: 24%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--sun, #D4876A);
+    transform: translateX(-50%);
+}
+
+.project_art::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 62%;
+    background: #0F0F17;
+    clip-path: polygon(0 100%, 28% 20%, 48% 72%, 69% 0, 100% 100%);
+}
+
+.art_red { background: #B94654; --sun: #D4876A; }
+.art_navy { background: #22305A; --sun: #E8B66A; }
+.art_teal { background: #2A7F78; --sun: #F2E2C4; }
+
+.project_body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 10px;
+    padding: 22px;
+}
+
+.project_body h3 {
+    margin: 0;
+    font-size: 20px;
+}
+
+.project_body p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 15px;
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.tags li {
+    padding: 3px 12px;
+    background: var(--surface_2);
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    margin-top: auto;
+    padding-top: 6px;
+    font-weight: 700;
+}
+
+/* ---------- 10. AWARDS ---------- */
+.award_grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: var(--gap);
+}
+
+.award {
+    padding: 26px;
+    text-align: center;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    transition: transform 0.3s var(--ease), border-color 0.3s;
+}
+
+.award:hover {
+    transform: translateY(-6px);
+    border-color: var(--gold);
+}
+
+.award_icon {
+    display: grid;
+    place-items: center;
+    width: 64px;
+    aspect-ratio: 1;
+    margin: 0 auto 14px;
+    border-radius: 50%;
+    background: var(--gold);
+    color: #0F0F17;
+    font-size: 30px;
+    transition: transform 0.6s var(--ease);
+}
+
+.award:hover .award_icon {
+    transform: rotateY(360deg);
+}
+
+.award h3 {
+    margin: 0;
+    font-size: 19px;
+}
+
+.award p {
+    margin: 4px 0 12px;
+    color: var(--muted);
+}
+
+.award a {
+    font-weight: 700;
+}
+
+/* ---------- 11. DOCUMENTS ---------- */
+.doc_list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.doc {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 20px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    color: var(--text);
+    text-decoration: none;
+    transition: border-color 0.2s, transform 0.2s;
+}
+
+.doc:hover {
+    border-color: var(--gold);
+    transform: translateX(6px);
+}
+
+.doc_icon {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 48px;
+    height: 56px;
+    background: var(--rose);
+    color: #fff;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.doc b {
+    display: block;
+}
+
+.doc small {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* ---------- 12. CONTACT + FOOTER ---------- */
+.contact_card {
+    padding: clamp(24px, 4vw, 40px);
+    background: linear-gradient(135deg, var(--surface), var(--surface_2));
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+}
+
+.contact_card p {
+    margin: 0 0 18px;
+    font-size: 18px;
+}
+
+.contact_row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.contact_card .copy_note {
+    min-height: 1.5em;
+    margin: 14px 0 0;
+    color: var(--gold_text);
+    font-size: 15px;
+}
+
+.credits {
+    padding: 40px var(--gap);
+    text-align: center;
+    color: var(--muted);
+    border-top: 1px solid var(--line);
+}
+
+.credits p {
+    margin: 0;
+    letter-spacing: 0.08em;
+}
+
+/* ---------- 12b. LANGUAGES (cinema tickets) ---------- */
+.section_intro {
+    max-width: 60ch;
+    margin: -12px 0 24px;
+    color: var(--muted);
+}
+
+.lang_grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+    gap: var(--gap);
+}
+
+.ticket {
+    position: relative;
+    display: grid;
+    grid-template-rows: auto auto;
+    overflow: hidden;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    transition: border-color 0.3s;
+}
+
+.ticket:hover {
+    border-color: var(--gold);
+}
+
+.ticket_main {
+    padding: 24px 26px 22px;
+}
+
+.ticket_label {
+    margin: 0 0 4px;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.ticket_main h3 {
+    margin: 0;
+    font-family: var(--font_display);
+    font-size: 28px;
+}
+
+.ticket_level {
+    margin: 4px 0 10px;
+    color: var(--gold_text);
+    font-weight: 700;
+}
+
+.dots {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.dots i {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 2px solid var(--gold);
+}
+
+.dots i.on {
+    background: var(--gold);
+}
+
+.ticket_use {
+    margin: 0;
+    color: var(--muted);
+    font-size: 15px;
+}
+
+.ticket_stub {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 96px;
+    padding: 18px 26px;
+    background: var(--surface_2);
+    border-top: 2px dashed var(--line);
+}
+
+.subtitle_btn {
+    flex: none;
+    min-height: 40px;
+    padding: 0 16px;
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--muted);
+    border-radius: 20px;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.subtitle_btn:hover {
+    border-color: var(--gold);
+}
+
+.subtitle_btn[aria-pressed="true"] {
+    background: var(--gold);
+    color: #0F0F17;
+    border-color: var(--gold);
+}
+
+/* the two half-circle notches of a ticket */
+.ticket_stub::before,
+.ticket_stub::after {
+    content: "";
+    position: absolute;
+    top: -13px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 1px solid var(--line);
+}
+
+.ticket_stub::before { left: -13px; }
+.ticket_stub::after { right: -13px; }
+
+/* movie-style subtitle */
+.subtitle {
+    margin: 0;
+    padding: 6px 12px;
+    background: #000;
+    color: #fff;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.subtitle.is_english {
+    color: #F2D48F;
+}
+
+/* ---------- 12c. COMING SOON (trailer cards) ---------- */
+.trailer_grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: var(--gap);
+}
+
+.trailer {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 24px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-top: 6px solid var(--rose);
+    border-radius: var(--radius);
+}
+
+.trailer h3 {
+    margin: 0;
+    font-size: 20px;
+}
+
+.trailer p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 15px;
+}
+
+.trailer p.trailer_tag {
+    color: var(--gold_text);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.trailer_bar {
+    height: 8px;
+    margin-top: auto;
+    overflow: hidden;
+    border-radius: 99px;
+    background: var(--line);
+}
+
+.trailer_bar span {
+    display: block;
+    width: calc(var(--progress) * 1%);
+    height: 100%;
+    border-radius: inherit;
+    background: var(--teal);
+    transform-origin: left;
+    animation: bar_grow 1.2s var(--ease) both;
+}
+
+/* ---------- 12d. FILM-REEL SCROLL PROGRESS ---------- */
+.reel_progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 60;
+    width: 100%;
+    height: 4px;
+    background: var(--gold);
+    transform: scaleX(var(--scroll, 0));
+    transform-origin: left;
+}
+
+/* ---------- 12e. CONTACT FORM ---------- */
+.contact_form {
+    max-width: 680px;
+    margin: var(--gap) auto 0;
+    padding: clamp(18px, 2.5vw, 28px);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+}
+
+.contact_form h3 {
+    margin: 0 0 14px;
+    text-align: center;
+    font-family: var(--font_display);
+    font-size: 24px;
+}
+
+.form_row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 14px;
+    min-width: 0;
+}
+
+.field label {
+    text-align: center;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.field small {
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.contact_form input,
+.contact_form select,
+.contact_form textarea {
+    width: 100%;
+    min-height: 44px;
+    padding: 9px 14px;
+    background: var(--surface_2);
+    color: var(--text);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    font: inherit;
+    transition: border-color 0.2s;
+}
+
+.contact_form textarea {
+    height: clamp(96px, 16vh, 150px);
+    min-height: 96px;
+    resize: vertical;
+}
+
+.contact_form ::placeholder {
+    color: var(--muted);
+    opacity: 1;
+}
+
+.contact_form input:hover,
+.contact_form select:hover,
+.contact_form textarea:hover {
+    border-color: var(--muted);
+}
+
+.contact_form [aria-invalid="true"] {
+    border-color: var(--rose);
+}
+
+.phone_row {
+    display: grid;
+    grid-template-columns: 112px minmax(0, 1fr);
+    gap: 10px;
+}
+
+.form_submit {
+    width: 100%;
+    gap: 10px;
+    min-height: 46px;
+    cursor: pointer;
+}
+
+.form_note {
+    min-height: 1.2em;
+    margin: 10px 0 0;
+    text-align: center;
+    color: var(--muted);
+    font-size: 15px;
+}
+
+.form_note.is_error {
+    color: var(--rose);
+}
+
+@media (max-width: 600px) {
+    .form_row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .phone_row {
+        grid-template-columns: 110px 1fr;
+    }
+}
+
+/* ---------- 12f. EXPERIENCE + LINKEDIN ---------- */
+.linkedin_card {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 24px 28px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+}
+
+.li_badge {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    background: #0A66C2;
+    color: #fff;
+    border-radius: 12px;
+    font-size: 26px;
+    font-weight: 800;
+}
+
+.li_text {
+    flex: 1;
+}
+
+.li_text h3 {
+    margin: 0 0 4px;
+    font-size: 20px;
+}
+
+.li_text p {
+    margin: 0;
+    color: var(--muted);
+}
+
+.exp_groups {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--gap);
+    margin-top: var(--gap);
+}
+
+.exp_groups[hidden] {
+    display: none;
+}
+
+.exp_groups h3.exp_heading {
+    margin: 0 0 16px;
+    color: var(--gold_text);
+    font-size: 15px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.exp_item {
+    margin-bottom: 20px;
+    padding: 18px 22px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--gold);
+    border-radius: 12px;
+}
+
+.exp_item h4 {
+    margin: 0;
+    font-size: 18px;
+}
+
+.exp_item .exp_meta {
+    margin: 4px 0 8px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.exp_item ul {
+    margin: 0;
+    padding-left: 18px;
+    color: var(--muted);
+    font-size: 15px;
+}
+
+@media (max-width: 600px) {
+    .linkedin_card {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+/* ---------- 12g. CONTACT: card and form side by side ---------- */
+.contact_layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+    gap: var(--gap);
+    align-items: start;
+}
+
+.contact_layout .contact_form {
+    max-width: none;
+    margin: 0;
+}
+
+.contact_layout .contact_card {
+    position: sticky;
+    top: 88px;
+}
+
+.contact_layout .contact_row {
+    flex-direction: column;
+    align-items: stretch;
+}
+
+.contact_layout .contact_row .btn {
+    text-align: center;
+}
+
+@media (max-width: 900px) {
+    .contact_layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .contact_layout .contact_card {
+        position: static;
+    }
+}
+
+/* ---------- 13. RESPONSIVE ---------- */
+@media (max-width: 900px) {
+    .hero_grid,
+    .about_grid {
+        grid-template-columns: 1fr;
+    }
+
+    .poster {
+        order: -1;
+        width: min(60%, 240px);
+    }
+}
+
+@media (max-width: 600px) {
+    .ticket_stub {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .topbar {
+        flex-wrap: wrap;
+    }
+
+    .nav {
+        order: 3;
+        flex: 1 1 100%;
+    }
+
+    .rings {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .ring {
+        width: 72px;
+    }
+}
+
+/* ---------- 14. REDUCED MOTION ---------- */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
+    .js .reveal {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+

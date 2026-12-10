@@ -231,9 +231,29 @@ function resetPassword() {
         return;
     }
 
-    // Check password length
+    // Stronger password (min 8 + number + symbol + uppercase + lowercase)
     if (newPassword.length < 8) {
         showError("resetPassword", "Use at least 8 characters");
+        allGood = false;
+    }
+
+    else if (!/[0-9]/.test(newPassword)) {
+        showError("resetPassword", "Add at least one number");
+        allGood = false;
+    }
+    
+    else if (!/[!@#$%^&*(),.?":{}|<>_\-+=/\\[\]~`;' ]/.test(newPassword)) {
+        showError("resetPassword", "Add at least one symbol");
+        allGood = false;
+    }
+
+    else if (!/[A-Z]/.test(newPassword)) {
+        showError("resetPassword", "Add at least one uppercase letter");
+        allGood = false;
+    }
+
+    else if (!/[a-z]/.test(newPassword)) {
+        showError("resetPassword", "Add at least one lowercase letter");
         allGood = false;
     }
 

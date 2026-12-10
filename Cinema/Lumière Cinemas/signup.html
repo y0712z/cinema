@@ -15,7 +15,7 @@
 
     <body>
 
-        <img src = "../Images/Logo and Icon/dark_logo.svg" alt="Logo"
+        <img class="logo" src = "../Images/Logo and Icon/dark_logo.svg" alt="Logo"
 >
 
         <!-- Sign Up / Login Tab Selection-->
@@ -51,8 +51,18 @@
                     <!--step 1-->
                     <div class="step active" id="step1">
                         <label for="email">Email <span class="required">*</span></label>
-                        <input class="input" type="email" id="email" placeholder="name@example.com">
+                        
+                        <div class="email-input">
+                            <input class="input" type="email" id="email"
+                                    placeholder="name@example.com">
+
+                            <button type="button" class="verify-email-btn" id="verifyEmailBtn">
+                                Verify
+                            </button>
+                        </div>
+
                         <p class="error" id="emailError"></p>
+                        <p class="email-status" id="emailStatus"></p>
 
                         <label for="phone">Phone Number <span class="required">*</span></label>
                         <div class="phone-input">
@@ -62,6 +72,43 @@
                                     placeholder="12-345 6789">
                         </div>
                         <p class="error" id="phoneError"></p>
+                    </div>
+                    
+                    <div id="verificationPopup" class="verification-popup" hidden>
+
+                        <div class="verification-box">
+                                    
+                            <!-- Close button -->
+                            <button type="button" class="verification-close" id="closeVerification">
+                                &times;
+                            </button>
+
+                            <h2>Email Verification</h2>
+                            <p class="verification-subtitle">
+                                A verification code has been sent to your email address.
+                            </p>
+
+                            <!-- Demo code -->
+                            <div class="demo-code">
+                                <span>DEMO VERIFICATION CODE</span>
+                                <h3>123456</h3>
+                                <p>For demonstration purposes only</p>
+                            </div>
+                                    
+                            <!-- Verification input -->
+                            <label for="verificationCode">Verification Code</label>
+                            <input type="text" id="verificationCode"
+                                    maxlength="6" inputmode="numeric"
+                                    placeholder="Enter 6-digit code">
+
+                            <p class="error" id="verificationError"></p>
+
+                            <button type="button" class="verify-button" id="verifyCodeBtn">Verify</button>
+
+                            <button type="button" id="cancelVerification">Cancel</button>
+
+                        </div>
+
                     </div>
 
                     <!--step 2-->

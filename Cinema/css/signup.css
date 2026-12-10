@@ -11,12 +11,16 @@ body {
 }
 
 /* Images: centred, responsive, capped at 600px wide */
-img {
+.logo {
     display: block;
     margin: 20px auto 25px;
     width: 100%;
     max-width: 600px;
     height: auto;
+}
+
+:root[data-theme="light"] .logo {
+    content: url("../Images/Logo and Icon/light_logo.svg");
 }
 
 /* Default links */
@@ -219,6 +223,47 @@ label {
 .input:focus {
     outline: none;
     border-color: var(--gold);
+}
+
+/* Email input + Verify button */
+.email-input {
+    display: flex;
+    align-items: stretch;
+    gap: 8px;
+    width: 100%;
+}
+
+.email-input .input {
+    flex: 1;
+    min-width: 0;
+}
+
+.verify-email-btn {
+    padding: 0 18px;
+    background-color: var(--gold);
+    color: var(--gold-ink);
+    border: none;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    font-weight: bold;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: 0.2s;
+}
+
+.verify-email-btn:hover {
+    opacity: 0.8;
+}
+
+/* Verified email status */
+.email-status {
+    margin: -10px 0 10px;
+    font-size: 0.85rem;
+    color: var(--green);
+}
+
+#emailError {
+    margin-bottom: 20px;
 }
 
 .phone-input {

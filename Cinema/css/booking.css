@@ -185,18 +185,19 @@ header {
 .movie-action-buttons {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 15px;
     width: fit-content;
     max-width: 100%;
 }
 
 #button-action,
 #watch-trailer {
-    flex: 0 1 190px;
+    flex: 1;
+    width: 180px;
     min-width: 0;
     height: 52px;
     box-sizing: border-box;
-    padding: 0 20px;
+    padding: 0 12px;
 
     border: 1px solid var(--gold);
     border-radius: 12px;
@@ -206,7 +207,7 @@ header {
 
     font-size: 16px;
     font-weight: bold;
-    text-wrap: nowrap;
+    white-space: nowrap;
 
     cursor: pointer;
     transition: 0.3s;
@@ -224,7 +225,7 @@ header {
     position: fixed;
     inset: 0;
     z-index: 9999;
-    background: rgba(0, 0, 0, 0.9);
+    background: var(--bg);
     justify-content: center;
     align-items: center;
     padding: 20px;
@@ -235,7 +236,7 @@ header {
     position: relative;
     width: 100%;
     max-width: 900px;
-    background: #000;
+    background: var(--surface);
     border-radius: 12px;
     overflow: hidden;
 }
@@ -245,7 +246,7 @@ header {
     display: block;
     width: 100%;
     aspect-ratio: 16 / 9;
-    background: #000;
+    background: var(--surface);
 }
 
 /* Close Button */

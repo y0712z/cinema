@@ -6,6 +6,11 @@ var progressFill = document.getElementById("progress");
 var backButton = document.getElementById("backBtn");
 var nextButton = document.getElementById("nextBtn");
 
+// Demo email verification
+var signupVerificationCode = "123456";
+var signupEmailVerified = false;
+var verifiedSignupEmail = "";
+
 // Get today's date using Malaysia's local date
 var today = new Date();
 
@@ -114,6 +119,95 @@ function emailAlreadyUsed(email) {
     return false;
 }
 
+// Check email format
+function validEmail(email) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+}
+
+// Send demo verification code
+function sendSignupVerification() {
+
+    var email = document.getElementById("email").value.trim().toLowerCase();
+
+    showError("email", "");
+
+    // Check email format
+    if (!validEmail(email)) {
+        showError("email", "Enter a valid email address");
+        return;
+    }
+
+    // Check whether email is already registered
+    if (emailAlreadyUsed(email)) {
+        showError("email", "An account with this email already exists");
+        return;
+    }
+
+    // Save email for verification
+    verifiedSignupEmail = email;
+
+    // Clear previous verification input and error
+    document.getElementById("verificationCode").value = "";
+    showError("verification", "");
+
+    // Show verification popup
+    document.getElementById("verificationPopup").hidden = false;
+}
+
+// Verify demo code
+function verifySignupCode() {
+
+    var code = document.getElementById("verificationCode").value.trim();
+
+    showError("verification", "");
+
+    if (code === "") {
+        showError("verification", "Enter the verification code");
+        return;
+    }
+
+    if (code !== signupVerificationCode) {
+        showError("verification", "Incorrect verification code");
+        return;
+    }
+
+    // Verification successful
+    signupEmailVerified = true;
+
+    // Close popup
+    document.getElementById("verificationPopup").hidden = true;
+
+    // Show verified status
+    document.getElementById("emailStatus").textContent = "✓ Email verified";
+
+    // Hide Verify button
+    document.getElementById("verifyEmailBtn").hidden = true;
+}
+
+// Close verification popup
+function closeSignupVerification() {
+
+    document.getElementById("verificationPopup").hidden = true;
+
+    document.getElementById("verificationCode").value = "";
+
+    showError("verification", "");
+}
+
+document.getElementById("email").addEventListener("input", function() {
+
+    var email = this.value.trim().toLowerCase();
+
+    if (email !== verifiedSignupEmail) {
+
+        signupEmailVerified = false;
+        verifiedSignupEmail = "";
+
+        document.getElementById("emailStatus").textContent = "";
+        document.getElementById("verifyEmailBtn").hidden = false;
+    }
+});
+
 function phoneAlreadyUsed(phone) {
     var users = getUsers();
     for (var i = 0; i < users.length; i++) {
@@ -165,6 +259,14 @@ function checkStep1() {
 
     else if (phoneAlreadyUsed("60" + phone)) {
         showError("phone", "This phone number is already registered");
+        allGood = false;
+    }
+
+    // Check email verification
+    var email = document.getElementById("email").value.trim().toLowerCase();
+
+    if (!signupEmailVerified || email !== verifiedSignupEmail) {
+        showError("email", "Please verify your email address first");
         allGood = false;
     }
 
@@ -363,6 +465,14 @@ document.getElementById("showConfirm").addEventListener("click", function() {
     togglePassword("confirm", "showConfirm");
 });
 
+// Email verification buttons
+document.getElementById("verifyEmailBtn").addEventListener("click", sendSignupVerification);
 
+document.getElementById("verifyCodeBtn").addEventListener("click", verifySignupCode);
 
+document.getElementById("closeVerification").addEventListener("click", closeSignupVerification);
+
+document.getElementById("cancelVerification").addEventListener("click", closeSignupVerification);
+
+// Display first signup step
 showStep(1);

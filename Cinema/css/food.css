@@ -280,6 +280,8 @@ main h1 {
     border-top: 1px solid var(--line);
     margin-top: 20px;
     padding-top: 15px;
+    max-height: 250px;
+    overflow-y: auto;
 }
 
 .subtotal .price { padding:0; margin:0; color:var(--gold);}
@@ -552,7 +554,7 @@ footer {
 }
 
 /* Computer version 3 per row */
-@media (min-width: 1024px) {
+@media (min-width: 1033px) {
     main {
         display: grid;
         grid-template-columns: 2fr 1fr;
@@ -593,7 +595,7 @@ footer {
 
     /* order/payment summary */
     .order {
-      position: sticky;
+        position: sticky;
         top: 20px;
         width: 109%;
         max-height: none;

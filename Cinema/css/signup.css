@@ -255,17 +255,6 @@ label {
     opacity: 0.8;
 }
 
-/* Verified email status */
-.email-status {
-    margin: -10px 0 10px;
-    font-size: 0.85rem;
-    color: var(--green);
-}
-
-#emailError {
-    margin-bottom: 20px;
-}
-
 .phone-input {
     display: flex;
     align-items: center;
@@ -567,6 +556,14 @@ label {
     font-size: 0.9rem;
     color: var(--green);
 }
+
+/* Verified email status */
+.email-status {
+    margin: -10px 0 25px;
+    font-size: 0.85rem;
+    color: var(--green);
+}
+
 
 /* Hide the message box entirely when there's no text */
 p.success:empty {

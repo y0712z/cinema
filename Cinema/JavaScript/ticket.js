@@ -28,25 +28,29 @@ var hallPrices = {
         "Child": 5,
         "Single": 10,
         "Senior": 5,
-        "Student": 7
+        "Student": 7,
+        "OKU": 5
     },
     "Dolby Atmos": {
         "Child": 15,
         "Single": 23,
         "Senior": 15,
-        "Student": 17
+        "Student": 17,
+        "OKU": 15
     },
     "IMAX": {
         "Child": 18,
         "Single": 25,
         "Senior": 18,
-        "Student": 20
+        "Student": 20,
+        "OKU": 18
     },
     "Screen X": {
         "Child": 18,
         "Single": 25,
         "Senior": 18,
-        "Student": 20
+        "Student": 20,
+        "OKU":18
     }
 }
 

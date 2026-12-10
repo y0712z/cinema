@@ -21,7 +21,7 @@ var hallSettings = {
             "E3", "E4", "E8", "E9", "E10", "E16", "E17", "E18", "E19", "E20",
             "F5", "F6", "F7", "F9", "F10", "F13", "F14", "F15", "F16", "F17", "F18", "F19",
             "G3", "G4", "G8", "G9", "G13", "G14", "G15", "G16", "G17", "G20", "G21",
-            "H1", "H2", "H3", "H5", "H6", "H7", "H8", "H9", "H12", "H13", "H14", "H15", "H19", "H20", "H21"
+            "H3", "H5", "H6", "H7", "H8", "H9", "H12", "H13", "H14", "H15", "H19"
         ],
         maxWidth: "", screenWidth: "120%"
     },
@@ -33,17 +33,17 @@ var hallSettings = {
             "D3", "D2", 
             "E8",
             "G5",
-            "H11","H12"
+            "H11"
         ],  
         sellingOccupied: [
             "A6",
-            "B2", "B6", "B7", "B10", "B11", "B12", "B13",
-            "C4", "C8", "C10", "C11", "C12",
+            "B1", "B2", "B6", "B7", "B10", "B11", "B12", "B13",
+            "C3", "C4", "C8", "C10", "C11", "C12",
             "D4", "D5", "D11", "D12", "D13",
             "E1", "E2", "E3", "E4", "E6", "E7", "E13",
-            "F2", "F9", "F10", "F11", "F13",
+            "F2", "F3", "F9", "F10", "F11", "F13",
             "G3", "G4", "G5", "G11", "G12", "G13",
-            "H1", "H2", "H3", "H4", "H5", "H6", "H9", "H12"
+            "H3", "H4", "H5", "H6", "H9"
         ],
         maxWidth: "670px", screenWidth: "85%"
     },
@@ -52,8 +52,10 @@ var hallSettings = {
         occupied: [
             "C2", 
             "D9", "D10", 
+            "E8",
             "G2", 
-            "H1","H2","H3"
+            "H3",
+            "G11","G12"
         ], 
         sellingOccupied: [
             "A4", "A5", "A10", "A12", "A13",
@@ -63,7 +65,7 @@ var hallSettings = {
             "E4", "E5", "E7", "E12", "E13",
             "F1", "F2", "F8", "F10", "F11",
             "G4", "G8", "G11", "G12",
-            "H5", "H6", "H7", "H10", "H13" 
+            "H5", "H6", "H7", "H10",
         ],
         maxWidth: "670px", screenWidth: "100%"
     },
@@ -79,7 +81,7 @@ var hallSettings = {
             "B2", "B9", "B10", "B11", "B12",
             "C1", "C2", "C3", "C10", "C12",
             "D2", "D4", "D5", "D9", "D12", "D13",
-            "E3", "E4", "E10", "E11", "E12", "E13"
+            "E3", "E4", "E10", "E11",
         ],
         maxWidth: "710px", screenWidth: "65%"
     }
@@ -118,6 +120,8 @@ if (showtimeStatus == "selling") {
 var availableImage = "../Images/Seating/seat-available.svg";
 var selectedImage = "../Images/Seating/seat-selected.svg";
 var unavailableImage = "../Images/Seating/seat-unavailable.svg";
+var okuAvailableImage = "../Images/Seating/oku_available.svg";
+var okuSelectedImage = "../Images/Seating/oku_selected.svg";
 
 // get seat layout and summary
 var seatLayout = document.getElementById("seat-layout");
@@ -161,15 +165,38 @@ function createSeat(seatID) {
     var image = availableImage;
     var disabled = "";
 
+    //check for last row's seat
+    var row = seatID.charAt(0);
+    var seatNumber = Number(seatID.substring(1));
+    var lastRow = seatRows[seatRows.length - 1];
+
+    var totalSeats = hall.sections.reduce(function(total, section) {
+        return total + section;
+    }, 0);
+
+    var okuSeats = row == lastRow && (seatNumber <= 2 || seatNumber > totalSeats - 2);
+
+
     //check if occupied
     if (occupiedSeats.includes(seatID)) {
         seatClass += " occupied";
         image = unavailableImage;
         disabled = "disabled";
     } 
+    
     //check if seat is selected
     else if (selectedSeats.includes(seatID)) {
-        image = selectedImage;
+        if (okuSeats) {
+            image = okuSelectedImage;
+        }
+
+        else {
+            image = selectedImage;
+        }
+    }
+
+    else if (okuSeats) {
+        image = okuAvailableImage;
     }
 
     return '<button type="button" class="' + seatClass + '" data-seat="' + seatID + '" ' + disabled + '>' +
@@ -230,15 +257,38 @@ function clickSeat(seat) {
     var seatID = seat.getAttribute("data-seat");      
     var position = selectedSeats.indexOf(seatID); 
 
+    // check if it is an OKU seat
+    var row = seatID.charAt(0);
+    var seatNumber = Number(seatID.substring(1));
+    var lastRow = seatRows[seatRows.length - 1];
+
+    var totalSeats = hall.sections.reduce(function(total, section) {
+        return total + section;
+    }, 0);
+
+    var okuSeats = row == lastRow && (seatNumber <= 2 || seatNumber > totalSeats - 2);
+
     if (position == -1) {
         //add selected seat
         selectedSeats.push(seatID);
-        seat.querySelector("img").src = selectedImage;
+
+        if(okuSeats) {
+            seat.querySelector("img").src = okuSelectedImage;
+        }
+        else {
+            seat.querySelector("img").src = selectedImage;
+        }
     } 
     else {
         // remove selected seat
         selectedSeats.splice(position, 1);
-        seat.querySelector("img").src = availableImage;
+
+        if(okuSeats) {
+            seat.querySelector("img").src = okuAvailableImage;
+        }
+        else {
+            seat.querySelector("img").src = availableImage;
+        }
     }
     updateSummary();
 

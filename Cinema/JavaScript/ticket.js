@@ -6,13 +6,17 @@ const totalPrice = document.querySelector("#total");
 //get movie and hall
 var booking = JSON.parse(localStorage.getItem("booking"));
 
-//hide child ticket for 18+ movies
+//hide child ticket for 18+ movies + change single subtitle to 18 and above 
 if (booking && booking.movie && booking.movie.age && booking.movie.age.includes("18")) {
 
     for (var i = 0; i < tickets.length; i++) {
 
         if (tickets[i].querySelector("h3").textContent == "Child") {
             tickets[i].style.display = "none";
+        }
+
+        if(tickets[i].querySelector("h3").textContent == "Single") {
+            tickets[i].querySelector("p").textContent = "Ages 18 and above";
         }
     }
 }
@@ -22,27 +26,31 @@ var hall = booking.movie.hall;
 var hallPrices = {
     "Junior": {
         "Child": 5,
-        "Adult": 10,
+        "Single": 10,
         "Senior": 5,
-        "Student": 7
+        "Student": 7,
+        "OKU": 5
     },
     "Dolby Atmos": {
         "Child": 15,
-        "Adult": 23,
+        "Single": 23,
         "Senior": 15,
-        "Student": 17
+        "Student": 17,
+        "OKU": 15
     },
     "IMAX": {
         "Child": 18,
-        "Adult": 25,
+        "Single": 25,
         "Senior": 18,
-        "Student": 20
+        "Student": 20,
+        "OKU": 18
     },
     "Screen X": {
         "Child": 18,
-        "Adult": 25,
+        "Single": 25,
         "Senior": 18,
-        "Student": 20
+        "Student": 20,
+        "OKU":18
     }
 }
 

@@ -384,7 +384,7 @@ footer {
 
 /* desktop ver */
 
-@media (min-width: 1024px) {
+@media (min-width: 1033px) {
 
    .booking-layout {
         display: grid;

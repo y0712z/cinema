@@ -118,8 +118,79 @@ function generateDateButtons() {
     }
 }
 
-// 8. Generate date buttons when booking page loads
-generateDateButtons();
+// Prebook date
+function generatePrebookDateButtons(movie) {
+
+    var dateList = document.querySelector(".date-list");
+
+    // Clear existing date buttons
+    dateList.innerHTML = "";
+
+    // Get the movie release date
+    var releaseDate = new Date(movie.releaseDate);
+
+    // Generate 3 consecutive dates
+    for (var i = 0; i < 3; i++) {
+
+        var currentDate = new Date(releaseDate);
+
+        currentDate.setDate(releaseDate.getDate() + i);
+
+        var dateKey = getDateKey(currentDate);
+
+        var dayName = i === 0
+            ? "Release Day"
+            : currentDate.toLocaleDateString("en-MY", {
+                weekday: "short"
+            });
+
+        var dateLabel = currentDate.toLocaleDateString("en-MY", {
+            day: "numeric",
+            month: "short"
+        });
+
+        var button = document.createElement("button");
+
+        button.className = "date";
+
+        // First date is automatically active
+        if (i === 0) {
+            button.classList.add("active");
+        }
+
+        button.dataset.date = dateKey;
+        button.setAttribute("onclick", "chooseDate(this)");
+
+        button.innerHTML = `
+            <span>${dayName}</span>
+            <b>${dateLabel}</b>
+        `;
+
+        dateList.appendChild(button);
+    }
+
+    // Automatically select first date
+    selectedDate = getDateKey(releaseDate);
+
+    // Display first day's showtimes immediately
+    displayShowtimes(
+        movie.name,
+        selectedCinema,
+        selectedDate
+    );
+}
+
+// 8. Generate date buttons based on movie status
+
+if (selectedMovie && selectedMovie.status === "prebook") {
+
+    generatePrebookDateButtons(selectedMovie);
+
+} else if (selectedMovie && selectedMovie.status !== "comingsoon") {
+
+    generateDateButtons();
+
+}
 
 // 9. Trailer Popup
 
@@ -257,12 +328,8 @@ if (selectedMovie) {
         document.getElementById("location-all").style.display = "none";
         document.getElementById("location-single").style.display = "block";
 
-        // Display available showtimes
-        displayShowtimes(
-            selectedMovie.name,
-            selectedCinema,
-            selectedDate
-        );
+        // Set booking date to the movie's release date
+        generatePrebookDateButtons(selectedMovie);
 
         // Start countdown and update release timeline
         startCountdown(selectedMovie.releaseDate);
@@ -333,8 +400,7 @@ function chooseDate(button) {
     selectedDate = button.dataset.date;
 
     // Only update showtimes for movies that can be booked
-    if (selectedMovie && selectedMovie.status === "prebook" ||
-        selectedMovie && selectedMovie.status !== "comingsoon") {
+    if (selectedMovie && selectedMovie.status != "comingsoon") {
 
         displayShowtimes(
             selectedMovie.name,

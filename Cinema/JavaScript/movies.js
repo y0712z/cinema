@@ -1313,6 +1313,34 @@ function createDates(day1, day2, day3) {
     };
 }
 
+function createPrebookDates(releaseDate, day1, day2, day3) {
+
+    // Convert release date into Date object
+    var date = new Date(releaseDate);
+
+    function formatDate(date) {
+        return date.getFullYear() + "-" +
+               String(date.getMonth() + 1).padStart(2, "0") + "-" +
+               String(date.getDate()).padStart(2, "0");
+    }
+
+    return {
+        [formatDate(date)]: day1,
+
+        [formatDate(new Date(
+            date.getFullYear(),
+            date.getMonth(),
+            date.getDate() + 1
+        ))]: day2,
+
+        [formatDate(new Date(
+            date.getFullYear(),
+            date.getMonth(),
+            date.getDate() + 2
+        ))]: day3
+    };
+}
+
 // 37. Get ticket status
 
 function getTicketStatus(ticketDate) {
@@ -1803,7 +1831,7 @@ var showtimeData = {
     ),
 
     "Annabelle": createMovieShowtimes(
-        createDates(
+        createPrebookDates("2027-01-28", 
             {
                 "IMAX": standardTimes,
                 "Dolby": specialTimes,
@@ -1822,7 +1850,7 @@ var showtimeData = {
             }
         ),
 
-        createDates(
+        createPrebookDates( "2027-01-28",
             {
                 "Dolby": specialTimes,
                 "IMAX": standardTimes
@@ -1842,7 +1870,7 @@ var showtimeData = {
     ),
 
     "The Odyssey": createMovieShowtimes(
-        createDates(
+        createPrebookDates( "2027-02-26",
             {
                 "IMAX": specialTimes,
                 "Screen X": standardTimes
@@ -1860,7 +1888,7 @@ var showtimeData = {
             }
         ),
 
-        createDates(
+        createPrebookDates( "2027-02-26",
             {
                 "Dolby": specialTimes,
                 "IMAX": specialTimes

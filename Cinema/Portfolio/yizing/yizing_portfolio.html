@@ -4,9 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Koo Yi Zing | Portfolio</title>
-    <meta name="description" content="Portfolio of Koo Yi Zing, front-end web developer on the Cineverse team.">
+    <meta name="description" content="Portfolio of Koo Yi Zing, Computer Science student and member of Lumière Cinema team.">
+
     <link rel="stylesheet" href="yizing_portfolio.css">
     <link rel="stylesheet" href="yizing_portfolio_print.css" media="print">
+
+    <!-- adds the "js" class straight away so scroll animations do not flash -->
     <script>document.documentElement.classList.add("js");</script>
     <script src="yizing_portfolio.js" defer></script>
 </head>
@@ -14,8 +17,9 @@
     <a class="skip_link" href="#main">Skip to content</a>
     <div class="reel_progress" id="reel_progress" aria-hidden="true"></div>
 
+    <!-- Header -->
     <header class="topbar">
-        <a class="back_link" href="team.html">&larr; Team</a>
+        <a class="back_link" href="../../Lumi%C3%A8re%20Cinemas/team.html">&larr; Team</a>
         <nav class="nav" aria-label="Portfolio sections">
             <a href="#about">Synopsis</a>
             <a href="#education">Education</a>
@@ -33,112 +37,124 @@
 
     <main id="main">
 
-        <!-- HERO: the title card -->
+        <!-- The title card -->
         <section class="hero" id="hero">
             <div class="filmstrip" aria-hidden="true"></div>
             <div class="hero_grid">
                 <div class="hero_text">
                     <p class="now_showing">Now showing</p>
                     <h1>Koo Yi Zing</h1>
-                    <p class="role">Front-End Web Developer &middot; Cineverse Team</p>
-                    <p class="tagline">Turning ideas into fast, accessible and good-looking websites that work on every screen.</p>
+                    <p class="role">Lumière Cinema Team</p>
+                    <p class="tagline">Bachelor of Computer Science (Hons) &middot; Sunway University<br>Foundation in Arts &middot; President&rsquo;s Award &middot; Sunway College</p>
                     <div class="hero_buttons">
-                        <a class="btn btn_gold" href="cv/Aisyah-Rahman-CV.pdf" download>Download CV (PDF)</a>
+                        <a class="btn btn_gold" href="cv/Koo-Yi-Zing-CV.pdf" download="Koo-Yi-Zing-CV.pdf">
+                            Download CV (PDF)
+                        </a>
                         <a class="btn btn_outline" href="#projects">See my projects</a>
                     </div>
                     <ul class="stats" aria-label="Quick facts">
-                        <li><b class="count" data-target="3">0</b><span>Featured projects</span></li>
-                        <li><b class="count" data-target="3">0</b><span>Awards</span></li>
-                        <li><b class="count" data-target="18">0</b><span>Months of coding</span></li>
+                        <li><b class="count" data-target="9">0</b><span>Featured projects</span></li>
+                        <li><b class="count" data-target="9">0</b><span>Awards</span></li>
+                        <li><b class="count" data-target="2">0</b><span>Years of coding</span></li>
                     </ul>
                 </div>
 
                 <div class="poster">
-                    <div class="poster_sun" aria-hidden="true"></div>
                     <div class="poster_person">
-                        <img src="yizing_photo.jpeg" alt="Portrait of Koo Yi Zing" width="640" height="640">
+                        <img src="Images/yizing_photo.jpeg" alt="Portrait of Koo Yi Zing" width="640" height="960">
                     </div>
-                    <div class="poster_credits" aria-hidden="true"><span>Starring</span><b>Koo Yi Zing</b></div>
+                    <div class="poster_credits" aria-hidden="true"><b>Koo Yi Zing</b></div>
                 </div>
             </div>
         </section>
 
-        <!-- ABOUT -->
+        <!-- Section 1: Synopsis -->
         <section class="section reveal" id="about">
             <h2 class="section_title"><span>01</span> Synopsis</h2>
             <div class="about_grid">
                 <div class="bio">
-                    <p>I am a second-year computer science student who loves building websites that are quick, accessible and easy to use. I work with HTML, CSS and JavaScript, and I care about clean layouts that look right on a phone, a tablet and a desktop.</p>
-                    <p>In our Cineverse team project I am responsible for the booking pages, the cinema hall logos and the responsive layouts. I enjoy turning a rough idea into a working page and then polishing the small details.</p>
+                    <p>I&rsquo;m a first-year Computer Science student passionate about building responsive, user-friendly websites using HTML, CSS and JavaScript. In the Lumi&egrave;re Cinema project, I develop the homepage, booking and movie pages, focusing on clean design and responsive layouts.</p>
+                    <p>Through leadership, volunteering and part-time work, I&rsquo;ve strengthened my communication, teamwork and problem-solving skills while embracing new challenges. I enjoy meeting new people, taking on challenges and continuously improving myself both personally and professionally.</p>
                 </div>
                 <dl class="facts">
-                    <div><dt>Location</dt><dd>Selangor, Malaysia</dd></div>
-                    <div><dt>Languages</dt><dd>English, Bahasa Melayu, Mandarin, Hokkien</dd></div>
-                    <div><dt>Interests</dt><dd>UI design, movies, accessibility</dd></div>
+                    <div><dt>Location</dt><dd>Selangor &middot; Malaysia</dd></div>
+                    <div><dt>Languages</dt><dd>English &middot; Bahasa Melayu &middot; Mandarin &middot; Hokkien</dd></div>
+                    <div><dt>Interests</dt><dd>Web Design &middot; Programming &middot; Travel</dd></div>
                     <div><dt>Email</dt><dd><a href="mailto:kyzing.0712@gmail.com">kyzing.0712@gmail.com</a></dd></div>
                 </dl>
             </div>
         </section>
 
-        <!-- EDUCATION -->
+        <!-- Section 2: Education -->
         <section class="section reveal" id="education">
             <h2 class="section_title"><span>02</span> Education</h2>
             <ol class="timeline">
                 <li class="tl_item">
-                    <span class="tl_date">Sep 2025 &ndash; Present</span>
+                    <span class="tl_date">Sep 2026 &ndash; Present</span>
                     <h3>Bachelor of Computer Science (Hons)</h3>
-                    <p class="tl_place">Cineverse Institute of Technology</p>
-                    <p>CGPA 3.78. Modules: Web Fundamentals, Data Structures, Database Systems.</p>
+                    <p class="tl_place">Sunway University</p>
+                    <p>Modules: Web Fundamentals, Programming, Computer Mathematics, Computer Organisation</p>
                 </li>
                 <li class="tl_item">
-                    <span class="tl_date">Jan 2024 &ndash; Aug 2025</span>
-                    <h3>Foundation in Information Technology</h3>
-                    <p class="tl_place">Cineverse Institute of Technology</p>
-                    <p>CGPA 3.85. Dean&rsquo;s List in two semesters.</p>
+                    <span class="tl_date">Aug 2025 &ndash; July 2026</span>
+                    <h3>Foundation in Arts</h3>
+                    <p class="tl_place">Sunway College</p>
+                    <p>CGPA 4.00 &middot; President&rsquo;s Award</p>
                 </li>
                 <li class="tl_item">
-                    <span class="tl_date">2023</span>
+                    <span class="tl_date">2024</span>
                     <h3>Malaysian Certificate of Education (SPM)</h3>
-                    <p class="tl_place">Secondary school</p>
-                    <p>6A, 3B. Prefect and IT club member.</p>
+                    <p class="tl_place">Secondary school &middot; SMJK Kwang Hua</p>
+                    <p>SPM &middot; 8A+ 1A 1A-<br>
+                    Assistant Secretary &middot; St. John Ambulance Malaysia &middot; 2023<br>
+                    Head of Representative &middot; St. John Ambulance Malaysia &middot; 2024<br>
+                    Head of Notice Board Committee &middot; Athletics and Marathon Club &middot; 2024<br>
+                    Class Treasurer &middot; 2023-2024</p>
                 </li>
             </ol>
         </section>
 
-        <!-- SKILLS -->
+        <!-- Section 3: Skills -->
         <section class="section reveal" id="skills">
             <h2 class="section_title"><span>03</span> Skills</h2>
+            <p class="section_intro">Skill levels represent my self-assessed proficiency based on practical experience and project involvement.</p>
             <div class="skills_grid">
                 <div class="skill_card">
-                    <h3>Front-end</h3>
+                    <h3>Programming &amp; Web Development</h3>
                     <ul class="bars">
-                        <li style="--level: 90; --i: 0"><div class="bar_head"><span>HTML5</span><span>90%</span></div><div class="bar"><span class="bar_fill"></span></div></li>
-                        <li style="--level: 85; --i: 1"><div class="bar_head"><span>CSS3 (Grid and Flexbox)</span><span>85%</span></div><div class="bar"><span class="bar_fill"></span></div></li>
-                        <li style="--level: 70; --i: 2"><div class="bar_head"><span>JavaScript</span><span>70%</span></div><div class="bar"><span class="bar_fill"></span></div></li>
-                        <li style="--level: 85; --i: 3"><div class="bar_head"><span>Responsive design</span><span>85%</span></div><div class="bar"><span class="bar_fill"></span></div></li>
+                        <li class="pct_85"><div class="bar_head"><span>HTML</span><span>85%</span></div><div class="bar"><span class="bar_fill"></span></div></li>
+                        <li class="pct_80"><div class="bar_head"><span>CSS</span><span>80%</span></div><div class="bar"><span class="bar_fill"></span></div></li>
+                        <li class="pct_60"><div class="bar_head"><span>JavaScript</span><span>60%</span></div><div class="bar"><span class="bar_fill"></span></div></li>
+                        <li class="pct_80"><div class="bar_head"><span>Python</span><span>80%</span></div><div class="bar"><span class="bar_fill"></span></div></li>
+                        <li class="pct_85"><div class="bar_head"><span>Java</span><span>85%</span></div><div class="bar"><span class="bar_fill"></span></div></li>
+                        <li class="pct_90"><div class="bar_head"><span>SQL</span><span>90%</span></div><div class="bar"><span class="bar_fill"></span></div></li>
                     </ul>
                 </div>
                 <div class="skill_card">
-                    <h3>Tools</h3>
+                    <h3>Tools &amp; Technical Skills</h3>
                     <ul class="bars">
-                        <li style="--level: 90; --i: 0"><div class="bar_head"><span>VS Code</span><span>90%</span></div><div class="bar"><span class="bar_fill"></span></div></li>
-                        <li style="--level: 70; --i: 1"><div class="bar_head"><span>Git and GitHub</span><span>70%</span></div><div class="bar"><span class="bar_fill"></span></div></li>
-                        <li style="--level: 60; --i: 2"><div class="bar_head"><span>Figma</span><span>60%</span></div><div class="bar"><span class="bar_fill"></span></div></li>
-                        <li style="--level: 65; --i: 3"><div class="bar_head"><span>Accessibility checks</span><span>65%</span></div><div class="bar"><span class="bar_fill"></span></div></li>
+                        <li class="pct_90"><div class="bar_head"><span>VS Code</span><span>90%</span></div><div class="bar"><span class="bar_fill"></span></div></li>
+                        <li class="pct_70"><div class="bar_head"><span>Git and GitHub</span><span>70%</span></div><div class="bar"><span class="bar_fill"></span></div></li>
+                        <li class="pct_85"><div class="bar_head"><span>Power BI</span><span>85%</span></div><div class="bar"><span class="bar_fill"></span></div></li>
+                        <li class="pct_80"><div class="bar_head"><span>Microsoft Access</span><span>80%</span></div><div class="bar"><span class="bar_fill"></span></div></li>
+                        <li class="pct_95"><div class="bar_head"><span>Canva</span><span>95%</span></div><div class="bar"><span class="bar_fill"></span></div></li>
                     </ul>
                 </div>
                 <div class="skill_card">
-                    <h3>Working style</h3>
+                    <h3>Professional &amp; Analytical Skills</h3>
                     <ul class="rings">
-                        <li style="--level: 90"><div class="ring"><b>90%</b></div><span>Teamwork</span></li>
-                        <li style="--level: 80"><div class="ring"><b>80%</b></div><span>Communication</span></li>
-                        <li style="--level: 85"><div class="ring"><b>85%</b></div><span>Problem solving</span></li>
+                        <li class="pct_90"><div class="ring"><b>90%</b></div><span>Teamwork</span></li>
+                        <li class="pct_75"><div class="ring"><b>75%</b></div><span>Communication</span></li>
+                        <li class="pct_85"><div class="ring"><b>85%</b></div><span>Problem solving</span></li>
+                        <li class="pct_95"><div class="ring"><b>95%</b></div><span>Team Leadership</span></li>
+                        <li class="pct_85"><div class="ring"><b>85%</b></div><span>Presentation Skills</span></li>
+                        <li class="pct_85"><div class="ring"><b>85%</b></div><span>Research &amp; Report Writing</span></li>
                     </ul>
                 </div>
             </div>
         </section>
 
-        <!-- LANGUAGES -->
+        <!-- Section 4 Languages -->
         <section class="section reveal" id="languages">
             <h2 class="section_title"><span>04</span> Languages</h2>
             <p class="section_intro">The languages I use to study, work in a team and write code comments. Press the button on a ticket to switch the subtitles on.</p>
@@ -146,21 +162,21 @@
                 <article class="ticket">
                     <div class="ticket_main">
                         <p class="ticket_label">Audio track 1</p>
-                        <h3 lang="ms">Bahasa Melayu</h3>
+                        <h3 lang="zh-Hans">Mandarin</h3>
                         <p class="ticket_level">Native</p>
                         <div class="dots" role="img" aria-label="Proficiency: 5 out of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
-                        <p class="ticket_use">Home, friends, family and most of my team chats.</p>
+                        <p class="ticket_use">Family, friends and the Chinese community around me.</p>
                     </div>
                     <div class="ticket_stub">
                         <button class="subtitle_btn" type="button" aria-pressed="false">English subtitles</button>
-                        <p class="subtitle" lang="ms" data-original="Apa khabar? Saya Aisyah." data-alt="How are you? I am Aisyah." data-alt-lang="en">Apa khabar? Saya Aisyah.</p>
+                        <p class="subtitle" lang="zh-Hans" data-original="你好！很高兴认识你。" data-alt="Hello! Nice to meet you." data-alt-lang="en">你好！很高兴认识你。</p>
                     </div>
                 </article>
                 <article class="ticket">
                     <div class="ticket_main">
                         <p class="ticket_label">Audio track 2</p>
                         <h3 lang="en">English</h3>
-                        <p class="ticket_level">Fluent</p>
+                        <p class="ticket_level">Advanced &middot; CEFR C1</p>
                         <div class="dots" role="img" aria-label="Proficiency: 4 out of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>
                         <p class="ticket_use">Lectures, assignments, documentation and presentations.</p>
                     </div>
@@ -172,14 +188,14 @@
                 <article class="ticket">
                     <div class="ticket_main">
                         <p class="ticket_label">Audio track 3</p>
-                        <h3 lang="zh-Hans">Mandarin</h3>
-                        <p class="ticket_level">Fluent</p>
+                        <h3 lang="ms">Bahasa Melayu</h3>
+                        <p class="ticket_level">Advanced &middot; CEFR C1</p>
                         <div class="dots" role="img" aria-label="Proficiency: 4 out of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>
-                        <p class="ticket_use">Family, friends and the Chinese community around me.</p>
+                        <p class="ticket_use">Home, friends, family and most of my team chats.</p>
                     </div>
                     <div class="ticket_stub">
                         <button class="subtitle_btn" type="button" aria-pressed="false">English subtitles</button>
-                        <p class="subtitle" lang="zh-Hans" data-original="你好！很高兴认识你。" data-alt="Hello! Nice to meet you." data-alt-lang="en">你好！很高兴认识你。</p>
+                        <p class="subtitle" lang="ms" data-original="Apa khabar? Saya Yi Zing." data-alt="How are you? I am Yi Zing." data-alt-lang="en">Apa khabar? Saya Yi Zing.</p>
                     </div>
                 </article>
                 <article class="ticket">
@@ -188,7 +204,7 @@
                         <h3 lang="nan">Hokkien</h3>
                         <p class="ticket_level">Conversational</p>
                         <div class="dots" role="img" aria-label="Proficiency: 3 out of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div>
-                        <p class="ticket_use">Everyday talk with relatives and at community events.</p>
+                        <p class="ticket_use">Everyday talk with relatives.</p>
                     </div>
                     <div class="ticket_stub">
                         <button class="subtitle_btn" type="button" aria-pressed="false">English subtitles</button>
@@ -198,214 +214,407 @@
             </div>
         </section>
 
-        <!-- LEARNING -->
+        <!-- Section 5: Coming Soon -->
         <section class="section reveal" id="learning">
             <h2 class="section_title"><span>05</span> Coming soon</h2>
             <p class="section_intro">What I am learning next. Each trailer shows how far along I am.</p>
             <div class="trailer_grid">
-                <article class="trailer" style="--progress: 55">
+                <article class="trailer pct_30">
                     <p class="trailer_tag">In progress</p>
-                    <h3>Advanced JavaScript</h3>
-                    <p>Async code, fetch and working with APIs, so my pages can load real data.</p>
-                    <div class="trailer_bar" role="img" aria-label="55% complete"><span></span></div>
+                    <h3>Database Fundamentals</h3>
+                    <p>Exploring database concepts, data organisation and database management.</p>
+                    <div class="trailer_bar" role="img" aria-label="30% complete"><span></span></div>
                 </article>
-                <article class="trailer" style="--progress: 40">
+                <article class="trailer pct_35">
                     <p class="trailer_tag">In progress</p>
-                    <h3>Git team workflow</h3>
-                    <p>Branches, pull requests and resolving merge conflicts with my Cineverse teammates.</p>
-                    <div class="trailer_bar" role="img" aria-label="40% complete"><span></span></div>
+                    <h3>System Analysis and Design</h3>
+                    <p>Understanding system requirements, analysing processes and designing effective information systems.</p>
+                    <div class="trailer_bar" role="img" aria-label="35% complete"><span></span></div>
                 </article>
-                <article class="trailer" style="--progress: 25">
+                <article class="trailer pct_0">
                     <p class="trailer_tag">Up next</p>
-                    <h3>Figma prototyping</h3>
-                    <p>Clickable prototypes and design systems before I write any code.</p>
-                    <div class="trailer_bar" role="img" aria-label="25% complete"><span></span></div>
+                    <h3>Object-Oriented Programming Fundamentals</h3>
+                    <p>Learning object-oriented concepts such as classes, objects, inheritance and encapsulation.</p>
+                    <div class="trailer_bar" role="img" aria-label="Not started"><span></span></div>
                 </article>
-                <article class="trailer" style="--progress: 15">
+                <article class="trailer pct_0">
                     <p class="trailer_tag">Up next</p>
-                    <h3>WCAG accessibility audits</h3>
-                    <p>Testing with a screen reader and keyboard, and fixing what I find.</p>
-                    <div class="trailer_bar" role="img" aria-label="15% complete"><span></span></div>
+                    <h3>Operating System Fundamentals</h3>
+                    <p>Exploring operating system functions, process management and memory management.</p>
+                    <div class="trailer_bar" role="img" aria-label="Not started"><span></span></div>
                 </article>
             </div>
         </section>
 
-        <!-- PROJECTS -->
+        <!-- 6 Projects -->
         <section class="section reveal" id="projects">
             <h2 class="section_title"><span>06</span> Featured projects</h2>
             <div class="filters" role="group" aria-label="Filter projects">
                 <button class="chip is_active" type="button" data-filter="all" aria-pressed="true">All</button>
-                <button class="chip" type="button" data-filter="web" aria-pressed="false">Web pages</button>
-                <button class="chip" type="button" data-filter="design" aria-pressed="false">Design</button>
+                <button class="chip" type="button" data-filter="web" aria-pressed="false">Web Development</button>
+                <button class="chip" type="button" data-filter="database" aria-pressed="false">Database Management</button>
+                <button class="chip" type="button" data-filter="analytics" aria-pressed="false">Data Analytics &amp; Business Intelligence</button>
+                <button class="chip" type="button" data-filter="uidesign" aria-pressed="false">UI Design</button>
+                <button class="chip" type="button" data-filter="programming" aria-pressed="false">Programming</button>
+                <button class="chip" type="button" data-filter="research" aria-pressed="false">Academic &amp; Research</button>
+                <button class="chip" type="button" data-filter="sustainability" aria-pressed="false">Sustainable &amp; Innovation</button>
             </div>
             <div class="project_grid">
                 <article class="project" data-cat="web">
-                    <div class="project_art art_red" aria-hidden="true"></div>
+                    <div class="project_art art_red" aria-hidden="true">
+                        <span class="art_icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18M6.5 6.5h.01M9.5 6.5h.01"/><path d="M10 12.5v5l4.5-2.5z"/></svg></span>
+                    </div>
                     <div class="project_body">
-                        <h3>Cineverse Booking Page</h3>
-                        <p>A responsive cinema booking site with search, filters, reviews, showtimes and dark and light mode.</p>
-                        <ul class="tags"><li>HTML</li><li>CSS Grid</li><li>JavaScript</li></ul>
+                        <h3>Lumi&egrave;re Cinema</h3>
+                        <p>Developed a responsive cinema booking website featuring movie browsing, showtime selection, seat reservations, food ordering, user accounts and interactive movie reviews.</p>
+                        <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
                         <div class="links">
-                            <a href="projects/cineverse-booking/index.html" target="_blank" rel="noopener">Live demo</a>
-                            <a href="projects/cineverse-booking.zip" download>Source code (ZIP)</a>
+                        <a href="../../Lumi%C3%A8re%20Cinemas/home.html" target="_blank" rel="noopener">Live demo</a>
+                        <a href="projects/cineverse-booking.zip" download>Source code (ZIP)</a>
                         </div>
                     </div>
                 </article>
-                <article class="project" data-cat="web design">
-                    <div class="project_art art_navy" aria-hidden="true"></div>
+                <article class="project" data-cat="database">
+                    <div class="project_art art_navy" aria-hidden="true">
+                        <span class="art_icon"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="7.5" ry="3"/><path d="M4.5 5.5v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-6M4.5 11.5v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-6"/></svg></span>
+                    </div>
                     <div class="project_body">
-                        <h3>Movie Header Component</h3>
-                        <p>A movie header with a blurred poster background, an age rating icon and a layout that adapts to phones.</p>
-                        <ul class="tags"><li>HTML</li><li>Flexbox</li><li>CSS</li></ul>
+                        <h3>Cinema Database</h3>
+                        <p>Designed a cinema management database with movie, customer, booking, payment and food order records. Created an ERD, table relationships and SQL queries for data management and retrieval.</p>
+                        <ul class="tags"><li>SQL</li><li>Database Design</li><li>ERD</li><li>Microsoft Access</li></ul>
                         <div class="links">
-                            <a href="projects/movie-header/movie_header.html" target="_blank" rel="noopener">Live demo</a>
-                            <a href="projects/movie-header/movie_header.css" target="_blank" rel="noopener">View CSS</a>
+                        <a href="../yizing/projects/database.pdf" target="_blank" rel="noopener">View Report</a>
+                        <a href="../yizing/projects/database.accdb" download>Database (.accdb)</a>
                         </div>
                     </div>
                 </article>
-                <article class="project" data-cat="design">
-                    <div class="project_art art_teal" aria-hidden="true"></div>
+                <article class="project" data-cat="analytics">
+                    <div class="project_art art_teal" aria-hidden="true">
+                        <span class="art_icon"><svg viewBox="0 0 24 24"><path d="M4 3.5V20h16.5"/><rect x="7.5" y="12" width="3" height="5.5" rx=".6"/><rect x="12.5" y="8" width="3" height="9.5" rx=".6"/><rect x="17.5" y="5" width="3" height="12.5" rx=".6"/></svg></span>
+                    </div>
                     <div class="project_body">
-                        <h3>Cinema Hall Logo Set</h3>
-                        <p>Four original SVG logos for the Dolby Atmos, IMAX, ScreenX and Junior halls in light and dark versions.</p>
-                        <ul class="tags"><li>SVG</li><li>Branding</li></ul>
+                        <h3>Business Analytics Dashboard</h3>
+                        <p>Developed an interactive business analytics dashboard using Power BI to visualise business data, identify trends and communicate insights through charts and reports.</p>
+                        <ul class="tags"><li>Power BI</li><li>Descriptive Analytics</li><li>Diagnostic Analytics</li><li>Predictive Analytics</li><li>Prescriptive Analytics</li></ul>
                         <div class="links">
-                            <a href="projects/hall-logos/index.html" target="_blank" rel="noopener">View gallery</a>
-                            <a href="projects/hall-logos.zip" download>Download SVGs</a>
+                        <a href="../yizing/projects/business_analytics.pdf" target="_blank" rel="noopener">View Report</a>
+                        <a href="../yizing/projects/business_analytics.pbix" download>Power BI File (.pbix)</a>
+                        </div>
+                    </div>
+                </article>
+                <article class="project" data-cat="uidesign">
+                    <div class="project_art art_sky" aria-hidden="true">
+                        <span class="art_icon"><svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.8"/><path d="M10.5 5.2h3"/><path d="M9.5 16.5h5.7a2.2 2.2 0 0 0 .3-4.4 3.3 3.3 0 0 0-6.2.7 2.9 2.9 0 0 0 .2 3.7z"/></svg></span>
+                    </div>
+                    <div class="project_body">
+                        <h3>SmartWeather App UI Design</h3>
+                        <p>Designed a Java-based weather application interface featuring weather forecasts, city switching, personalised alerts and AI-powered suggestions to support users&rsquo; daily planning.</p>
+                        <ul class="tags"><li>Java</li><li>Canva</li></ul>
+                        <div class="links">
+                        <a href="../yizing/projects/smartweather.pdf" target="_blank" rel="noopener">View Report</a>
+                        </div>
+                    </div>
+                </article>
+                <article class="project" data-cat="programming">
+                    <div class="project_art art_plum" aria-hidden="true">
+                        <span class="art_icon"><svg viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg></span>
+                    </div>
+                    <div class="project_body">
+                        <h3>Moodify &middot; Music Playlist Manager</h3>
+                        <p>Developed a Python-based music playlist manager that allows users to organise songs, create playlists, track listening activity and earn achievements through a milestone system.</p>
+                        <ul class="tags"><li>Python</li><li>Flowchart</li><li>CLI Development</li><li>File Handling</li></ul>
+                        <div class="links">
+                        <a href="projects/moodify.zip" download>Source code (ZIP)</a>
+                        </div>
+                    </div>
+                </article>
+                <article class="project" data-cat="research">
+                    <div class="project_art art_indigo" aria-hidden="true">
+                        <span class="art_icon"><svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6 15h4M15 15h3"/></svg></span>
+                    </div>
+                    <div class="project_body">
+                        <h3>Research on the Impacts of Digital Payments on Students&rsquo; Spending Behaviours</h3>
+                        <p>Co-authored an academic research paper exploring how digital payments influence students&rsquo; spending habits, financial literacy and self-control through a review of existing studies.</p>
+                        <ul class="tags"><li>Academic Research</li><li>Literature Review</li><li>Research Writing</li><li>Critical Thinking</li></ul>
+                        <div class="links">
+                        <a href="../yizing/projects/research_paper.pdf" target="_blank" rel="noopener">View Journal Article</a>
+                        </div>
+                    </div>
+                </article>
+                <article class="project" data-cat="research">
+                    <div class="project_art art_berry" aria-hidden="true">
+                        <span class="art_icon"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg></span>
+                    </div>
+                    <div class="project_body">
+                        <h3>Persuasive Speech &middot; Cyberbullying</h3>
+                        <p>Delivered a persuasive speech on the impacts of cyberbullying, highlighting the responsibility of internet users to speak up, report harmful content and create a safer online environment.</p>
+                        <ul class="tags"><li>Persuasive Writing</li><li>Public Speaking</li><li>Critical Thinking</li></ul>
+                        <div class="links">
+                        <a href="../yizing/projects/cyberbullying_persuasive.pdf" target="_blank" rel="noopener">View Speech</a>
+                        </div>
+                    </div>
+                </article>
+                <article class="project" data-cat="research">
+                    <div class="project_art art_amber" aria-hidden="true">
+                        <span class="art_icon"><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx=".8"/><path d="M9 2.5v3M15 2.5v3M9 18.5v3M15 18.5v3M2.5 9h3M2.5 15h3M18.5 9h3M18.5 15h3"/></svg></span>
+                    </div>
+                    <div class="project_body">
+                        <h3>Argumentative Essay &middot; Advanced AI and the Future Jobs: Threat or Opportunity?</h3>
+                        <p>Wrote an argumentative essay examining how artificial intelligence affects future employment, critical-thinking skills and economic inequality, arguing that AI poses significant challenges to society.</p>
+                        <ul class="tags"><li>Argumentative Writing</li><li>Research &amp; Analysis</li><li>Academic Writing</li></ul>
+                        <div class="links">
+                        <a href="../yizing/projects/advanced_ai_argumentative.pdf" target="_blank" rel="noopener">View Essay</a>
+                        </div>
+                    </div>
+                </article>
+                <article class="project" data-cat="sustainability">
+                    <div class="project_art art_green" aria-hidden="true">
+                        <span class="art_icon"><svg viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="12" rx="3"/><path d="M4 12h16M8 20.5V18M16 20.5V18M8 15h.01M16 15h.01"/><path d="M12 6C12 3.8 13.6 2.6 16 2.6c0 2.2-1.6 3.4-4 3.4z"/></svg></span>
+                    </div>
+                    <div class="project_body">
+                        <h3>EcoFlow Bus Stop &middot; Sustainable Bus Stop Concept</h3>
+                        <p>Collaborated on a sustainable bus stop concept integrating recycled materials, solar panels, vertical farming and rainwater harvesting to promote greener urban transportation.</p>
+                        <ul class="tags"><li>SDG 11</li><li>Innovation</li><li>3D Model Design</li><li>Teamwork</li></ul>
+                        <div class="links">
+                        <a href="../yizing/projects/ecoflow.pdf" target="_blank" rel="noopener">View Proposal</a>
+                        <a href="../yizing/projects/sustain.jpeg" target="_blank" rel="noopener">View Photo</a>
                         </div>
                     </div>
                 </article>
             </div>
         </section>
 
-        <!-- ACHIEVEMENTS -->
+        <!-- Section 7: Awards -->
         <section class="section reveal" id="achievements">
             <h2 class="section_title"><span>07</span> Awards and achievements</h2>
             <div class="award_grid">
-                <article class="award">
-                    <div class="award_icon" aria-hidden="true">&#9733;</div>
-                    <h3>Web Development Hackathon</h3>
-                    <p>2nd runner-up &middot; 2026</p>
-                    <a href="docs/certificate-hackathon.pdf" target="_blank" rel="noopener">View certificate (PDF)</a>
+                <article class="award award_teal">
+                    <div class="award_icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12l4 6-10 12L2 9l4-6z"/><path d="M2 9h20"/><path d="M12 21L8.5 9 10 3"/><path d="M12 21l3.5-12L14 3"/></svg></div>
+                    <h3>Sunway ACE Scholarship Award</h3>
+                    <p>Bachelor of Computer Science (Hons) &middot; Sept 2026</p>
+                    <a href="docs/ace-scholarship-2026.pdf#view=Fit" target="_blank" rel="noopener">View offer letter (PDF)</a>
                 </article>
-                <article class="award">
-                    <div class="award_icon" aria-hidden="true">&#9733;</div>
-                    <h3>Dean&rsquo;s List</h3>
-                    <p>Foundation, Semester 2 &middot; 2025</p>
-                    <a href="docs/certificate-deans-list.pdf" target="_blank" rel="noopener">View certificate (PDF)</a>
+                <article class="award award_red">
+                    <div class="award_icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l4.5 4.5L12 5l4.5 7.5L21 8l-1.8 9.5H4.8L3 8z"/><path d="M5 21h14"/></svg></div>
+                    <h3>President&rsquo;s Award</h3>
+                    <p>Foundation in Arts &middot; Aug 2025</p>
+                    <a href="docs/president-award-2025.pdf#view=Fit" target="_blank" rel="noopener">View certificate (PDF)</a>
                 </article>
-                <article class="award">
-                    <div class="award_icon" aria-hidden="true">&#9733;</div>
-                    <h3>Responsive Web Design Certification</h3>
-                    <p>Online course &middot; 2025</p>
-                    <a href="docs/certificate-responsive-web-design.pdf" target="_blank" rel="noopener">View certificate (PDF)</a>
+                <article class="award award_blue">
+                    <div class="award_icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5-10-5z"/><path d="M6 11.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.5"/><path d="M22 9v6"/></svg></div>
+                    <h3>Excellent Academic Achievement</h3>
+                    <p>Foundation in Arts &middot; Aug 2025</p>
+                    <a href="docs/excellent-academic-2025.pdf#view=Fit" target="_blank" rel="noopener">View certificate (PDF)</a>
+                </article>
+                <article class="award award_teal">
+                    <div class="award_icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12l4 6-10 12L2 9l4-6z"/><path d="M2 9h20"/><path d="M12 21L8.5 9 10 3"/><path d="M12 21l3.5-12L14 3"/></svg></div>
+                    <h3>Jeffrey Cheah Entrance Scholarship Award</h3>
+                    <p>Foundation in Arts &middot; Aug 2025</p>
+                    <a href="docs/entrance-scholarship-2025.pdf#view=Fit" target="_blank" rel="noopener">View offer letter (PDF)</a>
+                </article>
+                <article class="award award_red">
+                    <div class="award_icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M7 6H4v2a3 3 0 0 0 3 3"/><path d="M17 6h3v2a3 3 0 0 1-3 3"/></svg></div>
+                    <h3>Academic Excellence Gold Award 11A</h3>
+                    <p>SMJK Kwang Hua &middot; 2024</p>
+                    <a href="docs/certificate-gold-2024.pdf#view=Fit" target="_blank" rel="noopener">View certificate (PDF)</a>
+                </article>
+                <article class="award award_purple">
+                    <div class="award_icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><rect x="8" y="5.5" width="8" height="4" rx="1"/><path d="M8.5 13h1M11.5 13h1M14.5 13h1M8.5 16.5h1M11.5 16.5h1M14.5 16.5h1"/></svg></div>
+                    <h3>Best Accounting Subject Award</h3>
+                    <p>SMJK Kwang Hua &middot; 2024</p>
+                    <a href="docs/certificate-accounting-2024.pdf#view=Fit" target="_blank" rel="noopener">View certificate (PDF)</a>
+                </article>
+                <article class="award award_red">
+                    <div class="award_icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M7 6H4v2a3 3 0 0 0 3 3"/><path d="M17 6h3v2a3 3 0 0 1-3 3"/></svg></div>
+                    <h3>Academic Excellence Gold Award 11A</h3>
+                    <p>SMJK Kwang Hua &middot; 2023</p>
+                    <a href="docs/certificate-gold-2023.pdf#view=Fit" target="_blank" rel="noopener">View certificate (PDF)</a>
+                </article>
+                <article class="award award_blue">
+                    <div class="award_icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5L12 4l9 5.5H3z"/><path d="M5.5 9.5V17M9.5 9.5V17M14.5 9.5V17M18.5 9.5V17"/><path d="M4 17h16M3 21h18"/></svg></div>
+                    <h3>Best History Subject Award</h3>
+                    <p>SMJK Kwang Hua &middot; 2023</p>
+                    <a href="docs/certificate-history-2023.pdf#view=Fit" target="_blank" rel="noopener">View certificate (PDF)</a>
+                </article>
+                <article class="award award_teal">
+                    <div class="award_icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21.5h4"/><path d="M12 2.5a6.5 6.5 0 0 0-3.8 11.8c.8.6 1.3 1.4 1.3 2.2v.5h5v-.5c0-.8.5-1.6 1.3-2.2A6.5 6.5 0 0 0 12 2.5z"/></svg></div>
+                    <h3>STEMpreneur Competition Champion</h3>
+                    <p>SMJK Kwang Hua &middot; 2023</p>
+                    <a href="docs/certificate-stempreneur-2023.pdf#view=Fit" target="_blank" rel="noopener">View certificate (PDF)</a>
                 </article>
             </div>
         </section>
 
-        <!-- EXPERIENCE + LINKEDIN -->
+        <!-- Section 8: Experience and LinkedIn -->
         <section class="section reveal" id="experience">
             <h2 class="section_title"><span>08</span> Experience &amp; LinkedIn</h2>
+
             <div class="linkedin_card">
                 <div class="li_badge" aria-hidden="true">in</div>
                 <div class="li_text">
                     <h3>Professional profile</h3>
-                    <p>Work experience, endorsements and recommendations are kept up to date on LinkedIn.</p>
+                    <p class="li_desc">Work experience, endorsements and recommendations are kept up to date on LinkedIn.</p>
                 </div>
-                <a class="btn btn_gold" href="https://www.linkedin.com/in/yi-zing-koo-89873840b/" target="_blank" rel="noopener">View LinkedIn profile</a>
+                <a class="btn btn_gold li_btn" href="https://www.linkedin.com/in/yi-zing-koo-89873840b/" target="_blank" rel="noopener">
+                    View LinkedIn profile
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>
+                </a>
             </div>
+
+            <!-- the experience cards are built by yizing_portfolio.js from the list at the top of that file -->
             <div class="exp_groups" id="exp_groups" hidden></div>
         </section>
 
-        <!-- DOCUMENTS -->
+        <!-- Section 9: Documents -->
         <section class="section reveal" id="documents">
             <h2 class="section_title"><span>09</span> Documents</h2>
-            <ul class="doc_list">
-                <li><a class="doc" href="cv/Aisyah-Rahman-CV.pdf" download><span class="doc_icon">PDF</span><span><b>Curriculum Vitae</b><small>Contact, education, skills, projects and achievements</small></span></a></li>
-                <li><a class="doc" href="docs/fia_transcript.pdf" target="_blank" rel="noopener"><span class="doc_icon">PDF</span><span><b>Academic transcript</b><small>Foundation in Arts</small></span></a></li>
-                <li><a class="doc" href="docs/project-report.pdf" target="_blank" rel="noopener"><span class="doc_icon">PDF</span><span><b>Project report</b><small>Cineverse Booking Page: design and testing</small></span></a></li>
-            </ul>
+            <div class="filters" role="group" aria-label="Filter documents">
+                <button class="chip is_active" type="button" data-filter="all" aria-pressed="true">All</button>
+                <button class="chip" type="button" data-filter="academic" aria-pressed="false">Academic Results</button>
+                <button class="chip" type="button" data-filter="certificates" aria-pressed="false">Certificates</button>
+            </div>
+            <div class="file_list">
+                <a class="file_card" data-cat="academic" href="docs/spm.pdf#view=Fit" target="_blank" rel="noopener">
+                    <div class="file_tile art_navy" aria-hidden="true">
+                        <div class="file_icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5z"/><path d="M14 3v5h5"/><path d="M9 14l2 2 4-4"/></svg></div>
+                    </div>
+                    <div class="file_info">
+                        <span class="file_kind">Academic result</span>
+                        <h3>SPM Result</h3>
+                        <p>Sijil Pelajaran Malaysia result slip from SMJK Kwang Hua.</p>
+                        <div class="file_foot">
+                            <ul class="file_meta"><li>PDF</li><li>SPM</li></ul>
+                            <span class="file_go">Open <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
+                        </div>
+                    </div>
+                </a>
+                <a class="file_card" data-cat="academic" href="docs/fia_transcript.pdf#view=Fit" target="_blank" rel="noopener">
+                    <div class="file_tile art_sky" aria-hidden="true">
+                        <div class="file_icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5-10-5z"/><path d="M6 11.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.5"/><path d="M22 9v6"/></svg></div>
+                    </div>
+                    <div class="file_info">
+                        <span class="file_kind">Academic result</span>
+                        <h3>Foundation in Arts Transcript</h3>
+                        <p>Official academic transcript for the Foundation in Arts programme.</p>
+                        <div class="file_foot">
+                            <ul class="file_meta"><li>PDF</li><li>FIA</li></ul>
+                            <span class="file_go">Open <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
+                        </div>
+                    </div>
+                </a>
+                <a class="file_card" data-cat="certificates" href="docs/mfls_certificate.pdf#view=Fit" target="_blank" rel="noopener">
+                    <div class="file_tile art_indigo" aria-hidden="true">
+                        <div class="file_icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4h12l-2 4 2 4H5"/></svg></div>
+                    </div>
+                    <div class="file_info">
+                        <span class="file_kind">Leadership</span>
+                        <h3>Malaysia Future Leaders School</h3>
+                        <p>Tier 1 certificate from the Malaysia Future Leaders School (MFLS).</p>
+                        <div class="file_foot">
+                            <ul class="file_meta"><li>PDF</li><li>2023</li></ul>
+                            <span class="file_go">Open <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
+                        </div>
+                    </div>
+                </a>
+                <a class="file_card" data-cat="certificates" href="docs/mysihat.pdf#view=Fit" target="_blank" rel="noopener">
+                    <div class="file_tile art_green" aria-hidden="true">
+                        <div class="file_icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 5.6a5 5 0 0 0-7.1 0L12 7.3l-1.7-1.7a5 5 0 0 0-7.1 7.1L12 21.5l8.8-8.8a5 5 0 0 0 0-7.1z"/></svg></div>
+                    </div>
+                    <div class="file_info">
+                        <span class="file_kind">Health challenge</span>
+                        <h3>My Sihat Care e-Challenge</h3>
+                        <p>Certificate from the National My Sihat Care Vol 2.0 e-Challenge.</p>
+                        <div class="file_foot">
+                            <ul class="file_meta"><li>PDF</li><li>2023</li></ul>
+                            <span class="file_go">Open <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
+                        </div>
+                    </div>
+                </a>
+            </div>
         </section>
 
-        <!-- CONTACT -->
-        <section class="section reveal contact" id="contact">
+        <!-- Section 10: Contact -->
+        <section class="section reveal" id="contact">
             <h2 class="section_title"><span>10</span> Get in touch</h2>
             <div class="contact_layout">
-            <div class="contact_card">
-                <p>Have a project in mind or want to work together? Send me a message.</p>
-                <div class="contact_row">
-                    <a class="btn btn_gold" href="mailto:aisyah.rahman@example.com">Email me</a>
-                    <button class="btn btn_outline" type="button" id="copy_email">Copy email address</button>
-                    <a class="btn btn_outline" href="https://www.linkedin.com/in/yi-zing-koo-89873840b/" target="_blank" rel="noopener">LinkedIn</a>
-                    <a class="btn btn_outline" href="tel:+60123456789">Call +60 12-345 6789</a>
-                </div>
-                <p class="copy_note" id="copy_note" role="status"></p>
-            </div>
 
-            <form class="contact_form" id="contact_form" novalidate>
-                <h3>Send a Message</h3>
-                <div class="form_row">
-                    <div class="field">
-                        <label for="cf_name">Name *</label>
-                        <input id="cf_name" name="name" type="text" placeholder="Your full name" autocomplete="name" required>
+                <div class="contact_card">
+                    <p>Have a project in mind or want to work together? Send me a message.</p>
+                    <div class="contact_row">
+                        <a class="btn btn_gold" href="mailto:kyzing.0712@gmail.com">Email me</a>
+                        <button class="btn btn_outline" type="button" id="copy_email">Copy email address</button>
+                        <a class="btn btn_outline" href="https://www.linkedin.com/in/yi-zing-koo-89873840b/" target="_blank" rel="noopener">LinkedIn</a>
+                        <a class="btn btn_outline" href="tel:+60102419686">Call +60 10-241 9686</a>
+                    </div>
+                    <p class="copy_note" id="copy_note" role="status"></p>
+                </div>
+
+                <form class="contact_form" id="contact_form" novalidate>
+                    <h3>Send a Message</h3>
+                    <div class="form_row">
+                        <div class="field">
+                            <label for="cf_name">Name *</label>
+                            <input id="cf_name" name="name" type="text" placeholder="Your full name" autocomplete="name" required>
+                        </div>
+                        <div class="field">
+                            <label for="cf_email">Email *</label>
+                            <input id="cf_email" name="email" type="email" placeholder="your.email@example.com" autocomplete="email" required>
+                        </div>
+                    </div>
+                    <div class="form_row">
+                        <div class="field">
+                            <label for="cf_phone">Phone Number (Optional)</label>
+                            <div class="phone_row">
+                                <select id="cf_code" name="code" aria-label="Country code">
+                            <option value="+60" selected>MY +60</option>
+                            <option value="+65">SG +65</option>
+                            <option value="+62">ID +62</option>
+                            <option value="+673">BN +673</option>
+                            <option value="+66">TH +66</option>
+                            <option value="+63">PH +63</option>
+                            <option value="+84">VN +84</option>
+                            <option value="+86">CN +86</option>
+                            <option value="+852">HK +852</option>
+                            <option value="+81">JP +81</option>
+                            <option value="+82">KR +82</option>
+                            <option value="+91">IN +91</option>
+                            <option value="+92">PK +92</option>
+                            <option value="+880">BD +880</option>
+                            <option value="+61">AU +61</option>
+                            <option value="+64">NZ +64</option>
+                            <option value="+44">GB +44</option>
+                            <option value="+49">DE +49</option>
+                            <option value="+33">FR +33</option>
+                            <option value="+971">AE +971</option>
+                            <option value="+1">US +1</option>
+                                </select>
+                                <input id="cf_phone" name="phone" type="tel" inputmode="tel" placeholder="123456789" autocomplete="tel-national">
+                            </div>
+                            <small>We support phone numbers from all countries worldwide</small>
+                        </div>
+                        <div class="field">
+                            <label for="cf_subject">Subject</label>
+                            <input id="cf_subject" name="subject" type="text" placeholder="Brief subject of your inquiry">
+                        </div>
                     </div>
                     <div class="field">
-                        <label for="cf_email">Email *</label>
-                        <input id="cf_email" name="email" type="email" placeholder="your.email@example.com" autocomplete="email" required>
+                        <label for="cf_message">Message *</label>
+                        <textarea id="cf_message" name="message" rows="6" placeholder="Please describe how I can help you..." required></textarea>
                     </div>
-                </div>
-                <div class="form_row">
-                <div class="field">
-                    <label for="cf_phone">Phone Number (Optional)</label>
-                    <div class="phone_row">
-                        <select id="cf_code" name="code" aria-label="Country code">
-                                <option value="+60" selected>MY +60</option>
-                                <option value="+65">SG +65</option>
-                                <option value="+62">ID +62</option>
-                                <option value="+673">BN +673</option>
-                                <option value="+66">TH +66</option>
-                                <option value="+63">PH +63</option>
-                                <option value="+84">VN +84</option>
-                                <option value="+86">CN +86</option>
-                                <option value="+852">HK +852</option>
-                                <option value="+81">JP +81</option>
-                                <option value="+82">KR +82</option>
-                                <option value="+91">IN +91</option>
-                                <option value="+92">PK +92</option>
-                                <option value="+880">BD +880</option>
-                                <option value="+61">AU +61</option>
-                                <option value="+64">NZ +64</option>
-                                <option value="+44">GB +44</option>
-                                <option value="+49">DE +49</option>
-                                <option value="+33">FR +33</option>
-                                <option value="+971">AE +971</option>
-                                <option value="+1">US +1</option>
-                        </select>
-                        <input id="cf_phone" name="phone" type="tel" inputmode="tel" placeholder="123456789" autocomplete="tel-national">
-                    </div>
-                    <small>We support phone numbers from all countries worldwide</small>
-                </div>
-                <div class="field">
-                    <label for="cf_subject">Subject</label>
-                    <input id="cf_subject" name="subject" type="text" placeholder="Brief subject of your inquiry">
-                </div>
-                </div>
-                <div class="field">
-                    <label for="cf_message">Message *</label>
-                    <textarea id="cf_message" name="message" rows="6" placeholder="Please describe how I can help you..." required></textarea>
-                </div>
-                <button class="btn btn_gold form_submit" type="submit">
-                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg>
-                    Send Message
-                </button>
-                <p class="form_note" id="form_note" role="status"></p>
-            </form>
+                    <button class="btn btn_gold form_submit" type="submit">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg>
+                        Send Message
+                    </button>
+                    <p class="form_note" id="form_note" role="status"></p>
+                </form>
+
             </div>
         </section>
     </main>
 
+    <!-- Footer -->
     <footer class="credits">
-        <p>The End &middot; Directed by Aisyah Rahman &middot; Cineverse Team</p>
+        <p>&copy; 2026 Koo Yi Zing. All rights reserved.</p>
     </footer>
 
 </body>

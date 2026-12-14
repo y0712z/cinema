@@ -1,117 +1,482 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<title>Aisyah Rahman - Curriculum Vitae</title>
-<!-- To change this CV: edit the text below, open this file in Chrome, press Ctrl+P,
-     choose "Save as PDF" (Paper size A4, Margins None, Background graphics ON). -->
-<style>
-    @page { size: A4; margin: 0; }
-    * { box-sizing: border-box; }
-    body { margin: 0; font-family: Arial, Helvetica, sans-serif; font-size: 9.6pt; line-height: 1.42; color: #1B1B26;
-           print-color-adjust: exact; -webkit-print-color-adjust: exact; }
-    .page { width: 210mm; height: 297mm; display: flex; flex-direction: column; }
-    header { background: #0F0F17; color: #F7F4EF; padding: 13mm 14mm 9mm; border-bottom: 3mm solid #E8B66A; }
-    header h1 { margin: 0; font-size: 26pt; letter-spacing: 0.5pt; }
-    header .role { margin: 1mm 0 0; color: #E8B66A; font-size: 12pt; font-weight: bold; }
-    .contact { display: flex; flex-wrap: wrap; gap: 1mm 7mm; margin-top: 4mm; font-size: 9pt; color: #D8D8E2; }
-    .body { display: grid; grid-template-columns: 1fr 58mm; flex: 1; }
-    .main { padding: 8mm 8mm 8mm 14mm; }
-    .side { padding: 8mm 12mm 8mm 8mm; background: #F4F1EA; }
-    h2 { margin: 0 0 2.5mm; padding-bottom: 1mm; border-bottom: 1.5pt solid #E8B66A; font-size: 11pt; letter-spacing: 1pt; text-transform: uppercase; color: #0F0F17; }
-    section { margin-bottom: 6mm; }
-    .entry { margin-bottom: 3.2mm; }
-    .entry h3 { margin: 0; font-size: 10.2pt; }
-    .entry .where { color: #5E5E70; font-weight: bold; }
-    .entry .when { float: right; color: #5E5E70; font-size: 9pt; font-weight: bold; }
-    .entry p { margin: 0.8mm 0 0; }
-    ul { margin: 0.8mm 0 0; padding-left: 4.5mm; }
-    li { margin-bottom: 0.6mm; }
-    .skill { margin-bottom: 2.6mm; font-size: 9pt; }
-    .skill div { display: flex; justify-content: space-between; font-weight: bold; }
-    .track { height: 2.2mm; margin-top: 0.8mm; background: #DCD5C6; border-radius: 2mm; overflow: hidden; }
-    .track i { display: block; height: 100%; background: linear-gradient(90deg, #B94654, #E8B66A); }
-    .side p { margin: 0 0 1.5mm; font-size: 9pt; }
-    .side .label { margin: 0; color: #5E5E70; font-size: 8pt; text-transform: uppercase; letter-spacing: 0.6pt; }
-    .note { margin-top: auto; padding: 2mm 14mm; font-size: 7.5pt; color: #8A8A9A; text-align: center; }
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Koo Yi Zing | Curriculum Vitae</title>
+    <link rel="stylesheet" href="cv.css">
 </head>
+
 <body>
+
 <div class="page">
-    <header>
-        <h1>Aisyah Rahman</h1>
-        <p class="role">Front-End Web Developer</p>
-        <div class="contact">
-            <span>aisyah.rahman@example.com</span>
-            <span>+60 12-345 6789</span>
-            <span>Selangor, Malaysia</span>
-            <span>Portfolio: Cineverse team website</span>
+
+    <!-- HEADER -->
+    <header class="cv-header">
+
+        <img
+            class="photo"
+            src="../Images/yizing_photo.jpeg"
+            alt="Portrait of Koo Yi Zing"
+        >
+
+        <div class="header-content">
+
+            <p class="eyebrow">CURRICULUM VITAE</p>
+
+            <h1>Koo Yi Zing</h1>
+
+            <p class="role">Computer Science Student</p>
+
+            <ul class="contact">
+
+                <li>
+                    <span class="contact-icon">✉</span>
+                    <span>kyzing.0712@gmail.com</span>
+                </li>
+
+                <li>
+                    <span class="contact-icon">☎</span>
+                    <span>+60 10-241 9686</span>
+                </li>
+
+                <li>
+                    <span class="contact-icon">⌖</span>
+                    <span>Selangor, Malaysia</span>
+                </li>
+
+                <li>
+                    <span class="contact-icon">↗</span>
+                    <a href="https://www.linkedin.com/in/yi-zing-koo-89873840b/">
+                        LinkedIn Profile
+                    </a>
+                </li>
+
+            </ul>
+
         </div>
+
     </header>
 
+
+    <!-- MAIN BODY -->
     <div class="body">
-        <div class="main">
-            <section>
-                <h2>Profile</h2>
-                <p>Second-year computer science student who builds fast, accessible and responsive websites with HTML, CSS and JavaScript. Responsible for the booking pages, hall logos and responsive layouts of the Cineverse cinema website. Looking for a front-end internship.</p>
+
+        <!-- LEFT COLUMN -->
+        <main class="main">
+
+            <!-- PROFILE -->
+            <section class="cv-section">
+
+                <h2>
+                    <span class="section-number">01</span>
+                    Profile
+                </h2>
+
+                <p class="profile-text">
+                    First-year Computer Science student with an interest
+                    in web development and software development.
+                    Experienced in building responsive, user-friendly
+                    websites using HTML, CSS and JavaScript through
+                    academic projects, including Lumière Cinema.
+                </p>
+
             </section>
 
-            <section>
-                <h2>Education</h2>
-                <div class="entry"><span class="when">Sep 2025 - Present</span><h3>Bachelor of Computer Science (Hons)</h3><div class="where">Cineverse Institute of Technology</div><p>CGPA 3.78. Modules: Web Fundamentals, Data Structures, Database Systems.</p></div>
-                <div class="entry"><span class="when">Jan 2024 - Aug 2025</span><h3>Foundation in Information Technology</h3><div class="where">Cineverse Institute of Technology</div><p>CGPA 3.85. Dean's List in two semesters.</p></div>
-                <div class="entry"><span class="when">2023</span><h3>Malaysian Certificate of Education (SPM)</h3><div class="where">Secondary school</div><p>6A, 3B. Prefect and IT club member.</p></div>
+
+            <!-- EDUCATION -->
+            <section class="cv-section">
+
+                <h2>
+                    <span class="section-number">02</span>
+                    Education
+                </h2>
+
+                <div class="entry">
+
+                    <div class="entry-heading">
+                        <h3>BSc Computer Science (Hons)</h3>
+                        <span class="when">2026 – Present</span>
+                    </div>
+
+                    <p class="where">Sunway University</p>
+
+                </div>
+
+                <div class="entry">
+
+                    <div class="entry-heading">
+                        <h3>Foundation in Arts</h3>
+                        <span class="when">2025 – 2026</span>
+                    </div>
+
+                    <p class="where">
+                        Sunway College · CGPA 4.00
+                    </p>
+
+                </div>
+
+                <div class="entry">
+
+                    <div class="entry-heading">
+                        <h3>SPM · 8A+ 1A 1A-</h3>
+                        <span class="when">2024</span>
+                    </div>
+
+                    <p class="where">SMJK Kwang Hua</p>
+
+                </div>
+
             </section>
 
-            <section>
-                <h2>Projects</h2>
-                <div class="entry"><h3>Cineverse Booking Page</h3><ul>
-                    <li>Built a responsive cinema booking site with search, filters, reviews, showtimes and dark and light mode.</li>
-                    <li>Used CSS Grid, Flexbox and custom properties, and tested layouts on phone, tablet and desktop.</li></ul></div>
-                <div class="entry"><h3>Movie Header Component</h3><ul>
-                    <li>Designed a movie header with a blurred poster background and an age rating icon that adapts to small screens.</li></ul></div>
-                <div class="entry"><h3>Cinema Hall Logo Set</h3><ul>
-                    <li>Created four original SVG logos in light and dark versions for the Dolby Atmos, IMAX, ScreenX and Junior halls.</li></ul></div>
+
+            <!-- PROJECTS -->
+            <section class="cv-section">
+
+                <h2>
+                    <span class="section-number">03</span>
+                    Projects
+                </h2>
+
+                <div class="project-list">
+
+                    <article class="project-item">
+
+                        <div class="project-heading">
+                            <h3>Lumière Cinema</h3>
+                            <span class="project-type">Web Development</span>
+                        </div>
+
+                        <p>
+                            Developed a responsive cinema booking website
+                            featuring movie catalogues, showtime selection
+                            and interactive booking functions.
+                        </p>
+
+                        <div class="tags">
+                            <span>HTML</span>
+                            <span>CSS</span>
+                            <span>JavaScript</span>
+                        </div>
+
+                    </article>
+
+
+                    <article class="project-item">
+
+                        <div class="project-heading">
+                            <h3>Cinema Database</h3>
+                            <span class="project-type">Database</span>
+                        </div>
+
+                        <p>
+                            Designed an Entity Relationship Diagram (ERD)
+                            and developed relational tables and SQL queries
+                            for a cinema database.
+                        </p>
+
+                        <div class="tags">
+                            <span>ERD</span>
+                            <span>SQL</span>
+                            <span>Access</span>
+                        </div>
+
+                    </article>
+
+
+                    <article class="project-item">
+
+                        <div class="project-heading">
+                            <h3>Business Analytics Dashboard</h3>
+                            <span class="project-type">Data Analytics</span>
+                        </div>
+
+                        <p>
+                            Created an interactive Power BI dashboard
+                            to present business data and analytical insights.
+                        </p>
+
+                        <div class="tags">
+                            <span>Power BI</span>
+                            <span>Data Visualisation</span>
+                        </div>
+
+                    </article>
+
+
+                    <article class="project-item">
+
+                        <div class="project-heading">
+                            <h3>SmartWeather App</h3>
+                            <span class="project-type">Application Design</span>
+                        </div>
+
+                        <p>
+                            Designed a Java-based weather application
+                            interface.
+                        </p>
+
+                        <div class="tags">
+                            <span>Java</span>
+                            <span>UI Design</span>
+                        </div>
+
+                    </article>
+
+
+                    <article class="project-item">
+
+                        <div class="project-heading">
+                            <h3>Moodify</h3>
+                            <span class="project-type">Python Application</span>
+                        </div>
+
+                        <p>
+                            Developed a command-line music playlist manager
+                            with song management, listening history and
+                            achievement milestones.
+                        </p>
+
+                        <div class="tags">
+                            <span>Python</span>
+                            <span>CLI</span>
+                        </div>
+
+                    </article>
+
+                </div>
+
             </section>
 
-            <section>
-                <h2>Achievements</h2>
-                <ul>
-                    <li>2nd runner-up, Web Development Hackathon (2026)</li>
-                    <li>Dean's List, Foundation Semester 2 (2025)</li>
-                    <li>Responsive Web Design Certification, online course (2025)</li>
+
+            <!-- AWARDS -->
+            <section class="cv-section awards-section">
+
+                <h2>
+                    <span class="section-number">04</span>
+                    Awards & Achievements
+                </h2>
+
+                <ul class="award-list">
+
+                    <li>
+                        <span class="award-dot"></span>
+                        <span>Sunway ACE Scholarship <b>2026</b></span>
+                    </li>
+
+                    <li>
+                        <span class="award-dot"></span>
+                        <span>President's Award <b>2025</b></span>
+                    </li>
+
+                    <li>
+                        <span class="award-dot"></span>
+                        <span>Jeffrey Cheah Entrance Scholarship <b>2025</b></span>
+                    </li>
+
+                    <li>
+                        <span class="award-dot"></span>
+                        <span>STEMpreneur Champion <b>2023</b></span>
+                    </li>
+
                 </ul>
-            </section>
-        </div>
 
+            </section>
+
+        </main>
+
+
+        <!-- RIGHT SIDEBAR -->
         <aside class="side">
-            <section>
-                <h2>Technical skills</h2>
-                <div class="skill"><div><span>HTML5</span><span>90%</span></div><div class="track"><i style="width:90%"></i></div></div>
-                <div class="skill"><div><span>CSS3, Grid, Flexbox</span><span>85%</span></div><div class="track"><i style="width:85%"></i></div></div>
-                <div class="skill"><div><span>JavaScript</span><span>70%</span></div><div class="track"><i style="width:70%"></i></div></div>
-                <div class="skill"><div><span>Responsive design</span><span>85%</span></div><div class="track"><i style="width:85%"></i></div></div>
-                <div class="skill"><div><span>Git and GitHub</span><span>70%</span></div><div class="track"><i style="width:70%"></i></div></div>
-                <div class="skill"><div><span>Figma</span><span>60%</span></div><div class="track"><i style="width:60%"></i></div></div>
+
+
+            <!-- TECHNICAL SKILLS -->
+            <section class="side-section">
+
+                <h2>
+                    <span class="side-icon">💻</span>
+                    Technical Skills
+                </h2>
+
+                <div class="skill-list">
+
+                    <div class="skill">
+                        <div class="skill-heading">
+                            <span>HTML</span>
+                            <b>85%</b>
+                        </div>
+                        <div class="track"><i class="w85"></i></div>
+                    </div>
+
+                    <div class="skill">
+                        <div class="skill-heading">
+                            <span>CSS</span>
+                            <b>80%</b>
+                        </div>
+                        <div class="track"><i class="w80"></i></div>
+                    </div>
+
+                    <div class="skill">
+                        <div class="skill-heading">
+                            <span>JavaScript</span>
+                            <b>60%</b>
+                        </div>
+                        <div class="track"><i class="w60"></i></div>
+                    </div>
+
+                    <div class="skill">
+                        <div class="skill-heading">
+                            <span>Python</span>
+                            <b>80%</b>
+                        </div>
+                        <div class="track"><i class="w80"></i></div>
+                    </div>
+
+                    <div class="skill">
+                        <div class="skill-heading">
+                            <span>Java</span>
+                            <b>85%</b>
+                        </div>
+                        <div class="track"><i class="w85"></i></div>
+                    </div>
+
+                    <div class="skill">
+                        <div class="skill-heading">
+                            <span>SQL</span>
+                            <b>90%</b>
+                        </div>
+                        <div class="track"><i class="w90"></i></div>
+                    </div>
+
+                    <div class="skill">
+                        <div class="skill-heading">
+                            <span>Power BI</span>
+                            <b>85%</b>
+                        </div>
+                        <div class="track"><i class="w85"></i></div>
+                    </div>
+
+                    <div class="skill">
+                        <div class="skill-heading">
+                            <span>Canva</span>
+                            <b>95%</b>
+                        </div>
+                        <div class="track"><i class="w95"></i></div>
+                    </div>
+
+                </div>
+
             </section>
-            <section>
-                <h2>Languages</h2>
-                <p><b>English</b> &middot; fluent</p>
-                <p><b>Bahasa Melayu</b> &middot; native</p>
+
+
+            <!-- STRENGTHS -->
+            <section class="side-section">
+
+                <h2>
+                    <span class="side-icon">✨</span>
+                    Strengths
+                </h2>
+
+                <div class="chips">
+                    <span>Teamwork</span>
+                    <span>Leadership</span>
+                    <span>Communication</span>
+                    <span>Problem Solving</span>
+                    <span>Presentation</span>
+                </div>
+
             </section>
-            <section>
-                <h2>Interests</h2>
-                <p>UI design, accessibility, movies and team projects.</p>
+
+
+            <!-- LANGUAGES -->
+            <section class="side-section">
+
+                <h2>
+                    <span class="side-icon">🌐</span>
+                    Languages
+                </h2>
+
+                <div class="language-list">
+
+                    <div class="language">
+                        <span>Mandarin</span>
+                        <div class="dots">
+                            <i class="on"></i><i class="on"></i>
+                            <i class="on"></i><i class="on"></i>
+                            <i class="on"></i>
+                        </div>
+                    </div>
+
+                    <div class="language">
+                        <span>English</span>
+                        <div class="dots">
+                            <i class="on"></i><i class="on"></i>
+                            <i class="on"></i><i class="on"></i>
+                            <i></i>
+                        </div>
+                    </div>
+
+                    <div class="language">
+                        <span>Bahasa Melayu</span>
+                        <div class="dots">
+                            <i class="on"></i><i class="on"></i>
+                            <i class="on"></i><i class="on"></i>
+                            <i></i>
+                        </div>
+                    </div>
+
+                    <div class="language">
+                        <span>Hokkien</span>
+                        <div class="dots">
+                            <i class="on"></i><i class="on"></i>
+                            <i class="on"></i><i></i><i></i>
+                        </div>
+                    </div>
+
+                </div>
+
             </section>
-            <section>
-                <h2>Contact</h2>
-                <p class="label">Email</p><p>aisyah.rahman@example.com</p>
-                <p class="label">Phone</p><p>+60 12-345 6789</p>
-                <p class="label">Location</p><p>Selangor, Malaysia</p>
+
+            <!-- TECHNICAL TOOLS -->
+            <section class="side-section">
+
+                <h2>
+                    <span class="side-icon">🛠️</span>
+                    Technical Tools
+                </h2>
+
+                <div class="chips">
+                    <span>VS Code</span>
+                    <span>Python IDLE</span>
+                    <span>MS Access</span>
+                    <span>Power BI</span>
+                    <span>Canva</span>
+                </div>
+
             </section>
+
+            <!-- RELEVANT COURSEWORK -->
+            <section class="side-section">
+
+            <h2>
+                <span class="side-icon">📚</span>
+                Relevant Coursework
+            </h2>
+
+            <ul class="course-list">
+                <li>Programming Principles</li>
+                <li>Web Fundamentals</li>
+                <li>Computer Organisation</li>
+                <li>Computer Mathematics</li>
+            </ul>
+
+</section>
+
         </aside>
+
     </div>
-    <div class="note">Template content. Replace the text in cv.html with your own details before you submit.</div>
+
 </div>
+
 </body>
 </html>

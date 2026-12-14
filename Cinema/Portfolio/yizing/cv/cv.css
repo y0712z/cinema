@@ -1,0 +1,877 @@
+/* =========================================================
+   KOO YI ZING — PROFESSIONAL CV
+   A4 Portrait | Two-column layout
+   ========================================================= */
+
+
+/* =========================================================
+   KOO YI ZING — PROFESSIONAL CV
+   A4 Portrait | Two-column layout
+   ========================================================= */
+
+
+/* =========================================================
+   01. COLOUR VARIABLES AND RESET
+   ========================================================= */
+
+:root {
+    --dark: #101019;
+    --dark-soft: #222231;
+
+    --gold: #E8B66A;
+    --gold-light: #F4D7A6;
+
+    --burgundy: #B94654;
+    --burgundy-light: #F8ECEE;
+
+    --ivory: #F4F1EA;
+    --white: #FFFFFF;
+
+    --text: #242431;
+    --muted: #696978;
+    --line: #DED9CF;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #E9E7E2;
+    color: var(--text);
+
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 9pt;
+    line-height: 1.45;
+
+    padding: 20px;
+}
+
+
+/* =========================================================
+   02. A4 PAGE
+   ========================================================= */
+
+.page {
+    width: 210mm;
+    height: 297mm;
+    min-height: 297mm;
+
+    margin: 0 auto;
+
+    display: flex;
+    flex-direction: column;
+
+    background: var(--white);
+
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.12);
+
+    overflow: hidden;
+}
+
+
+/* =========================================================
+   03. HEADER
+   ========================================================= */
+
+.cv-header {
+    display: flex;
+    align-items: center;
+
+    flex: none;
+
+    gap: 7mm;
+
+    padding: 7mm 10mm 6mm 12mm;
+
+    color: var(--white);
+    background: var(--dark);
+
+    border-bottom: 2.5mm solid var(--gold);
+}
+
+.photo {
+    display: block;
+
+    width: 29mm;
+    height: 29mm;
+
+    flex: none;
+
+    object-fit: cover;
+    object-position: center top;
+
+    border-radius: 50%;
+    border: 1mm solid var(--gold);
+
+    background: var(--dark-soft);
+}
+
+.header-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.eyebrow {
+    margin-bottom: 1.5mm;
+
+    color: var(--gold);
+    font-size: 7.5pt;
+    font-weight: bold;
+
+    letter-spacing: 2pt;
+}
+
+.cv-header h1 {
+    color: var(--white);
+
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 25pt;
+    font-weight: bold;
+
+    letter-spacing: 0.4pt;
+    line-height: 1.1;
+}
+
+.role {
+    margin-top: 1.5mm;
+
+    color: var(--gold);
+    font-size: 10.5pt;
+    font-weight: bold;
+}
+
+
+/* Contact details */
+
+.contact {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 1.5mm 6mm;
+
+    margin-top: 3mm;
+
+    list-style: none;
+}
+
+.contact li {
+    display: flex;
+    align-items: center;
+
+    min-width: 0;
+    gap: 2mm;
+
+    color: #D8D8E2;
+    font-size: 8pt;
+
+    overflow-wrap: anywhere;
+}
+
+.contact-icon {
+    display: grid;
+    place-items: center;
+
+    width: 4mm;
+    height: 4mm;
+
+    flex: none;
+
+    color: var(--gold);
+    font-size: 11pt;
+    font-weight: bold;
+}
+
+.contact a {
+    color: #D8D8E2;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================================
+   04. MAIN TWO-COLUMN LAYOUT
+   ========================================================= */
+
+.body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 61mm;
+
+    flex: 1;
+    min-height: 0;
+}
+
+.main {
+    min-width: 0;
+
+    padding: 6mm 7mm 6mm 11mm;
+}
+
+.side {
+    min-width: 0;
+
+    padding: 6mm 7mm 6mm 6mm;
+
+    background: var(--ivory);
+    border-left: 1px solid var(--line);
+}
+
+
+/* =========================================================
+   05. GENERAL SECTION STYLING
+   ========================================================= */
+
+.cv-section {
+    margin-bottom: 4mm;
+}
+
+.cv-section h2,
+.side-section h2 {
+    display: flex;
+    align-items: center;
+
+    gap: 2.5mm;
+
+    margin-bottom: 2.5mm;
+
+    color: var(--dark);
+
+    font-size: 9.5pt;
+    font-weight: 800;
+
+    letter-spacing: 1pt;
+    text-transform: uppercase;
+}
+
+.cv-section h2::after,
+.side-section h2::after {
+    content: "";
+
+    flex: 1;
+
+    height: 0.35mm;
+
+    background: var(--gold);
+}
+
+.section-number {
+    display: grid;
+    place-items: center;
+
+    width: 7mm;
+    height: 7mm;
+
+    flex: none;
+
+    color: var(--gold);
+    background: var(--dark);
+
+    border-radius: 50%;
+
+    font-size: 7.5pt;
+    letter-spacing: 0;
+}
+
+
+/* =========================================================
+   06. PROFILE
+   ========================================================= */
+
+.profile-text {
+    color: #444451;
+
+    font-size: 8.5pt;
+    line-height: 1.5;
+
+    text-align: justify;
+}
+
+
+/* =========================================================
+   07. EDUCATION
+   ========================================================= */
+
+.entry {
+    position: relative;
+
+    margin-bottom: 3mm;
+    padding-left: 3mm;
+
+    border-left: 1mm solid var(--gold);
+}
+
+.entry:last-child {
+    margin-bottom: 0;
+}
+
+.entry-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+
+    gap: 3mm;
+}
+
+.entry h3 {
+    color: var(--dark);
+
+    font-size: 9.2pt;
+    line-height: 1.35;
+}
+
+.when {
+    flex: none;
+
+    color: var(--burgundy);
+
+    font-size: 8pt;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.where {
+    margin-top: 0.5mm;
+
+    color: var(--muted);
+    font-size: 8.2pt;
+}
+
+
+/* =========================================================
+   08. PROJECTS
+   ========================================================= */
+
+.project-list {
+    display: grid;
+    gap: 2mm;
+}
+
+.project-item {
+    position: relative;
+
+    padding: 0 0 2mm 3mm;
+
+    border-left: 1mm solid var(--line);
+    border-bottom: 0.3mm solid #ECE9E3;
+}
+
+.project-item:last-child {
+    border-bottom: none;
+}
+
+.project-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+
+    gap: 2mm;
+}
+
+.project-heading h3 {
+    color: var(--dark);
+
+    font-size: 9.2pt;
+    line-height: 1.35;
+}
+
+.project-type {
+    flex: none;
+
+    padding: 0.8mm 1.8mm;
+
+    color: var(--burgundy);
+    background: var(--burgundy-light);
+
+    border-radius: 2mm;
+
+    font-size: 6.8pt;
+    font-weight: bold;
+}
+
+.project-item p {
+    margin-top: 1mm;
+
+    color: #555562;
+
+    font-size: 7.8pt;
+    line-height: 1.4;
+}
+
+
+/* Technology tags */
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 1.3mm;
+
+    margin-top: 1.2mm;
+}
+
+.tags span {
+    display: inline-block;
+
+    padding: 0.6mm 1.8mm;
+
+    color: #4B4650;
+    background: #F0EEE9;
+
+    border: 0.2mm solid #E1DCD2;
+    border-radius: 2mm;
+
+    font-size: 6.8pt;
+    font-weight: 600;
+}
+
+
+/* =========================================================
+   09. AWARDS AND ACHIEVEMENTS
+   ========================================================= */
+
+.award-list {
+    display: grid;
+    gap: 1.5mm;
+
+    list-style: none;
+}
+
+.award-list li {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 2.5mm;
+
+    color: #444451;
+
+    font-size: 8.2pt;
+    line-height: 1.4;
+}
+
+.award-list li b {
+    color: var(--burgundy);
+    white-space: nowrap;
+}
+
+.award-dot {
+    display: block;
+
+    width: 2mm;
+    height: 2mm;
+
+    flex: none;
+
+    margin-top: 1.2mm;
+
+    background: var(--gold);
+    border-radius: 50%;
+}
+
+
+/* =========================================================
+   10. SIDEBAR SECTIONS
+   ========================================================= */
+
+.side-section {
+    margin-bottom: 4.5mm;
+}
+
+.side-section h2 {
+    gap: 2mm;
+
+    margin-bottom: 3mm;
+
+    font-size: 8.5pt;
+    letter-spacing: 0.7pt;
+}
+
+
+/* Sidebar icons */
+
+.side-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 7mm;
+    height: 7mm;
+
+    flex: none;
+
+    background: none;
+
+    font-size: 11pt;
+}
+
+
+/* =========================================================
+   11. TECHNICAL SKILLS
+   ========================================================= */
+
+.skill-list {
+    display: grid;
+    gap: 2.8mm;
+}
+
+.skill {
+    width: 100%;
+}
+
+.skill-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 2mm;
+
+    margin-bottom: 0.8mm;
+
+    color: var(--dark);
+    font-size: 8.2pt;
+    font-weight: 600;
+}
+
+.skill-heading b {
+    color: var(--burgundy);
+    font-size: 7.8pt;
+}
+
+.track {
+    width: 100%;
+    height: 1.8mm;
+
+    background: #DED9CF;
+    border-radius: 5mm;
+
+    overflow: hidden;
+}
+
+.track i {
+    display: block;
+    height: 100%;
+
+    background: linear-gradient(
+        90deg,
+        var(--burgundy),
+        var(--gold)
+    );
+
+    border-radius: 5mm;
+}
+
+.w60 { width: 60%; }
+.w80 { width: 80%; }
+.w85 { width: 85%; }
+.w90 { width: 90%; }
+.w95 { width: 95%; }
+
+
+/* =========================================================
+   12. STRENGTHS
+   ========================================================= */
+
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 1.8mm;
+
+    list-style: none;
+}
+
+.chips span {
+    display: inline-block;
+
+    padding: 1.2mm 2.2mm;
+
+    color: var(--white);
+    background: var(--dark);
+
+    border: 1px solid var(--dark);
+    border-radius: 5mm;
+
+    font-size: 7.2pt;
+    font-weight: 600;
+}
+
+
+/* =========================================================
+   13. LANGUAGES
+   ========================================================= */
+
+.language-list {
+    display: grid;
+    gap: 2.5mm;
+}
+
+.language {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 2mm;
+
+    color: var(--dark);
+    font-size: 8.2pt;
+    font-weight: 600;
+}
+
+.dots {
+    display: flex;
+    flex: none;
+
+    gap: 1mm;
+}
+
+.dots i {
+    display: block;
+
+    width: 2.2mm;
+    height: 2.2mm;
+
+    background: #DED9CF;
+    border-radius: 50%;
+}
+
+.dots i.on {
+    background: var(--burgundy);
+}
+
+
+/* =========================================================
+   14. TECHNICAL TOOLS AND COURSEWORK
+   ========================================================= */
+
+.course-list {
+    padding-left: 4mm;
+
+    color: #555562;
+    font-size: 8.2pt;
+    line-height: 1.65;
+}
+
+.course-list li {
+    padding-left: 1mm;
+    margin-bottom: 0.8mm;
+}
+
+
+/* =========================================================
+   15. SIDEBAR NOTE
+   ========================================================= */
+
+.sidebar-note {
+    margin-top: 5mm;
+    padding: 3mm;
+
+    background: #EAE4D8;
+
+    border-left: 1mm solid var(--gold);
+}
+
+.sidebar-note span {
+    color: var(--burgundy);
+
+    font-size: 7pt;
+    font-weight: bold;
+    letter-spacing: 1pt;
+}
+
+.sidebar-note p {
+    margin-top: 1.5mm;
+
+    color: #555562;
+    font-size: 8pt;
+    line-height: 1.5;
+}
+
+
+/* =========================================================
+   16. RESPONSIVE SCREEN PREVIEW
+   ========================================================= */
+
+@media screen and (max-width: 850px) {
+
+    body {
+        padding: 0;
+    }
+
+    .page {
+        width: 100%;
+        height: auto;
+        min-height: 0;
+
+        overflow: visible;
+    }
+
+    .cv-header {
+        padding: 25px;
+        gap: 20px;
+    }
+
+    .photo {
+        width: 100px;
+        height: 100px;
+    }
+
+    .body {
+        grid-template-columns: minmax(0, 1fr) 230px;
+    }
+
+    .main {
+        padding: 25px 20px;
+    }
+
+    .side {
+        padding: 25px 18px;
+    }
+}
+
+
+@media screen and (max-width: 600px) {
+
+    .cv-header {
+        align-items: flex-start;
+        padding: 22px;
+        gap: 15px;
+    }
+
+    .photo {
+        width: 75px;
+        height: 75px;
+    }
+
+    .cv-header h1 {
+        font-size: 21pt;
+    }
+
+    .role {
+        font-size: 10pt;
+    }
+
+    .contact {
+        grid-template-columns: 1fr;
+        gap: 7px;
+    }
+
+    .body {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .main {
+        padding: 22px;
+    }
+
+    .side {
+        padding: 22px;
+        border-left: none;
+        border-top: 1px solid var(--line);
+    }
+
+    .project-heading {
+        flex-wrap: wrap;
+    }
+
+    .entry-heading {
+        flex-wrap: wrap;
+    }
+
+    .skill-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 15px;
+    }
+}
+
+
+/* =========================================================
+   17. PRINT SETTINGS — A4 PORTRAIT
+   ========================================================= */
+
+@page {
+    size: A4 portrait;
+    margin: 0;
+}
+
+@media print {
+
+    html,
+    body {
+        width: 210mm;
+        height: 297mm;
+
+        margin: 0 !important;
+        padding: 0 !important;
+
+        background: #FFFFFF !important;
+    }
+
+    body {
+        font-size: 8.5pt;
+
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .page {
+        width: 210mm;
+        height: 297mm;
+        min-height: 297mm;
+
+        margin: 0;
+        padding: 0;
+
+        box-shadow: none;
+        overflow: hidden;
+
+        break-after: avoid;
+        page-break-after: avoid;
+    }
+
+    .cv-header {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .body {
+        grid-template-columns: minmax(0, 1fr) 61mm;
+    }
+
+    .main {
+        padding: 6mm 7mm 6mm 11mm;
+    }
+
+    .side {
+        padding: 6mm 7mm 6mm 6mm;
+    }
+
+    .cv-section,
+    .side-section,
+    .entry,
+    .project-item,
+    .award-list li {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .cv-header,
+    .side {
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+
+    .contact a {
+        color: #D8D8E2 !important;
+        text-decoration: none !important;
+    }
+
+    a {
+        text-decoration: none;
+    }
+}

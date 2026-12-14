@@ -415,11 +415,95 @@ if (homeMovieList) {
 // 6. Coming Soon movie data
 
 var comingsoon = [
-    { name: "All In", type: "Comedy", date: "15 Jan 2027", language:"Mandarin", age:"../Images/Logo and Icon/age_p13.png", ageRating: "P13", image:"../Images/Movies/coming_soon/all_in.jpg", synopsis:"A poker champion accidentally transfers his special ability to a beginner, forcing them to team up against a powerful rival.", status:"comingsoon", releaseDate: "2027-01-15T00:00:00+08:00"},
-    { name: "Annabelle", type: "Horror", date: "28 Jan 2027", language:"English", age:"../Images/Logo and Icon/age_18.png", ageRating: "18", image:"../Images/Movies/coming_soon/annabelle.jpg", synopsis:"A supernatural horror film about a young girl who becomes the target of a malevolent spirit.", status:"prebook", releaseDate: "2027-01-28T00:00:00+08:00"},
-    { name: "The Backrooms", type: "Sci-Fi", date: "5 Feb 2027", language:"English", age:"../Images/Logo and Icon/age_p13.png", ageRating: "P13", image:"../Images/Movies/coming_soon/backrooms.jpg", synopsis:"A mind-bending sci-fi thriller set in an endless maze of yellow rooms and fluorescent lights.", status:"comingsoon", releaseDate: "2027-02-05T00:00:00+08:00"},
-    { name: "La La Land", type: "Romance", date: "14 Feb 2027", language:"English", age:"../Images/Logo and Icon/age_p13.png", ageRating: "P13", image:"../Images/Movies/coming_soon/lalaland.jpg", synopsis:"A modern-day musical about a jazz pianist and an aspiring actress who fall in love in Los Angeles.", status:"comingsoon", releaseDate: "2027-02-14T00:00:00+08:00"},
-    { name: "The Odyssey", type: "Action", date: "26 Feb 2027", language:"English", age:"../Images/Logo and Icon/age_p13.png", ageRating: "P13", image:"../Images/Movies/coming_soon/odyssey.jpg", synopsis:"An epic adventure film following the journey of a hero as he navigates the treacherous seas in search of his homeland.", status:"prebook", releaseDate: "2027-02-26T00:00:00+08:00"}
+    { 
+        name: "All In", 
+        type: "Comedy", 
+        date: "15 Jan 2027", 
+        language:"Mandarin", 
+        age:"../Images/Logo and Icon/age_p13.png", 
+        ageRating: "P13", 
+        image:"../Images/Movies/coming_soon/all_in.jpg", 
+        
+        synopsisMobile:"A poker champion accidentally transfers his special ability to a beginner, forcing them to team up against a powerful rival.", 
+        synopsisTablet: "Poker stars Cheng Jialang and Wei Yifu face off in the championship, but when Cheng's lie-detecting ability transfers to small-time crook Huang Xiaoqi, the unlikely duo teams up for a wild adventure to outsmart Wei and claim victory.",
+        
+        trailer:"../Videos/allin.mkv",
+
+        status:"comingsoon", 
+        releaseDate: "2027-01-15T00:00:00+08:00"
+    },
+
+    { 
+        name: "Annabelle",
+        type: "Horror", 
+        date: "28 Jan 2027", 
+        language:"English", 
+        age:"../Images/Logo and Icon/age_18.png", 
+        ageRating: "18", 
+        image:"../Images/Movies/coming_soon/annabelle.jpg", 
+
+        synopsisMobile:"A supernatural horror film about a young girl who becomes the target of a malevolent spirit.", 
+        synopsisTablet: "In 1967 California, doctor John Form gives his pregnant wife, Mia, a rare vintage porcelain doll for their nursery. That night, satanic cultists murder their neighbors and attack the couple, dripping blood onto the doll to summon a demon that latches onto it and begins terrorizing the family.",
+
+        trailer:"../Videos/anabelle.webm",
+        
+        status:"prebook", 
+        releaseDate: "2027-01-28T00:00:00+08:00"
+    },
+
+    { 
+        name: "The Backrooms",
+        type: "Sci-Fi", 
+        date: "5 Feb 2027", 
+        language:"English", 
+        age:"../Images/Logo and Icon/age_p13.png", 
+        ageRating: "P13", 
+        image:"../Images/Movies/coming_soon/backrooms.jpg", 
+
+        synopsisMobile:"A mind-bending sci-fi thriller set in an endless maze of yellow rooms and fluorescent lights.", 
+        synopsisTablet: "Clark, a struggling architect and furniture store owner chases the source of impossible power failures when a glowing gap opens in his basement leading into a shifting, yellow-walled labyrinth that distorts memories and traps anyone who enters threatening his sanity, friends, and Mary.",
+        
+        trailer:"../Videos/backrooms.webm",
+        
+        status:"comingsoon", 
+        releaseDate: "2027-02-05T00:00:00+08:00"
+    },
+
+    { 
+        name: "La La Land", 
+        type: "Romance", 
+        date: "14 Feb 2027", 
+        language:"English", 
+        age:"../Images/Logo and Icon/age_p13.png", 
+        ageRating: "P13", 
+        image:"../Images/Movies/coming_soon/lalaland.jpg", 
+
+        synopsisMobile:"A modern-day musical about a jazz pianist and an aspiring actress who fall in love in Los Angeles.", 
+        synopsisTablet: "When Sebastian, a dedicated jazz pianist, and Mia, an aspiring actress, pursue their artistic passions in Los Angeles, their shared ambition sparks a passionate romance. However, as they find real success in their respective fields, the relentless demands of their rising careers pull them apart. Ultimately, they are torn between holding onto their love for each other and making the sacrifices required to achieve their dreams.",
+
+        trailer:"../Videos/laland.webm",
+        
+        status:"comingsoon", 
+        releaseDate: "2027-02-14T00:00:00+08:00"
+    },
+
+    { 
+        name: "The Odyssey", 
+        type: "Action", 
+        date: "26 Feb 2027", 
+        language:"English", 
+        age:"../Images/Logo and Icon/age_p13.png", 
+        ageRating: "P13", 
+        image:"../Images/Movies/coming_soon/odyssey.jpg", 
+        
+        synopsisMobile:"An epic adventure film following the journey of a hero as he navigates the treacherous seas in search of his homeland.", 
+        synopsisTablet: "After the Trojan War, Odysseus, king of Ithaca, faces a perilous ten-year voyage home across treacherous seas, encountering deadly threats and mythical beings like the Cyclops Polyphemus, the enchanting Sirens, and the sea nymph Calypso. While he struggles against vengeful gods to survive, he must also race against time to return to his palace, where greedy suitors are overrunning his home and pressuring his wife, Penelope, to remarry.",
+
+        trailer:"../Videos/odyssey.webm",
+        
+        status:"prebook", 
+        releaseDate: "2027-02-26T00:00:00+08:00"
+    }
 ];
 
 // 7. Display Coming Soon movies on the homepage
@@ -1229,6 +1313,34 @@ function createDates(day1, day2, day3) {
     };
 }
 
+function createPrebookDates(releaseDate, day1, day2, day3) {
+
+    // Convert release date into Date object
+    var date = new Date(releaseDate);
+
+    function formatDate(date) {
+        return date.getFullYear() + "-" +
+               String(date.getMonth() + 1).padStart(2, "0") + "-" +
+               String(date.getDate()).padStart(2, "0");
+    }
+
+    return {
+        [formatDate(date)]: day1,
+
+        [formatDate(new Date(
+            date.getFullYear(),
+            date.getMonth(),
+            date.getDate() + 1
+        ))]: day2,
+
+        [formatDate(new Date(
+            date.getFullYear(),
+            date.getMonth(),
+            date.getDate() + 2
+        ))]: day3
+    };
+}
+
 // 37. Get ticket status
 
 function getTicketStatus(ticketDate) {
@@ -1719,7 +1831,7 @@ var showtimeData = {
     ),
 
     "Annabelle": createMovieShowtimes(
-        createDates(
+        createPrebookDates("2027-01-28", 
             {
                 "IMAX": standardTimes,
                 "Dolby": specialTimes,
@@ -1738,7 +1850,7 @@ var showtimeData = {
             }
         ),
 
-        createDates(
+        createPrebookDates( "2027-01-28",
             {
                 "Dolby": specialTimes,
                 "IMAX": standardTimes
@@ -1758,7 +1870,7 @@ var showtimeData = {
     ),
 
     "The Odyssey": createMovieShowtimes(
-        createDates(
+        createPrebookDates( "2027-02-26",
             {
                 "IMAX": specialTimes,
                 "Screen X": standardTimes
@@ -1776,7 +1888,7 @@ var showtimeData = {
             }
         ),
 
-        createDates(
+        createPrebookDates( "2027-02-26",
             {
                 "Dolby": specialTimes,
                 "IMAX": specialTimes

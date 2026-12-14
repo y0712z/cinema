@@ -158,13 +158,12 @@
     </section>
 
     <!-- Right Side: Order Summary -->
-     <aside class="order">
+    <aside class="order">
         <h2>Order Summary</h2>
 
         <!-- tickets details -->
-        <div class="ticket-summary">
-        
-            <div class="movie-box hide">
+        <div id="order-details" class="order-details">
+            <div class="movie-box">
                 <img id="movie-poster" src="" alt="Movie Poster">
                 <div class="movie-info">
                     <p class="movie-name" id="movie-name"></p>
@@ -177,18 +176,24 @@
             
             <p class="summary-label">Ticket Details</p>
             <div id="ticket-items"></div>
-        </div>
 
-        <div class="food-summary"> <!-- food n drink details-->
-            <p class="summary-label">Food &amp; Drinks Details</p>
-            <div id="order-items"></div>
-        </div>
+            <div class="food-summary"> <!-- food n drink details-->
+                <p class="summary-label">Food &amp; Drinks Details</p>
+                <div id="order-items"></div>
+            </div>
 
-        <div class="subtotal"> <!-- total price -->
+        </div>            
+
+        <div class="subtotal" onclick="toggleOrder()"> <!-- expandable total bar -->
             <span>Total</span>
-            <span class="price" id="total">RM0.00</span>
+            <div class="subtotal-right">
+                <span class="price" id="total">RM 0.00</span>
+                <button type="button" id="order-arrow">^</button>
+            </div>
         </div>
-     </aside>
+
+        <button type="button" class="yellowbox" id="pay-button-summary">Pay RM 0.00</button>
+    </aside>
 
      <!-- Popup - Choose the bank (when 'online banking' is clicked by user)-->
      <div id="bank-popup" class="hide">

@@ -66,6 +66,15 @@ function hide(id) {
     if (element) element.classList.add("hide");
 }
 
+// Expandable order summary
+function toggleOrder() {
+    const details = document.getElementById("order-details");
+    const arrow = document.getElementById("order-arrow");
+
+    details.classList.toggle("expand");
+    arrow.classList.toggle("expand");
+}
+
 // Show the movie information 
 if(tickets.length > 0 && booking.movie){
 
@@ -158,8 +167,8 @@ const total = subtotal;
 
 document.getElementById("total").textContent = money(total);
 
-document.getElementById("pay-button").textContent =
-    "Pay " + money(total);
+document.getElementById("pay-button").textContent = "Pay " + money(total);
+document.getElementById("pay-button-summary").textContent = "Pay " + money(total);
 
 // Payment method 
 
@@ -275,7 +284,7 @@ expiry.addEventListener("input", function(){
 
 });
 
-document.getElementById("pay-button").addEventListener("click", function() {
+function handlePay() {
 
     const error = document.getElementById("error");
 
@@ -416,7 +425,10 @@ document.getElementById("pay-button").addEventListener("click", function() {
 
     showStep("step-gateway");
 
-});
+}
+
+document.getElementById("pay-button").addEventListener("click", handlePay);
+document.getElementById("pay-button-summary").addEventListener("click", handlePay);
 
 // Switch payment
 function showStep(id) {

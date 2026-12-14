@@ -27,6 +27,8 @@ main .demo-note { /*demo setting */
     border-radius: 10px;
 }
 
+main #pay-button, main #pay-button-summary {margin-top:20px;}
+
 header {
     border-bottom: 1px solid var(--line);
 }
@@ -263,18 +265,53 @@ main #bank-popup .close-icon:hover {
 .order {
     background-color: var(--surface);
     padding: 15px;
-    border-radius:15px;
-    width:109%;
+    border-radius: 15px;
+    width: 109%;
     align-self: start;
     margin-top: 20px;
+    display: flex;
+    flex-direction: column;
 }
 
 .order h2 {
     font-size: 18px;
-    margin:0 0 20px;
+    margin: 0 0 20px;
     padding-bottom: 15px;
     border-bottom: 1px solid var(--line);
 }
+
+/* expand and collapse */
+.order-details {
+    display: none;
+}
+
+.order-details.expand {
+    display: block;
+}
+
+#order-arrow {
+    display: inline-block;
+    background: transparent;
+    border: none;
+    color: var(--gold);
+    font-size: 24px;
+    width: 20px;
+    height: 20px;
+    padding: 0;
+    margin: 0;
+    cursor: pointer;
+    transition: transform 0.3s;
+}
+
+#order-arrow.expand {
+    transform: rotate(180deg);
+}
+
+.order-details.expand + .subtotal {
+    padding-top: 20px;
+    margin-top: 10px;
+}
+
 
 .movie-box {display: flex; margin-bottom: 20px;} /* movie box */
 .movie-box img { width: 90px; height: auto; align-self:start; border: 8px; margin-right:12px; border-radius: 8px;}
@@ -314,7 +351,14 @@ main .summary-label {
     line-height:1.5;
 }
 
-.food-summary { border-top:1px solid var(--line); padding-top: 20px; padding-bottom: 15px;  margin-top: 20px;}
+.food-summary { 
+    border-top:1px solid var(--line); 
+    padding-top: 20px; 
+    padding-bottom: 15px;  
+    margin-top: 20px;
+    max-height: 250px;
+    overflow-y: auto;
+}
 
 .empty-box {
     border: 1px dashed var(--line);
@@ -327,15 +371,23 @@ main .summary-label {
     background-color: var(--bg);
 }
 
-.subtotal { 
-    display: flex; 
-    justify-content: space-between; 
-    font-weight:bold;
-    padding-top: 20px;
-    border-top: 1px solid var(--line);
+.subtotal {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: bold;
+    cursor: pointer;
 }
 
-.subtotal .price { color: var(--gold);}
+.subtotal-right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.subtotal .price {
+    color: var(--gold);
+}
 
 /* remove the cinema logo from the footer */
 footer { background-image: none;}
@@ -355,6 +407,49 @@ footer { background-image: none;}
         top: 0;
         transition: border-color 0.2s, color 0.2s;
     }   
+    /* order summary stays at the bottom */
+    .order {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        width: 100%;
+        margin: 0;
+        padding: 15px;
+        border-radius: 15px 15px 0 0;
+        z-index: 1000;
+        background-color: var(--bg);
+        border-top: 1px solid var(--line);
+    }
+
+    .order-details.expand {
+        display: block;
+        max-height: none;
+        overflow-y: visible;
+    }
+
+    .subtotal {
+        padding-top: 15px;
+        margin: 0 0 4px;
+    }
+
+    .order #pay-button-summary {
+        margin-top: 15px;
+    }
+
+    .order h2 { 
+        margin: 0 0 5px;
+    }
+
+    #order-items .order-row,
+    #ticket-items .order-row {
+        background-color: var(--surface);
+    }
+
+    /* Leave space so the fixed summary doesn't cover page content */
+    main {
+        padding-bottom: 230px;
+    }                   
     
 }
 
@@ -375,7 +470,22 @@ footer { background-image: none;}
         font-size: 16px;    
     }
 
+    .order-details {
+    display: block;
+    max-height: none;
+    overflow: visible;
+    }
 
+    .order #order-arrow {
+        display: none;
+    }
+
+    .subtotal {
+        cursor: default;
+        border-top: 1px solid var(--line);
+        padding-top: 20px;
+        margin-top: 10px;
+    }
 }
 
 .hide{ display:none !important;}

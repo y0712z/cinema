@@ -509,6 +509,11 @@ footer {
         max-height: 80vh;
         overflow-y: auto;
     }
+
+    #order_items .order-row,
+    #ticket-items .order-row {
+        background-color: var(--surface);
+    }                   
 }
 
 /* Tablet version 2 per row */
@@ -550,6 +555,8 @@ footer {
         z-index: 9999;
         max-height: 80vh;
         overflow-y: auto;
+        background-color: var(--bg);
+        border-top: 1px solid var(--line);
     }
 }
 

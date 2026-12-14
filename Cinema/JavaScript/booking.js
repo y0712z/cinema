@@ -194,6 +194,9 @@ if (selectedMovie) {
     // Display movie trailer
     displayTrailer(selectedMovie);
 
+    // Display synopsis
+    displaySynopsis(selectedMovie);
+
     var actionButton = document.getElementById("button-action");
 
     // Check movie status
@@ -289,9 +292,6 @@ if (selectedMovie) {
             selectedCinema,
             selectedDate
         );
-
-        // Display synopsis
-        displaySynopsis(selectedMovie);
 
         // Display reviews for the selected movie
         displayMovieReviews(selectedMovie.name);
@@ -591,7 +591,7 @@ function chooseShowtime(button) {
     // Display cinema, hall and date
     var hallName = selectedHall;
 
-    if (selectedHall === "Dolby") {
+    if (selectedHall == "Dolby") {
         hallName = "Dolby Atmos";
     }
 

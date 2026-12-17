@@ -21,34 +21,6 @@ var todayDate = today.getFullYear() + "-" +
 //block future dates in step 3 of dob
 document.getElementById("dob").max = todayDate;
 
-// Choose Sign Up or Login (delete..?)
-function chooseAuthTab(tab,button){
-
-    // Get all tabs
-    var tabs = document.querySelectorAll(".auth-tab");
-
-    // Remove active class from all tabs
-    for (var i = 0; i < tabs.length; i++) {
-        tabs[i].classList.remove("active");
-    }
-
-    // Activate selected tab
-    button.classList.add("active");
-
-      // Display the selected form
-    if (tab === "signup") {
-
-        document.getElementById("signup").style.display = "block";
-        document.getElementById("login").style.display = "none";
-
-    } else {
-
-        document.getElementById("signup").style.display = "none";
-        document.getElementById("login").style.display = "block";
-
-    }
-}
-
 // Start a new signup
 function startSignup() {
     localStorage.removeItem("termsAccepted");

@@ -1,5 +1,4 @@
 /* 1. Global and base elements*/
-
 /* Include padding and border in every element's width/height */
 * {
     box-sizing: border-box;
@@ -76,7 +75,21 @@ h1 {
     background-color: var(--surface);
     border: 1px solid var(--line);
     border-radius: 16px;
-    padding: 22px;
+    padding: 40px 22px 22px;
+    position: relative;
+    animation: fadeInBox 0.8s ease-out forwards;
+}
+
+/*fade in animation*/
+@keyframes fadeInBox {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 /* 3. Auth tabs (login / signup tabs)*/
@@ -197,6 +210,13 @@ h1 {
 
 .step.active {
     display: block;
+    animation: fadeInStep 0.4s ease-out;
+}
+
+/*smooth transition between steps*/
+@keyframes fadeInStep {
+    from { opacity: 0; }
+    to   { opacity: 1; }
 }
 
 label {

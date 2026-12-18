@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ee Pei Tong | Portfolio</title>
+<meta name="claude:search" content="Cinema-themed portfolio of  Ee Pei Tong, a Computer Science student at Sunway University and member of the Lumière Cinema team. Projector-beam hero, film-reel projects, ticket-style languages, coming-soon trailers and a dark or light mode toggle. Dark navy with gold and red.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d1320;--panel:#151d2e;--line:#2a3550;--text:#f1ead8;--muted:#a9b0c0;--gold:#d9b45a;--on-gold:#1a1405;--red:#b23a45;--blue:#2f5d8a;--plum:#6a4a8f;
+--head:"Fraunces",Georgia,serif;--body:"DM Sans",Arial,sans-serif;--mx:30%;--my:20%;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+[data-theme="light"]{--bg:#f6efe0;--panel:#ffffff;--line:#d8cdb4;--text:#1d2233;--muted:#5a6073;--gold:#9a7415;--on-gold:#fff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--body);line-height:1.65;overflow-x:hidden;transition:background .5s,color .5s}
+h1,h2,h3{font-family:var(--head);margin:0}
+.wrap{max-width:1050px;margin:0 auto;padding:0 24px}
+section{padding:90px 0 10px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+/* scroll progress as a film strip + theme toggle */
+.reel_progress{position:fixed;top:0;left:0;height:10px;width:0;z-index:40;background:repeating-linear-gradient(90deg,var(--gold) 0 14px,transparent 14px 22px)}
+.theme{position:fixed;top:18px;right:18px;z-index:40;border:2px solid var(--gold);background:var(--panel);color:var(--gold);font:700 14px var(--body);padding:8px 16px;border-radius:99px;cursor:pointer;transition:.3s}
+.theme:hover{background:var(--gold);color:var(--on-gold)}
+
+
+/* hero: the projector screen */
+.hero{min-height:100vh;display:grid;align-items:center;position:relative;overflow:hidden;
+background:radial-gradient(circle 450px at var(--mx) var(--my),#d9b45a30,transparent 70%)}
+.hero::before,.hero::after{content:"";position:absolute;left:0;right:0;height:46px;background:repeating-linear-gradient(90deg,var(--line) 0 26px,transparent 26px 44px);opacity:.7;-webkit-mask:linear-gradient(#000 0 0);}
+.hero::before{top:20px}.hero::after{bottom:20px}
+.hero .grid{display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:center;padding:100px 0 80px}
+.now{color:var(--gold);font-weight:700;letter-spacing:.25em;font-size:14px;animation:rise .8s .1s both}
+.now::before{content:"● ";color:var(--red);animation:blink 1.2s infinite}
+.hero h1{font-size:clamp(52px,10vw,120px);font-weight:800;line-height:.95;margin:14px 0 18px}
+.hero h1 span{display:inline-block;animation:drop .8s cubic-bezier(.2,1.4,.4,1) both}
+.hero h1 .g{color:var(--gold)}
+.role{font:600 22px var(--head);margin:0;animation:rise .8s .6s both}
+.tag{color:var(--muted);max-width:46ch;animation:rise .8s .8s both}
+.btns{animation:rise .8s 1s both}
+.btn{display:inline-block;margin:16px 12px 0 0;padding:13px 26px;border-radius:4px;text-decoration:none;font:700 16px var(--body);border:2px solid var(--gold);transition:transform .25s,box-shadow .25s,background .25s;cursor:pointer}
+.btn.gold{background:var(--gold);color:var(--on-gold)}
+.btn.out{background:transparent;color:var(--gold)}
+.btn:hover{transform:translateY(-4px);box-shadow:0 10px 24px #d9b45a44}
+.btn.out:hover{background:var(--gold);color:var(--on-gold)}
+/* round photo badge: spinning name ring, orbiting red dot and a clapper tag */
+.visual{position:relative;max-width:380px;aspect-ratio:1;margin:0 auto;display:grid;place-items:center}
+.ringtext{position:absolute;inset:0;width:100%;height:100%;animation:spin 26s linear infinite}
+.ringtext text{font:700 16px var(--body);fill:var(--gold)}
+.orb{position:absolute;inset:11%;border-radius:50%;border:1px dashed var(--line);animation:spin 40s linear infinite reverse}
+.orb::after{content:"";position:absolute;top:-6px;left:50%;width:12px;height:12px;border-radius:50%;background:var(--red);box-shadow:0 0 14px var(--red)}
+.poster{position:relative;width:56%;aspect-ratio:1;border-radius:50%;padding:8px;border:3px solid var(--gold);box-shadow:0 0 0 10px #d9b45a1a,0 20px 50px #0006;transition:transform .5s cubic-bezier(.2,1.4,.4,1)}
+.poster:hover{transform:scale(1.06) rotate(-3deg)}
+.poster .ini{display:grid;place-items:center;width:100%;height:100%;object-fit:cover;border-radius:50%;background:linear-gradient(160deg,var(--red),#2a0f18);font:800 80px var(--head);color:var(--gold)}
+.pill{position:absolute;left:50%;bottom:-16px;transform:translateX(-50%);background:var(--gold);color:var(--on-gold);font:700 12px var(--body);letter-spacing:.2em;padding:8px 18px;border-radius:99px;white-space:nowrap}
+.clap{position:absolute;right:-2%;bottom:6%;background:var(--panel);border:1px solid var(--line);padding:22px 18px 10px;transform:rotate(-6deg);font:600 13px/1.4 var(--body);color:var(--muted);transition:transform .4s}
+.clap::before{content:"";position:absolute;top:0;left:0;right:0;height:10px;background:repeating-linear-gradient(135deg,var(--text) 0 10px,var(--gold) 10px 20px)}
+.clap b{display:block;color:var(--text);font:700 17px var(--head)}
+.visual:hover .clap{transform:rotate(0) translateY(-6px)}
+.spark{position:absolute;color:var(--gold)}
+.s1{top:8%;right:12%;font-size:30px;animation:spin 14s linear infinite}
+.s2{bottom:22%;left:4%;font-size:24px;animation:ring 2.5s ease-in-out infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes ring{50%{transform:scale(1.4);opacity:.5}}
+@keyframes blink{50%{opacity:.2}}
+@keyframes drop{from{opacity:0;transform:translateY(-70px) rotate(-8deg)}to{opacity:1;transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+
+/* headings */
+.st{font-size:clamp(34px,6vw,58px);line-height:1.05}
+.st small{display:block;font:700 15px var(--body);color:var(--gold);letter-spacing:.2em;margin-bottom:10px}
+.st::after{content:"";display:block;height:4px;width:0;background:var(--red);margin-top:14px;transition:width 1s .3s}
+.show .st::after{width:90px}
+.intro{color:var(--muted);margin:14px 0 34px;max-width:58ch}
+.rv{opacity:0;transform:translateY(50px);transition:opacity .8s,transform .8s}
+.rv.show{opacity:1;transform:none}
+
+/* synopsis */
+.syn{display:grid;grid-template-columns:1.3fr 1fr;gap:30px;margin-top:30px}
+.syn p{margin:0 0 14px}
+.facts{display:grid;gap:14px}
+.facts div{background:var(--panel);border-left:5px solid var(--gold);padding:14px 18px;border-radius:0 8px 8px 0;transition:transform .3s}
+.facts div:hover{transform:translateX(8px)}
+.facts b{display:block;font:800 40px var(--head);color:var(--gold);line-height:1}
+.facts span{color:var(--muted);font-size:14px}
+
+/* education: film frames */
+.frames{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
+.frame{background:var(--panel);padding:36px 22px 22px;position:relative;border-radius:4px;transition:transform .35s}
+.frame::before,.frame::after{content:"";position:absolute;left:0;right:0;height:16px;background:repeating-linear-gradient(90deg,var(--bg) 0 12px,transparent 12px 24px)}
+.frame::before{top:10px}.frame::after{bottom:10px}
+.frame{padding-bottom:40px}
+.frame:hover{transform:rotate(-1.5deg) scale(1.03)}
+.frame .when{color:var(--gold);font-weight:700}
+.frame h3{font-size:24px;margin:4px 0}
+.frame p{color:var(--muted);margin:0}
+
+/* skills: audio equaliser */
+.eq{display:flex;gap:16px;align-items:flex-end;height:300px;padding:24px;background:var(--panel);border-radius:10px;border-bottom:5px solid var(--gold)}
+.eq div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;text-align:center;font-weight:700;font-size:14px}
+.eq i{display:block;width:100%;max-width:70px;height:0;border-radius:6px 6px 0 0;background:linear-gradient(var(--gold),var(--red));transition:height 1.4s cubic-bezier(.2,.9,.3,1.1);margin-bottom:10px}
+.show .eq i{height:var(--h)}
+.eq div:hover i{filter:brightness(1.3)}
+.eq em{font-style:normal;color:var(--muted);font-weight:400;font-size:12px}
+
+/* projects: horizontal film reel */
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px}
+.chip{font:700 15px var(--body);padding:8px 20px;border:2px solid var(--line);border-radius:99px;background:transparent;color:var(--text);cursor:pointer;transition:.25s}
+.chip:hover{border-color:var(--gold)}
+.chip.on{background:var(--gold);color:var(--on-gold);border-color:var(--gold)}
+.film{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:34px 4px 26px;position:relative}
+.film::-webkit-scrollbar{height:8px}.film::-webkit-scrollbar-thumb{background:var(--gold);border-radius:8px}
+.proj{flex:0 0 min(340px,82%);scroll-snap-align:start;background:var(--panel);border-radius:6px;overflow:hidden;border-top:14px dashed var(--bg);outline:3px solid var(--panel);transition:transform .35s}
+.proj:hover{transform:translateY(-10px)}
+.proj .art{height:170px;display:grid;place-items:center;font:800 70px var(--head);color:#fffd;transition:letter-spacing .4s}
+.proj:hover .art{letter-spacing:.12em}
+.proj .in{padding:20px}
+.proj h3{font-size:26px;margin-bottom:6px}
+.proj p{color:var(--muted);margin:0 0 12px}
+.tags span{display:inline-block;font-size:13px;margin:0 6px 6px 0;padding:2px 10px;background:var(--bg);color:var(--gold);border-radius:4px}
+.proj.hide{display:none}
+.proj.pop{animation:pop .5s}
+@keyframes pop{from{transform:scale(.7);opacity:0}}
+
+/* awards */
+.ag{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.aw{background:var(--panel);padding:22px;border-radius:8px;border-top:5px solid var(--gold);transition:.3s;position:relative;overflow:hidden}
+.aw:nth-child(even){border-top-color:var(--red)}
+.aw::after{content:"★";position:absolute;right:-8px;bottom:-30px;font-size:110px;color:var(--gold);opacity:.1;transition:.5s}
+.aw:hover{transform:translateY(-8px) rotate(-1deg)}
+.aw:hover::after{transform:rotate(72deg) scale(1.3);opacity:.25}
+.aw b{font:800 34px var(--head);color:var(--gold)}
+.aw h3{font-size:19px;margin:6px 0 4px}
+.aw p{margin:0;color:var(--muted);font-size:14px}
+
+/* activities */
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.act{padding:26px;border:2px solid var(--line);border-radius:10px;position:relative;overflow:hidden}
+.act::before{content:"";position:absolute;inset:0;background:var(--gold);transform:translateY(100%);transition:transform .45s}
+.act:hover::before{transform:none}
+.act>*{position:relative;transition:color .4s}
+.act:hover>*{color:var(--on-gold)}
+.act h3{font-size:24px;margin-bottom:6px}
+.act p{margin:0;color:var(--muted)}
+
+/* languages: tickets with subtitles */
+.lg{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:20px}
+.ticket{display:grid;grid-template-columns:1fr 170px;background:var(--panel);border-radius:10px;overflow:hidden;position:relative}
+.ticket .m{padding:20px 22px}
+.ticket .s{border-left:3px dashed var(--bg);background:var(--red);color:#fff;padding:16px 12px;display:flex;flex-direction:column;justify-content:center;gap:10px;text-align:center}
+.ticket:nth-child(2) .s{background:var(--blue)}.ticket:nth-child(3) .s{background:var(--plum)}.ticket:nth-child(4) .s{background:#8a6a1f}
+.lab{font-size:12px;letter-spacing:.2em;color:var(--gold);margin:0}
+.ticket h3{font-size:26px}
+.ticket .lv{color:var(--muted);margin:2px 0 10px}
+.dots i{display:inline-block;width:16px;height:16px;border-radius:50%;border:2px solid var(--gold);margin-right:5px;transition:transform .3s}
+.dots i.on{background:var(--gold)}
+.ticket:hover .dots i{transform:translateY(-5px)}
+.sbtn{font:700 13px var(--body);padding:6px 8px;border:2px solid #fff;background:transparent;color:#fff;border-radius:4px;cursor:pointer}
+.sbtn[aria-pressed="true"]{background:#fff;color:#222}
+.sub{font-style:italic;font-size:14px;margin:0;min-height:42px;transition:opacity .25s}
+.note{font-size:13px;color:var(--muted);margin-top:14px}
+
+/* coming soon: trailers */
+.tr{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.trailer{background:var(--panel);padding:20px;border-radius:8px;position:relative;overflow:hidden;border:2px solid var(--line);transition:.3s}
+.trailer:hover{border-color:var(--gold);transform:scale(1.03)}
+.trailer::before{content:"▶";position:absolute;right:14px;top:10px;font-size:26px;color:var(--gold);opacity:.4;transition:.3s}
+.trailer:hover::before{opacity:1;transform:scale(1.3)}
+.trailer small{color:var(--red);font-weight:700;letter-spacing:.15em}
+.trailer h3{font-size:21px;margin:6px 0}
+.trailer p{margin:0;color:var(--muted);font-size:14px}
+
+/* experience + documents */
+.li{display:flex;gap:20px;align-items:center;flex-wrap:wrap;background:var(--panel);border-radius:10px;padding:22px 26px;border-left:6px solid var(--gold);margin:30px 0 24px;transition:transform .3s}
+.li:hover{transform:translateX(8px)}
+.li .bd{width:56px;height:56px;border-radius:12px;background:var(--gold);color:var(--on-gold);display:grid;place-items:center;font:800 28px var(--head)}
+.li div.tx{flex:1;min-width:200px}
+.li h3{font-size:22px}
+.li p{margin:2px 0 0;color:var(--muted)}
+.dchip{font:700 15px var(--body);padding:8px 20px;border:2px solid var(--line);border-radius:99px;background:transparent;color:var(--text);cursor:pointer;transition:.25s}
+.dchip:hover{border-color:var(--gold)}
+.dchip.on{background:var(--gold);color:var(--on-gold);border-color:var(--gold)}
+.files{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.file{display:block;text-decoration:none;color:var(--text);background:var(--panel);border-radius:8px;overflow:hidden;border:2px solid var(--line);transition:.3s}
+.file:hover{transform:translateY(-8px);border-color:var(--gold)}
+.file .t{height:90px;display:grid;place-items:center;font-size:40px;transition:transform .4s}
+.file:hover .t{transform:scale(1.2) rotate(-6deg)}
+.file .b{padding:16px 18px}
+.file small{color:var(--gold);font-weight:700;letter-spacing:.12em}
+.file h3{font-size:20px;margin:4px 0}
+.file p{margin:0 0 8px;color:var(--muted);font-size:14px}
+.file .go{color:var(--gold);font-weight:700;font-size:14px}
+.file.hide{display:none}
+.file.pop{animation:pop .5s}
+
+/* contact */
+.cg{display:grid;grid-template-columns:1fr 1.2fr;gap:24px;margin-top:30px}
+.card{background:var(--panel);padding:28px;border-radius:10px;border-left:6px solid var(--gold)}
+.card h3{font-size:28px;margin-bottom:8px}
+.card p{color:var(--muted)}
+label{display:block;margin-top:12px;font-weight:700;font-size:14px}
+input,textarea{width:100%;font:inherit;color:var(--text);background:var(--bg);border:2px solid var(--line);border-radius:6px;padding:10px 12px;transition:.25s}
+input:focus,textarea:focus{outline:0;border-color:var(--gold);box-shadow:0 0 0 4px #d9b45a33}
+#note{color:var(--gold);font-weight:700;margin:6px 0 0;min-height:24px}
+footer{text-align:center;color:var(--muted);font-size:14px;padding:70px 0 40px}
+footer a{color:var(--gold)}
+
+@media (max-width:760px){
+.hero .grid,.syn,.cg{grid-template-columns:1fr}
+.visual{max-width:300px}.poster .ini{font-size:56px}
+.eq{height:240px;gap:8px;padding:14px 8px}.eq div{font-size:11px}
+.lg{grid-template-columns:1fr}
+.ticket{grid-template-columns:1fr}.ticket .s{border-left:0;border-top:3px dashed var(--bg)}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+<div class="reel_progress" id="prog" aria-hidden="true"></div>
+<button class="theme" id="theme" type="button" aria-label="Switch to light mode">Light mode</button>
+
+<header class="hero" id="hero">
+  <div class="wrap grid">
+    <div>
+      <div class="now">NOW SHOWING</div>
+      <h1 id="name" aria-label="Ee Pei Tong"></h1>
+      <p class="role">Lumière Cinema Team</p>
+      <p class="tag">Computer Science student at Sunway University. Foundation in Arts, Sunway College. I turn ideas into things people can click, play and explore.</p>
+      <!-- keep Ee Pei Tong-CV.pdf in the same folder as this page so the download works -->
+      <div class="btns"><a class="btn gold" href="Ee_Pei_Tong-CV.pdf" download="Ee_Pei_Tong-CV.pdf">Download CV (PDF) ↓</a><a class="btn out" href="#projects">Watch my projects</a><a class="btn out" href="#contact">Get in touch</a></div>
+    </div>
+    <!-- to use your photo, replace the span with: <img class="ini" src="your_photo.jpeg" alt="Portrait of Ee Pei Tong"> -->
+    <div class="visual" aria-hidden="true"><svg class="ringtext" viewBox="0 0 400 400"><path id="rp" d="M200,200 m-185,0 a185,185 0 1,1 370,0 a185,185 0 1,1 -370,0" fill="none"/><text><textPath href="#rp" textLength="1150" lengthAdjust="spacing">Ee Pei Tong ✦ CREATIVE MIND ✦ CURIOUS THINKER ✦ EE PEI TONG ✦ CREATIVE MIND ✦ CURIOUS THINKER ✦ </textPath></text></svg><div class="orb"></div><div class="poster"><img class="ini" src="../Portfolio/peitong/peitong_photo.jpeg" alt="Ee Pei Tong"><span class="pill">Ee Pei Tong</span></div><span class="spark s1">✳</span><span class="spark s2">✦</span><div class="clap"><b>Scene 01</b>Take 1 · learning by creating</div></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="rv">
+    <h2 class="st"><small>SCENE 01</small>Synopsis</h2>
+    <div class="syn">
+      <div>
+        <p>I am a Computer Science degree student at Sunway University with an interest in technology, design and computing.</p>
+        <p>I like learning how things work, experimenting with ideas and finding ways to make digital experiences more useful and engaging. Through coursework and personal projects, I am building my foundations in programming and web development.</p>
+        <p>I am exploring Computer Science and Artificial Intelligence while growing my technical and creative skills.</p>
+      </div>
+      <div class="facts">
+        <div><b class="num" data-to="3">0</b><span>Featured projects</span></div>
+        <div><b class="num" data-to="4">0</b><span>Programming languages explored</span></div>
+        <div><b class="num" data-to="4">0</b><span>Languages spoken</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="rv">
+    <h2 class="st"><small>SCENE 02</small>Education</h2>
+    <p class="intro">The learning milestones that shaped my interests.</p>
+    <div class="frames">
+      <div class="frame"><span class="when">2025 to now</span><h3>Foundation in Arts</h3><p>Sunway College, Malaysia. A broad foundation while exploring computing and technology.</p></div>
+      <div class="frame"><span class="when">Completed 2024</span><h3>Secondary School</h3><p>SMJK Bandar Puchong Jaya(B). School activities, competitions and leadership experiences.</p></div>
+    </div>
+  </section>
+
+  <section class="rv">
+    <h2 class="st"><small>SCENE 03</small>Skills</h2>
+    <p class="intro">Self-assessed progress, like levels on a sound mixer. Hover over a bar.</p>
+    <div class="eq">
+      <div><i style="--h:65%"></i>HTML &amp; CSS<em>Developing</em></div>
+      <div><i style="--h:40%"></i>JavaScript<em>Beginner</em></div>
+      <div><i style="--h:60%"></i>Python<em>Developing</em></div>
+      <div><i style="--h:55%"></i>Java<em>Developing</em></div>
+      <div><i style="--h:50%"></i>UI / UX<em>Exploring</em></div>
+    </div>
+  </section>
+
+  <section class="rv" id="projects">
+    <h2 class="st"><small>SCENE 04</small>Featured projects</h2>
+    <p class="intro">Swipe or scroll the reel sideways. Use the chips to filter.</p>
+    <div class="chips" role="group" aria-label="Filter projects">
+      <button class="chip on" data-f="all">All</button><button class="chip" data-f="web">Web</button><button class="chip" data-f="python">Python</button><button class="chip" data-f="java">Java</button>
+    </div>
+    <div class="film">
+      <article class="proj" data-c="web"><div class="art" style="background:linear-gradient(160deg,var(--red),#2a0f18)">L✦</div><div class="in"><h3>Lumière Cinema</h3><p>A cinema booking website with movie browsing, seat selection, ticket booking, food ordering, payment and reviews. Group project.</p><div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div></div></article>
+      <article class="proj" data-c="python"><div class="art" style="background:linear-gradient(160deg,var(--blue),#10223a)">♫</div><div class="in"><h3>MOODIFY</h3><p>A Python music playlist manager for organising songs, managing playlists and exploring listening activity.</p><div class="tags"><span>Python</span><span>File Handling</span><span>CLI</span></div></div></article>
+      <article class="proj" data-c="java"><div class="art" style="background:linear-gradient(160deg,var(--plum),#231638)">🍔</div><div class="in"><h3>QuickBite</h3><p>A Java Swing food ordering app with a graphical interface for browsing food items and placing orders.</p><div class="tags"><span>Java</span><span>Swing</span><span>GUI</span></div></div></article>
+    </div>
+  </section>
+
+  <section class="rv">
+    <h2 class="st"><small>SCENE 05</small>Awards and achievements</h2>
+    <div class="ag" style="margin-top:30px">
+      <div class="aw"><b>2026</b><h3>Sunway ACE Scholarship Award</h3><p>Bachelor of Software Engineering (Hons)</p></div>
+      <div class="aw"><b>2025</b><h3>Excellent Academic Achievement</h3><p>Foundation in Arts, Sunway College</p></div>
+      <div class="aw"><b>2025</b><h3>Jeffrey Cheah Entrance Scholarship</h3><p>Foundation in Arts, Sunway College</p></div>
+      <div class="aw"><b>2024</b><h3>Academic Excellence Gold Award (10A)</h3><p>SMK Bandar Puchong Jaya(B)</p></div>
+    </div>
+  </section>
+
+  <section class="rv">
+    <h2 class="st"><small>SCENE 06</small>Experience</h2>
+    <p class="intro">Volunteering, leadership and teamwork outside the classroom.</p>
+    <!-- change the href below to your own LinkedIn profile -->
+    <div class="li">
+      <div class="bd" aria-hidden="true">in</div>
+      <div class="tx"><h3>Professional profile</h3><p>Work experience, endorsements and recommendations are kept up to date on LinkedIn.</p></div>
+      <a class="btn gold" href="#" target="_blank" rel="noopener" style="margin:0">View LinkedIn profile</a>
+    </div>
+    <div class="two">
+      <div class="act"><h3>Old Folks' Home Visit</h3><p>Visited an old folks' home and donated as community service. Worked on a documentary proposal for SDG 1: No Poverty.</p></div>
+      <div class="act"><h3>Kem Kepimpinan BSMM</h3><p>A leadership camp on teamwork, communication and personal development.</p></div>
+    </div>
+  </section>
+
+  <section class="rv" id="languages">
+    <h2 class="st"><small>SCENE 07</small>Languages</h2>
+    <p class="intro">Press the button on a ticket to switch the subtitles on.</p>
+    <div class="lg">
+      <article class="ticket"><div class="m"><p class="lab">AUDIO TRACK 1</p><h3>Mandarin</h3><p class="lv">Native</p><div class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div></div><div class="s"><button class="sbtn" aria-pressed="false">English subtitles</button><p class="sub" lang="zh-Hans" data-a="你好！很高兴认识你。" data-b="Hello! Nice to meet you.">你好！很高兴认识你。</p></div></article>
+      <article class="ticket"><div class="m"><p class="lab">AUDIO TRACK 2</p><h3>English</h3><p class="lv">Advanced · CEFR C1</p><div class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div></div><div class="s"><button class="sbtn" aria-pressed="false">Sarikata Melayu</button><p class="sub" lang="en" data-a="Hello! I love building things." data-b="Helo! Saya suka membina sesuatu.">Hello! I love building things.</p></div></article>
+      <article class="ticket"><div class="m"><p class="lab">AUDIO TRACK 3</p><h3>Bahasa Melayu</h3><p class="lv">Advanced · CEFR C1</p><div class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div></div><div class="s"><button class="sbtn" aria-pressed="false">English subtitles</button><p class="sub" lang="ms" data-a="Apa khabar? Saya PEI TONG." data-b="How are you? I am PEI TONG.">Apa khabar? Saya Pei Tong.</p></div></article>
+      <article class="ticket"><div class="m"><p class="lab">AUDIO TRACK 4</p><h3>Hokkien</h3><p class="lv">Conversational</p><div class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div></div><div class="s"><button class="sbtn" aria-pressed="false">English subtitles</button><p class="sub" lang="nan" data-a="Lí hó! Lí chia̍h-pá--bōe?" data-b="Hello! Have you eaten yet?">Lí hó! Lí chia̍h-pá--bōe?</p></div></article>
+    </div>
+    <p class="note">The proficiency dots are self-assessments.</p>
+  </section>
+
+  <section class="rv">
+    <h2 class="st"><small>SCENE 08</small>Coming soon</h2>
+    <p class="intro">What I am exploring next.</p>
+    <div class="tr">
+      <div class="trailer"><small>IN PROGRESS</small><h3>Computer Science</h3><p>Building strong foundations in programming and computing.</p></div>
+      <div class="trailer"><small>UP NEXT</small><h3>Artificial Intelligence</h3><p>Exploring how machines learn and solve problems.</p></div>
+      <div class="trailer"><small>IN PROGRESS</small><h3>Web Development</h3><p>Making sites more interactive and responsive.</p></div>
+      <div class="trailer"><small>IN PROGRESS</small><h3>UI / UX Design</h3><p>Designing clear, thoughtful digital experiences.</p></div>
+    </div>
+  </section>
+
+  <section class="rv" id="documents">
+    <h2 class="st"><small>SCENE 09</small>Documents</h2>
+    <p class="intro">My academic results and certificates. Use the chips to filter.</p>
+    <div class="chips" role="group" aria-label="Filter documents">
+      <button class="dchip on" data-f="all">All</button><button class="dchip" data-f="academic">Academic results</button><button class="dchip" data-f="cert">Certificates</button>
+    </div>
+    <!-- change each href to the real PDF path in your folder -->
+    <div class="files">
+      <a class="file" data-c="academic" href="docs/spm.pdf" target="_blank" rel="noopener"><div class="t" style="background:var(--blue)">📄</div><div class="b"><small>ACADEMIC RESULT</small><h3>SPM Result</h3><p>Result slip from SMJK Kwang Hua.</p><span class="go">Open ↗</span></div></a>
+      <a class="file" data-c="academic" href="docs/fia_transcript.pdf" target="_blank" rel="noopener"><div class="t" style="background:var(--plum)">🎓</div><div class="b"><small>ACADEMIC RESULT</small><h3>Foundation in Arts Transcript</h3><p>Official transcript, Sunway College.</p><span class="go">Open ↗</span></div></a>
+      <a class="file" data-c="cert" href="docs/ace-scholarship-2026.pdf" target="_blank" rel="noopener"><div class="t" style="background:var(--red)">🏆</div><div class="b"><small>SCHOLARSHIP</small><h3>Sunway ACE Scholarship</h3><p>Offer letter, 2026.</p><span class="go">Open ↗</span></div></a>
+      <a class="file" data-c="cert" href="docs/entrance-scholarship-2025.pdf" target="_blank" rel="noopener"><div class="t" style="background:#8a6a1f">🏆</div><div class="b"><small>SCHOLARSHIP</small><h3>Jeffrey Cheah Entrance Scholarship</h3><p>Offer letter, 2025.</p><span class="go">Open ↗</span></div></a>
+      <a class="file" data-c="cert" href="docs/excellent-academic-2025.pdf" target="_blank" rel="noopener"><div class="t" style="background:var(--blue)">🎖️</div><div class="b"><small>CERTIFICATE</small><h3>Excellent Academic Achievement</h3><p>Foundation in Arts, 2025.</p><span class="go">Open ↗</span></div></a>
+      <a class="file" data-c="cert" href="docs/certificate-gold-2024.pdf" target="_blank" rel="noopener"><div class="t" style="background:var(--red)">🎖️</div><div class="b"><small>CERTIFICATE</small><h3>Academic Excellence Gold Award</h3><p>SMJK Kwang Hua, 2024.</p><span class="go">Open ↗</span></div></a>
+    </div>
+  </section>
+
+  <section class="rv" id="contact">
+    <h2 class="st"><small>FINAL SCENE</small>Get in touch</h2>
+    <div class="cg">
+      <div class="card">
+        <h3>Have an idea? Let's talk.</h3>
+        <p>I'm always happy to connect, exchange ideas and learn about new opportunities.</p>
+        <a class="btn gold" href="mailto:your.email@example.com">Email me</a>
+        <button class="btn out" id="copy" type="button">Copy email</button>
+        <a class="btn out" href="#">LinkedIn</a>
+        <p id="note" role="status"></p>
+      </div>
+      <form class="card" action="mailto:your.email@example.com" method="post" enctype="text/plain">
+        <h3>Send a message</h3>
+        <label for="n">Name</label><input id="n" name="name" required>
+        <label for="e">Email</label><input id="e" name="email" type="email" required>
+        <label for="m">Message</label><textarea id="m" name="message" rows="4" required></textarea>
+        <button class="btn gold" type="submit">Prepare email</button>
+        <p style="font-size:13px;margin:4px 0 0">This opens your email app. It does not send anything by itself.</p>
+      </form>
+    </div>
+  </section>
+</main>
+<footer>© 2026 Ee Pei Tong · Lumière Cinema Team · <a href="#hero">Back to top ↑</a></footer>
+
+<script>
+// name: letters drop in one by one
+var h = document.getElementById("name"), d = 0.1;
+h.innerHTML = ["Ee", "Pei Tong"].map(function (w, i) {
+  return w.split("").map(function (c) {
+    return c === " " ? " " : '<span class="' + (i ? "g" : "") + '" style="animation-delay:' + (d += 0.06) + 's">' + c + "</span>";
+  }).join("");
+}).join("<br>");
+
+// projector light follows the mouse or finger
+var hero = document.getElementById("hero");
+function move(x, y) { hero.style.setProperty("--mx", x + "px"); hero.style.setProperty("--my", y + "px"); }
+hero.addEventListener("mousemove", function (e) { move(e.clientX, e.clientY); });
+hero.addEventListener("touchmove", function (e) { move(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+
+// scroll progress strip
+addEventListener("scroll", function () {
+  var m = document.documentElement.scrollHeight - innerHeight;
+  document.getElementById("prog").style.width = (m > 0 ? scrollY / m * 100 : 0) + "%";
+});
+
+// reveal sections, count numbers
+var io = new IntersectionObserver(function (list) {
+  list.forEach(function (en) {
+    if (!en.isIntersecting) return;
+    en.target.classList.add("show");
+    en.target.querySelectorAll(".num").forEach(function (n) {
+      var to = +n.dataset.to, i = 0;
+      var t = setInterval(function () { n.textContent = ++i; if (i >= to) clearInterval(t); }, 350);
+    });
+    io.unobserve(en.target);
+  });
+}, { threshold: 0.15 });
+document.querySelectorAll(".rv").forEach(function (el) { io.observe(el); });
+
+// project filter
+document.querySelectorAll(".chip").forEach(function (b) {
+  b.addEventListener("click", function () {
+    document.querySelectorAll(".chip").forEach(function (x) { x.classList.remove("on"); });
+    b.classList.add("on");
+    document.querySelectorAll(".proj").forEach(function (p) {
+      var ok = b.dataset.f === "all" || p.dataset.c === b.dataset.f;
+      p.classList.toggle("hide", !ok);
+      if (ok) { p.classList.remove("pop"); void p.offsetWidth; p.classList.add("pop"); }
+    });
+  });
+});
+
+// subtitles toggle on each ticket
+document.querySelectorAll(".sbtn").forEach(function (b) {
+  b.addEventListener("click", function () {
+    var s = b.parentNode.querySelector(".sub"), on = b.getAttribute("aria-pressed") === "true";
+    b.setAttribute("aria-pressed", !on);
+    s.style.opacity = 0;
+    setTimeout(function () { s.textContent = on ? s.dataset.a : s.dataset.b; s.style.opacity = 1; }, 250);
+  });
+});
+
+// document filter
+document.querySelectorAll(".dchip").forEach(function (b) {
+  b.addEventListener("click", function () {
+    document.querySelectorAll(".dchip").forEach(function (x) { x.classList.remove("on"); });
+    b.classList.add("on");
+    document.querySelectorAll(".file").forEach(function (f) {
+      var ok = b.dataset.f === "all" || f.dataset.c === b.dataset.f;
+      f.classList.toggle("hide", !ok);
+      if (ok) { f.classList.remove("pop"); void f.offsetWidth; f.classList.add("pop"); }
+    });
+  });
+});
+
+// dark / light mode
+var tb = document.getElementById("theme");
+tb.addEventListener("click", function () {
+  var light = document.documentElement.dataset.theme === "dark";
+  document.documentElement.dataset.theme = light ? "light" : "dark";
+  tb.textContent = light ? "Dark mode" : "Light mode";
+  tb.setAttribute("aria-label", light ? "Switch to dark mode" : "Switch to light mode");
+});
+
+// copy email
+document.getElementById("copy").addEventListener("click", function () {
+  var note = document.getElementById("note");
+  try {
+    navigator.clipboard.writeText("your.email@example.com").then(function () { note.textContent = "Email copied!"; },
+      function () { note.textContent = "Copy failed. Please copy it by hand."; });
+  } catch (e) { note.textContent = "Copy failed. Please copy it by hand."; }
+});
+</script>
+</body>
+</html>

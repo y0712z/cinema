@@ -40,6 +40,22 @@ function $(id) {
     return document.getElementById(id);
 }
 
+// Hall keys (from halls.js)
+const HALL_NAMES = {
+    "dobly": "DOLBY",
+    "junior": "JUNIOR",
+    "imax": "IMAX",
+    "screenx": "SCREEN X"
+};
+
+function hallName(value) {
+    if (!value) {
+        return "-";
+    }
+    const key = String(value).toLowerCase().replace(/\s+/g, "");
+    return HALL_NAMES[key] || String(value);
+}
+
 // 3. Order conversion & "which orders are mine"
 // Turn payment.js orders into simple shape this page use
 function convertOrder(o) {
@@ -67,6 +83,7 @@ function convertOrder(o) {
         date: movie.date || "",
         time: movie.time || "",
         venue: movie.venue || "-",
+        hall: hallName(booking.hall || movie.hall || o.hall),
         seats: (booking.seats || []).join(", ") || "-",
         ticketText: ticketText || "-",
         ticketTotal: Number(o.ticketTotal) || 0,
@@ -429,6 +446,10 @@ function upcomingTicketHTML(order) {
                         <b>${order.venue}</b>
                     </div>
                     <div>
+                        <small>Hall</small>
+                        <b>${order.hall}</b>
+                    </div>
+                    <div>
                         <small>Seats</small>
                         <b>${order.seats}</b>
                     </div>
@@ -459,7 +480,7 @@ function pastTicketHTML(order) {
             ${posterHTML(order)}
             <div class="text">
                 <b>${order.movie}</b>
-                <span>Watched on ${order.date} ⋅ ${order.venue || "Cinema unavailable"}</span>
+                <span>Watched on ${order.date} ⋅ ${order.venue || "Cinema unavailable"} ⋅ ${order.hall}</span>
             </div>
         </div>
     `;

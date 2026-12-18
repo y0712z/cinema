@@ -46,7 +46,19 @@ body {
     background-color: var(--bg);
     margin: 0;
     padding: 2em;
+    animation: pageFadeIn 0.5s ease;
 }
+
+/* Page fades in when it loads */
+@keyframes pageFadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
 
 hr {
     width: auto;
@@ -201,7 +213,7 @@ a.profile-icon {
     background-color: var(--bg);
 
     transform: translateX(-100%);
-    transition: transform 0.3 ease;
+    transition: transform 0.3s ease;
 }
 
 /* Show sidebar */

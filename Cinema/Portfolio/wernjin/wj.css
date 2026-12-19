@@ -1,0 +1,1571 @@
+/* =============================================================
+   1. COLOURS
+   Dark theme is the default. The light theme further down only
+   lists the colours that change.
+   ============================================================= */
+:root {
+    /* Your main theme */
+    --bg: #101018;
+    --surface: #1C1C27;
+    --gold: #E6B66C;
+    --gold-text: #CAAE84;
+    --gold-ink: black;
+    --text: #F7F4EF;
+    --red: #B94753;
+    --muted: #B7B1BD;
+    --line: #fdfcfc40;
+
+    /* Soft extra colours that add some variety */
+    --teal: #6BB5A8;
+    --lavender: #A395D6;
+    --sky: #76A6D6;
+    --coral: #D9806F;
+
+    /* Colour used for links, buttons and highlights */
+    --accent: var(--gold);
+    --on-accent: var(--gold-ink);
+
+    /* Fonts and shape */
+    --font-title: "Palatino Linotype", Palatino, Georgia, serif;
+    --font-body: "Segoe UI", system-ui, Arial, sans-serif;
+    --radius: 16px;
+
+    color-scheme: dark;
+}
+
+/* Light theme: switched on by the button in the top bar */
+:root[data-theme="light"] {
+    --bg: #FBF6EC;
+    --surface: #E8E0D5;
+    --gold: #E0A63A;
+    --gold-ink: #473506;
+    --gold-text: #B16E02;
+    --text: #1F1A14;
+    --red: #A63A46;
+    --muted: #5E5547;
+    --line: #1f1a1440;
+
+    --teal: #2E8479;
+    --lavender: #6B5BAE;
+    --sky: #2F6DA3;
+    --coral: #B5503F;
+
+    --accent: #B16E02;
+    --on-accent: white;
+
+    color-scheme: light;
+}
+
+
+/* =============================================================
+   2. BASE
+   ============================================================= */
+
+/* Make widths include padding and borders (easier to plan layouts) */
+* {
+    box-sizing: border-box;
+}
+
+/* Smooth scrolling. scroll-padding keeps titles below the sticky bar */
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+/* Stop the page from scrolling sideways */
+html,
+body {
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    line-height: 1.6;
+    counter-reset: section; /* used for the 01, 02, 03 section numbers */
+}
+
+a {
+    color: var(--accent);
+}
+
+h3 {
+    margin: 0;
+}
+
+/* Visible outline when using the keyboard */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+}
+
+/* "Skip to content" link: only visible when focused with the keyboard */
+.skip {
+    position: absolute;
+    top: -60px;
+    left: 12px;
+    padding: 10px 16px;
+    background: var(--accent);
+    color: var(--on-accent);
+    border-radius: 8px;
+}
+
+.skip:focus {
+    top: 10px;
+}
+
+/* Buttons: add "solid" for the filled style or "outline" for the line style */
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 22px;
+    border-radius: 12px;
+    font: inherit;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.button.solid {
+    background: var(--accent);
+    color: var(--on-accent);
+    border: 0;
+}
+
+.button.outline {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--muted);
+}
+
+.button:hover {
+    opacity: 0.85;
+}
+
+/* Small rounded labels */
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.tags li {
+    padding: 3px 12px;
+    border: 1px solid var(--line);
+    border-radius: 99px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* Progress bars (used for skills and languages) */
+progress {
+    width: 100%;
+    height: 8px;
+    border: 0;
+    border-radius: 99px;
+    background: var(--line);
+    color: var(--bar-colour, var(--accent));
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+progress::-webkit-progress-bar {
+    background: var(--line);
+    border-radius: 99px;
+}
+
+progress::-webkit-progress-value {
+    background: var(--bar-colour, var(--accent));
+    border-radius: 99px;
+}
+
+progress::-moz-progress-bar {
+    background: var(--bar-colour, var(--accent));
+    border-radius: 99px;
+}
+
+
+/* =============================================================
+   3. TOP BAR
+   ============================================================= */
+.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 24px;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+}
+
+.back,
+.theme-button {
+    padding: 8px 14px;
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.back:hover,
+.theme-button:hover {
+    border-color: var(--gold);
+}
+
+/* The back arrow is drawn with borders (no symbol needed) */
+.back::before {
+    content: "";
+    display: inline-block;
+    width: 0.5em;
+    height: 0.5em;
+    margin-right: 0.55em;
+    border-top: 2px solid currentColor;
+    border-left: 2px solid currentColor;
+    transform: rotate(-45deg);
+}
+
+.nav {
+    display: flex;
+    flex: 1;
+    gap: 6px;
+    overflow-x: auto;
+}
+
+.nav a {
+    padding: 8px 14px;
+    color: var(--muted);
+    border-radius: 99px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.nav a:hover {
+    background: var(--surface);
+    color: var(--text);
+}
+
+
+/* =============================================================
+   4. HERO
+   ============================================================= */
+.hero {
+    /* Soft coloured glows behind the content */
+    background:
+        radial-gradient(600px circle at 12% 30%, color-mix(in srgb, var(--red) 22%, transparent), transparent 60%),
+        radial-gradient(500px circle at 95% 90%, color-mix(in srgb, var(--teal) 14%, transparent), transparent 60%);
+}
+
+/* Two columns: pass on the left, text on the right */
+.hero-grid {
+    display: grid;
+    grid-template-columns: 0.62fr 1.38fr;
+    align-items: center;
+    gap: 48px;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 64px 24px;
+}
+
+/* The staff pass */
+.pass {
+    position: relative;
+    justify-self: center;
+    width: min(100%, 290px);
+    padding: 14px;
+    background: linear-gradient(160deg, var(--gold), var(--coral) 55%, var(--red));
+    border-radius: var(--radius);
+    box-shadow: 0 24px 60px rgb(0 0 0 / 0.4);
+    transform: rotate(-3deg);
+}
+
+/* Two round notches on the sides make it look like a ticket */
+.pass::before,
+.pass::after {
+    content: "";
+    position: absolute;
+    bottom: 88px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--bg);
+}
+
+.pass::before {
+    left: -11px;
+}
+
+.pass::after {
+    right: -11px;
+}
+
+.pass img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    object-position: center top;
+    border-radius: 10px;
+    background: var(--surface);
+}
+
+.pass-info {
+    margin-top: 22px;
+    padding-top: 8px;
+    color: #1B0F10;
+    border-top: 2px dashed rgb(27 15 16 / 0.4);
+}
+
+.pass-info p {
+    margin: 0;
+}
+
+.pass-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+}
+
+.pass-name {
+    font-family: var(--font-title);
+    font-size: 20px;
+    font-weight: 700;
+}
+
+/* The barcode is a repeating stripe pattern */
+.pass-info::after {
+    content: "";
+    display: block;
+    height: 20px;
+    margin-top: 6px;
+    background: repeating-linear-gradient(90deg, #1B0F10 0 2px, transparent 2px 5px, #1B0F10 5px 6px, transparent 6px 10px);
+}
+
+.eyebrow {
+    margin: 0 0 4px;
+    color: var(--teal);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+}
+
+/* The name is a gold gradient clipped to the letters */
+h1 {
+    margin: 0 0 22px;
+    font-family: var(--font-title);
+    font-size: clamp(40px, 6.5vw, 76px);
+    line-height: 1.08;
+    background: linear-gradient(100deg, var(--text) 20%, var(--gold) 55%, var(--coral));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+/* Film-subtitle style: each line sits in a dark box */
+.subtitles {
+    display: grid;
+    gap: 6px;
+    justify-items: start;
+    margin-bottom: 30px;
+}
+
+.subtitles p {
+    margin: 0;
+    padding: 5px 12px;
+    background: rgb(0 0 0 / 0.82);
+    color: white;
+    border-radius: 6px;
+    font-family: var(--font-title);
+    font-style: italic;
+    font-size: clamp(14px, 1.6vw, 18px);
+    font-weight: 400;
+}
+
+.subtitles mark {
+    background: none;
+    color: #F2D48F;
+}
+
+.buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+
+/* =============================================================
+   5. SECTION TITLES
+   ============================================================= */
+.section {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 64px 24px;
+}
+
+h2 {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin: 0 0 40px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--line);
+    font-family: var(--font-title);
+    font-size: clamp(28px, 4vw, 40px);
+}
+
+/* The big outlined number. counter() counts the sections for us,
+   so you never have to type 01, 02, 03 by hand. */
+h2::before {
+    counter-increment: section;
+    content: counter(section, decimal-leading-zero);
+    font-size: clamp(44px, 7vw, 72px);
+    line-height: 1;
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--red);
+}
+
+/* Change the outline colour of each number here */
+#education h2::before,
+#awards h2::before {
+    -webkit-text-stroke-color: var(--teal);
+}
+
+#skills h2::before,
+#experience h2::before {
+    -webkit-text-stroke-color: var(--lavender);
+}
+
+#languages h2::before {
+    -webkit-text-stroke-color: var(--sky);
+}
+
+#projects h2::before,
+#contact h2::before {
+    -webkit-text-stroke-color: var(--gold);
+}
+
+.intro {
+    margin: -12px 0 24px;
+    color: var(--muted);
+}
+
+
+/* =============================================================
+   6. ABOUT
+   ============================================================= */
+.about-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 32px;
+    align-items: start;
+}
+
+.bio p {
+    margin: 0 0 16px;
+    font-size: 18px;
+}
+
+.facts {
+    display: grid;
+    gap: 15px;
+    margin: 0;
+    height: 170px;
+    padding-left: 30px;
+    border-left: 3px solid var(--red);
+}
+
+.facts dt {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.facts dd {
+    margin: 0;
+    font-weight: 600;
+}
+
+
+/* =============================================================
+   7. EDUCATION
+   Three cards that rise like stairs. Each card number comes
+   from a counter, and each card has its own colour (--card-colour).
+   ============================================================= */
+.journey {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+    align-items: end;
+    margin: 0;
+    padding: 34px 0 0;
+    list-style: none;
+}
+
+.journey > li {
+    --card-colour: var(--teal);
+    position: relative;
+    padding: 44px 22px 22px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+}
+
+/* Card 1 and 2 start lower, so the cards look like steps */
+.journey > li:nth-child(1) {
+    --card-colour: var(--lavender);
+    margin-top: 90px;
+}
+
+.journey > li:nth-child(2) {
+    --card-colour: var(--teal);
+    margin-top: 45px;
+}
+
+.journey > li:nth-child(3) {
+    --card-colour: var(--accent);
+}
+
+/* Coloured square at the top of each card (the icon sits inside it) */
+.journey > li::before {
+    content: "";
+    position: absolute;
+    top: -30px;
+    left: 22px;
+    width: 60px;
+    height: 60px;
+    background: var(--card-colour);
+    border-radius: 18px;
+}
+
+/* The icon is a small drawing used as a "mask": the shape is cut out of
+   a solid colour. To change an icon, swap the url(...) of that card. */
+.journey h3::before {
+    content: "";
+    position: absolute;
+    top: -14px;
+    left: 38px;
+    width: 28px;
+    height: 28px;
+    background: var(--on-accent);
+    -webkit-mask: var(--icon) center / contain no-repeat;
+    mask: var(--icon) center / contain no-repeat;
+}
+
+.journey > li:nth-child(1) h3::before {
+    --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20l4-1 11-11-3-3L5 16l-1 4z'/%3E%3Cpath d='M14 7l3 3'/%3E%3C/svg%3E");
+}
+
+.journey > li:nth-child(2) h3::before {
+    --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 5h6a3 3 0 0 1 2 1v13a3 3 0 0 0-2-1H4zM20 5h-6a3 3 0 0 0-2 1v13a3 3 0 0 1 2-1h6z'/%3E%3C/svg%3E");
+}
+
+.journey > li:nth-child(3) h3::before {
+    --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 9l10-5 10 5-10 5z'/%3E%3Cpath d='M6 11.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.5'/%3E%3Cpath d='M22 9v6'/%3E%3C/svg%3E");
+}
+
+/* Small arrow between the cards, drawn with borders */
+.journey > li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 22px;
+    right: -22px;
+    width: 10px;
+    height: 10px;
+    border-top: 2px solid var(--muted);
+    border-right: 2px solid var(--muted);
+    transform: rotate(45deg);
+}
+
+.year {
+    margin: 0;
+    color: var(--card-colour, var(--gold));
+    font-family: var(--font-title);
+    font-size: 24px;
+}
+
+.journey h3 {
+    margin: 6px 0 2px;
+    font-size: 19px;
+}
+
+.place {
+    margin: 0 0 14px;
+    color: var(--muted);
+}
+
+.journey .tags li {
+    border-color: var(--card-colour);
+}
+
+/* The red "Now" badge on the current course */
+.now {
+    position: absolute;
+    top: 14px;
+    right: 16px;
+    padding: 2px 12px;
+    background: var(--red);
+    color: white;
+    border-radius: 99px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+
+/* =============================================================
+   8. SKILLS
+   Left: list of buttons. Right: the card of the chosen skill.
+   --skill-colour sets the colour of one skill.
+   ============================================================= */
+.skills-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: 40px;
+    align-items: start;
+}
+
+.skill-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--line);
+    counter-reset: skill;
+}
+
+/* One colour per skill (button and card use the same order) */
+.skill-list li:nth-child(1),
+.skill-card:nth-child(1) {
+    --skill-colour: var(--gold);
+}
+
+.skill-list li:nth-child(2),
+.skill-card:nth-child(2) {
+    --skill-colour: var(--teal);
+}
+
+.skill-list li:nth-child(3),
+.skill-card:nth-child(3) {
+    --skill-colour: var(--lavender);
+}
+
+.skill-list li:nth-child(4),
+.skill-card:nth-child(4) {
+    --skill-colour: var(--coral);
+}
+
+.skill-list li:nth-child(5),
+.skill-card:nth-child(5) {
+    --skill-colour: var(--sky);
+}
+
+/* Each button has 3 parts: number (::before), name, arrow (::after) */
+.skill-button {
+    display: grid;
+    grid-template-columns: 36px 1fr auto;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 20px 12px;
+    background: none;
+    color: var(--muted);
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    border-left: 3px solid transparent;
+    font: inherit;
+    font-size: 18px;
+    text-align: left;
+    cursor: pointer;
+}
+
+.skill-button::before {
+    counter-increment: skill;
+    content: counter(skill, decimal-leading-zero);
+    color: var(--skill-colour);
+    font-family: var(--font-title);
+    font-size: 13px;
+}
+
+.skill-button::after {
+    content: "";
+    width: 0.6em;
+    height: 0.6em;
+    border-top: 2px solid var(--skill-colour);
+    border-right: 2px solid var(--skill-colour);
+}
+
+.skill-button:hover {
+    color: var(--text);
+}
+
+/* The chosen skill */
+.skill-button[aria-selected="true"] {
+    color: var(--text);
+    font-weight: 600;
+    background: color-mix(in srgb, var(--skill-colour) 9%, transparent);
+    border-left-color: var(--skill-colour);
+}
+
+.skill-button[aria-selected="true"]::after {
+    transform: rotate(45deg);
+}
+
+/* The card */
+.skill-card {
+    --bar-colour: var(--skill-colour);
+    padding: 28px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-top: 4px solid var(--skill-colour);
+    border-radius: var(--radius);
+}
+
+.card-label {
+    margin: 0 0 18px;
+    color: var(--muted);
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.skill-card h3 {
+    font-family: var(--font-title);
+    font-size: clamp(24px, 3vw, 32px);
+    position: relative;
+}
+
+/* Small icon-style tile above each skill name. Change the text
+   inside content: "" to change the symbol. */
+.skill-card h3::before {
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    margin-bottom: 14px;
+    color: var(--skill-colour);
+    background: color-mix(in srgb, var(--skill-colour) 14%, transparent);
+    border: 1px solid var(--skill-colour);
+    border-radius: 18px;
+    font-family: var(--font-body);
+    font-size: 20px;
+    font-weight: 700;
+}
+
+#skill-1 h3::before,
+#skill-2 h3::before,
+#skill-3 h3::before,
+#skill-4 h3::before,
+#skill-5 h3::before {
+    content: "";
+}
+
+#skill-1 h3::after,
+#skill-2 h3::after,
+#skill-3 h3::after,
+#skill-4 h3::after,
+#skill-5 h3::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 64px;
+    height: 64px;
+    background: var(--skill-colour);
+    -webkit-mask: var(--icon) center / 32px no-repeat;
+    mask: var(--icon) center / 32px no-repeat;
+}
+
+/* HTML & CSS */
+#skill-1 h3::after {
+    --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 3h16l-1.5 15L12 21l-6.5-3L4 3z'/%3E%3Cpolyline points='9.5 9 7 11.5 9.5 14'/%3E%3Cpolyline points='14.5 9 17 11.5 14.5 14'/%3E%3Cline x1='13' y1='8.5' x2='11' y2='14.5'/%3E%3C/svg%3E");
+}
+
+/* JavaScript */
+#skill-2 h3::after {
+    --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='18' height='18' rx='3'/%3E%3Cpath d='M10 10v5.5a1.5 1.5 0 0 1-3 0'/%3E%3Cpath d='M17 10.8c-.4-.5-1-.8-1.7-.8-1 0-1.8.6-1.8 1.5 0 2 3.5 1.3 3.5 3.3 0 1-.8 1.7-2 1.7-.8 0-1.5-.3-2-.9'/%3E%3C/svg%3E");
+}
+
+/* Python */
+#skill-3 h3::after {
+    --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3c-2.5 0-4 1-4 3v2h5v1H7c-2 0-3 1.5-3 4s1 4 3 4h1v-2c0-1.5 1-2.5 2.5-2.5h4c1.2 0 2-0.8 2-2V6c0-2-1.5-3-4.5-3z'/%3E%3Cpath d='M12 21c2.5 0 4-1 4-3v-2h-5v-1h6c2 0 3-1.5 3-4s-1-4-3-4h-1v2c0 1.5-1 2.5-2.5 2.5h-4c-1.2 0-2 0.8-2 2V18c0 2 1.5 3 4.5 3z'/%3E%3Ccircle cx='10' cy='5.5' r='0.6' fill='black'/%3E%3Ccircle cx='14' cy='18.5' r='0.6' fill='black'/%3E%3C/svg%3E");
+}
+
+/*Java*/
+#skill-4 h3::after {
+    --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z'/%3E%3Cpath d='M16 10h1.5a2.5 2.5 0 0 1 0 5H16'/%3E%3Cpath d='M7 3c0 1.5 1.5 1.5 1.5 3M11 3c0 1.5 1.5 1.5 1.5 3'/%3E%3C/svg%3E");
+}
+
+/*SQL*/
+#skill-5 h3::after {
+    --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cellipse cx='12' cy='6' rx='7' ry='3'/%3E%3Cpath d='M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6'/%3E%3C/svg%3E");
+}
+
+.skill-card > p {
+    color: var(--muted);
+}
+
+.progress-label {
+    display: flex;
+    justify-content: space-between;
+    margin: 22px 0 8px;
+    padding-top: 16px;
+    border-top: 2px dashed var(--line);
+    font-size: 14px;
+}
+
+.progress-label strong {
+    color: var(--skill-colour);
+}
+
+.small {
+    margin: 14px 0 0;
+    font-size: 14px;
+}
+
+
+/* =============================================================
+   9. PROJECTS
+   A 6-column grid. Normal cards take 2 columns, .wide takes 4.
+   The big number on each card comes from a counter.
+   ============================================================= */
+.projects {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 18px;
+    counter-reset: project;
+}
+
+.project {
+    --project-colour: var(--gold);
+    grid-column: span 2;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 18px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+}
+
+.project:nth-child(2) {
+    --project-colour: var(--teal);
+}
+
+.project:nth-child(3) {
+    --project-colour: var(--lavender);
+}
+
+.project:nth-child(4) {
+    --project-colour: var(--coral);
+}
+
+.project:nth-child(5) {
+    --project-colour: var(--sky);
+}
+
+.project:hover {
+    border-color: var(--project-colour);
+}
+
+/* The wide card puts the number tile on the left, text on the right */
+.project.wide {
+    grid-column: span 4;
+    flex-direction: row;
+    align-items: center;
+}
+
+/* Coloured tile with the project number. --pattern (set per card below)
+   draws a simple picture behind the number. */
+.project::before {
+    counter-increment: project;
+    content: counter(project, decimal-leading-zero);
+    display: grid;
+    place-items: center;
+    flex: none;
+    height: 140px;
+    color: var(--project-colour);
+    background:
+        var(--pattern, none),
+        linear-gradient(150deg, color-mix(in srgb, var(--project-colour) 22%, var(--bg)), var(--bg));
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    font-family: var(--font-title);
+    font-size: 56px;
+}
+
+/* 1 Cinema: rows of seats */
+.project:nth-child(1) {
+    --pattern: radial-gradient(circle, color-mix(in srgb, var(--project-colour) 45%, transparent) 2.5px, transparent 3px) 0 0 / 18px 18px;
+}
+
+/* 2 Database: table grid */
+.project:nth-child(2) {
+    --pattern:
+        linear-gradient(var(--line) 1px, transparent 1px) 0 0 / 24px 24px,
+        linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0 / 24px 24px;
+}
+
+/* 3 Music: sound bars */
+.project:nth-child(3) {
+    --pattern: repeating-linear-gradient(90deg, color-mix(in srgb, var(--project-colour) 30%, transparent) 0 8px, transparent 8px 18px);
+}
+
+/* 4 Task tracker: ruled lines like a checklist */
+.project:nth-child(4) {
+    --pattern: repeating-linear-gradient(180deg, color-mix(in srgb, var(--project-colour) 35%, transparent) 0 2px, transparent 2px 26px);
+}
+
+/* 5 Weather: a glowing sun */
+.project:nth-child(5) {
+    --pattern:
+        radial-gradient(circle at 75% 28%, var(--gold) 0 14px, transparent 15px),
+        radial-gradient(circle at 75% 28%, color-mix(in srgb, var(--gold) 35%, transparent), transparent 80px);
+}
+
+.project.wide::before {
+    width: 42%;
+}
+
+.project-text {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.project h3 {
+    font-family: var(--font-title);
+    font-size: 21px;
+}
+
+.project p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 15px;
+}
+
+.project .tags li {
+    border-color: var(--project-colour);
+}
+
+.project a {
+    margin-top: auto;
+    color: var(--project-colour);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.project a:hover {
+    text-decoration: underline;
+}
+
+/* Small arrow after each link */
+.project a::after {
+    content: "";
+    display: inline-block;
+    width: 0.45em;
+    height: 0.45em;
+    margin-left: 0.5em;
+    border-top: 2px solid currentColor;
+    border-right: 2px solid currentColor;
+    transform: rotate(45deg);
+}
+
+
+/* =============================================================
+   10. LANGUAGES
+   Cards shaped like speech bubbles (one corner is less round).
+   ============================================================= */
+.bubbles {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+}
+
+.bubble {
+    --bubble-colour: var(--gold);
+    --bar-colour: var(--bubble-colour);
+    padding: 22px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 24px 24px 24px 4px;
+}
+
+.bubble:nth-child(2) {
+    --bubble-colour: var(--teal);
+    border-radius: 24px 24px 4px 24px;
+}
+
+.bubble:nth-child(3) {
+    --bubble-colour: var(--lavender);
+}
+
+.bubble:nth-child(4) {
+    --bubble-colour: var(--sky);
+    border-radius: 24px 24px 4px 24px;
+}
+
+.bubble:hover {
+    border-color: var(--bubble-colour);
+}
+
+.bubble .greeting {
+    margin: 0 0 10px;
+    color: var(--bubble-colour);
+    font-family: var(--font-title);
+    font-size: 28px;
+    line-height: 1.1;
+}
+
+.bubble h3 {
+    font-size: 18px;
+}
+
+.bubble p {
+    margin: 2px 0 12px;
+}
+
+.bubble > p:nth-of-type(2) {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* Five dots. The <progress> bar is cut into dots with a mask:
+   filled dots = value, empty dots = the grey track. */
+.bubble progress {
+    width: 100px;
+    height: 14px;
+    -webkit-mask: radial-gradient(circle 6px at 10px 50%, black 98%, transparent) 0 0 / 20px 100% repeat-x;
+    mask: radial-gradient(circle 6px at 10px 50%, black 98%, transparent) 0 0 / 20px 100% repeat-x;
+}
+
+
+/* =============================================================
+   11. AWARDS
+   Each row: star (::before), title, year.
+   ============================================================= */
+.awards {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--line);
+}
+
+.awards li {
+    --award-colour: var(--gold);
+    display: grid;
+    grid-template-columns: 48px 1fr auto;
+    align-items: center;
+    gap: 18px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.awards li:nth-child(2) {
+    --award-colour: var(--teal);
+}
+
+.awards li:nth-child(3) {
+    --award-colour: var(--lavender);
+}
+
+/* The star: a coloured square cut into a star shape */
+.awards li::before {
+    content: "";
+    width: 44px;
+    height: 44px;
+    background: var(--award-colour);
+    clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+}
+
+.awards h3 {
+    font-size: 19px;
+}
+
+.awards p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.awards .year {
+    color: var(--award-colour);
+}
+
+
+/* =============================================================
+   12. EXPERIENCE
+   ============================================================= */
+.experience {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    align-items: start;
+}
+
+.experience-text {
+    padding-left: 24px;
+    border-left: 4px solid var(--gold);
+}
+
+.experience h3 {
+    margin-top: 6px;
+    font-family: var(--font-title);
+    font-size: 24px;
+}
+
+.experience .place {
+    margin: 2px 0 0;
+    font-weight: 600;
+}
+
+.summary {
+    margin: 15px 0 15px;
+    color: var(--muted);
+}
+
+.points {
+    margin: 14px 0;
+    padding-left: 20px;
+    color: var(--muted);
+}
+
+.points li::marker {
+    color: var(--teal);
+}
+
+/*photo slideshow*/
+.slideshow {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+}
+
+.slide {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.slide-button {
+    position: absolute;
+    top: 50%;
+    width: 40px;
+    height: 40px;
+    margin-top: -20px;
+    background: rgb(0 0 0 / 0.55);
+    border: 1px solid rgb(255 255 255 / 0.5);
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.slide-button:hover {
+    background: var(--gold);
+    transform: scale(1.12);
+}
+
+.slide-button.prev {
+    left: 12px;
+}
+
+.slide-button.next {
+    right: 12px;
+}
+
+.slide-button::before {
+    content: "";
+    display: block;
+    width: 10px;
+    height: 10px;
+    margin: 0 auto;
+    border-top: 2px solid white;
+    border-right: 2px solid white;
+}
+
+.slide-button.prev::before {
+    transform: translateX(2px) rotate(-135deg);
+}
+
+.slide-button.next::before {
+    transform: translateX(-2px) rotate(45deg);
+}
+
+.slide-button:hover::before {
+    border-color: var(--gold-ink);
+}
+
+.slide-count {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    margin: 0;
+    padding: 3px 12px;
+    background: rgb(0 0 0 / 0.65);
+    color: white;
+    border-radius: 99px;
+    font-size: 12px;
+}
+
+
+/* =============================================================
+   13. CONTACT
+   ============================================================= */
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 28px;
+    align-items: start;
+}
+
+/* Details on the left: the buttons stack in a column */
+.contact-info {
+    display: grid;
+    gap: 10px;
+}
+
+.contact-info > p {
+    margin: 0 0 6px;
+    font-size: 18px;
+}
+
+/* Small status text under the buttons and form */
+.message {
+    min-height: 1.5em;
+    margin: 6px 0 0;
+    color: var(--teal);
+    text-align: center;
+}
+
+.message.error {
+    color: var(--coral);
+}
+
+/* The form */
+.contact-form {
+    padding: 28px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-top: 4px solid var(--gold);
+    border-radius: var(--radius);
+}
+
+.contact-form h3 {
+    margin-bottom: 16px;
+    font-family: var(--font-title);
+    font-size: 24px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+.form-row > .field:only-child {
+    grid-column: 1 / -1;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 14px;
+}
+
+.field label {
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.contact-form input,
+.contact-form select,
+.contact-form textarea {
+    width: 100%;
+    min-height: 44px;
+    padding: 9px 14px;
+    background: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    font: inherit;
+}
+
+.contact-form textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.contact-form input:focus,
+.contact-form select:focus,
+.contact-form textarea:focus {
+    border-color: var(--gold);
+}
+
+/* The JavaScript marks a wrong field with aria-invalid="true" */
+.contact-form [aria-invalid="true"] {
+    border-color: var(--red);
+}
+
+/* Country code box + phone number box side by side */
+.phone {
+    display: grid;
+    grid-template-columns: 130px 1fr;
+    gap: 8px;
+}
+
+.phone select,
+.phone input {
+    min-width: 0
+}
+
+.phone select {
+    padding: 9px 8px 9px 12px;
+}
+
+.contact-form .button {
+    width: 100%;
+}
+
+
+/* =============================================================
+   14. FOOTER
+   ============================================================= */
+.footer {
+    padding: 40px 24px;
+    color: var(--muted);
+    border-top: 1px solid var(--line);
+}
+
+.footer p {
+    margin: 0;
+}
+
+
+/* =============================================================
+   15. ANIMATIONS
+   All movement is in this section. Delete the whole section (down to
+   the next banner) and the page works the same, just without motion.
+   ============================================================= */
+
+/* The same "slide up and fade in" movement is used in several places */
+@keyframes rise {
+    from {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+}
+
+/* Hero text appears one line after another */
+.hero-text > * {
+    animation: rise 0.8s ease backwards;
+}
+
+.hero-text > :nth-child(2) {
+    animation-delay: 0.1s;
+}
+
+.hero-text > :nth-child(3) {
+    animation-delay: 0.2s;
+}
+
+.hero-text > :nth-child(4) {
+    animation-delay: 0.3s;
+}
+
+/* The staff pass floats gently up and down */
+@keyframes float {
+    50% {
+        translate: 0 -8px;
+    }
+}
+
+.pass {
+    animation: float 6s ease-in-out infinite;
+}
+
+/* Sections fade in as you scroll down to them. This is CSS only.
+   Browsers that do not support it simply show the sections normally. */
+@supports (animation-timeline: view()) {
+    .section {
+        animation: rise linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 35%;
+    }
+}
+
+/* A skill card fades in each time you choose a skill */
+.skill-card {
+    animation: rise 0.45s ease;
+}
+
+/* Hover effects: things lift slightly or change colour */
+.button,
+.journey > li,
+.bubble,
+.skill-button,
+.awards li::before {
+    transition: transform 0.25s ease, border-color 0.25s ease, padding-left 0.25s ease, color 0.25s ease;
+}
+
+.button:hover {
+    transform: translateY(-3px);
+}
+
+.journey > li:hover,
+.bubble:hover {
+    transform: translateY(-6px);
+}
+
+.skill-button:hover {
+    padding-left: 18px;
+}
+
+.awards li:hover::before {
+    transform: rotate(72deg);
+}
+
+/* Slideshow: each new photo slides in from the right while fading in,
+   then slowly zooms in a little. */
+@keyframes slide-in {
+    from {
+        opacity: 0;
+        translate: 40px 0;
+    }
+}
+
+.slide {
+    animation: slide-in 0.7s ease;
+}
+
+/* The round buttons grow a little when you point at them */
+.slide-button {
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.slide-button:hover {
+    transform: scale(1.12);
+}
+
+/* Visitors who ask their device for less motion get none */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+
+/* =============================================================
+   16. TABLETS AND PHONES
+   The page switches to fewer columns on smaller screens.
+   ============================================================= */
+
+/* Small laptops and tablets */
+@media (max-width: 1032px) {
+    .projects {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .project,
+    .project.wide {
+        grid-column: span 1;
+    }
+
+    .project.wide {
+        grid-column: 1 / -1;
+    }
+
+    .bubbles {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Tablets: one column for most things */
+@media (max-width: 900px) {
+    .hero-grid,
+    .about-grid,
+    .skills-grid,
+    .experience,
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .pass {
+        width: min(60%, 240px);
+    }
+
+    /* Education cards stack, with a down arrow between them */
+    .journey {
+        grid-template-columns: 1fr;
+        gap: 48px;
+        align-items: stretch;
+    }
+
+    .journey > li:nth-child(1),
+    .journey > li:nth-child(2) {
+        margin-top: 0;
+    }
+
+    .journey > li:not(:last-child)::after {
+        top: auto;
+        right: auto;
+        bottom: -34px;
+        left: calc(50% - 5px);
+        transform: rotate(135deg);
+    }
+}
+
+/* Phones */
+@media (max-width: 640px) {
+    .projects,
+    .bubbles,
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .project.wide {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .project.wide::before {
+        width: auto;
+    }
+
+    .form-row {
+        gap: 0;
+    }
+
+    .topbar {
+        flex-wrap: wrap;
+    }
+
+    .nav {
+        order: 3;
+        flex: 1 1 100%;
+    }
+}

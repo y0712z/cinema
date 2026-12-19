@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Kee Wern Jin | Portfolio</title>
+        <meta name="description" content="Portfolio of Kee Wern Jin, Lumière Cinema team.">
+        
+        <link rel="stylesheet" href="wj.css">
+        
+        <script src="wj.js" defer></script>
+    </head>
+    <body>
+        <a class="skip" href="#main">Skip to content</a>
+        <header class="topbar">
+            <a class="back" href="../../Lumi%C3%A8re%20Cinemas/team.html">Team</a>
+
+            <nav class="nav" aria-label="Portfolio sections">
+                <a href="#about">About</a>
+                <a href="#education">Education</a>
+                <a href="#skills">Skills</a>
+                <a href="#projects">Projects</a>
+                <a href="#languages">Languages</a>
+                <a href="#awards">Awards</a>
+                <a href="#experience">Experience</a>
+                <a href="#contact">Contact</a>
+            </nav>
+
+            <button class="theme-button" id="theme-button" type="button" aria-label="Switch to light mode">Light mode</button>
+        </header>
+
+        <main id="main">
+
+        <!--Introduction-->
+        <section class="hero">
+            <div class="hero-grid">
+
+                <!-- Put your photo at Images/wernjin_photo.jpeg -->
+                <div class="pass">
+                    <img src="photos_wj/wernjin_photo.jpeg" alt="Portrait of Kee Wern Jin">
+                    <div class="pass-info">
+                        <p class="pass-label">ADMIT ONE · STAFF</p>
+                        <p class="pass-name">Kee Wern Jin</p>
+                    </div>
+                </div>
+
+                <div class="hero-text">
+                    <p class="eyebrow">Behind the counter</p>
+                    <h1>Kee Wern Jin</h1>
+
+                    <!-- Each <p> becomes a dark "subtitle" box -->
+                    <div class="subtitles">
+                        <p>I build the <mark>sign up</mark>, <mark>login</mark> and <mark>My Orders</mark> pages</p>
+                        <p>for the Lumière Cinema website.</p>
+                        <p>Computer Science student · Sunway University</p>
+                    </div>
+
+                    <div class="buttons">
+                        <a class="button solid" href="KEE WERN JIN CV (1).pdf" download>Download CV (PDF)</a>
+                        <a class="button outline" href="#contact">Send a message</a>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- about me section -->
+        <section class="section" id="about">
+            <h2>About me</h2>
+
+            <div class="about-grid">
+                <div class="bio">
+                    <p>I’m a first-year Computer Science student who enjoys the part of a website people use every day: getting in and checking what they did. In the Lumière Cinema project I own the sign up, login and My Orders pages.</p>
+                    <p>I like clear forms, helpful error messages and pages that feel quick, with small touches like sound feedback so every action feels natural.</p>
+                </div>
+
+                <dl class="facts">
+                    <div>
+                        <dt>Location</dt>
+                        <dd>Selangor · Malaysia</dd>
+                    </div>
+                    <div>
+                        <dt>Email</dt>
+                        <dd><a href="mailto:wernjinnn@gmail.com">wernjinnn@gmail.com</a></dd>
+                    </div>
+                </dl>
+            </div>
+        </section>
+
+
+        <!-- education background -->
+        <section class="section" id="education">
+            <h2>Education</h2>
+
+            <ol class="journey">
+                <li>
+                    <p class="year">2024</p>
+                    <h3>Sijil Pelajaran Malaysia (SPM)</h3>
+                    <p class="place">SMK Kota Kemuning</p>
+                    <ul class="tags">
+                        <li>1A+ 2A 3A-</li>
+                    </ul>
+                </li>
+
+                <li>
+                    <p class="year">2025 – 2026</p>
+                    <h3>Foundation in Art (FIA)</h3>
+                    <p class="place">Sunway College</p>
+                    <ul class="tags">
+                        <li>CGPA 3.86</li>
+                    </ul>
+                </li>
+
+                <li>
+                    <span class="now">Now</span>
+                    <p class="year">2026 – Now</p>
+                    <h3>Bachelor of Computer Science (Hons)</h3>
+                    <p class="place">Sunway University</p>
+                    <ul class="tags">
+                        <li>Web Fundamentals</li>
+                        <li>Programming Principles</li>
+                        <li>Computer Mathematics</li>
+                    </ul>
+                </li>
+            </ol>
+        </section>
+
+        <!--Skills-->
+        <section class="section" id="skills">
+            <h2>Skills</h2>
+            <p class="intro">Select a skill to explore what I have been learning</p>
+
+            <div class="skills-grid">
+                <ul class="skill-list" role="tablist" aria-label="Skills">
+                    <li><button class="skill-button" type="button" role="tab" aria-selected="true" aria-controls="skill-1">HTML &amp; CSS</button></li>
+                    <li><button class="skill-button" type="button" role="tab" aria-selected="false" aria-controls="skill-2">JavaScript</button></li>
+                    <li><button class="skill-button" type="button" role="tab" aria-selected="false" aria-controls="skill-3">Python</button></li>
+                    <li><button class="skill-button" type="button" role="tab" aria-selected="false" aria-controls="skill-4">Java</button></li>
+                    <li><button class="skill-button" type="button" role="tab" aria-selected="false" aria-controls="skill-5">SQL &amp; Database</button></li>
+                </ul>
+
+                <div class="skill-cards">
+
+                    <!--HTML and CSS card-->
+                    <article class="skill-card" id="skill-1" role="tabpanel">
+                        <p class="card-label">Skill spotlight</p>
+                        <h3>HTML &amp; CSS</h3>
+                        <p>Building and styling web pages with structure, layout, color and responsive design</p>
+                        <p class="progress-label"><span>Learning progress</span><strong>Developing 50%</strong></p>
+                        <progress value="50" max="100">50%</progress>
+                        <p class="small">Practised by building the Lumière Cinema Page.</p>
+                    </article>
+
+                    <!--Javascript-->
+                    <article class="skill-card" id="skill-2" role="tabpanel" hidden>
+                        <p class="card-label">Skill spotlight</p>
+                        <h3>JavaScript</h3>
+                        <p>Making pages interactive: Form checks on signup, login, and live order summaries.</p>
+                        <p class="progress-label"><span>Learning Progress</span><strong>Comfortable 70%</strong></p>
+                        <progress value="70" max="100">70%</progress>
+                        <p class="small">Improving with every form and feature I add.</p>
+                    </article>
+
+                    <!--Python-->
+                    <article class="skill-card" id="skill-3" role="tabpanel" hidden>
+                        <p class="card-label">Skill spotlight</p>
+                        <h3>Python</h3>
+                        <p>Writing small programs and command-line tools, like my music playlist manager..</p>
+                        <p class="progress-label"><span>Learning Progress</span><strong>Confident 85%</strong></span></p>
+                        <progress value="85" max="100">85%</progress>
+                        <p class="small">Used for the playlist manager and class exercises.</p>
+                    </article>
+
+                    <!--Java-->
+                    <article class="skill-card" id="skill-4" role="tabpanel" hidden>
+                        <p class="card-label">Skill spotlight</p>
+                        <h3>Java</h3>
+                        <p>Developed small programs and graphical user interface</p>
+                        <p class="progress-label"><span>Learning Progress</span><strong>Developing 30%</strong></span></p>
+                        <progress value="30" max="100">30%</progress>
+                        <p class="small">Used for group projects during Foundation.</p>
+                    </article>
+
+                    <!--SQL and database-->
+                    <article class="skill-card" id="skill-5" role="tabpanel" hidden>
+                        <p class="card-label">Skill spotlight</p>
+                        <h3>SQL and Database</h3>
+                        <p>Designing tables, drawing ERDs and writing queries to store and find data.</p>
+                        <p class="progress-label"><span>Learning Progress</span><strong>Confortable 60%</strong></span></p>
+                        <progress value="60" max="100">60%</progress>
+                        <p class="small">Practised with the Cinema Database project.</p>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!--projects-->
+        <section class="section" id="projects">
+            <h2>Projects</h2>
+
+            <div class="projects">
+
+                <!--Lumiere cinema web-->
+                <article class="project wide">
+                    <div class="project-text">
+                        <h3>Lumière Cinema</h3>
+                        <p>A responsive cinema booking site. I built the sign up, login and My Orders pages, so customers can get in and see exactly what they booked.</p>
+                        <ul class="tags">
+                            <li>HTML</li>
+                            <li>CSS</li>
+                            <li>JavaScript</li>
+                        </ul>
+                        <a href="../../Lumi%C3%A8re%20Cinemas/home.html" target="_blank" rel="noopener">Live demo</a>
+                    </div>
+                </article>
+
+                <!--Cinema database-->
+                <article class="project">
+                    <div class="project-text">
+                        <h3>Cinema Database</h3>
+                        <p>Movies, customers, bookings, payments and food orders, with an ERD and SQL queries.</p>
+                        <ul class="tags">
+                            <li>SQL</li>
+                            <li>ERD</li>
+                            <li>Access</li>
+                        </ul>
+                        <a href="projects/database.pdf" target="_blank" rel="noopener">View report</a>
+                    </div>
+                </article>
+
+                <!--music playlist manager-->
+                <article class="project">
+                    <div class="project-text">
+                        <h3>Music Playlist Manager</h3>
+                        <p>A Python app to organise songs and playlists and track listening.</p>
+                        <ul class="tags">
+                            <li>Python</li>
+                            <li>CLI</li>
+                        </ul>
+                        <a href="playlistmanager_combined (UPDATED).py" download>Source code</a>
+                    </div>
+                </article>
+
+                <!--task tracker app-->
+                <article class="project">
+                    <div class="project-text">
+                        <h3>Task Tracker App</h3>
+                        <p>Add tasks, tick them off and filter by status.</p>
+                        <ul class="tags">
+                            <li>HTML</li>
+                            <li>JavaScript</li>
+                        </ul>
+                        <a href="task_tracker.py" target="_blank" rel="noopener">Source code</a>
+                    </div>
+                </article>
+
+                <!--Weather api-->
+                <article class="project">
+                    <div class="project-text">
+                        <h3>Weather API</h3>
+                        <p>Fetches live weather from an API for any city.</p>
+                        <ul class="tags">
+                            <li>JavaScript</li>
+                            <li>REST API</li>
+                        </ul>
+                        <a href="weather_api.py" target="_blank" rel="noopener">Source code</a>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!--Language-->
+        <section class="section" id="languages">
+            <h2>Languages</h2>
+
+            <!--eng-->
+            <div class="bubbles">
+                <article class="bubble">
+                    <p class="greeting" lang="en">Hello!</p>
+                    <h3>English</h3>
+                    <p>Fluent</p>
+                    <progress value="5" max="5">5 out of 5</progress>
+                </article>
+
+                <!--bm-->
+                <article class="bubble">
+                    <p class="greeting" lang="ms">Apa khabar?</p>
+                    <h3>Bahasa Melayu</h3>
+                    <p>Advanced</p>
+                    <progress value="4" max="5">4 out of 5</progress>
+                </article>
+
+                <!--cn-->
+                <article class="bubble">
+                    <p class="greeting" lang="zh-Hans">你好！</p>
+                    <h3>Mandarin</h3>
+                    <p>Advanced</p>
+                    <progress value="4" max="5">4 out of 5</progress>
+                </article>
+
+                <!--canton-->
+                <article class="bubble">
+                    <p class="greeting" lang="yue">néih hóu!</p>
+                    <h3>Cantonese</h3>
+                    <p>Conversational</p>
+                    <progress value="3" max="5">3 out of 5</progress>
+                </article>
+            </div>
+        </section>
+
+        <!--Awards-->
+        <section class="section" id="awards">
+            <h2>Awards</h2>
+
+            <ul class="awards">
+                <li>
+                    <div>
+                        <h3>Sunway ACE Scholarship</h3>
+                        <p>Sunway University</p>
+                    </div>
+                    <span class="year">2026</span>
+                </li>
+                <li>
+                    <div>
+                        <h3>Jeffery Cheah Entrance Scholarship</h3>
+                        <p>Foundation in Art</p>
+                    </div>
+                    <span class="year">2025</span>
+                </li>
+            </ul>
+        </section>
+
+        <!--Experince-->
+        <section class="section" id="experience">
+            <h2>Experience</h2>
+
+            <article class="experience">
+                <div class="experience-text">
+                    <p class="year">Mar 2026</p>
+                    <h3>Community Service Volunteer</h3>
+                    <p class="place">Kechara Soup Kitchen | Kuala Lumpur</p>
+
+                    <p class="summary">A volunteering day with Kechara Soup Kitchen, a community project that provides free meals to people in need around Kuala Lumpur.</p>
+
+                    <ul class="points">
+                        <li>Preparing food and drinks for distribution</li>
+                        <li>Helped distribute food and drinks to less fortunate</li>
+                        <li>Packed meals and supplies together with other volunteers</li>
+                    </ul>
+
+                    <p class="summary">What I took away: helping others is a team effort, and small acts of kindness can make a real difference.</p>
+
+                    <ul class="tags">
+                        <li>Volunteer</li>
+                        <li>Community Engagement</li>
+                        <li>Teamwork</li>
+                    </ul>
+                </div>
+
+                <!--slideshow photo-->
+                <div class="slideshow">
+                    <img class="slide" src="photos_wj/kechara_wj_1.jpeg" alt="Photo 1">
+                    <img class="slide" src="photos_wj/kechara_wj_2.jpeg" alt="Photo 2" hidden>
+                    <img class="slide" src="photos_wj/kechara_wj_3.jpeg" alt="Photo 3" hidden>
+
+                    <button class="slide-button prev" id="slide-prev" type="button" aria-label="Previous photo"></button>
+                    <button class="slide-button next" id="slide-next" type="button" aria-label="Next photo"></button>
+                    <p class="slide-count" id="slide-count">1 / 3</p>
+                </div>
+
+            </article>
+        </section>
+
+        <!-- contact-->
+        <section class="section" id="contact">
+            <h2>Get in touch</h2>
+
+            <div class="contact-grid">
+
+                <div class="contact-info">
+                    <p>Want to work together or have a question about my pages? Send me a message.</p>
+                    <a class="button solid" href="mailto:wernjinnn@gmail.com">Email me</a>
+                    <button class="button outline" id="copy-button" type="button">Copy email address</button>
+                    <a class="button outline" href="https://www.linkedin.com/in/kee-wern-jin-665678457/" target="_blank" rel="noopener">LinkedIn</a>
+                    <p class="message" id="copy-message" role="status"></p>
+                </div>
+
+                <!--contact and leave a message -->
+                <form class="contact-form" id="contact-form" novalidate>
+                    <h3>Send a message</h3>
+
+                    <!--Name-->
+                    <div class="form-row">
+                        <div class="field">
+                            <label for="form-name">Name *</label>
+                            <input id="form-name" name="name" type="text" placeholder="Your full name" autocomplete="name" required>
+                        </div>
+
+                        <!--Email-->
+                        <div class="field">
+                            <label for="form-email">Email *</label>
+                            <input id="form-email" name="email" type="email" placeholder="your.email@example.com" autocomplete="email" required>
+                        </div>
+                    </div>
+
+                    <!--Phone no. (optional)-->
+                    <div class="form-row">
+                    <div class="field">
+                        <label for="form-phone">Phone (optional)</label>
+                        <div class="phone">
+                            <select id="form-code" name="code" aria-label="Country code">
+                                <option value="+60" selected>MY +60</option>
+                                <option value="+65">SG +65</option>
+                                <option value="+62">ID +62</option>
+                                <option value="+66">TH +66</option>
+                                <option value="+86">CN +86</option>
+                                <option value="+852">HK +852</option>
+                                <option value="+81">JP +81</option>
+                                <option value="+91">IN +91</option>
+                                <option value="+61">AU +61</option>
+                                <option value="+44">GB +44</option>
+                                <option value="+1">US +1</option>
+                            </select>
+                            <input id="form-phone" name="phone" type="tel" placeholder="123456789" autocomplete="tel-national">
+                        </div>
+                    </div>
+                    </div>
+
+                    <div class="field">
+                        <label for="form-message">Message *</label>
+                        <textarea id="form-message" name="message" rows="5" placeholder="Tell me how I can help..." required></textarea>
+
+                    </div>
+
+                    <button class="button solid" type="submit">Send message</button>
+                    <p class="message" id="form-message-note" role="status"></p>
+
+                </form>
+            </div>
+        </section>
+
+        <!-- Footer-->
+        <footer class="footer">
+            <p>© 2026 Kee Wern Jin. All rights reserved.</p>
+        </footer>
+
+        </main>
+    </body>
+
+</html>

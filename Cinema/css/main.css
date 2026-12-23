@@ -617,6 +617,20 @@ footer hr {
     text-align: center;
 }
 
+/* Scroll reveal animation */
+.reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 1.4s ease-in-out,
+                transform 1.4s ease-in-out;
+}
+
+/* Element appears when scrolling to it */
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
 /* 10. Responsive (at the end so it overrides the normal styles) */
 
 /* --- Tablet and up (730px and up) --- */

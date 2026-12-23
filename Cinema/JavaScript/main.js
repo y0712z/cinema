@@ -241,3 +241,28 @@ function userKey(base) {
     // Separate localStorage data according to the logged-in user
     return base + "_" + who;
 }
+
+// 10. Animation
+
+// Scroll reveal animation
+const observer = new IntersectionObserver((entries) => {
+
+    entries.forEach(entry => {
+
+        if (entry.isIntersecting) {
+            entry.target.classList.add("active");
+        } 
+        else {
+            entry.target.classList.remove("active");
+        }
+
+    });
+
+}, {
+    threshold: 0.20
+});
+
+// Apply animation to all elements with reveal class
+document.querySelectorAll(".reveal").forEach(element => {
+    observer.observe(element);
+});

@@ -1,3 +1,4 @@
+# import modules for file handling and text formatting
 import os
 import unicodedata
 
@@ -41,8 +42,6 @@ def info_card(title, details):
 # Wait for the user before going back to the menu so screens don't scroll away
 def pause():
     input("\nPress Enter to return to the menu...")
-
-import unicodedata
 
 # How many terminal columns a string really occupies
 def display_width(text):
@@ -95,7 +94,7 @@ def get_optional_input(prompt):
             print(f"Input cannot contain the delimiter '{DELIMITER}'. Please try again.")
         else:
             return value
-
+        
 
 # Check a record and turn it into one line of text for saving.
 def format_record(file_name, record):
@@ -321,6 +320,23 @@ def get_limited_input(prompt, max_length=MAX_TEXT_LENGTH, optional=False):
         else:
             return value
 
+# Use the same artist and genre rules when adding or updating a song.
+def get_artist_or_genre(prompt, optional=False):
+    while True:
+        value = get_limited_input(prompt, optional=optional)
+
+        # Pressing Enter during an update keeps the current value.
+        if optional and value == "":
+            return value
+
+        # Allow names like Maroon 5 and genres like R&B, but reject emojis.
+        if not any(char.isalpha() for char in value):
+            print("Please include at least one letter.")
+        elif not all(char.isalnum() or char in " &/-'.,()!" for char in value):
+            print("Use letters, numbers and common punctuation only. No emojis allowed.")
+        else:
+            return value
+
 # Ask the user for confirmation before performing an action
 def confirm(prompt):
     while True:
@@ -502,13 +518,7 @@ def add_song():
 
     # Getting other song details from the user
     title = get_limited_input("Enter song title: ")
-    artist = get_limited_input("Enter artist name: ")
-
-    # Checks whether there is at least 1 letter and only allows letters, numbers and common punctuation (no emojis allowed)
-    while not any(char.isalpha() for char in artist) or \
-          not all(char.isalnum() or char in " &/-'.,()!" for char in artist): 
-        print("Invalid artist name! Must contain at least one letter and only allow letters, numbers and common punctuation. No emojis allowed. (eg. Maroon 5, Guns N' Roses)")
-        artist = input("Enter artist name: ").strip()
+    artist = get_artist_or_genre("Enter artist name: ")
 
     # Check for duplicate songs based on title and artist
     # Ignore capitalization when comparing song details
@@ -522,24 +532,26 @@ def add_song():
                 return
             break
 
-    # Standarise genre's capitalisation and get genre details
-    genre = normalize_genre(get_valid_input("Enter genre: "), songs)
-    # Checks whether there is at least 1 letter and only allows letters, numbers and common punctuation (no emojis allowed)
-    while not any(char.isalpha() for char in genre) or \
-          not all(char.isalnum() or char in " &/-'.,()!" for char in genre):
-        print("Invalid genre! Must contain at least one letter and only allow letters, numbers and common punctuation. No emojis allowed. (eg. Pop, R&B, 8-bit)")
-        genre = input("Enter genre: ").strip()
+    # Standardise genre capitalisation after checking the input
+    genre = normalize_genre(get_artist_or_genre("Enter genre: "), songs)
+
+    # Show available Playlists from playlists.txt in a box
+    display_available_playlists(playlists)
 
     # Ensuring Playlist ID already exist
     while True:
-        playlist_id = get_valid_input("Enter playlist ID: ").strip().upper()
+        playlist_id = get_valid_input("Enter playlist ID (0 to cancel): ").strip().upper()
+
+        if playlist_id == "0":
+            print("Add song cancelled.")
+            return
+
         if id_exists(PLAYLISTS_FILE, playlist_id):
             break
 
         # Show available Playlists from playlists.txt in a box
         print("Playlist ID not found.")
-        box("AVAILABLE PLAYLISTS",
-            [f"{playlist[0]} - {playlist[1]}" for playlist in playlists])
+        display_available_playlists(playlists)
 
     # Initialise play count and rating for the new song
     play_count = 0
@@ -616,22 +628,26 @@ def update_song():
             })
             print()
 
+            # Keep a copy of the original song to check if any details changed
+            original_song = song.copy()
+
             # New title
             new_title = get_limited_input("New title (Enter to keep): ", optional=True)
             if new_title != "":
                 song[1] = new_title
 
             # New artist
-            new_artist = get_limited_input("New artist (Enter to keep): ", optional=True)
+            new_artist = get_artist_or_genre("New artist (Enter to keep): ", optional=True)
             if new_artist != "":
                 song[2] = new_artist
 
             # New genre
-            new_genre = get_limited_input("New genre (Enter to keep): ", optional=True)
+            new_genre = get_artist_or_genre("New genre (Enter to keep): ", optional=True)
             if new_genre != "":
                 song[3] = new_genre
 
             # New playlist ID
+            display_available_playlists(playlists)
             while True:
                 new_playlist = get_optional_input("New playlist ID (Enter to keep): ").upper()
                 if new_playlist == "":
@@ -642,8 +658,11 @@ def update_song():
                 
                 # Show available Playlists from playlists.txt in a box
                 print("Playlist ID not found. Please try again.")
-                box("AVAILABLE PLAYLISTS",
-                    [f"{playlist[0]} - {playlist[1]}" for playlist in playlists])
+                display_available_playlists(playlists)
+
+            if song == original_song:
+                print("No changes made.")
+                return
 
             # Save changes into songs.txt
             write_records(SONGS_FILE, songs)
@@ -668,7 +687,7 @@ def delete_song():
     section_header("Delete Song")
     songs = read_records(SONGS_FILE)
     if not songs:
-        print("No songs found. Nothing to delete.")
+        print("No songs found. Nothing to delete. Please add a song first.")
         return
 
     # Show existing songs for the user to choose from
@@ -779,22 +798,22 @@ def log_listening_activity():
 
         # Show the IDs before asking so the user can choose a song easily.
         display_available_songs(songs)
-        song_id = get_valid_input("Enter song ID (0 to cancel): ").upper()
-        if song_id == "0":
-            print("Listening activity cancelled.")
-            return
-
-        # Find the song using its ID. None means no match has been found yet.
-        # read_records() already rejects duplicate IDs, so only one match is possible.
         selected_song = None
-        for song in songs:
-            if song[0] == song_id:
-                selected_song = song
-                break
 
-        if selected_song is None:
-            print("Song ID not found.")
-            return
+        # Ask again if the ID is unknown. Only 0 cancels the selection.
+        while selected_song is None:
+            song_id = get_valid_input("Enter song ID (0 to cancel): ").upper()
+            if song_id == "0":
+                print("Listening activity cancelled.")
+                return
+
+            for song in songs:
+                if song[0] == song_id:
+                    selected_song = song
+                    break
+
+            if selected_song is None:
+                print("Song ID not found. Please enter a valid Song ID.")
 
         # Use the same ID to find the corresponding listening record.
         listening_record = None
@@ -860,11 +879,12 @@ def display_available_playlists(playlists):
 def song_table(playlist_songs, listening_data):
 
     # Set the width of the table
+    id_width = max(7, max(len(song[0]) for song in playlist_songs))
     title_width = max(25, max(len(song[1]) for song in playlist_songs))
     artist_width = max(20, max(len(song[2]) for song in playlist_songs))
     genre_width = max(12, max(len(song[3]) for song in playlist_songs))
 
-    header = (f"{pad('TITLE', title_width)} {pad('ARTIST', artist_width)} {pad('GENRE', genre_width)}" # Arrange the text to left-align
+    header = (f"{pad('SONG ID', id_width)} {pad('TITLE', title_width)} {pad('ARTIST', artist_width)} {pad('GENRE', genre_width)}" # Arrange the text to left-align
               f"{'PLAYS':>10} {'RATING':>10}") # Arrange the Plays & Rating text to right-align
 
     # Print the top border, column headers, and divider
@@ -877,8 +897,8 @@ def song_table(playlist_songs, listening_data):
     for song in playlist_songs:
         play_count, rating = listening_data.get(song[0],["N/A", "N/A"]) # Default to N/A if the song has no recorded in listening history
 
-        # Print title, artist, genre, play count and rating
-        print(f"{pad(song[1], title_width)} {pad(song[2], artist_width)} {pad(song[3], genre_width)}"
+        # Print song ID, title, artist, genre, play count and rating
+        print(f"{pad(song[0], id_width)} {pad(song[1], title_width)} {pad(song[2], artist_width)} {pad(song[3], genre_width)}"
             f"{play_count:>10} {rating:>10}")
 
     print("═" * len(header)) # bottom border
@@ -912,8 +932,10 @@ def display_playlist():
             if len(record) != 3:
                 raise ValueError("Invalid listening record.")
 
-        # Display available playlists and validate playlist ID
+        # Show playlists in ID order without changing playlists.txt
+        playlists.sort(key=lambda playlist: playlist[0])
         display_available_playlists(playlists)
+        print(f"Songs are sorted by ID. For title order, add T after the ID (e.g. {playlists[0][0]} T).")
 
         # Repeat until the user enters a valid Playlist ID
         while True:
@@ -922,6 +944,11 @@ def display_playlist():
             if playlist_id == "0": # User can enter 0 to cancel or return to the main menu
                 print("Display playlist cancelled.")
                 return
+
+            # The optional T displays songs alphabetically by title.
+            sort_by_title = playlist_id.endswith(" T")
+            if sort_by_title:
+                playlist_id = playlist_id[:-2].strip()
 
             selected_playlist = None
 
@@ -954,9 +981,11 @@ def display_playlist():
             print("No songs found in this playlist.")
             return
 
-        # Sort the songs alphabetically by title
-        # Lower() makes the sort case-insensitive
-        playlist_songs.sort(key=lambda song: song[1].lower())
+        # Sort whole song records so each ID stays with the correct song
+        if sort_by_title:
+            playlist_songs.sort(key=lambda song: song[1].lower())
+        else:
+            playlist_songs.sort(key=lambda song: song[0])
 
         # Map each song ID to its play count and rating
         # This will links the songs.txt with listening.txt using the common Song ID
@@ -1014,6 +1043,33 @@ def load_data():
 
     return songs, playlists, play_counts
 
+# Format summary tables for both the screen and summary.txt.
+def summary_table(headers, rows):
+    # Use the same spacing for playlists and songs. Genres need only two columns.
+    if len(headers) == 4:
+        widths = [4, 22, 17, 7]
+    else:
+        widths = [47, 7]
+
+    # Widen columns for longer names or larger totals.
+    for row in rows:
+        for i, value in enumerate(row):
+            widths[i] = max(widths[i], display_width(value))
+
+    lines = []
+    for row in [headers] + rows:
+        fields = []
+        for i, value in enumerate(row):
+            # The last column contains song counts or play counts.
+            if i == len(headers) - 1:
+                fields.append(pad(value, widths[i], "right"))
+            else:
+                fields.append(pad(value, widths[i]))
+        lines.append("  ".join(fields))
+
+    lines.insert(1, "-" * display_width(lines[0]))
+    return lines
+
 # Build the report as a list of text lines 
 def build_summary():
     songs, playlists, play_counts = load_data()
@@ -1025,7 +1081,8 @@ def build_summary():
     lines = ["==== LISTENING SUMMARY ====", ""]
 
     # Songs per playlist
-    lines.append("--- Total Songs per Playlist ---")
+    lines.append("Total Songs per Playlist")
+    playlist_rows = []
 
     # Count how many songs belong to each playlist
     songs_per_playlist = {}
@@ -1039,16 +1096,18 @@ def build_summary():
         playlist_id, name, mood = playlist[0], playlist[1], playlist[2]
         known_ids.append(playlist_id)
         count = songs_per_playlist.get(playlist_id, 0)
-        lines.append(f"{playlist_id:<6} {pad(name, 22)} ({mood}): {count} song(s)")
+        playlist_rows.append([playlist_id, name, mood, str(count)])
 
     # Songs pointing to a playlist that does not exist are still shown
     for playlist_id, count in songs_per_playlist.items():
         if playlist_id not in known_ids:
-            lines.append(f"{playlist_id:<6} {'(Unknown playlist)':<22} : {count} song(s)")
+            playlist_rows.append([playlist_id, "(Unknown playlist)", "-", str(count)])
+
+    lines.extend(summary_table(["ID", "Playlist", "Mood", "Songs"], playlist_rows))
     lines.append("")
 
     # Most-played song
-    lines.append("--- Most-Played Song ---")
+    lines.append("Most-Played Song")
     highest_plays = max(play_counts.get(song[0], 0) for song in songs)
 
     if highest_plays == 0:
@@ -1057,13 +1116,15 @@ def build_summary():
         # Songs can tie for first place, so we collect all of them
         top_songs = [s for s in songs if play_counts.get(s[0], 0) == highest_plays]
         if len(top_songs) > 1:
-            lines.append(f"Tie between {len(top_songs)} songs with {highest_plays} plays each:")
+            lines[-1] = f"Most-Played Songs (tie between {len(top_songs)} songs)"
+        song_rows = []
         for song in top_songs:
-            lines.append(f"{song[1]} by {song[2]} ({song[0]}) - {highest_plays} plays")
+            song_rows.append([song[0], song[1], song[2], str(highest_plays)])
+        lines.extend(summary_table(["ID", "Title", "Artist", "Plays"], song_rows))
     lines.append("")
 
     # Genre with the most plays
-    lines.append("--- Genre with Most Plays ---")
+    lines.append("Genre with Most Plays")
 
     # Add up the plays of all songs in each genre ("pop" and "Pop" count as one)
     genre_plays = {}   # genre to total plays
@@ -1088,9 +1149,11 @@ def build_summary():
 
         # Full ranking from most played first
         lines.append("")
-        lines.append("Total plays by genre:")
+        lines.append("Total Plays by Genre")
+        genre_rows = []
         for key in sorted(genre_plays, key=lambda g: genre_plays[g], reverse=True):
-            lines.append(f"  {pad(genre_names[key], 15)} {genre_plays[key]} plays")
+            genre_rows.append([genre_names[key], str(genre_plays[key])])
+        lines.extend(summary_table(["Genre", "Plays"], genre_rows))
     return lines
 
 # Show the report on screen (option 6)
@@ -1136,12 +1199,13 @@ def show_menu():
         "[8] Exit",
     ], width=WIDTH)
 
-# Create required data files without overwriting existing records.
+# Ensure that the necessary data files exist before starting the main program loop
+# Handles menu input errors
 try:
-    ensure_files()
-except OSError as error:
+    ensure_files() 
+except OSError as error: # OSError is raised for file access issues 
     print(f"Unable to initialise data files: {error}")
-    raise SystemExit(1)
+    raise SystemExit(1) # Exit the program with a non-zero status code to indicate an error
 
 # Main program loop
 while True:
@@ -1153,7 +1217,7 @@ while True:
     except ValueError:
         print("Invalid input. Please enter a number between 1 and 8.")
         continue
-    except (KeyboardInterrupt, EOFError):
+    except (KeyboardInterrupt, EOFError):  # Handle user cancellation via keyboard shortcuts (Ctrl+C)
         print("\nProgram interrupted. Exiting.")
         break
 
@@ -1178,9 +1242,10 @@ while True:
             break
         else:
             print("Invalid choice. Please enter a number between 1 and 8.")
-            continue  # skip the pause on invalid choices
+            continue  # Return to the menu without pausing for invalid choices
 
         pause()  # let the user read the result before the menu returns
+    # Handles function execution errors, file access issues, and user interruptions    
     except ValueError as error:
         print(f"Invalid saved data: {error}")
     except OSError as error:

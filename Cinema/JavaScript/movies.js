@@ -481,7 +481,7 @@ var comingsoon = [
         synopsisMobile:"A modern-day musical about a jazz pianist and an aspiring actress who fall in love in Los Angeles.", 
         synopsisTablet: "When Sebastian, a dedicated jazz pianist, and Mia, an aspiring actress, pursue their artistic passions in Los Angeles, their shared ambition sparks a passionate romance. However, as they find real success in their respective fields, the relentless demands of their rising careers pull them apart. Ultimately, they are torn between holding onto their love for each other and making the sacrifices required to achieve their dreams.",
 
-        trailer:"../Videos/laland.webm",
+        trailer:"../Videos/lalaland.webm",
         
         status:"comingsoon", 
         releaseDate: "2027-02-14T00:00:00+08:00"

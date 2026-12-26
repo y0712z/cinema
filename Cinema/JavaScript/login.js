@@ -342,3 +342,51 @@ function closeVerification() {
     showError("verification", "");
 
 }
+
+// Press Enter in login email
+document.getElementById("loginEmail").addEventListener("keydown", function(event) {
+    if (event.key === "Enter") {
+        event.preventDefault();
+        loginButton.click();
+    }
+});
+
+// Press Enter in login password
+document.getElementById("loginPassword").addEventListener("keydown", function(event) {
+    if (event.key === "Enter") {
+        event.preventDefault();
+        loginButton.click();
+    }
+});
+
+// Press Enter in reset email
+document.getElementById("resetEmail").addEventListener("keydown", function(event) {
+    if (event.key === "Enter") {
+        event.preventDefault();
+        document.getElementById("sendCodeBtn").click();
+    }
+});
+
+// Press Enter in verification code
+document.getElementById("verificationCode").addEventListener("keydown", function(event) {
+    if (event.key === "Enter") {
+        event.preventDefault();
+        document.getElementById("verifyCodeBtn").click();
+    }
+});
+
+// Press Enter in new password
+document.getElementById("resetPassword").addEventListener("keydown", function(event) {
+    if (event.key === "Enter") {
+        event.preventDefault();
+        document.getElementById("resetBtn").click();
+    }
+});
+
+// Press Enter in confirm password
+document.getElementById("resetConfirm").addEventListener("keydown", function(event) {
+    if (event.key === "Enter") {
+        event.preventDefault();
+        document.getElementById("resetBtn").click();
+    }
+});

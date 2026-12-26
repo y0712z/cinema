@@ -428,6 +428,459 @@ const sampleReviews = [
         comment: "Gross, disgusting, nasty, give me 15 more of them right now",
         date: "07/12/2026"
     },
+
+    {
+        username: "Yuna",
+        movie: "Mikael: Pemburu Dua Alam",
+        rating: 5,
+        experiences: ["Amazing"],
+        comment: "So far,aku rasa filem ni terbaik la. Sebab lain dari yang lain.cerita macam cerita constantine.tapi,walaupun merepek sebagai genre filem melayu.tapi bagi aku,filem ni memang best. Worth it sangat,sebab fiksyeb yang best.",
+        date: "10/12/2026"
+    },
+
+    {
+        username: "Kotakipp",
+        movie: "Mikael: Pemburu Dua Alam",
+        rating: 3,
+        experiences: ["Surprise"],
+        comment: "Zhafff dah dapat baby? Congratssssse bro!",
+        date: "12/12/2026"
+    },
+
+    {
+        username: "Amsyarhariz",
+        movie: "Mikael: Pemburu Dua Alam",
+        rating: 5,
+        experiences: ["Amazing"],
+        comment: "5/5 infinity stars dua kali repeat pergi..berbaloi",
+        date: "14/12/2026"
+    },
+
+    {
+        username: "Febryantipoodala",
+        movie: "Moana 2",
+        rating: 5,
+        experiences: ["Great visuals"],
+        comment: "I love this moana❤❤❤",
+        date: "14/12/2026"
+    },
+
+    {
+        username: "Jess Bacon",
+        movie: "Moana 2",
+        rating: 5,
+        experiences: ["Great visuals", "Fantastic"],
+        comment: "Moana 2 is a joyful triumph that blends the well-loved elements of the original film with fresh characters, enchanting musical numbers and spectacular animation.",
+        date: "14/12/2026"
+    },
+
+    {
+        username: "Clement",
+        movie: "Moana 2",
+        rating: 5,
+        experiences: ["Fantastic", "Family-friendly"],
+        comment: "For a project that took eight years to realize, the script is atrocious. I admire that a third of the film takes place in a giant clam, but that’s where my appreciation begins and ends.",
+        date: "17/12/2026"
+    },
+
+    {
+        username: "Lucy Buglass",
+        movie: "Moana 2",
+        rating: 4,
+        experiences: ["Beautiful"],
+        comment: "Moana 2 doesn't soar as high as its predecessor, but it's still a beautiful movie that celebrates Polynesian culture and the power of unexpected friendships.",
+        date: "15/12/2026"
+    },
+
+    {
+        username: "Maxance Vincent",
+        movie: "Moana 2",
+        rating: 1,
+        experiences: ["Disappointing"],
+        comment: "It almost feels criminal that [Auli'i Cravalho] doesn’t have enough great material to work with, either in its practically non-existent story or through its remarkably unmemorable songs that pale in comparison to Lin-Manuel’s work.",
+        date: "15/12/2026"
+    },
+
+    {
+        username: "Shawn Edwards",
+        movie: "Moana 2",
+        rating: 3,
+        experiences: ["Disappointing"],
+        comment: "I think younger audiences will enjoy...",
+        date: "20/12/2026"
+    },
+
+    {
+        username: "Jessica",
+        movie: "Inside Out 2",
+        rating: 2,
+        experiences: ["Disappointing"],
+        comment: "Not great. Anxiety didn’t need to be such a square.",
+        date: "20/12/2026"
+    },
+
+    {
+        username: "Ray",
+        movie: "Inside Out 2",
+        rating: 5,
+        experiences: ["Family-friendly"],
+        comment: "Really good, well thought out and kids loved it.",
+        date: "23/12/2026"
+    },
+
+    {
+        username: "Ell",
+        movie: "Inside Out 2",
+        rating: 1,
+        experiences: ["Disappointing"],
+        comment: "Should not have made a second movie, too sad",
+        date: "23/12/2026"
+    },
+
+    {
+        username: "Michelle",
+        movie: "Inside Out 2",
+        rating: 3,
+        experiences: ["Amazing"],
+        comment: "Good movie but not one to watch many times...",
+        date: "23/12/2026"
+    },
+
+    {
+        username: "Anupama Chopra",
+        movie: "Avengers: Infinity War",
+        rating: 3,
+        experiences: ["Expected"],
+        comment: "Infinity War didn't wear me down in the way that Age of Ultron did, it didn't give me the high of the first Avengers either. Like I said, manage expectations and you'll be just fine.",
+        date: "25/12/2026"
+    },
+
+    {
+        username: "Robert Daniesls",
+        movie: "Avengers: Infinity War",
+        rating: 3,
+        experiences: ["Bored"],
+        comment: "The film's risk comes from the inherent need to 'balance' a myriad of characters' storylines, yet the story itself is nothing more than those same MCU building blocks.",
+        date: "21/12/2026"
+    },
+
+    {
+        username: "RJ",
+        movie: "Avengers: Infinity War",
+        rating: 5,
+        experiences: ["Emotional", "Action", "Great visuals"],
+        comment: "nonstop action, emotional depth, and a jaw-dropping storyline that brings together all of our favorite heroes in the fight of their lives. Thanos is a villain like no other — complex, terrifying, and unforgettable. The visuals are stunning, the pacing is tight, and the ending leaves you speechless.",
+        date: "23/12/2026"
+    },
+
+    {
+        username: "Michael",
+        movie: "Avengers: Infinity War",
+        rating: 5,
+        experiences: ["Unexpected"],
+        comment: "The theater was so shocked at the end lollll",
+        date: "28/12/2026"
+    },
+
+    {
+        username: "Ben",
+        movie: "Avengers: Infinity War",
+        rating: 4,
+        experiences: ["Fun"],
+        comment: "Worth the watch and the hype behind it. It was really fun to see and you felt like you were within the film while viewing it.",
+        date: "23/12/2026"
+    },
+
+    {
+        username: "Panos",
+        movie: "Sunshine Women's Choir",
+        rating: 4,
+        experiences: ["Emotional"],
+        comment: "easygoing charm, mix of comedy and drama, and lively ensemble make for an engaging, feelgood experience that consistently entertains.",
+        date: "25/12/2026"
+    },
+
+    {
+        username: "Gene Park",
+        movie: "Resident Evil",
+        rating: 2,
+        experiences: [],
+        comment: "Besides zombies, its monsters and story are largely original. It just misses something fundamental about them.",
+        date: "20/12/2026"
+    },
+
+    {
+        username: "Dalia",
+        movie: "Resident Evil",
+        rating: 4,
+        experiences: ["Funny"],
+        comment: "It was funny. Entertaining. I didn’t like the ending.",
+        date: "23/12/2026"
+    },
+
+    {
+        username: "Noah",
+        movie: "Resident Evil",
+        rating: 5,
+        experiences: ["Great visuals", "Amazing"],
+        comment: "finally a great resident evil movie!",
+        date: "25/12/2026"
+    },
+
+    
+    {
+        username: "Felix",
+        movie: "Resident Evil",
+        rating: 1,
+        experiences: ["Disappointing"],
+        comment: "The worst. Nothing i'm touch with the Game. Zombies in raccon city were not infected by plagues. Where is virus T?And the worst part, the Tons of money that are using to create good comments but this piece of ... is indefendible",
+        date: "19/12/2026"
+    },
+
+    {
+        username: "Lorenzo",
+        movie: "Resident Evil",
+        rating: 4,
+        experiences: ["Surprise"],
+        comment: "I was pleasantly surprised at how good it was. I wasn't convinced during the trailer, but ultimately gave it a chance. I don't regret it. My only gripe is that I wish it was longer. I hope we get a sequel soon with Zach Cregger again!",
+        date: "13/12/2026"
+    },
+
+    {
+        username: "Andrias",
+        movie: "Resident Evil",
+        rating: 5,
+        experiences: ["Horror"],
+        comment: "Every time something unexpected emerges, I get genuinely caught off guard, my heart nearly jumping out of my chest. Those sudden, terrifying moments are what make the horror truly unforgettable. That's where the real terror lies.",
+        date: "25/12/2026"
+    },
+
+    {
+        username: "Yulia",
+        movie: "Minions & Monsters",
+        rating: 5,
+        experiences: ["Family-friendly", "Fun"],
+        comment: "I love it , we never get bored.",
+        date: "25/12/2026"
+    },
+
+    {
+        username: "John",
+        movie: "Minions & Monsters",
+        rating: 4,
+        experiences: ["Family-friendly", "Fun"],
+        comment: "Fun movie? Yeah. Fun enough for children and their adults. We can’t really expect anything more from a Minions melee.",
+        date: "19/12/2026"
+    },
+
+    {
+        username: "Matt Brunson",
+        movie: "Minions & Monsters",
+        rating: 2,
+        experiences: ["Fun"],
+        comment: "Several hearty laughs, particularly when it’s tweaking the movie business, but there’s simply too much Dort and too much Goomi.",
+        date: "24/12/2026"
+    },
+
+    {
+        username: "Jeff Beck",
+        movie: "Minions & Monsters",
+        rating: 3,
+        experiences: ["Gorgeous", "Surprise"],
+        comment: "It may get held back a bit by its filler B-story, but overall it's a rather pleasant surprise that will likely please viewers of all ages with its charming story & gorgeous animation.",
+        date: "15/12/2026"
+    },
+
+    {
+        username: "Bob",
+        movie: "Minions & Monsters",
+        rating: 5,
+        experiences: ["Sophisticated"],
+        comment: "All goofy enough to delight kids who won't get the references and sophisticated enough to please cinephiles who will, which is a lovely change.",
+        date: "20/12/2026"
+    },
+
+    {
+        username: "Panther",
+        movie: "Toy Story 5",
+        rating: 5,
+        experiences: ["Amazing", "Fun", "Family-friendly"],
+        comment: "I thought like most movies if you keep going it gets played out but this was so good",
+        date: "20/12/2026"
+    },
+
+    {
+        username: "Saadia",
+        movie: "Toy Story 5",
+        rating: 5,
+        experiences: ["Amazing", "Emotional"],
+        comment: "We could relate to a lot of the issues in the movie. I cried when the girls were picking on her.",
+        date: "23/12/2026"
+    },
+
+    {
+        username: "Raelynn",
+        movie: "Toy Story 5",
+        rating: 4,
+        experiences: ["Amazing"],
+        comment: "Didn’t like lily pad but it had a cute ending",
+        date: "14/12/2026"
+    },
+
+    {
+        username: "May",
+        movie: "Toy Story 5",
+        rating: 1,
+        experiences: ["Disappointing"],
+        comment: "Rarely does the movie hit on any salient points that the series hasn’t already made, opting instead to repeat narrative patterns and jerk a few tears here and there.",
+        date: "19/12/2026"
+    },
+
+    {
+        username: "Richard",
+        movie: "Toy Story 5",
+        rating: 5,
+        experiences: ["Relatable", "Emotional"],
+        comment: "The children who first met Woody and Buzz in 1995 are now in their late 30s and early 40s, and some are raising children of their own. Real life is now mirroring the bittersweet and resonant message of the “Toy Story” movies.",
+        date: "23/12/2026"
+    },
+
+    {
+        username: "Helena",
+        movie: "Dear You",
+        rating: 5,
+        experiences: ["Emotional"],
+        comment: "A very touching story",
+        date: "23/12/2026"
+    },
+
+    {
+        username: "Farah",
+        movie: "Dear You",
+        rating: 5,
+        experiences: ["Emotional", "Amazing"],
+        comment: "Simple storytelling with a powerful message. Loved all of it.",
+        date: "20/12/2026"
+    },
+
+    {
+        username: "Farah",
+        movie: "Dear You",
+        rating: 5,
+        experiences: ["Unforgetable"],
+        comment: "One of the best movies I have seen in the theaters this year and I have seen over 50. I did not know the historical background of the plot, before going to the film, but seeing artifacts on the screen was very incredibly moving.",
+        date: "23/12/2026"
+    },
+
+    {
+        username: "Simon",
+        movie: "Dear You",
+        rating: 4,
+        experiences: ["Suprise"],
+        comment: "[It] is an arresting and surprisingly sensitive window into the past.",
+        date: "15/12/2026"
+    },
+
+    {
+        username: "Louise",
+        movie: "Dear You",
+        rating: 4,
+        experiences: ["Tender", "Family-friendly"],
+        comment: "Tender and intimate, this heartfelt family story is a reminder that the secrets holding a family together aren't always the ones we know.",
+        date: "20/12/2026"
+    },
+
+    {
+        username: "Max",
+        movie: "Hi, Mom",
+        rating: 5,
+        experiences: ["Sweet"],
+        comment: "Very sweet! I loved it. Artistic presentation and soulful ending.",
+        date: "20/12/2026"
+    },
+
+    {
+        username: "Fong Kok Hoong",
+        movie: "Hi, Mom",
+        rating: 3,
+        experiences: ["Sweet"],
+        comment: "Too long, but very sweet.",
+        date: "14/12/2026"
+    },
+
+    {
+        username: "Jeanmarie",
+        movie: "Hi, Mom",
+        rating: 4,
+        experiences: ["Emotional"],
+        comment: "Hi, Mom successfully balances the slapstick and the sentimental, with a plot twist that will break your heart and make you want to call or hug your mum after the screening.",
+        date: "25/12/2026"
+    },
+
+    {
+        username: "James",
+        movie: "Hi, Mom",
+        rating: 3,
+        experiences: ["Emotional"],
+        comment: "Full credit to Jia, who has pulled off a major cinematic victory with Hi, Mom, which she caps with a climactic revelation that will ensure there isn't a dry eye in the house.",
+        date: "11/12/2026"
+    },
+
+    {
+        username: "John",
+        movie: "Hi, Mom",
+        rating: 4,
+        experiences: [],
+        comment: "The film features a number of these tightly-written skits, performed by a cast whose easy rapport is obvious.",
+        date: "17/12/2026"
+    },
+
+    {
+        username: "Sophie",
+        movie: "My Love",
+        rating: 5,
+        experiences: ["Emotional"],
+        comment: "The chemistry between the characters is one of the film's strongest aspects, making every emotional moment feel meaningful rather than forced",
+        date: "17/12/2026"
+    },
+
+    
+    {
+        username: "Jacky",
+        movie: "My Love",
+        rating: 5,
+        experiences: ["Emotional", "Heartfelt", "Memorable"],
+        comment: "genuinely touching and enjoyable film, and I would absolutely recommend it to anyone looking for something heartfelt, entertaining, and memorable",
+        date: "23/12/2026"
+    },
+
+    {
+        username: "Emily",
+        movie: "My Love",
+        rating: 5,
+        experiences: ["Emotional", "Relatable", "Memorable"],
+        comment: "The film explores relatable experiences such as young love, misunderstandings, personal growth and the difficulty of letting go.",
+        date: "20/12/2026"
+    },
+
+    {
+        username: "James",
+        movie: "My Love",
+        rating: 2,
+        experiences: ["Predictable"],
+        comment: "Some of the plot developments are predictable, making it difficult for the movie to offer anything particularly surprising or original.",
+        date: "22/12/2026"
+    },
+
+    {
+        username: "Ali",
+        movie: "My Love",
+        rating: 1,
+        experiences: ["Overly dramatic"],
+        comment: "Some emotional scenes feel overly dramatic and exaggerated, as the movie relies heavily on misunderstandings and unfortunate circumstances to create sadness.",
+        date: "20/12/2026"
+    },
+
 ];
 
 // Get current logged-in user

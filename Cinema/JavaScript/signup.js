@@ -146,6 +146,9 @@ function verifySignupCode() {
     // Verification successful
     signupEmailVerified = true;
 
+    // Keep the verified email
+    verifiedSignupEmail = document.getElementById("email").value.trim().toLowerCase();
+
     // Close popup
     document.getElementById("verificationPopup").hidden = true;
 
@@ -402,6 +405,67 @@ nextButton.addEventListener("click", function() {
 
     else {
         finish();
+    }
+});
+
+// Press Enter in email input
+document.getElementById("email").addEventListener("keydown", function(event) {
+    if (event.key === "Enter") {
+        event.preventDefault();
+
+        if (signupEmailVerified && 
+            this.value.trim().toLowerCase() === verifiedSignupEmail) {
+            nextButton.click();
+        } else {
+            document.getElementById("verifyEmailBtn").click();
+        }
+    }
+});
+
+// Press Enter in phone input
+document.getElementById("phone").addEventListener("keydown", function(event) {
+    if (event.key === "Enter") {
+        event.preventDefault();
+        nextButton.click();
+    }
+});
+
+// Press Enter in password input
+document.getElementById("password").addEventListener("keydown", function(event) {
+    if (event.key === "Enter") {
+        event.preventDefault();
+        nextButton.click();
+    }
+});
+
+// Press Enter in confirm password input
+document.getElementById("confirm").addEventListener("keydown", function(event) {
+    if (event.key === "Enter") {
+        event.preventDefault();
+        nextButton.click();
+    }
+});
+
+// Press Enter in username input
+document.getElementById("username").addEventListener("keydown", function(event) {
+    if (event.key === "Enter") {
+        event.preventDefault();
+        nextButton.click();
+    }
+});
+
+// Press Enter in date of birth input
+document.getElementById("dob").addEventListener("keydown", function(event) {
+    if (event.key === "Enter") {
+        event.preventDefault();
+        nextButton.click();
+    }
+});
+
+document.getElementById("verificationCode").addEventListener("keydown", function(event) {
+    if (event.key === "Enter") {
+        event.preventDefault();
+        document.getElementById("verifyCodeBtn").click();
     }
 });
 

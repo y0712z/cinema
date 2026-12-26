@@ -108,3 +108,11 @@ document.getElementById("subscribe").onclick = function () {
         document.getElementById("email").value = "";
     }
 };
+
+// Press Enter in email subscription input
+document.getElementById("email").addEventListener("keydown", function(event) {
+    if (event.key === "Enter") {
+        event.preventDefault();
+        document.getElementById("subscribe").click();
+    }
+});

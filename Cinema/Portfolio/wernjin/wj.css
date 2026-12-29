@@ -824,7 +824,7 @@ h2::before {
 
 /* 9. PROJECTS
    A 6-column grid. Normal cards take 2 columns, .wide takes 4.
-   The big number on each card comes from a counter. */
+   The number on each card comes from a counter. */
 .projects {
     display: grid;
     grid-template-columns: repeat(6, 1fr);
@@ -864,22 +864,21 @@ h2::before {
     border-color: var(--project-colour);
 }
 
-/* The wide card puts the number tile on the left, text on the right */
 .project.wide {
     grid-column: span 4;
-    flex-direction: row;
+    flex-direction: column;
     align-items: center;
 }
 
-/* Coloured tile with the project number. --pattern (set per card below)
-   draws a simple picture behind the number. */
+/* Picture tile with a small number in the corner */
 .project::before {
     counter-increment: project;
     content: counter(project, decimal-leading-zero);
     display: grid;
-    place-items: center;
+    place-items: start;
     flex: none;
     height: 140px;
+    padding: 10px 14px;
     color: var(--project-colour);
     background:
         var(--pattern, none),
@@ -887,40 +886,36 @@ h2::before {
     border: 1px solid var(--line);
     border-radius: 14px;
     font-family: var(--font-title);
-    font-size: 56px;
+    font-size: 20px;
 }
 
-/* 1 Cinema: rows of seats */
+/* 1 Cinema: screen and rows of seats */
 .project:nth-child(1) {
-    --pattern: radial-gradient(circle, color-mix(in srgb, var(--project-colour) 45%, transparent) 2.5px, transparent 3px) 0 0 / 18px 18px;
+    --pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 120' fill='none' stroke='%23E6B66C' stroke-linecap='round'%3E%3Cpath d='M50 30Q120 8 190 30' stroke-width='4'/%3E%3Cpath d='M50 34L28 66H212L190 34z' fill='%23E6B66C' fill-opacity='.12' stroke='none'/%3E%3Cg stroke-width='12'%3E%3Cpath d='M66 72h0M84 72h0M102 72h0M138 72h0M156 72h0M174 72h0' opacity='.45'/%3E%3Cpath d='M55 90h0M76 90h0M97 90h0M143 90h0M164 90h0M185 90h0' opacity='.7'/%3E%3Cpath d='M44 108h0M68 108h0M92 108h0M148 108h0M172 108h0M196 108h0'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
 }
 
-/* 2 Database: table grid */
+/* 2 Database: three linked tables */
 .project:nth-child(2) {
-    --pattern:
-        linear-gradient(var(--line) 1px, transparent 1px) 0 0 / 24px 24px,
-        linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0 / 24px 24px;
+    --pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 120' fill='%236BB5A8' fill-opacity='.14' stroke='%236BB5A8' stroke-width='2'%3E%3Cpath d='M88 40H110V72H130M170 72H180V40H190' fill='none'/%3E%3Crect x='38' y='20' width='50' height='58' rx='6'/%3E%3Crect x='130' y='50' width='40' height='52' rx='6'/%3E%3Crect x='190' y='20' width='34' height='46' rx='6'/%3E%3Cpath d='M38 36h50M46 48h32M46 60h24M130 65h40M138 78h24M138 89h16M190 34h34M197 46h20'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
-/* 3 Music: sound bars */
+/* 3 Music: record and sound bars */
 .project:nth-child(3) {
-    --pattern: repeating-linear-gradient(90deg, color-mix(in srgb, var(--project-colour) 30%, transparent) 0 8px, transparent 8px 18px);
+    --pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 120' fill='none' stroke='%23A395D6' stroke-linecap='round'%3E%3Ccircle cx='80' cy='62' r='40' fill='%23A395D6' fill-opacity='.18' stroke-width='2'/%3E%3Ccircle cx='80' cy='62' r='28' opacity='.5'/%3E%3Ccircle cx='80' cy='62' r='10' fill='%23A395D6'/%3E%3Cpath d='M140 76V48M154 90V34M168 72V52M182 98V26M196 82V42M210 70V54' stroke-width='7'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
-/* 4 Task tracker: ruled lines like a checklist */
+/* 4 Task tracker: checklist */
 .project:nth-child(4) {
-    --pattern: repeating-linear-gradient(180deg, color-mix(in srgb, var(--project-colour) 35%, transparent) 0 2px, transparent 2px 26px);
+    --pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 120' fill='none' stroke='%23D9806F' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='62' y='14' width='116' height='94' rx='10' fill='%23D9806F' fill-opacity='.12'/%3E%3Cpath d='M78 37l5 5 9-10M78 61l5 5 9-10M104 38h56M104 62h42M104 86h50'/%3E%3Crect x='77' y='79' width='14' height='14' rx='3'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
-/* 5 Weather: a glowing sun */
+/* 5 Weather: sun, cloud and rain */
 .project:nth-child(5) {
-    --pattern:
-        radial-gradient(circle at 75% 28%, var(--gold) 0 14px, transparent 15px),
-        radial-gradient(circle at 75% 28%, color-mix(in srgb, var(--gold) 35%, transparent), transparent 80px);
+    --pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 120' fill='none' stroke='%2376A6D6' stroke-width='3' stroke-linecap='round'%3E%3Ccircle cx='150' cy='42' r='20' fill='%23E6B66C' stroke='none'/%3E%3Cpath d='M150 10v4M182 42h-4M173 19l-3 3M127 19l3 3' stroke='%23E6B66C'/%3E%3Cpath d='M88 82a20 20 0 0 1 2-40a29 29 0 0 1 54 7a17 17 0 0 1 0 33z' fill='%2376A6D6' fill-opacity='.35'/%3E%3Cpath d='M94 93l-5 11M116 93l-5 11M138 93l-5 11'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
 .project.wide::before {
-    width: 42%;
+    width: 95%;
 }
 
 .project-text {

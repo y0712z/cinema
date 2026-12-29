@@ -43,6 +43,7 @@ def info_card(title, details):
 def pause():
     input("\nPress Enter to return to the menu...")
 
+
 # How many terminal columns a string really occupies
 def display_width(text):
     width = 0
@@ -94,7 +95,7 @@ def get_optional_input(prompt):
             print(f"Input cannot contain the delimiter '{DELIMITER}'. Please try again.")
         else:
             return value
-        
+
 
 # Check a record and turn it into one line of text for saving.
 def format_record(file_name, record):
@@ -231,52 +232,6 @@ def write_records(file_name, records):
         file.write(contents)
 
 
-# Rewrite a file that is already open in read/write mode.
-def replace_contents(file, contents):
-    file.seek(0)       # Move back to the beginning before writing.
-    file.write(contents)
-    file.truncate()    # Remove leftover text if the new contents are shorter.
-    file.flush()       # Send buffered data to the file before continuing.
-
-
-# Adding or deleting a song affects both songs.txt and listening.txt.
-def write_linked_records(songs, listening):
-    # Prepare both sets of records before making any changes to the files.
-    songs_text = records_to_text(SONGS_FILE, songs)
-    listening_text = records_to_text(LISTENING_FILE, listening)
-    songs_path = os.path.join(BASE_DIR, SONGS_FILE)
-    listening_path = os.path.join(BASE_DIR, LISTENING_FILE)
-
-    # 'r+' opens a file for reading and writing without clearing its contents.
-    # Open both files first so a permission error doesn't leave just one updated.
-    with open(songs_path, "r+", encoding="utf-8", newline="") as songs_file:
-        with open(listening_path, "r+", encoding="utf-8", newline="") as listening_file:
-            # Keep the original contents in memory in case saving fails.
-            old_songs = songs_file.read()
-            old_listening = listening_file.read()
-            try:
-                replace_contents(songs_file, songs_text)
-                replace_contents(listening_file, listening_text)
-            except (OSError, KeyboardInterrupt):
-                # Try to restore both files if a write fails or is interrupted.
-                try:
-                    replace_contents(songs_file, old_songs)
-                    replace_contents(listening_file, old_listening)
-                except (OSError, KeyboardInterrupt):
-                    # If restoring also fails, tell the user to check the files.
-                    raise OSError("Could not restore both data files. Check the saved records before continuing.")
-                raise  # Report the original error to the calling function.
-
-
-# List available songs so users don't have to memorise their IDs.
-# Other menu options can reuse this function as well.
-def display_available_songs(songs):
-    print("\nAvailable songs:")
-    for song in songs:
-        # Index 0 = song ID, 1 = title, 2 = artist.
-        print(f"{song[0]} - {song[1]} ({song[2]})")
-
-
 # Used to check for an existing song or playlist ID.
 def id_exists(file_name, record_id):
     records = read_records(file_name)
@@ -387,62 +342,22 @@ def lookup_song_id(raw, records):
     # Convert the input into standard Song ID format if no exact match exists
     return normalize_song_id(raw)
 
-# Suggest a new Song ID based on the highest existing Song ID
-# Example: If the highest ID is S004, suggest S005
+# Suggest the first available Song ID from S001 to S999 that is not already used according to order
 def suggest_next_song_id(songs, listening):
-    highest = 0
+    existing_ids = [] 
 
-    # Check both song and listening records to avoid duplicate IDs
+    # Collect existing IDs from both files
     for record in songs + listening:
-        sid = record[0]
+        existing_ids.append(record[0])
 
-        # Check whether the ID follows the standard SXXX format
-        if len(sid) == 4 and sid.startswith("S"):
+    # Search for an available Song ID from S001 to S999
+    for number in range(1, MAX_SONG_NUMBER + 1):
+        song_id = f"S{number:03d}"
 
-            # Ensure the characters after S are valid ASCII digits
-            if sid[1:].isascii() and sid[1:].isdigit():
+        if song_id not in existing_ids:
+            return song_id
 
-                # Keep track of the highest Song ID number
-                highest = max(highest, int(sid[1:]))
-
-    # Suggest the next ID if the maximum limit has not been reached
-    if highest < MAX_SONG_NUMBER:
-        return f"S{highest + 1:03d}"
-
-    # Return None if the highest ID has reached S999
-    return None
-
-# Find an existing playlist based on the user's input
-# Example: "1", "p1" and "P01" can refer to the same playlist
-def find_playlist(raw, playlists):
-    raw = raw.strip().upper()
-
-    # Search for an exact Playlist ID match first
-    for playlist in playlists:
-        if playlist[0].upper() == raw:
-            return playlist
-
-    # Remove the P prefix if present
-    if raw.startswith("P"):
-        raw = raw[1:]
-
-    # Validate that the remaining input contains 1 to 3 ASCII digits
-    if raw.isascii() and raw.isdigit() and 1 <= len(raw) <= 3:
-
-        # Search through all existing playlists
-        for playlist in playlists:
-            pid = playlist[0].upper()
-
-            # Ensure the existing Playlist ID starts with P
-            # and contains only ASCII digits after P
-            if pid.startswith("P") and pid[1:].isascii() and pid[1:].isdigit():
-
-                # Compare numerical values to ignore leading zeros
-                # Example: P01 and P001 both have the numerical value 1
-                if int(pid[1:]) == int(raw):
-                    return playlist
-
-    # Return None if no matching playlist is found
+    # All valid Song IDs are occupied
     return None
 
 # Standardize genre capitalization to maintain consistent records
@@ -459,7 +374,7 @@ def normalize_genre(raw, songs):
     # Capitalize the genre if it does not already exist
     return raw.title()
 
-# Show every song ID with its title and artist, so the user can pick one.
+# Show every song ID with its title and artist, so the user can pick one and not memorise their IDs
 def display_available_songs(songs):
     box("EXISTING SONGS",
         [f"{song[0]} - {song[1]} by {song[2]}" for song in songs])
@@ -642,7 +557,7 @@ def update_song():
                 song[2] = new_artist
 
             # New genre
-            new_genre = get_artist_or_genre("New genre (Enter to keep): ", optional=True)
+            new_genre = normalize_genre(get_artist_or_genre("New genre (Enter to keep): ", optional=True), songs)
             if new_genre != "":
                 song[3] = new_genre
 
@@ -806,6 +721,9 @@ def log_listening_activity():
             if song_id == "0":
                 print("Listening activity cancelled.")
                 return
+
+            # Convert input into standard Song ID format
+            song_id = lookup_song_id(song_id, songs)
 
             for song in songs:
                 if song[0] == song_id:

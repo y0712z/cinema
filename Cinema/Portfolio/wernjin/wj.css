@@ -1,8 +1,6 @@
-/* =============================================================
-   1. COLOURS
+/* 1. COLOURS
    Dark theme is the default. The light theme further down only
-   lists the colours that change.
-   ============================================================= */
+   lists the colours that change.*/
 :root {
     /* Your main theme */
     --bg: #101018;
@@ -57,9 +55,7 @@
 }
 
 
-/* =============================================================
-   2. BASE
-   ============================================================= */
+/* 2. BASE */
 
 /* Make widths include padding and borders (easier to plan layouts) */
 * {
@@ -197,9 +193,7 @@ progress::-moz-progress-bar {
 }
 
 
-/* =============================================================
-   3. TOP BAR
-   ============================================================= */
+/* 3. TOP BAR */
 .topbar {
     position: sticky;
     top: 0;
@@ -265,9 +259,7 @@ progress::-moz-progress-bar {
 }
 
 
-/* =============================================================
-   4. HERO
-   ============================================================= */
+/* 4. HERO */
 .hero {
     /* Soft coloured glows behind the content */
     background:
@@ -413,9 +405,7 @@ h1 {
 }
 
 
-/* =============================================================
-   5. SECTION TITLES
-   ============================================================= */
+/* 5. SECTION TITLES */
 .section {
     max-width: 1120px;
     margin: 0 auto;
@@ -470,9 +460,7 @@ h2::before {
 }
 
 
-/* =============================================================
-   6. ABOUT
-   ============================================================= */
+/* 6. ABOUT */
 .about-grid {
     display: grid;
     grid-template-columns: 1.4fr 1fr;
@@ -505,11 +493,7 @@ h2::before {
 }
 
 
-/* =============================================================
-   7. EDUCATION
-   Three cards that rise like stairs. Each card number comes
-   from a counter, and each card has its own colour (--card-colour).
-   ============================================================= */
+/* 7. EDUCATION */
 .journey {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -631,11 +615,8 @@ h2::before {
 }
 
 
-/* =============================================================
-   8. SKILLS
-   Left: list of buttons. Right: the card of the chosen skill.
-   --skill-colour sets the colour of one skill.
-   ============================================================= */
+/* 8. SKILLS
+   Left: list of buttons. Right: the card of the chosen skill. */
 .skills-grid {
     display: grid;
     grid-template-columns: 1fr 1.15fr;
@@ -841,11 +822,9 @@ h2::before {
 }
 
 
-/* =============================================================
-   9. PROJECTS
+/* 9. PROJECTS
    A 6-column grid. Normal cards take 2 columns, .wide takes 4.
-   The big number on each card comes from a counter.
-   ============================================================= */
+   The number on each card comes from a counter. */
 .projects {
     display: grid;
     grid-template-columns: repeat(6, 1fr);
@@ -885,22 +864,21 @@ h2::before {
     border-color: var(--project-colour);
 }
 
-/* The wide card puts the number tile on the left, text on the right */
 .project.wide {
     grid-column: span 4;
-    flex-direction: row;
+    flex-direction: column;
     align-items: center;
 }
 
-/* Coloured tile with the project number. --pattern (set per card below)
-   draws a simple picture behind the number. */
+/* Picture tile with a small number in the corner */
 .project::before {
     counter-increment: project;
     content: counter(project, decimal-leading-zero);
     display: grid;
-    place-items: center;
+    place-items: start;
     flex: none;
     height: 140px;
+    padding: 10px 14px;
     color: var(--project-colour);
     background:
         var(--pattern, none),
@@ -908,40 +886,36 @@ h2::before {
     border: 1px solid var(--line);
     border-radius: 14px;
     font-family: var(--font-title);
-    font-size: 56px;
+    font-size: 20px;
 }
 
-/* 1 Cinema: rows of seats */
+/* 1 Cinema: screen and rows of seats */
 .project:nth-child(1) {
-    --pattern: radial-gradient(circle, color-mix(in srgb, var(--project-colour) 45%, transparent) 2.5px, transparent 3px) 0 0 / 18px 18px;
+    --pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 120' fill='none' stroke='%23E6B66C' stroke-linecap='round'%3E%3Cpath d='M50 30Q120 8 190 30' stroke-width='4'/%3E%3Cpath d='M50 34L28 66H212L190 34z' fill='%23E6B66C' fill-opacity='.12' stroke='none'/%3E%3Cg stroke-width='12'%3E%3Cpath d='M66 72h0M84 72h0M102 72h0M138 72h0M156 72h0M174 72h0' opacity='.45'/%3E%3Cpath d='M55 90h0M76 90h0M97 90h0M143 90h0M164 90h0M185 90h0' opacity='.7'/%3E%3Cpath d='M44 108h0M68 108h0M92 108h0M148 108h0M172 108h0M196 108h0'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
 }
 
-/* 2 Database: table grid */
+/* 2 Database: three linked tables */
 .project:nth-child(2) {
-    --pattern:
-        linear-gradient(var(--line) 1px, transparent 1px) 0 0 / 24px 24px,
-        linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0 / 24px 24px;
+    --pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 120' fill='%236BB5A8' fill-opacity='.14' stroke='%236BB5A8' stroke-width='2'%3E%3Cpath d='M88 40H110V72H130M170 72H180V40H190' fill='none'/%3E%3Crect x='38' y='20' width='50' height='58' rx='6'/%3E%3Crect x='130' y='50' width='40' height='52' rx='6'/%3E%3Crect x='190' y='20' width='34' height='46' rx='6'/%3E%3Cpath d='M38 36h50M46 48h32M46 60h24M130 65h40M138 78h24M138 89h16M190 34h34M197 46h20'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
-/* 3 Music: sound bars */
+/* 3 Music: record and sound bars */
 .project:nth-child(3) {
-    --pattern: repeating-linear-gradient(90deg, color-mix(in srgb, var(--project-colour) 30%, transparent) 0 8px, transparent 8px 18px);
+    --pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 120' fill='none' stroke='%23A395D6' stroke-linecap='round'%3E%3Ccircle cx='80' cy='62' r='40' fill='%23A395D6' fill-opacity='.18' stroke-width='2'/%3E%3Ccircle cx='80' cy='62' r='28' opacity='.5'/%3E%3Ccircle cx='80' cy='62' r='10' fill='%23A395D6'/%3E%3Cpath d='M140 76V48M154 90V34M168 72V52M182 98V26M196 82V42M210 70V54' stroke-width='7'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
-/* 4 Task tracker: ruled lines like a checklist */
+/* 4 Task tracker: checklist */
 .project:nth-child(4) {
-    --pattern: repeating-linear-gradient(180deg, color-mix(in srgb, var(--project-colour) 35%, transparent) 0 2px, transparent 2px 26px);
+    --pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 120' fill='none' stroke='%23D9806F' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='62' y='14' width='116' height='94' rx='10' fill='%23D9806F' fill-opacity='.12'/%3E%3Cpath d='M78 37l5 5 9-10M78 61l5 5 9-10M104 38h56M104 62h42M104 86h50'/%3E%3Crect x='77' y='79' width='14' height='14' rx='3'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
-/* 5 Weather: a glowing sun */
+/* 5 Weather: sun, cloud and rain */
 .project:nth-child(5) {
-    --pattern:
-        radial-gradient(circle at 75% 28%, var(--gold) 0 14px, transparent 15px),
-        radial-gradient(circle at 75% 28%, color-mix(in srgb, var(--gold) 35%, transparent), transparent 80px);
+    --pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 120' fill='none' stroke='%2376A6D6' stroke-width='3' stroke-linecap='round'%3E%3Ccircle cx='150' cy='42' r='20' fill='%23E6B66C' stroke='none'/%3E%3Cpath d='M150 10v4M182 42h-4M173 19l-3 3M127 19l3 3' stroke='%23E6B66C'/%3E%3Cpath d='M88 82a20 20 0 0 1 2-40a29 29 0 0 1 54 7a17 17 0 0 1 0 33z' fill='%2376A6D6' fill-opacity='.35'/%3E%3Cpath d='M94 93l-5 11M116 93l-5 11M138 93l-5 11'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
 .project.wide::before {
-    width: 42%;
+    width: 95%;
 }
 
 .project-text {
@@ -990,10 +964,8 @@ h2::before {
 }
 
 
-/* =============================================================
-   10. LANGUAGES
-   Cards shaped like speech bubbles (one corner is less round).
-   ============================================================= */
+/* 10. LANGUAGES
+   Cards shaped like speech bubbles (one corner is less round).*/
 .bubbles {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -1058,10 +1030,8 @@ h2::before {
 }
 
 
-/* =============================================================
-   11. AWARDS
-   Each row: star (::before), title, year.
-   ============================================================= */
+/* 11. AWARDS
+   Each row: star (::before), title, year. */
 .awards {
     margin: 0;
     padding: 0;
@@ -1111,9 +1081,7 @@ h2::before {
 }
 
 
-/* =============================================================
-   12. EXPERIENCE
-   ============================================================= */
+/* 12. EXPERIENCE */
 .experience {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -1228,9 +1196,7 @@ h2::before {
 }
 
 
-/* =============================================================
-   13. CONTACT
-   ============================================================= */
+/* 13. CONTACT */
 .contact-grid {
     display: grid;
     grid-template-columns: 1fr 1.5fr;
@@ -1262,6 +1228,26 @@ h2::before {
 }
 
 /* The form */
+.contact-info {
+    display: grid;
+    align-content: start;    
+    justify-items: start;    
+    align-self: stretch;
+    gap: 12px;
+    padding: 30px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-top: 4px solid var(--teal);
+    border-radius: var(--radius);
+}
+
+.contact-info > p:first-child { 
+    margin-bottom: 14px; 
+    font-family: var(--font-title); 
+    font-size: 21px; 
+    line-height: 1.45; 
+}
+
 .contact-form {
     padding: 28px;
     background: var(--surface);
@@ -1347,10 +1333,11 @@ h2::before {
     width: 100%;
 }
 
+.contact-info .button {
+    width: 100%;
+}
 
-/* =============================================================
-   14. FOOTER
-   ============================================================= */
+/* 14. FOOTER */
 .footer {
     padding: 40px 24px;
     color: var(--muted);
@@ -1362,11 +1349,9 @@ h2::before {
 }
 
 
-/* =============================================================
-   15. ANIMATIONS
+/* 15. ANIMATIONS
    All movement is in this section. Delete the whole section (down to
-   the next banner) and the page works the same, just without motion.
-   ============================================================= */
+   the next banner) and the page works the same, just without motion. */
 
 /* The same "slide up and fade in" movement is used in several places */
 @keyframes rise {
@@ -1467,6 +1452,95 @@ h2::before {
     transform: scale(1.12);
 }
 
+/* DOCUMENTS */
+#documents h2::before { 
+    -webkit-text-stroke-color: var(--teal); 
+}
+
+.doc-filters { 
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.doc-filters button {
+    padding: 8px 18px;
+    border: 1px solid var(--line);
+    border-radius: 99px; 
+    cursor: pointer;
+    background: var(--surface); 
+    color: var(--text); 
+    font: inherit; 
+    font-size: 14px; 
+    font-weight: 600;
+}
+
+.doc-filters button[aria-pressed="true"] { 
+    background: var(--accent); 
+    color: var(--on-accent); 
+}
+
+.doc-list { 
+    display: grid; 
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 16px; 
+}
+
+.doc {
+    --doc: var(--gold); 
+    display: grid; 
+    grid-template-columns: auto 1fr; 
+    column-gap: 14px; 
+    align-items: center;
+    padding: 18px; 
+    background: var(--surface); 
+    border: 1px solid var(--line); 
+    border-top: 4px solid var(--doc);
+    border-radius: 16px; 
+    color: var(--text); 
+    text-decoration: none; 
+    font-weight: 600; 
+    line-height: 1.35;
+    transition: transform .2s, border-color .2s;
+}
+.doc[hidden] { 
+    display: none; 
+}
+
+.doc[data-type="offers"] {
+    --doc: var(--teal); 
+}
+
+.doc[data-type="scholarships"] {
+    --doc: var(--lavender); 
+}
+
+.doc::before {
+    content: "PDF"; 
+    grid-row: span 2; 
+    display: grid; 
+    place-items: center; 
+    width: 40px; 
+    height: 48px;
+    border-radius: 6px 14px 6px 6px; 
+    background: var(--doc); 
+    color: var(--bg); 
+    font-size: 11px; 
+    font-weight: 800;
+}
+
+.doc span { 
+    color: var(--muted); 
+    font-size: 12px; 
+    font-weight: 400; 
+}
+
+.doc:hover { 
+    transform: translateY(-3px); 
+    border-color: var(--doc); 
+}
+
 /* Visitors who ask their device for less motion get none */
 @media (prefers-reduced-motion: reduce) {
     *,
@@ -1479,10 +1553,7 @@ h2::before {
 }
 
 
-/* =============================================================
-   16. TABLETS AND PHONES
-   The page switches to fewer columns on smaller screens.
-   ============================================================= */
+/* 16. TABLETS AND PHONES */
 
 /* Small laptops and tablets */
 @media (max-width: 1032px) {
@@ -1537,6 +1608,10 @@ h2::before {
         left: calc(50% - 5px);
         transform: rotate(135deg);
     }
+
+    .doc-list { 
+        grid-template-columns: 1fr; 
+    }
 }
 
 /* Phones */
@@ -1567,5 +1642,231 @@ h2::before {
     .nav {
         order: 3;
         flex: 1 1 100%;
+    }
+}
+
+/* PRINT (Ctrl+P) */
+/* PRINT (Ctrl+P): keep this at the very END of wj.css */
+
+@page {
+    size: A4;
+    margin: 12mm;
+}
+
+@media print {
+    /* black, white and grey only */
+    :root, :root[data-theme="light"], :root[data-theme="dark"] {
+        --bg: white;
+        --surface: white;
+        --text: black;
+        --muted: #333;
+        --line: #999;
+        --accent: #333;
+        --on-accent: white;
+        --gold: #555;
+        --gold-ink: white;
+        --teal: #555;
+        --lavender: #555;
+        --sky: #555;
+        --coral: #555;
+        --red: #555;
+        color-scheme: light;
+    }
+
+    * {
+        animation: none !important;
+        transition: none !important;
+        box-shadow: none !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    html, body {
+        overflow: visible;
+        max-width: none;
+        font-size: 11px;
+        line-height: 1.4;
+    }
+
+    .topbar, .skip, .buttons, .skill-list, .slide-button, .slide-count,
+    .contact-form, .contact-info .button, .message, .intro,
+    .project a, .project::before {
+        display: none !important;
+    }
+
+    /* page breaks: keep each section whole and on one page */
+    .hero, .section {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+    h2, h3 {
+        break-after: avoid;
+    }
+
+    .hero {
+        background: none;
+    }
+    .hero-grid {
+        grid-template-columns: 160px 1fr;
+        gap: 24px;
+        padding: 0 0 12px;
+    }
+    .pass {
+        width: 150px;
+        padding: 8px;
+        background: none;
+        border: 1px solid #999;
+        transform: none;
+    }
+    .pass::before, .pass::after {
+        display: none;
+    }
+    h1 {
+        background: none;
+        color: black;
+        font-size: 34px;
+        margin-bottom: 10px;
+    }
+    .subtitles {
+        margin: 0;
+    }
+    .subtitles p {
+        background: none;
+        color: black;
+        padding: 0;
+    }
+    .subtitles mark {
+        color: inherit;
+    }
+
+    .section {
+        max-width: none;
+        padding: 12px 0;
+    }
+    h2 {
+        margin-bottom: 12px;
+        padding-bottom: 6px;
+        font-size: 20px;
+    }
+    h2::before {
+        font-size: 26px;
+        -webkit-text-stroke-width: 1px;
+    }
+
+    .about-grid {
+        grid-template-columns: 1.4fr 1fr;
+    }
+    .bio p {
+        font-size: 12px;
+    }
+    .facts {
+        height: auto;
+    }
+
+    .journey {
+        grid-template-columns: repeat(3, 1fr);
+        align-items: stretch;
+        gap: 12px;
+    }
+    .journey > li:nth-child(n) {
+        margin-top: 0;
+    }
+    .journey > li::after {
+        display: none;
+    }
+
+    .skills-grid {
+        display: block;
+    }
+    .skill-cards {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+    }
+    .skill-card[hidden] {
+        display: block !important;
+    }
+    .skill-card {
+        padding: 10px;
+    }
+    .skill-card h3 {
+        font-size: 15px;
+    }
+    .skill-card h3::before, .skill-card h3::after, .card-label {
+        display: none !important;
+    }
+    .progress-label {
+        display: block;
+        margin-top: 8px;
+        padding-top: 6px;
+    }
+
+    .projects {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+    }
+    .project, .project.wide {
+        grid-column: span 1;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 10px;
+    }
+
+    .bubbles {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+    }
+    .bubble {
+        padding: 10px;
+    }
+    .awards li {
+        padding: 8px 0;
+    }
+
+    .experience {
+        grid-template-columns: 1.4fr 1fr;
+        gap: 16px;
+    }
+    .slideshow {
+        display: grid;
+        gap: 8px;
+        aspect-ratio: auto;
+        border: 0;
+    }
+    .slide[hidden] {
+        display: block !important;
+    }
+    .slide {
+        height: auto;
+        aspect-ratio: 4 / 3;
+    }
+
+    .doc-filters,
+    .doc span {
+        display: none !important;
+    }
+
+    .doc-list {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+    }
+
+    .doc[hidden] {
+        display: grid !important;
+    }
+
+    .doc {
+        padding: 10px;
+    }
+
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+    .contact-info::after {
+        content: "Email: wernjinnn@gmail.com";
+        white-space: pre-line;
+    }
+    .footer {
+        padding: 8px 0;
     }
 }

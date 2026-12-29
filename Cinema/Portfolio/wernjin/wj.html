@@ -23,8 +23,11 @@
                 <a href="#languages">Languages</a>
                 <a href="#awards">Awards</a>
                 <a href="#experience">Experience</a>
+                <a href="#documents">Documents</a>
                 <a href="#contact">Contact</a>
             </nav>
+
+            <button class="theme-button" type="button" onclick="window.print()">Print</button>
 
             <button class="theme-button" id="theme-button" type="button" aria-label="Switch to light mode">Light mode</button>
         </header>
@@ -45,7 +48,7 @@
                 </div>
 
                 <div class="hero-text">
-                    <p class="eyebrow">Behind the counter</p>
+                    <p class="eyebrow">Behind the scene</p>
                     <h1>Kee Wern Jin</h1>
 
                     <!-- Each <p> becomes a dark "subtitle" box -->
@@ -226,7 +229,7 @@
                             <li>ERD</li>
                             <li>Access</li>
                         </ul>
-                        <a href="projects/database.pdf" target="_blank" rel="noopener">View report</a>
+                        <a href="Group10_MTH1114_Assignment.pdf" target="_blank" rel="noopener">View report</a>
                     </div>
                 </article>
 
@@ -372,6 +375,25 @@
                 </div>
 
             </article>
+        </section>
+
+        <section class="section" id="documents">
+            <h2>Documents</h2>
+            <div class="doc-filters">
+                <button type="button" data-filter="all" aria-pressed="true">All</button>
+                <button type="button" data-filter="results" aria-pressed="false">Results</button>
+                <button type="button" data-filter="offers" aria-pressed="false">Offer letters</button>
+                <button type="button" data-filter="scholarships" aria-pressed="false">Scholarships</button>
+            </div>
+
+            <div class="doc-list">
+                <a class="doc" data-type="results" href="SPM_Results.jpeg" download>SPM results<span>Download</span></a>
+                <a class="doc" data-type="results" href="FIA_Results.pdf" download>FIA results<span>Download</span></a>
+                <a class="doc" data-type="offers" href="Fia_offer.pdf" download>FIA offer letter<span>Download</span></a>
+                <a class="doc" data-type="offers" href="bcs_offer.pdf" download>BCS offer letter<span>Download</span></a>
+                <a class="doc" data-type="scholarships" href="Ace.pdf" download>ACE Scholarship offer<span>Download</span></a>
+                <a class="doc" data-type="scholarships" href="Enterance.pdf" download>Jeffery Cheah Scholarship offer<span>Download</span></a>
+            </div>
         </section>
 
         <!-- contact-->

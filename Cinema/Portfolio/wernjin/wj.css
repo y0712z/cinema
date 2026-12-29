@@ -1,8 +1,6 @@
-/* =============================================================
-   1. COLOURS
+/* 1. COLOURS
    Dark theme is the default. The light theme further down only
-   lists the colours that change.
-   ============================================================= */
+   lists the colours that change.*/
 :root {
     /* Your main theme */
     --bg: #101018;
@@ -57,9 +55,7 @@
 }
 
 
-/* =============================================================
-   2. BASE
-   ============================================================= */
+/* 2. BASE */
 
 /* Make widths include padding and borders (easier to plan layouts) */
 * {
@@ -197,9 +193,7 @@ progress::-moz-progress-bar {
 }
 
 
-/* =============================================================
-   3. TOP BAR
-   ============================================================= */
+/* 3. TOP BAR */
 .topbar {
     position: sticky;
     top: 0;
@@ -265,9 +259,7 @@ progress::-moz-progress-bar {
 }
 
 
-/* =============================================================
-   4. HERO
-   ============================================================= */
+/* 4. HERO */
 .hero {
     /* Soft coloured glows behind the content */
     background:
@@ -413,9 +405,7 @@ h1 {
 }
 
 
-/* =============================================================
-   5. SECTION TITLES
-   ============================================================= */
+/* 5. SECTION TITLES */
 .section {
     max-width: 1120px;
     margin: 0 auto;
@@ -470,9 +460,7 @@ h2::before {
 }
 
 
-/* =============================================================
-   6. ABOUT
-   ============================================================= */
+/* 6. ABOUT */
 .about-grid {
     display: grid;
     grid-template-columns: 1.4fr 1fr;
@@ -505,11 +493,7 @@ h2::before {
 }
 
 
-/* =============================================================
-   7. EDUCATION
-   Three cards that rise like stairs. Each card number comes
-   from a counter, and each card has its own colour (--card-colour).
-   ============================================================= */
+/* 7. EDUCATION */
 .journey {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -631,11 +615,8 @@ h2::before {
 }
 
 
-/* =============================================================
-   8. SKILLS
-   Left: list of buttons. Right: the card of the chosen skill.
-   --skill-colour sets the colour of one skill.
-   ============================================================= */
+/* 8. SKILLS
+   Left: list of buttons. Right: the card of the chosen skill. */
 .skills-grid {
     display: grid;
     grid-template-columns: 1fr 1.15fr;
@@ -841,11 +822,9 @@ h2::before {
 }
 
 
-/* =============================================================
-   9. PROJECTS
+/* 9. PROJECTS
    A 6-column grid. Normal cards take 2 columns, .wide takes 4.
-   The big number on each card comes from a counter.
-   ============================================================= */
+   The big number on each card comes from a counter. */
 .projects {
     display: grid;
     grid-template-columns: repeat(6, 1fr);
@@ -990,10 +969,8 @@ h2::before {
 }
 
 
-/* =============================================================
-   10. LANGUAGES
-   Cards shaped like speech bubbles (one corner is less round).
-   ============================================================= */
+/* 10. LANGUAGES
+   Cards shaped like speech bubbles (one corner is less round).*/
 .bubbles {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -1058,10 +1035,8 @@ h2::before {
 }
 
 
-/* =============================================================
-   11. AWARDS
-   Each row: star (::before), title, year.
-   ============================================================= */
+/* 11. AWARDS
+   Each row: star (::before), title, year. */
 .awards {
     margin: 0;
     padding: 0;
@@ -1111,9 +1086,7 @@ h2::before {
 }
 
 
-/* =============================================================
-   12. EXPERIENCE
-   ============================================================= */
+/* 12. EXPERIENCE */
 .experience {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -1228,9 +1201,7 @@ h2::before {
 }
 
 
-/* =============================================================
-   13. CONTACT
-   ============================================================= */
+/* 13. CONTACT */
 .contact-grid {
     display: grid;
     grid-template-columns: 1fr 1.5fr;
@@ -1262,6 +1233,26 @@ h2::before {
 }
 
 /* The form */
+.contact-info {
+    display: grid;
+    align-content: start;    
+    justify-items: start;    
+    align-self: stretch;
+    gap: 12px;
+    padding: 30px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-top: 4px solid var(--teal);
+    border-radius: var(--radius);
+}
+
+.contact-info > p:first-child { 
+    margin-bottom: 14px; 
+    font-family: var(--font-title); 
+    font-size: 21px; 
+    line-height: 1.45; 
+}
+
 .contact-form {
     padding: 28px;
     background: var(--surface);
@@ -1347,10 +1338,11 @@ h2::before {
     width: 100%;
 }
 
+.contact-info .button {
+    width: 100%;
+}
 
-/* =============================================================
-   14. FOOTER
-   ============================================================= */
+/* 14. FOOTER */
 .footer {
     padding: 40px 24px;
     color: var(--muted);
@@ -1362,11 +1354,9 @@ h2::before {
 }
 
 
-/* =============================================================
-   15. ANIMATIONS
+/* 15. ANIMATIONS
    All movement is in this section. Delete the whole section (down to
-   the next banner) and the page works the same, just without motion.
-   ============================================================= */
+   the next banner) and the page works the same, just without motion. */
 
 /* The same "slide up and fade in" movement is used in several places */
 @keyframes rise {
@@ -1467,6 +1457,95 @@ h2::before {
     transform: scale(1.12);
 }
 
+/* DOCUMENTS */
+#documents h2::before { 
+    -webkit-text-stroke-color: var(--teal); 
+}
+
+.doc-filters { 
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.doc-filters button {
+    padding: 8px 18px;
+    border: 1px solid var(--line);
+    border-radius: 99px; 
+    cursor: pointer;
+    background: var(--surface); 
+    color: var(--text); 
+    font: inherit; 
+    font-size: 14px; 
+    font-weight: 600;
+}
+
+.doc-filters button[aria-pressed="true"] { 
+    background: var(--accent); 
+    color: var(--on-accent); 
+}
+
+.doc-list { 
+    display: grid; 
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 16px; 
+}
+
+.doc {
+    --doc: var(--gold); 
+    display: grid; 
+    grid-template-columns: auto 1fr; 
+    column-gap: 14px; 
+    align-items: center;
+    padding: 18px; 
+    background: var(--surface); 
+    border: 1px solid var(--line); 
+    border-top: 4px solid var(--doc);
+    border-radius: 16px; 
+    color: var(--text); 
+    text-decoration: none; 
+    font-weight: 600; 
+    line-height: 1.35;
+    transition: transform .2s, border-color .2s;
+}
+.doc[hidden] { 
+    display: none; 
+}
+
+.doc[data-type="offers"] {
+    --doc: var(--teal); 
+}
+
+.doc[data-type="scholarships"] {
+    --doc: var(--lavender); 
+}
+
+.doc::before {
+    content: "PDF"; 
+    grid-row: span 2; 
+    display: grid; 
+    place-items: center; 
+    width: 40px; 
+    height: 48px;
+    border-radius: 6px 14px 6px 6px; 
+    background: var(--doc); 
+    color: var(--bg); 
+    font-size: 11px; 
+    font-weight: 800;
+}
+
+.doc span { 
+    color: var(--muted); 
+    font-size: 12px; 
+    font-weight: 400; 
+}
+
+.doc:hover { 
+    transform: translateY(-3px); 
+    border-color: var(--doc); 
+}
+
 /* Visitors who ask their device for less motion get none */
 @media (prefers-reduced-motion: reduce) {
     *,
@@ -1479,10 +1558,7 @@ h2::before {
 }
 
 
-/* =============================================================
-   16. TABLETS AND PHONES
-   The page switches to fewer columns on smaller screens.
-   ============================================================= */
+/* 16. TABLETS AND PHONES */
 
 /* Small laptops and tablets */
 @media (max-width: 1032px) {
@@ -1537,6 +1613,10 @@ h2::before {
         left: calc(50% - 5px);
         transform: rotate(135deg);
     }
+
+    .doc-list { 
+        grid-template-columns: 1fr; 
+    }
 }
 
 /* Phones */
@@ -1567,5 +1647,231 @@ h2::before {
     .nav {
         order: 3;
         flex: 1 1 100%;
+    }
+}
+
+/* PRINT (Ctrl+P) */
+/* PRINT (Ctrl+P): keep this at the very END of wj.css */
+
+@page {
+    size: A4;
+    margin: 12mm;
+}
+
+@media print {
+    /* black, white and grey only */
+    :root, :root[data-theme="light"], :root[data-theme="dark"] {
+        --bg: white;
+        --surface: white;
+        --text: black;
+        --muted: #333;
+        --line: #999;
+        --accent: #333;
+        --on-accent: white;
+        --gold: #555;
+        --gold-ink: white;
+        --teal: #555;
+        --lavender: #555;
+        --sky: #555;
+        --coral: #555;
+        --red: #555;
+        color-scheme: light;
+    }
+
+    * {
+        animation: none !important;
+        transition: none !important;
+        box-shadow: none !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    html, body {
+        overflow: visible;
+        max-width: none;
+        font-size: 11px;
+        line-height: 1.4;
+    }
+
+    .topbar, .skip, .buttons, .skill-list, .slide-button, .slide-count,
+    .contact-form, .contact-info .button, .message, .intro,
+    .project a, .project::before {
+        display: none !important;
+    }
+
+    /* page breaks: keep each section whole and on one page */
+    .hero, .section {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+    h2, h3 {
+        break-after: avoid;
+    }
+
+    .hero {
+        background: none;
+    }
+    .hero-grid {
+        grid-template-columns: 160px 1fr;
+        gap: 24px;
+        padding: 0 0 12px;
+    }
+    .pass {
+        width: 150px;
+        padding: 8px;
+        background: none;
+        border: 1px solid #999;
+        transform: none;
+    }
+    .pass::before, .pass::after {
+        display: none;
+    }
+    h1 {
+        background: none;
+        color: black;
+        font-size: 34px;
+        margin-bottom: 10px;
+    }
+    .subtitles {
+        margin: 0;
+    }
+    .subtitles p {
+        background: none;
+        color: black;
+        padding: 0;
+    }
+    .subtitles mark {
+        color: inherit;
+    }
+
+    .section {
+        max-width: none;
+        padding: 12px 0;
+    }
+    h2 {
+        margin-bottom: 12px;
+        padding-bottom: 6px;
+        font-size: 20px;
+    }
+    h2::before {
+        font-size: 26px;
+        -webkit-text-stroke-width: 1px;
+    }
+
+    .about-grid {
+        grid-template-columns: 1.4fr 1fr;
+    }
+    .bio p {
+        font-size: 12px;
+    }
+    .facts {
+        height: auto;
+    }
+
+    .journey {
+        grid-template-columns: repeat(3, 1fr);
+        align-items: stretch;
+        gap: 12px;
+    }
+    .journey > li:nth-child(n) {
+        margin-top: 0;
+    }
+    .journey > li::after {
+        display: none;
+    }
+
+    .skills-grid {
+        display: block;
+    }
+    .skill-cards {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+    }
+    .skill-card[hidden] {
+        display: block !important;
+    }
+    .skill-card {
+        padding: 10px;
+    }
+    .skill-card h3 {
+        font-size: 15px;
+    }
+    .skill-card h3::before, .skill-card h3::after, .card-label {
+        display: none !important;
+    }
+    .progress-label {
+        display: block;
+        margin-top: 8px;
+        padding-top: 6px;
+    }
+
+    .projects {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+    }
+    .project, .project.wide {
+        grid-column: span 1;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 10px;
+    }
+
+    .bubbles {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+    }
+    .bubble {
+        padding: 10px;
+    }
+    .awards li {
+        padding: 8px 0;
+    }
+
+    .experience {
+        grid-template-columns: 1.4fr 1fr;
+        gap: 16px;
+    }
+    .slideshow {
+        display: grid;
+        gap: 8px;
+        aspect-ratio: auto;
+        border: 0;
+    }
+    .slide[hidden] {
+        display: block !important;
+    }
+    .slide {
+        height: auto;
+        aspect-ratio: 4 / 3;
+    }
+
+    .doc-filters,
+    .doc span {
+        display: none !important;
+    }
+
+    .doc-list {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+    }
+
+    .doc[hidden] {
+        display: grid !important;
+    }
+
+    .doc {
+        padding: 10px;
+    }
+
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+    .contact-info::after {
+        content: "Email: wernjinnn@gmail.com";
+        white-space: pre-line;
+    }
+    .footer {
+        padding: 8px 0;
     }
 }

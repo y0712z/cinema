@@ -100,6 +100,25 @@ if (sessionStorage.getItem("selectedSeats")) {
     selectedSeats = JSON.parse(sessionStorage.getItem("selectedSeats"));
 }
 
+// count OKU seats
+var okuSeatCount = 0;
+
+for (var i = 0; i < selectedSeats.length; i++) {
+
+    var row = selectedSeats[i].charAt(0);
+    var seatNumber = Number(selectedSeats[i].substring(1));
+
+    var lastRow = hall == "Junior" ? "E" : "H";
+    var totalSeats = hall == "IMAX" ? 21 : 13;
+
+    if (row == lastRow && (seatNumber <= 2 || seatNumber > totalSeats - 2)) {
+        okuSeatCount++;
+    }
+}
+
+var normalSeatCount = selectedSeats.length - okuSeatCount;
+var normalSeatCount = selectedSeats.length - okuSeatCount;
+
 //how many tickets are chosen
 function getTotalTickets() {
     var total = 0;
@@ -225,25 +244,75 @@ counters.forEach(function(node) {
 
 //check if user chose the right amt of tickets
 function checkTickets() {
-    if (getTotalTickets() == 0) {
+
+    var okuTickets = 0;
+    var normalTickets = 0;
+
+    // count selected ticket types
+    tickets.forEach(function(ticket) {
+
+        var type = ticket.querySelector("h3").textContent;
+        var qty = Number(ticket.querySelector(".qty").textContent);
+
+        if (type == "OKU") {
+            okuTickets += qty;
+        }
+        else {
+            normalTickets += qty;
+        }
+    });
+
+    // check total tickets
+    if (getTotalTickets() != selectedSeats.length) {
+
         showPopup(
             "Ticket Selection Error",
-            "You chose " + selectedSeats.length + " seat(s),\nplease pick exactly " + selectedSeats.length + " ticket(s).",
+            "Please choose exactly " + selectedSeats.length + " ticket(s).",
             "../Images/Logo and Icon/warning_icon.svg",
             "warning"
         );
+
         return false;
     }
 
-    if (getTotalTickets() !== selectedSeats.length) {
+   // check OKU tickets
+    else if (okuTickets > 0 && okuSeatCount == 0) {
+
         showPopup(
             "Ticket Selection Error",
-            "You chose " + selectedSeats.length + " seat(s),\nplease pick exactly " + selectedSeats.length + " ticket(s).",
+            "You did not select an OKU seat, please choose your correct ticket type.",
             "../Images/Logo and Icon/warning_icon.svg",
             "warning"
         );
+
         return false;
     }
+
+    else if (okuTickets != okuSeatCount) {
+
+        showPopup(
+            "Ticket Selection Error",
+            "You selected " + okuSeatCount + " OKU seat(s). Please choose exactly " + okuSeatCount + " OKU ticket(s).",
+            "../Images/Logo and Icon/warning_icon.svg",
+            "warning"
+        );
+
+        return false;
+    }
+
+    // check normal tickets
+    else if (normalTickets != normalSeatCount) {
+
+        showPopup(
+            "Ticket Selection Error",
+            "You selected " + normalSeatCount + " normal seat(s). Please choose exactly " + normalSeatCount + " normal ticket(s).",
+            "../Images/Logo and Icon/warning_icon.svg",
+            "warning"
+        );
+
+        return false;
+    }
+
     return true;
 }
 

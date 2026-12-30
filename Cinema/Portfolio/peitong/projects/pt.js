@@ -467,7 +467,7 @@ document.addEventListener("DOMContentLoaded", () => {
             description:
                 "Building responsive and visually engaging websites.",
 
-            percentage: 70,
+            percentage: 85,
             level: "Developing"
         },
         {
@@ -478,7 +478,7 @@ document.addEventListener("DOMContentLoaded", () => {
             description:
                 "Creating interactive and dynamic web experiences.",
 
-            percentage: 40,
+            percentage: 60,
             level: "Beginner"
         },
         {
@@ -489,7 +489,7 @@ document.addEventListener("DOMContentLoaded", () => {
             description:
                 "Developing programming logic and practical applications.",
 
-            percentage: 65,
+            percentage: 75,
             level: "Developing"
         },
         {
@@ -500,8 +500,8 @@ document.addEventListener("DOMContentLoaded", () => {
             description:
                 "Building object-oriented applications and graphical interfaces.",
 
-            percentage: 60,
-            level: "Developing"
+            percentage: 40,
+            level: "Exploring"
         },
         {
             icon: "◇",
@@ -511,7 +511,7 @@ document.addEventListener("DOMContentLoaded", () => {
             description:
                 "Exploring creative layouts and user-friendly interfaces.",
 
-            percentage: 45,
+            percentage: 70,
             level: "Exploring"
         }
     ];
@@ -912,6 +912,7 @@ document.addEventListener("DOMContentLoaded", () => {
             ],
 
             report: "docs/cinema-report.pdf",
+            reportLabel: "View Report",
 
             website:
                 "../../../Lumi%C3%A8re%20Cinemas/home.html"
@@ -931,29 +932,64 @@ document.addEventListener("DOMContentLoaded", () => {
                 "Playlist Management"
             ],
 
-            report: "docs/moodify-report.pdf",
+            report: "../pdf/mpm.pdf",
+            reportLabel: "View Report",
 
-            source: "source/moodify.zip"
+            source: "../zip/mpm.zip"
         },
         {
-            name: "QuickBite",
+            name: "FoodTiger",
 
             category:
-                "JAVA APPLICATION",
+                "DATABASE APPLICATION",
 
             description:
-                "A food ordering application with a graphical " +
-                "interface for selecting meals and managing orders.",
+                "A database project for a food delivery and restaurant management system, focusing on relational database design, data organisation and SQL.",
 
             tags: [
-                "Java",
-                "Swing",
-                "OOP"
+                "SQL",
+                "ERD",
+                "Database Design"
+            ],
+            
+            report: "../pdf/Databse.pdf",
+            reportLabel: "View Report",
+        },
+        {
+            name: "Conceptual Paper - Review & Research",
+
+            category:
+                "ACADEMIC RESEARCH",
+
+            description:
+                "A conceptual paper exploring the influence of nighttime smartphone use through academic research and literature review.",
+
+            tags: [
+                "Literature Review",
+                "Research",
+                "Academic Writing"
             ],
 
-            report: "docs/quickbite-report.pdf",
+            report: "../pdf/Conceptualpaper.pdf",
+            reportLabel: "View Report",
+        },
+        {
+            name: "Cinema Ticket Booking System - Database",
 
-            source: "source/quickbite.zip"
+            category:
+                "DATABASE DESIGN · ACADEMIC PROJECT",
+
+            description:
+                "A database design project for a cinema ticket booking system, focusing on data organisation, relational database modelling and SQL.",
+
+            tags: [
+                "SQL",
+                "Database Design",
+                "Academic Research"
+            ],
+
+            report: "../pdf/math.pdf",
+            reportLabel: "View Report",
         }
     ];
 
@@ -1225,7 +1261,168 @@ const projectArtworks = [
 
             </svg>
         `
-    }
+    },
+
+    /* 04 — CONCEPTUAL PAPER */
+
+{
+    theme: "research",
+
+    svg: `
+        <svg class="artwork-icon"
+             viewBox="0 0 280 150"
+             aria-hidden="true">
+
+            <g class="research-art"
+               stroke="currentColor"
+               stroke-width="2"
+               stroke-linejoin="round"
+               fill="none">
+
+                <!-- Research Paper -->
+
+                <path d="M90 15
+                         H148
+                         L172 39
+                         V125
+                         H90 Z"
+                      fill="#252a36"/>
+
+                <!-- Folded Corner -->
+
+                <path d="M148 15 V39 H172"/>
+
+                <!-- Text Lines -->
+
+                <g opacity=".8"
+                   stroke-linecap="round">
+
+                    <path d="M105 48 H145"/>
+                    <path d="M105 61 H151"/>
+                    <path d="M105 74 H139"/>
+                    <path d="M105 87 H130"/>
+                    <path d="M105 100 H125"/>
+
+                </g>
+
+                <!-- Magnifying Glass -->
+
+                <circle cx="170" cy="90"
+                        r="28"
+                        fill="#303a49"
+                        stroke-width="3"/>
+
+                <path d="M190 110 L213 133"
+                      stroke-width="8"
+                      stroke-linecap="round"/>
+
+                <path d="M154 86
+                         Q157 73 170 73"
+                      stroke-linecap="round"
+                      opacity=".7"/>
+
+            </g>
+
+            <!-- Decorative Sparkle -->
+
+            <path class="artwork-sparkle"
+                  d="M65 24
+                     L69 35
+                     L80 39
+                     L69 43
+                     L65 54
+                     L61 43
+                     L50 39
+                     L61 35 Z"
+                  fill="currentColor"/>
+
+            <circle cx="220" cy="45"
+                    r="3"
+                    fill="currentColor"/>
+
+        </svg>
+    `
+},
+        {
+    theme: "booking",
+
+    svg: `
+        <svg class="artwork-icon"
+             viewBox="0 0 280 150"
+             aria-hidden="true">
+
+            <g class="booking-art"
+               stroke="currentColor"
+               stroke-width="1.6">
+
+                <!-- Cinema Layout -->
+
+                <rect x="55" y="10"
+                      width="170" height="130"
+                      rx="9"
+                      fill="#24212e"/>
+
+                <!-- Cinema Screen -->
+
+                <path d="M81 32 Q140 19 199 32"
+                      stroke-width="3"
+                      stroke-linecap="round"
+                      fill="none"/>
+
+                <!-- Cinema Seats -->
+
+                <g fill="#393342" opacity=".65">
+
+                    ${Array.from({ length: 15 }, (_, i) => `
+                        <rect
+                            x="${82 + (i % 5) * 25}"
+                            y="${51 + Math.floor(i / 5) * 24}"
+                            width="17"
+                            height="16"
+                            rx="4"/>
+                    `).join("")}
+
+                </g>
+
+                <!-- Selected Seats -->
+
+                <g class="selected-seats"
+                   fill="currentColor">
+
+                    <rect x="132" y="75"
+                          width="17" height="16" rx="4"/>
+
+                    <rect x="157" y="75"
+                          width="17" height="16" rx="4"/>
+
+                </g>
+
+                <!-- Confirmed Ticket -->
+
+                <g transform="translate(203 114) rotate(-12)">
+
+                    <rect width="66" height="36"
+                          rx="5"
+                          fill="currentColor"/>
+
+                    <path d="M18 0 V36"
+                          stroke="#282330"
+                          stroke-dasharray="3 3"/>
+
+                    <path d="M31 18 L38 25 L52 10"
+                          stroke="#282330"
+                          stroke-width="3"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          fill="none"/>
+
+                </g>
+
+            </g>
+
+        </svg>
+    `
+}
 ];
 
 function selectProject(index) {
@@ -1259,21 +1456,21 @@ function selectProject(index) {
     `;
 
     const extraLink = project.website
-        ? `
-            <a class="btn btn-primary"
-               href="${project.website}"
-               target="_blank"
-               rel="noopener">
-                Visit Website ↗
-            </a>
-        `
-        : `
-            <a class="btn btn-primary"
-               href="${project.source}"
-               download>
-                Download Source ZIP ↓
-            </a>
-        `;
+        ? `<a class="btn btn-primary"
+              href="${project.website}"
+              target="_blank"
+              rel="noopener">
+              Visit Website ↗
+        </a>`
+
+        : project.source
+        ? `<a class="btn btn-primary"
+              href="${project.source}"
+              download>
+              Download Source ZIP ↓
+        </a>`
+
+        : "";
 
     $("#projectInfo").innerHTML = `
 
@@ -1299,13 +1496,11 @@ function selectProject(index) {
 
                 ${extraLink}
 
-                <a class="btn"
-                   href="${project.report}"
-                   target="_blank"
-                   rel="noopener">
-
-                    View Report ↗
-
+                <a class="btn ${!project.source && !project.website ? "btn-primary" : ""}"
+                    href="${project.report}"
+                    target="_blank"
+                    rel="noopener">
+                    ${project.reportLabel || "View Report"} ↗
                 </a>
 
             </div>
@@ -1334,41 +1529,68 @@ selectProject(0);
 
     const experiences = [
         {
-            name: "Old Folks' Home Visit",
+            name: "Soup Kitchen (Kechara) Volunteering",
 
             description:
-                "Participated in a community visit involving " +
-                "an SDG 1 documentary proposal and donation activities.",
+                "Participated in a food distribution programme in Kechara, Kuala Lumpur, assisting in distributing meals to OKU, homeless individuals and supporting underprivileged communities.",
 
             tags: [
                 "Community Service",
-                "SDG 1",
+                "SDG 2 - Zero Hunger",
+                "Volunteering",
                 "Teamwork"
             ],
 
             photos: [
-                "../photos/oldfolks1.jpg",
-                "../photos/oldfolks2.jpg",
-                "../photos/oldfolks3.jpg"
+                "../picture/Kechara.jpeg",
+                "../picture/Kechara2.jpeg",
+                "../picture/Kechara3.jpeg"
             ]
         },
         {
-            name: "Kem Kepimpinan BSMM",
+            name: "Student Leadership & Campus Engagement",
 
             description:
-                "Participated in a leadership camp, developing " +
-                "teamwork, communication and leadership skills.",
+                "Served as an Open Day Ambassador and club committee member, contributing to campus events, student engagement and club activities while developing leadership, communication, teamwork and organisational skills.",
 
             tags: [
-                "BSMM",
-                "Leadership",
+                "Open Day Ambassador",
+                "Club Committee",
+                "Event Coordinator",
+                "Communication",
                 "Teamwork"
             ],
 
             photos: [
-                "../photos/bsmm1.jpg",
-                "../photos/bsmm2.jpg",
-                "../photos/bsmm3.jpg"
+                "../picture/mistelol.jpeg",
+                "../picture/committee1.jpeg",
+                "../picture/committee2.jpeg",
+                "../picture/committee3.jpeg",
+                "../picture/committee4.jpeg",
+                "../picture/committe5.jpeg"
+            ]
+        },
+        {
+            name: "Part-Time Event Crew",
+
+            description:
+                "Worked in various event roles, including game assistant, promoter and brand ambassador. Gained hands-on experience in customer engagement, product promotion and event operations while developing communication, adaptability and teamwork skills.",
+
+            tags: [
+                "Event Operations",
+                "Customer Engagement",
+                "Brand Promotion",
+                "Communication",
+                "Teamwork"
+            ],
+
+            photos: [
+                "../picture/job1.jpeg",
+                "../picture/job2.jpeg",
+                "../picture/job3.jpeg",
+                "../picture/job4.jpeg",
+                "../picture/job5.jpeg",
+                "../picture/job6.jpeg"
             ]
         }
     ];
@@ -1410,7 +1632,7 @@ selectProject(0);
                 <div class="experience-info">
 
                     <span class="eyebrow">
-                        FIELD NOTE ${formatNumber(index + 1)}
+                        EXPERIENCE ${formatNumber(index + 1)}
                     </span>
 
                     <h3>${experience.name}</h3>
@@ -1574,32 +1796,37 @@ selectProject(0);
         {
             name: "SPM Results",
             type: "Academic Record",
-            file: "docs/spm.pdf"
+            file: "../pdf/Spm.pdf"
         },
         {
             name: "Foundation Transcript",
             type: "Academic Record",
-            file: "docs/fia_transcript.pdf"
+            file: "../pdf/Result.pdf"
+        },
+        {
+            name: "Secondary School Finished",
+            type: "Academic Record",
+            file: "../pdf/SMK.pdf"
         },
         {
             name: "ACE Scholarship 2026",
             type: "Scholarship",
-            file: "docs/ace-scholarship-2026.pdf"
+            file: "../pdf/ace.pdf"
         },
         {
             name: "Jeffrey Cheah Entrance Scholarship 2025",
             type: "Scholarship",
-            file: "docs/entrance-scholarship-2025.pdf"
+            file: "../pdf/Entrance.pdf"
         },
         {
-            name: "Excellent Academic Award 2025",
+            name: "Club (SUCCS) Comittee 2026",
             type: "Certificate",
-            file: "docs/excellent-academic-2025.pdf"
+            file: "../pdf/Comittee certificate.pdf"
         },
         {
-            name: "Academic Excellence Gold 2024",
+            name: "Academic Excellence 2024",
             type: "Certificate",
-            file: "docs/certificate-gold-2024.pdf"
+            file: "../pdf/Sijil.pdf"
         }
     ];
 

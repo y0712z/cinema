@@ -315,13 +315,17 @@ function handlePay() {
         nameError.textContent = "Please enter your full name.";
         valid = false;
     }
+    else if (!/^[\p{L}\p{M} ]+$/u.test(name)){
+        nameError.textContent = "Please enter letters only."
+        valid = false;
+    }
 
     // check phone number
     if(phone === ""){
         phoneError.textContent = "Please enter your phone number";
         valid = false;
         }
-        else if (!/^01\d{8,9}$/.test(phone)) {
+        else if (!/^1\d{8,9}$/.test(phone)) {
             phoneError.textContent = "Please enter a valid phone number.";
             valid = false;
         }
@@ -330,7 +334,7 @@ function handlePay() {
             emailError.textContent = "Please enter your email address.";
             valid = false;
         }
-        else if (!/^[^\s@]+@gmail+\.com+$/.test(email)){
+        else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
             emailError.textContent = "Please enter a valid email address.";
             valid = false;
         }

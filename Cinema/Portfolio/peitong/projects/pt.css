@@ -2071,6 +2071,22 @@ body.portfolio-page {
     );
 }
 
+.project-artwork.research {
+    background: radial-gradient(
+        ellipse at 60% 35%,
+        #48566d,
+        #20232f 85%
+    );
+}
+
+.project-artwork.booking {
+    background: radial-gradient(
+        ellipse at center,
+        #5d506b,
+        #23212e 85%
+    );
+}
+
 /* SVG Artwork */
 
 .artwork-icon {
@@ -2133,7 +2149,9 @@ body.portfolio-page {
     animation-delay: 0.6s;
 }
 
-.food-art {
+.food-art,
+.research-art,
+.booking-art {
     transform-origin: center;
     animation: foodFloat 4s ease-in-out infinite;
 }

@@ -61,7 +61,6 @@ header {
     font-size: 14px;
     color: var(--muted);
     margin-bottom: 10px;
-    outline: var(--gold-ink)
 }
 
 .field input, .field select {
@@ -96,9 +95,14 @@ main .field-error { /* for the incorrect value remind */
 }
 
 .field-error:empty{ display:none;}
-main .field:has(+ .field-error:not(:empty)) input {
+main .field:has(+ .field-error:not(:empty)) input,main .field:has(+ .field-error:not(:empty)) .phonenumber{
     outline: 1px solid var(--red);
     border-color: var(--red);
+}
+
+main .field:has(+ .field-error:not(:empty)) .phonenumber input {
+    border: none;
+    outline: none;
 }
 
 /* payment method choices (e.g. tng, online banking, credit card) */
@@ -138,6 +142,36 @@ main #error {
     color: #e66b6b;
     font-size: 14px;
     margin: 10px 0;
+}
+
+.phonenumber {
+    display: flex;
+    width: 100%;
+    margin-top: 6px;
+    border: 1px solid var(--line);
+    overflow:hidden;
+    border-radius: 10px;
+}
+
+.phone-fix{
+    display: flex;
+    align-items: center;
+    padding: 0 16px;
+    color: var(--text);
+    border-right: 1px solid var(--line);
+}
+
+.field .phonenumber input{
+    flex: 1;
+    min-width: 0;
+    margin:0;
+    border: none;
+    border-radius: 0;
+    background: var(--surface);
+}
+
+.phonenumber:hover, .phonenumber:focus-within{
+    border-color: var(--gold);
 }
 
 /* buttons */

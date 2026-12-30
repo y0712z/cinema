@@ -427,7 +427,7 @@ document.addEventListener("DOMContentLoaded", function () {
             const path = "files/" + name.trim();
             const isPdf = path.toLowerCase().endsWith(".pdf");
             const item = document.createElement(isPdf ? "iframe" : "img");
-            item.src = path;
+            item.src = isPdf ? path + "#toolbar=0&navpanes=0&view=FitH" : path;
             item.title = item.alt = name;
             if (!isPdf) item.onerror = function () { item.replaceWith("Not found: " + path + " "); };
             viewerBody.appendChild(item);

@@ -1,23 +1,31 @@
 var EMAIL = "wernjinnn@gmail.com";
 
-/*light / dark button*/
+/*light / dark button, shared with the cinema website*/
+var THEME_KEY = "theme";   /* must match the name the cinema site uses */
+
 var page = document.documentElement;
 var theme_button = document.getElementById("theme-button");
 
-theme_button.addEventListener("click", function() {
-    /*look at current theme then swtich to the other one*/
-    if (page.getAttribute("data-theme") === "dark") {
-        page.setAttribute("data-theme", "light");
-        theme_button.textContent = "Dark mode";
-        theme_button.setAttribute("aria-label", "Switch to dark mode");
-    }
+function applyTheme(theme) {
+    var next = theme === "light" ? "dark" : "light";
+    page.setAttribute("data-theme", theme);
+    theme_button.textContent = next === "light" ? "Light mode" : "Dark mode";
+    theme_button.setAttribute("aria-label", "Switch to " + next + " mode");
+}
 
-    else {
-        page.setAttribute("data-theme", "dark");
-        theme_button.textContent = "Light mode";
-        theme_button.setAttribute("aria-label", "Switch to light mode");
-    }
+function loadTheme() {
+    applyTheme(localStorage.getItem(THEME_KEY) === "light" ? "light" : "dark");
+}
+
+theme_button.addEventListener("click", function() {
+    var theme = page.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    localStorage.setItem(THEME_KEY, theme);
+    applyTheme(theme);
 });
+
+loadTheme();
+window.addEventListener("pageshow", loadTheme);   /* when you press Back */
+window.addEventListener("storage", loadTheme);    /* changed in another tab */
 
 /*skill buttons*/
 var skill_buttons = document.querySelectorAll(".skill-button");
@@ -81,6 +89,20 @@ function restartTimer() {
 
 restartTimer();
 
+/* document filter buttons */
+var filters = document.querySelectorAll(".doc-filters button");
+filters.forEach(function(button) {
+    button.addEventListener("click", function() {
+        var type = button.getAttribute("data-filter");
+        filters.forEach(function(other) {
+            other.setAttribute("aria-pressed", other === button);
+        });
+        document.querySelectorAll(".doc").forEach(function(doc) {
+            doc.hidden = type !== "all" && doc.getAttribute("data-type") !== type;
+        });
+    });
+});
+
 /*copy email button */
 document.getElementById("copy-button").addEventListener("click", function() {
     var message = document.getElementById("copy-message");
@@ -141,3 +163,29 @@ form.addEventListener("submit", function(event) {
 
 });
 
+/* reveal boxes on scroll */
+var reveal_items = document.querySelectorAll(
+    ".section h2, .intro, .bio, .facts, .journey > li, .skills-grid, .project, " +
+    ".bubble, .awards li, .experience-text, .slideshow, .doc, .contact-info, .contact-form"
+);
+
+if (!less_motion && "IntersectionObserver" in window) {
+    var observer = new IntersectionObserver(function(entries) {
+        var order = 0;
+
+        entries.forEach(function(entry) {
+            if (entry.isIntersecting) {
+                /* boxes that arrive together appear one after another */
+                entry.target.style.animationDelay = (order * 0.1) + "s";
+                entry.target.classList.add("visible");
+                observer.unobserve(entry.target);
+                order++;
+            }
+        });
+    }, { threshold: 0.15 });
+
+    reveal_items.forEach(function(item) {
+        item.classList.add("reveal");
+        observer.observe(item);
+    });
+}

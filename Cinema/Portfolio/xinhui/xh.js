@@ -78,68 +78,174 @@ document.addEventListener("DOMContentLoaded", function () {
         }
         setTimeout(typeWords, 1800);
     }
+    
     // SKILL EXPLORER
     const skillInformation = {
-        html: {
-            title: "HTML & CSS",
-            symbol: "〈/〉",
-            level: "Developing",
-            width: "75%",
-            description: "Creating and styling web pages with structure, layout, colour and responsive design.",
-            note: "Practising by building and refining website projects."
+        programming: {
+            title: "Programming & Web Development",
+            category: "TECHNICAL FOUNDATION",
+            symbol: "</>",
+            description: "Building digital experiences through programming, web technologies and problem-solving.",
+            note: "Applied through academic work and projects such as Lumière Cinema, MOODIFY and QuickBite.",
+            skills: [
+                "Python",
+                "Java",
+                "JavaScript",
+                "HTML",
+                "CSS",
+                "PHP"
+            ]
         },
-        javascript: {
-            title: "JavaScript",
+
+        tools: {
+            title: "Development Tools",
+            category: "BUILDING & DEVELOPING",
             symbol: "{ }",
-            level: "Learning",
-            width: "55%",
-            description: "Learning to make websites interactive through events, functions and dynamic page behaviour.",
-            note: "Applying JavaScript to buttons, filters, forms and other website features."
+            description: "Using development environments and platforms to write code, manage projects and work with data.",
+            note: "Tools used throughout my programming and web development projects.",
+            skills: [
+                "Visual Studio Code",
+                "Git",
+                "GitHub",
+                "MySQL"
+            ]
         },
-        python: {
-            title: "Python",
-            symbol: "Py",
-            level: "Developing",
-            width: "70%",
-            description: "Writing programs using variables, conditions, loops, functions and file handling.",
-            note: "Applied in MOODIFY, a music playlist manager."
-        },
-        java: {
-            title: "Java",
-            symbol: "J",
-            level: "Learning",
-            width: "55%",
-            description: "Exploring object-oriented programming and building graphical interfaces with Java Swing.",
-            note: "Applied in the QuickBite desktop application."
-        },
-        design: {
-            title: "UI / UX & Digital Design",
+
+        creative: {
+            title: "Design & Creative Software",
+            category: "CREATIVE EXPLORATION",
             symbol: "✳",
-            level: "Developing",
-            width: "65%",
-            description: "Exploring visual hierarchy, colour, layout and how people interact with digital products.",
-            note: "Interested in combining creativity with practical, user-friendly experiences."
+            description: "Exploring visual design, digital illustration and 3D modelling while combining creativity with technology.",
+            note: "Interested in creating visually engaging and user-friendly digital experiences.",
+            skills: [
+                "Blender",
+                "Clip Studio Paint",
+                "Adobe Creative Cloud",
+                "UI / UX Design",
+                "3D Modelling",
+                "Digital Illustration"
+            ]
+        },
+
+        communication: {
+            title: "Communication & Collaboration",
+            category: "WORKING WITH PEOPLE",
+            symbol: "◎",
+            description: "Sharing ideas, communicating clearly and contributing effectively when working with others.",
+            note: "Developed through academic presentations, group projects and collaborative activities.",
+            skills: [
+                "Communication",
+                "Teamwork",
+                "Presentation",
+                "Collaboration",
+                "Adaptability"
+            ]
+        },
+
+        strengths: {
+            title: "Personal Strengths",
+            category: "HOW I APPROACH CHALLENGES",
+            symbol: "✧",
+            description: "Approaching challenges with curiosity, creative thinking and a willingness to learn and improve.",
+            note: "I value continuous learning and paying attention to the details that make a difference.",
+            skills: [
+                "Creative Thinking",
+                "Problem Solving",
+                "Time Management",
+                "Attention to Detail"
+            ]
         }
-    }
-    ;
+    };
+
     const skillButtons = document.querySelectorAll(".skill-button");
+    const skillContent = document.getElementById("skillDisplayContent");
+
+    const skillSymbol = document.getElementById("skillSymbol");
+    const skillCategory = document.getElementById("skillCategory");
+    const skillTitle = document.getElementById("skillTitle");
+    const skillDescription = document.getElementById("skillDescription");
+    const skillTags = document.getElementById("skillTags");
+    const skillNote = document.getElementById("skillNote");
+    const skillNumber = document.getElementById("skillNumber");
+
     skillButtons.forEach(function (button, index) {
+
         button.addEventListener("click", function () {
+
             const skill = skillInformation[button.dataset.skill];
+
             if (!skill) return;
+
+            // Update selected category
             skillButtons.forEach(function (item) {
                 item.classList.remove("selected");
             });
+
             button.classList.add("selected");
-            document.getElementById("skillTitle").textContent = skill.title;
-            document.getElementById("skillSymbol").textContent = skill.symbol;
-            document.getElementById("skillDescription").textContent = skill.description;
-            document.getElementById("skillLevel").textContent = skill.level;
-            document.getElementById("skillMeter").style.width = skill.width;
-            document.getElementById("skillNote").textContent = skill.note;
-            document.getElementById("skillNumber").textContent = String(index + 1).padStart(2, "0") + " / 05";
+
+            // Update skill spotlight
+            if (skillSymbol) {
+                skillSymbol.textContent = skill.symbol;
+            }
+
+            if (skillCategory) {
+                skillCategory.textContent = skill.category;
+            }
+
+            if (skillTitle) {
+                skillTitle.textContent = skill.title;
+            }
+
+            if (skillDescription) {
+                skillDescription.textContent = skill.description;
+            }
+
+            if (skillNote) {
+                skillNote.textContent = skill.note;
+            }
+
+            if (skillNumber) {
+                skillNumber.textContent =
+                    String(index + 1).padStart(2, "0") + " / 05";
+            }
+
+            // Update the skill tags
+            if (skillTags) {
+
+                skillTags.innerHTML = "";
+
+                skill.skills.forEach(function (item) {
+
+                    const tag = document.createElement("span");
+
+                    tag.textContent = item;
+
+                    skillTags.appendChild(tag);
+
+                });
+
+                // Update the displayed tag count
+                const tagCount = document.querySelector(
+                    ".skill-tags-heading span:last-child"
+                );
+
+                if (tagCount) {
+                    tagCount.textContent =
+                        "01 — " + String(skill.skills.length).padStart(2, "0");
+                }
+            }
+
+            // Replay the spotlight entrance animation
+            if (skillContent) {
+                skillContent.style.animation = "none";
+                void skillContent.offsetWidth;
+                skillContent.style.animation = "";
+            }
+
         });
+
     });
+
     // PROJECT FILTERS
     const filterButtons = document.querySelectorAll(".filter-button");
     const projectCards = document.querySelectorAll(".project-card");
@@ -308,4 +414,82 @@ document.addEventListener("DOMContentLoaded", function () {
     // FOOTER YEAR
     const currentYear = document.getElementById("currentYear");
     if (currentYear) currentYear.textContent = new Date().getFullYear();
+});
+
+document.addEventListener("DOMContentLoaded", function () {
+    const viewer = document.getElementById("viewer");
+    const viewerBody = document.getElementById("viewerBody");
+
+    // Show photos and PDFs from the "files" folder
+    function showFiles(list) {
+        viewerBody.innerHTML = "";
+        list.split(",").forEach(function (name) {
+            const path = "files/" + name.trim();
+            const isPdf = path.toLowerCase().endsWith(".pdf");
+            const item = document.createElement(isPdf ? "iframe" : "img");
+            item.src = isPdf ? path + "#toolbar=0&navpanes=0&view=FitH" : path;
+            item.title = item.alt = name;
+            if (!isPdf) item.onerror = function () { item.replaceWith("Not found: " + path + " "); };
+            viewerBody.appendChild(item);
+        });
+        viewer.showModal();
+    }
+
+    // All pop-up buttons
+    document.addEventListener("click", function (e) {
+        const files = e.target.closest("[data-files]");
+        const open = e.target.closest("[data-open]");
+        if (files) showFiles(files.dataset.files);
+        if (open) document.getElementById(open.dataset.open).showModal();
+        if (e.target.closest("[data-close]") || e.target.matches("dialog")) e.target.closest("dialog").close();
+    });
+
+    // Print the real numbers, not 0
+    window.addEventListener("beforeprint", function () {
+        document.querySelectorAll(".counter").forEach(function (c) { c.textContent = c.dataset.target; });
+    });
+
+    // Escape closes the mobile menu
+    document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && document.getElementById("navLinks").classList.contains("open")) {
+            document.getElementById("menuToggle").click();
+        }
+    });
+
+    // Card spotlight
+    document.querySelectorAll(".project-card, .activity-card, .language-card, .skill-display, .explore-card")
+        .forEach(function (card) {
+            card.addEventListener("pointermove", function (e) {
+                const box = card.getBoundingClientRect();
+                card.style.setProperty("--mx", e.clientX - box.left + "px");
+                card.style.setProperty("--my", e.clientY - box.top + "px");
+            });
+        });
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    // Photo tilts towards the mouse
+    const visual = document.querySelector(".hero-visual");
+    const frame = document.querySelector(".profile-frame");
+    visual.addEventListener("pointermove", function (e) {
+        const box = visual.getBoundingClientRect();
+        const x = (e.clientX - box.left) / box.width - 0.5;
+        const y = (e.clientY - box.top) / box.height - 0.5;
+        frame.style.transform = "perspective(800px) rotateY(" + x * 14 + "deg) rotateX(" + -y * 14 + "deg)";
+    });
+    visual.addEventListener("pointerleave", function () { frame.style.transform = ""; });
+
+    // Sparkles on click
+    document.addEventListener("click", function (e) {
+        if (!e.clientX) return;
+        for (let i = 0; i < 6; i++) {
+            const star = document.createElement("span");
+            star.textContent = "✦";
+            star.style.cssText = "position:fixed;pointer-events:none;z-index:2000;color:var(--gold);left:" + e.clientX + "px;top:" + e.clientY + "px";
+            document.body.appendChild(star);
+            const angle = (Math.PI * 2 * i) / 6;
+            star.animate([{ opacity: 1 }, { opacity: 0, transform: "translate(" + Math.cos(angle) * 40 + "px," + Math.sin(angle) * 40 + "px)" }], 600)
+                .onfinish = function () { star.remove(); };
+        }
+    });
 });

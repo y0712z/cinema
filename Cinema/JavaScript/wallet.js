@@ -73,7 +73,7 @@ document.getElementById("login-button")
         let valid = true;
 
         // phone number format
-        if (!/^0\d{9,10}$/.test(phonenumber.value)) {
+        if (!/^01\d{8,9}$/.test(phonenumber.value)) {
             showError(phonenumber, phonenumberError, "Please enter a valid phone number.");
             valid = false;
         }

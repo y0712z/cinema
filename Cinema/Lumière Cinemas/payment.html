@@ -73,11 +73,17 @@
         <!-- Fill personal details and choose payment method -->
          <div id="step-pay">
             <h2>Your details</h2>
-            <label class="field">Full name<input type="text" id="name" placeholder="(Same as Your NRIC Name)"></label>
+            <label class="field">Full name<input type="text" id="name" placeholder="(Same as Your NRIC Name)" autocomplete="name" required></label>
                 <p id="name-error" class="field-error"></p>
-            <label class="field">Phone number<input type="text" id="phone" placeholder="01234567890" maxlength="11"></label>
+
+            <label class="field">Phone number
+                <div class="phonenumber">
+                    <span class="phone-fix">+60</span>
+                    <input type="tel" id="phone" placeholder="1234567890" inputmode="numeric" maxlength="10" pattern="1[0-9]{8,9}" required></label></div>
+                </label>
                 <p id="phone-error" class="field-error"></p>
-            <label class="field">Email (send your e-ticket here)<input type="email" id="email" placeholder="example@gmail.com"></label>
+
+            <label class="field">Email (send your e-ticket here)<input type="email" id="email" placeholder="example@gmail.com" pattern="[^\s@]+@[^\s@]+\.[^\s@]+" autocomplete="email" required></label>
                 <p id="email-error" class="field-error"></p>
 
             <h2>Payment method</h2>

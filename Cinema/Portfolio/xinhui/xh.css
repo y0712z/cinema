@@ -2921,3 +2921,584 @@ body::before {
 .open-project:hover span {
     transform: translateX(5px);
 }
+
+.project-grid { 
+    align-items: start; 
+}
+
+.resources { 
+    display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; 
+}
+
+.resources .view-btn { 
+    display: inline-block; margin-top: 0; 
+}
+
+.resources .view-btn:hover { 
+    background: var(--gold); color: #211d24; 
+}
+
+.timeline-detail .view-btn { 
+    margin-top: 12px; 
+}
+
+/* CONTACT REDESIGN */
+.contact-list {
+    list-style: none;
+    border-bottom: 1px solid var(--line);
+}
+
+.contact-list li {
+    position: relative;
+    display: grid;
+    grid-template-columns: 28px 80px 1fr auto;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 4px;
+    border-top: 1px solid var(--line);
+    transition: padding .25s, background .25s;
+}
+
+.contact-list li:hover {
+    padding-left: 16px;
+    background: linear-gradient(90deg, var(--gold-soft), transparent);
+}
+
+.contact-list i {
+    color: var(--muted);
+    font: italic 13px Fraunces, Georgia, serif;
+}
+
+.contact-list small {
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.contact-list a {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    font: 17px Fraunces, Georgia, serif;
+}
+
+.contact-list b {
+    color: var(--gold);
+    font-weight: 400;
+    transition: transform .25s;
+}
+
+.contact-list li:hover b {
+    transform: translate(4px, -4px);
+}
+
+.contact-list button {
+    border: 0;
+    background: none;
+    color: var(--gold);
+    cursor: pointer;
+    font-size: 11px;
+}
+
+.contact-place {
+    margin-top: 18px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.contact-form h3 {
+    font-size: 26px;
+    font-weight: 400;
+    margin-bottom: 8px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 560px) {
+
+    .contact-list li {
+        grid-template-columns: 1fr auto;
+        gap: 4px 12px;
+    }
+
+    .contact-list i {
+        display: none;
+    }
+
+    .contact-list small {
+        grid-column: 1 / -1;
+    }
+}
+
+/* =================================
+   WRITING CARDS: EDITORIAL
+================================= */
+
+.writing .more-grid {
+    counter-reset: piece;
+    gap: 24px;
+}
+
+.writing .sticker {
+    display: none;
+}
+
+.writing .more-card {
+    counter-increment: piece;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-height: 270px;
+    padding: 34px 32px 28px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: linear-gradient(160deg, var(--surface2), var(--bg) 70%);
+    transition: transform .35s, border-color .35s, box-shadow .35s;
+}
+
+/* LARGE FADED PAGE NUMBER */
+.writing .more-card::after {
+    content: "0" counter(piece);
+    position: absolute;
+    top: 6px;
+    right: 20px;
+    color: var(--gold);
+    opacity: .16;
+    font: italic 90px/1 Fraunces, Georgia, serif;
+}
+
+/* GOLD LINE THAT DRAWS ACROSS ON HOVER */
+.writing .more-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 56px;
+    height: 3px;
+    background: var(--gold);
+    transition: width .45s;
+}
+
+.writing .more-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--gold);
+    box-shadow: 0 22px 45px var(--shadow);
+}
+
+.writing .more-card:hover::before {
+    width: 100%;
+}
+
+.writing .more-card small {
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.writing .more-card h3 {
+    margin: 38px 0 10px;
+    font-size: 27px;
+    font-weight: 400;
+    line-height: 1.5;
+    margin-bottom: 28px; 
+}
+
+.writing .more-card p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 24px;
+    line-height: 2;
+}
+
+.writing .more-card .view-btn {
+    width: 100%;
+    margin-top: auto;
+    padding: 14px 0 0;
+    text-align: left;
+    border: 0;
+    border-top: 1px solid var(--line);
+    border-radius: 0;
+}
+
+.writing .more-card .view-btn::after {
+    content: "↗";
+    float: right;
+}
+
+/* =================================
+   EXPERIENCES: PHOTOS ON ALTERNATING SIDES
+================================= */
+
+.xp-list {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+.xp {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    align-items: center;
+    padding: 38px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--bg);
+}
+
+.xp:nth-child(even) .xp-text {
+    order: 2;
+}
+
+.xp h3 {
+    font-size: 30px;
+    font-weight: 400;
+    margin-bottom: 8px;
+}
+
+.xp small {
+    color: var(--gold);
+}
+
+.xp-text p:not(.eyebrow) {
+    color: var(--muted);
+    font-size: 14px;
+    margin: 10px 0;
+}
+
+.xp-photos {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 14px;
+}
+
+.xp-photos figure {
+    position: relative;
+    height: 280px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: var(--surface2);
+}
+
+.xp-photos figure:nth-child(2) {
+    height: 220px;
+    align-self: end;
+}
+
+.xp-photos figure::before {
+    content: attr(data-label);
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 10px;
+    color: var(--muted);
+    font-size: 11px;
+    text-align: center;
+}
+
+.xp-photos img {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    cursor: pointer;
+    transition: transform .6s;
+}
+
+.xp-photos img:hover {
+    transform: scale(1.06);
+}
+
+/* =================================
+   EDUCATION: ALTERNATING TIMELINE
+================================= */
+
+#education .timeline {
+    display: block;
+    position: relative;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+#education .timeline::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 2px;
+    background: linear-gradient(transparent, var(--gold) 12%, #9d8cff 88%, transparent);
+}
+
+#education .timeline-item {
+    display: grid;
+    grid-template-columns: 1fr 70px 1fr;
+    grid-template-areas: "date dot info";
+    gap: 0;
+    align-items: center;
+    padding: 26px 0;
+}
+
+#education .timeline-item::after {
+    display: none;
+}
+
+#education .timeline-item:nth-child(even) {
+    grid-template-areas: "info dot date";
+}
+
+
+/* TIMELINE DATE */
+
+#education .timeline-date {
+    grid-area: date;
+    text-align: right;
+    font: italic clamp(20px, 2vw, 26px) Fraunces, Georgia, serif;
+    letter-spacing: 0;
+}
+
+#education .timeline-item:nth-child(even) .timeline-date {
+    text-align: left;
+}
+
+
+/* TIMELINE MARKER */
+
+#education .timeline-marker {
+    grid-area: dot;
+    justify-self: center;
+    width: 22px;
+    height: 22px;
+    margin: 0;
+    border: 2px solid var(--gold);
+    transform: rotate(45deg);
+    border-radius: 3px;
+    background: var(--surface);
+    box-shadow: 0 0 0 7px var(--gold-soft);
+    transition: transform .4s, background .4s;
+}
+
+#education .timeline-item:hover .timeline-marker {
+    transform: rotate(225deg) scale(1.15);
+    background: var(--gold);
+}
+
+
+/* TIMELINE CONTENT */
+
+#education .timeline-content {
+    grid-area: info;
+    position: relative;
+    padding: 20px 24px;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    transition: border-color .3s, background .3s;
+}
+
+/* CONNECTOR FROM THE LINE TO THE TEXT */
+
+#education .timeline-content::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: 100%;
+    width: 24px;
+    height: 1px;
+    background: var(--gold);
+}
+
+#education .timeline-item:nth-child(even) .timeline-content::before {
+    right: auto;
+    left: 100%;
+}
+
+#education .timeline-item:hover .timeline-content {
+    border-color: var(--gold);
+    background: linear-gradient(var(--gold-soft), transparent);
+}
+
+
+/* =================================
+   RESPONSIVE TIMELINE
+================================= */
+
+@media (max-width: 700px) {
+
+    #education .timeline::before {
+        left: 14px;
+    }
+
+    #education .timeline-item,
+    #education .timeline-item:nth-child(even) {
+        grid-template-columns: 30px 1fr;
+        grid-template-areas:
+            "dot date"
+            ". info";
+        column-gap: 16px;
+    }
+
+    #education .timeline-item .timeline-date {
+        text-align: left;
+    }
+
+    #education .timeline-content::before {
+        display: none;
+    }
+}
+
+/* =================================
+   DESKTOP NAV: FLOATING BAR
+================================= */
+
+@media (min-width: 1151px) {
+
+    .site-header {
+        background: transparent;
+        border: 0;
+        backdrop-filter: none;
+        padding: 12px 16px 0;
+    }
+
+    .navbar {
+        min-height: 60px;
+        padding: 0 14px;
+        gap: 14px;
+        border: 1px solid var(--line);
+        border-radius: 60px;
+        background: var(--header);
+        backdrop-filter: blur(18px);
+        box-shadow: 0 12px 30px var(--shadow);
+    }
+
+    .logo {
+        margin: 0;
+        padding: 0 14px;
+        border-left: 1px solid var(--line);
+        border-right: 1px solid var(--line);
+        font-size: 24px;
+    }
+
+    .nav-links {
+        margin: 0 auto;
+        gap: 2px;
+    }
+
+    .nav-link {
+        position: relative;
+        padding: 7px 8px;
+        font-size: 12px;
+        border-radius: 30px;
+        transition: color .25s, background .25s;
+    }
+
+    .nav-link:hover {
+        background: var(--gold-soft);
+    }
+
+    .nav-link.active {
+        background: var(--gold);
+        color: #211d24;
+        font-weight: 700;
+    }
+}
+
+
+/* =================================
+   RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 800px) {
+
+    .xp,
+    #education .timeline {
+        grid-template-columns: 1fr;
+    }
+
+    .xp {
+        padding: 22px;
+        gap: 22px;
+    }
+
+    .xp:nth-child(even) .xp-text {
+        order: 0;
+    }
+
+    .xp-photos figure {
+        height: 200px;
+    }
+
+    .xp-photos figure:nth-child(2) {
+        height: 160px;
+    }
+}
+
+/* =================================
+   CURRENT DEGREE HIGHLIGHT
+================================= */
+
+#education .current .timeline-content {
+    border: 1px solid transparent;
+    border-radius: 14px;
+    background: linear-gradient(var(--bg), var(--bg)) padding-box,
+                linear-gradient(120deg, var(--gold), #9d8cff) border-box;
+    box-shadow: 0 0 35px var(--gold-soft);
+}
+
+#education .current .timeline-marker {
+    background: var(--gold);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 var(--gold);
+    }
+
+    100% {
+        box-shadow: 0 0 0 18px transparent;
+    }
+}
+
+
+/* CURRENT STATUS BADGE */
+
+.now-badge {
+    display: inline-block;
+    margin-bottom: 12px;
+    padding: 4px 12px;
+    border-radius: 30px;
+    background: var(--gold);
+    color: #211d24;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+
+/* TIMELINE VIEW BUTTON */
+
+.timeline-detail a.view-btn {
+    display: inline-block;
+}
+
+/*pdf viewer*/
+#viewer { 
+    width: min(900px, 96vw); 
+    max-height: 96vh; 
+}
+
+#viewer iframe { 
+    height: 82vh; 
+}
+
+.ocean-pop video {
+    display: block;
+    width: 100%;
+    max-height: 500px;
+    object-fit: contain;
+    border-radius: 12px;
+    background: #000;
+}

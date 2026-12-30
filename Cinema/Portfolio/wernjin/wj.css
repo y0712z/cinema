@@ -1389,13 +1389,26 @@ h2::before {
     animation: float 6s ease-in-out infinite;
 }
 
-/* Sections fade in as you scroll down to them. This is CSS only.
-   Browsers that do not support it simply show the sections normally. */
-@supports (animation-timeline: view()) {
-    .section {
-        animation: rise linear both;
-        animation-timeline: view();
-        animation-range: entry 0% entry 35%;
+/* Boxes appear as you scroll to them (classes are added by wj.js) */
+.reveal {
+    opacity: 0;
+}
+
+.reveal.visible {
+    opacity: 1;
+    animation: appear 0.6s ease backwards;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        translate: 0 30px;
+    }
+}
+
+@media print {
+    .reveal {
+        opacity: 1 !important;
     }
 }
 

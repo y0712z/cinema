@@ -163,3 +163,29 @@ form.addEventListener("submit", function(event) {
 
 });
 
+/* reveal boxes on scroll */
+var reveal_items = document.querySelectorAll(
+    ".section h2, .intro, .bio, .facts, .journey > li, .skills-grid, .project, " +
+    ".bubble, .awards li, .experience-text, .slideshow, .doc, .contact-info, .contact-form"
+);
+
+if (!less_motion && "IntersectionObserver" in window) {
+    var observer = new IntersectionObserver(function(entries) {
+        var order = 0;
+
+        entries.forEach(function(entry) {
+            if (entry.isIntersecting) {
+                /* boxes that arrive together appear one after another */
+                entry.target.style.animationDelay = (order * 0.1) + "s";
+                entry.target.classList.add("visible");
+                observer.unobserve(entry.target);
+                order++;
+            }
+        });
+    }, { threshold: 0.15 });
+
+    reveal_items.forEach(function(item) {
+        item.classList.add("reveal");
+        observer.observe(item);
+    });
+}

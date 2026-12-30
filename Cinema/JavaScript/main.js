@@ -14,7 +14,6 @@ if (menuToggle && sidebar) {
     });
 }
 
-
 // 2. Switch between dark and light mode
 document.addEventListener("DOMContentLoaded", function () {
     document.querySelectorAll(".theme-toggle").forEach(function (btn) {
@@ -27,18 +26,24 @@ document.addEventListener("DOMContentLoaded", function () {
 
             document.documentElement.dataset.theme = next;
 
-            // Save the selected theme for other pages
+            // Save the selected theme
             localStorage.setItem("theme", next);
         });
     });
 });
 
-// Check if the user previously selected light mode
-// If yes, apply it to the current page
-if (localStorage.getItem("theme") == "light") {
-    document.documentElement.setAttribute("data-theme", "light");
+// Load previously selected theme
+if (localStorage.getItem("theme")) {
+    document.documentElement.dataset.theme =
+        localStorage.getItem("theme");
 }
 
+// Listen for theme changes from other pages
+window.addEventListener("storage", function (event) {
+    if (event.key === "theme") {
+        document.documentElement.dataset.theme = event.newValue;
+    }
+});
 
 // 3. Display custom popup box
 function showPopup(title, message, icon, iconClass = "", movie_name = "") {

@@ -281,7 +281,7 @@ function checkStep2() {
         showError("password", "Add at least one lowercase letter");
         allGood = false;
     }
-
+    
     //make sure password both match
     if (confirm !== password || confirm === "") {
         showError("confirm", "Passwords do not match");
@@ -290,6 +290,7 @@ function checkStep2() {
 
     return allGood;
 }
+
 
 //check step 3 (username and dob and terms)
 //work out age from dob (minimum 13yo)

@@ -167,6 +167,100 @@ main h1 {
     background-repeat: no-repeat;
 }
 
+/* Food item background images */
+
+.item[data-name="Combo 1"] .photo {
+    background-image: url("../Images/Food and Drinks/Combo1.png");
+}
+
+.item[data-name="Combo 2"] .photo {
+    background-image: url("../Images/Food and Drinks/Combo2.png");
+}
+
+.item[data-name="Combo 3"] .photo {
+    background-image: url("../Images/Food and Drinks/Combo3.png");
+}
+
+.item[data-name="Combo 4"] .photo {
+    background-image: url("../Images/Food and Drinks/Combo4.png");
+}
+
+.item[data-name="Combo 5"] .photo {
+    background-image: url("../Images/Food and Drinks/Combo5.png");
+}
+
+.item[data-name="Family Combo 1"] .photo {
+    background-image: url("../Images/Food and Drinks/FamilyCombo1.png");
+}
+
+.item[data-name="Family Combo 2"] .photo {
+    background-image: url("../Images/Food and Drinks/FamilyCombo2.png");
+}
+
+.item[data-name="Large Popcorn"] .photo {
+    background-image: url("../Images/Food and Drinks/PopcornLarge.png");
+}
+
+.item[data-name="Medium Popcorn"] .photo {
+    background-image: url("../Images/Food and Drinks/PopcornMedium.png");
+}
+
+.item[data-name="Mixed Popcorn"] .photo {
+    background-image: url("../Images/Food and Drinks/PopcornMixed.png");
+}
+
+.item[data-name="nugget set"] .photo {
+    background-image: url("../Images/Food and Drinks/NuggetSet.png");
+}
+
+.item[data-name="nugget"] .photo {
+    background-image: url("../Images/Food and Drinks/Nugget.png");
+}
+
+.item[data-name="nachos"] .photo {
+    background-image: url("../Images/Food and Drinks/Nachos.png");
+}
+
+.item[data-name="fries"] .photo {
+    background-image: url("../Images/Food and Drinks/Fries.png");
+}
+
+.item[data-name="Iced Coke"] .photo {
+    background-image: url("../Images/Food and Drinks/CocaCola.png");
+}
+
+.item[data-name="Iced Fanta"] .photo {
+    background-image: url("../Images/Food and Drinks/Fanta.png");
+}
+
+.item[data-name="Iced A&W"] .photo {
+    background-image: url("../Images/Food and Drinks/AW.png");
+}
+
+.item[data-name="Iced Sprite"] .photo {
+    background-image: url("../Images/Food and Drinks/Sprite.png");
+}
+
+.item[data-name="Iced Coffee"] .photo {
+    background-image: url("../Images/Food and Drinks/Coffee.png");
+}
+
+.item[data-name="Iced Teh"] .photo {
+    background-image: url("../Images/Food and Drinks/Teh.png");
+}
+
+.item[data-name="Iced Lemon tea"] .photo {
+    background-image: url("../Images/Food and Drinks/Lemontea.png");
+}
+
+.item[data-name="Iced Milo"] .photo {
+    background-image: url("../Images/Food and Drinks/Milo.png");
+}
+
+.item[data-name="Mineral Water"] .photo {
+    background-image: url("../Images/Food and Drinks/MineralWater.png");
+}
+
 /* option box */
 .option {
     display:block;

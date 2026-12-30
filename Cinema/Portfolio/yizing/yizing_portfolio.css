@@ -28,9 +28,6 @@
 
 /* =========================================================
    01. DESIGN TOKENS
-   Every colour, font, spacing step, radius, shadow and speed
-   used in this file comes from here, so the whole look of the
-   page can be changed in one place.
    ========================================================= */
 :root {
     /* ----- Colours (dark theme is the default) ----- */
@@ -768,6 +765,87 @@ a:hover {
     font-size: var(--fs_xl);
 }
 
+/* ----- Cinema decorations around the poster ----- */
+.poster_stage {
+    position: relative;
+    justify-self: center;
+    width: min(100%, 460px);
+    padding: 40px 0 30px;
+}
+
+.poster_stage .poster { z-index: 1; width: 66%; margin: 0 auto; }
+
+.deco { position: absolute; pointer-events: none; }
+
+/* behind the photo */
+.beam {
+    top: 6%;
+    right: 0;
+    width: 70%;
+    height: 80%;
+    background: linear-gradient(to bottom left, rgba(255, 214, 120, 0.55), transparent 70%);
+    clip-path: polygon(92% 0, 100% 8%, 50% 100%, 0 70%);
+    filter: blur(6px);
+    animation: beam_glow 4s ease-in-out infinite;
+}
+
+.floor_glow {
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 70px;
+    background: radial-gradient(closest-side, rgba(255, 196, 80, 0.75), transparent);
+}
+
+.lamp    { top: -10px; right: -10px; width: 19%; }
+.reel    { left: 2%; top: 30%; width: 38%; animation: reel_spin 14s linear infinite; }
+.film    { left: 0; bottom: 12%; width: 100%; }
+.spark_1 { left: 12%; top: 16%; width: 9%; }
+.spark_2 { left: 5%; top: 27%; width: 5%; animation-delay: -1s !important; }
+.spark_1, .spark_2 { animation: twinkle 2s ease-in-out infinite; }
+
+/* in front of the photo */
+.clapper { 
+    z-index: 2; 
+    left: -4%; 
+    bottom: 5%; 
+    width: 31%; 
+    transform: rotate(-8deg);
+    transform-origin: center bottom;
+    animation: clapper_bob 4s ease-in-out infinite;
+}
+
+.popcorn {
+    z-index: 2;
+    right: 3%;
+    bottom: 5%;
+    width: 24%;
+    transform: rotate(8deg);
+    transform-origin: center bottom;
+    animation: popcorn_bob 4s ease-in-out infinite;
+}
+
+/* Fade in the entire cinema poster stage */
+.poster_stage {
+    animation: stage_fade_in 1.2s ease-out 0.3s both;
+}
+
+@keyframes stage_fade_in {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes reel_spin   { to { transform: rotate(360deg); } }
+@keyframes twinkle     { 50% { opacity: 0.3; transform: scale(0.6); } }
+@keyframes popcorn_bob { 50% { transform: rotate(8deg) translateY(-8px); } }
+@keyframes beam_glow   { 50% { opacity: 0.6; } }
+@keyframes clapper_bob { 50% { transform: rotate(-8deg) translateY(-8px); } }
+
 /* ----- "Scroll" hint at the bottom of the hero (added by portfolio.js) ----- */
 .scroll_cue {
     position: absolute;
@@ -828,7 +906,7 @@ a:hover {
 .marquee_track {
     display: flex;
     width: max-content;
-    animation: marquee 40s linear infinite;
+    animation: marquee 60s linear infinite;
 }
 
 .marquee:hover .marquee_track {
@@ -981,139 +1059,309 @@ a:hover {
     margin: 0;
 }
 
-
-/* =========================================================
-   08. SKILLS (CSS-only progress bars and rings)
-   The percentage of each bar or ring comes from a helper class
-   such as .pct_85 (see section 17).
-   ========================================================= */
-.skills_grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: var(--gap);
+.edu_icon {
+    position: absolute;
+    top: var(--space_5);
+    right: var(--space_5);
+    font-size: 30px;
+    transition: transform var(--speed) var(--ease);
 }
 
-.skill_card {
-    min-width: 0;
-    padding: var(--space_6);
-    background: var(--surface);
-    border: 1px solid var(--line);
+.tl_item:hover .edu_icon { transform: rotate(-10deg) scale(1.25); }
+
+.edu_now {
+    margin-left: var(--space_2);
+    padding: 2px var(--space_3);
+    border: 1px solid var(--teal);
+    border-radius: var(--radius_pill);
+    font-size: var(--fs_xs);
+    font-weight: 700;
+    animation: glow 2s ease-in-out infinite;
+}
+
+@keyframes glow { 50% { box-shadow: 0 0 12px var(--teal); } }
+
+.edu_tags { margin-top: var(--space_3); }
+
+/* line icons */
+.line_icon {
+    width: 1em;
+    height: 1em;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vertical-align: -0.1em;
+}
+.edu_icon { color: var(--gold_text); }
+
+/* =========================================================
+   08. SKILLS (CSS only)
+   A hidden radio button remembers which item is selected.
+   ========================================================= */
+
+/* hide the radio circles, but keep them usable by keyboard */
+.skill_radio { position: absolute; opacity: 0; pointer-events: none; }
+
+/* ----- Category buttons ----- */
+.filters .chip { display: inline-flex; align-items: center; }
+
+#cat_code:checked ~ .filters [for="cat_code"],
+#cat_tools:checked ~ .filters [for="cat_tools"],
+#cat_people:checked ~ .filters [for="cat_people"] {
+    background: var(--gold);
+    color: var(--ink);
+    border-color: var(--gold);
+}
+
+#cat_code:focus-visible ~ .filters [for="cat_code"],
+#cat_tools:focus-visible ~ .filters [for="cat_tools"],
+#cat_people:focus-visible ~ .filters [for="cat_people"],
+.skill_radio:focus-visible + .skill_item {
+    outline: 3px solid var(--gold);
+}
+
+/* ----- Show only the selected category ----- */
+.skill_group { display: none; }
+
+#cat_code:checked ~ .group_code,
+#cat_tools:checked ~ .group_tools,
+#cat_people:checked ~ .group_people {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+    grid-template-rows: repeat(6, auto) 1fr;
+    align-items: start;
+}
+
+/* ----- Show only the selected skill's screen ----- */
+.skill_radio:checked + .skill_item + .skill_stage { display: block; }
+
+/* ----- Skill list ----- */
+.skill_item {
+    grid-column: 1;
+    display: grid;
+    grid-template-columns: 28px 36px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--space_3);
+    min-height: 66px;
+    padding: var(--space_3) var(--space_4);
+    color: var(--muted);
+    border-left: 3px solid transparent;
+    border-bottom: 1px solid var(--line);
+    font-size: var(--fs_lg);
+    cursor: pointer;
+    transition: background-color 0.2s, padding 0.2s;
+}
+
+.skill_item:hover { color: var(--text); padding-left: var(--space_6); }
+
+.skill_radio:checked + .skill_item {
+    color: var(--text);
+    background: color-mix(in srgb, var(--accent) 12%, transparent);
+    border-left-color: var(--accent);
+    font-weight: 700;
+}
+
+.skill_item > span:first-child,
+.skill_pct {
+    color: color-mix(in srgb, var(--accent) 70%, var(--text));
+    font-size: var(--fs_sm);
+}
+
+/* ----- One colour for each position ----- */
+.c1 { --accent: var(--gold); }
+.c2 { --accent: var(--teal); }
+.c3 { --accent: #9D8FE0; }
+.c4 { --accent: #E0776F; }
+.c5 { --accent: #6EA8DC; }
+.c6 { --accent: #D97AA6; }
+
+/* ----- Icons -----
+   Each .i_ class holds one drawing. It is used as a mask (a stencil),
+   so the icon takes the accent colour. */
+.skill_icon,
+.stage_icon {
+    display: grid;
+    place-items: center;
+    color: color-mix(in srgb, var(--accent) 70%, var(--text));
+    background: color-mix(in srgb, var(--accent) 12%, transparent);
+    border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+    border-radius: var(--radius_xs);
+}
+
+.skill_icon::before,
+.stage_icon::before {
+    content: "";
+    width: 20px;
+    height: 20px;
+    background: currentColor;
+    -webkit-mask: var(--icon) center / contain no-repeat;
+    mask: var(--icon) center / contain no-repeat;
+}
+
+.skill_icon { width: 36px; height: 36px; }
+
+.stage_icon {
+    width: 84px;
+    height: 84px;
+    margin: var(--space_3) 0;
     border-radius: var(--radius);
 }
 
-.skill_card h3 {
-    margin: 0 0 var(--space_5);
-    font-size: var(--fs_xl);
-}
+.stage_icon::before { width: 44px; height: 44px; }
 
-/* ----- Horizontal progress bars ----- */
-.bars {
-    display: grid;
-    gap: var(--space_4);
-    margin: 0;
-    padding: 0;
-    list-style: none;
-}
+.i_html { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16'/%3E%3C/svg%3E"); }
+.i_css { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3a9 9 0 1 0 0 18c2 0 2-1.500 1.500-2.500S13 16 15 16h3c2 0 3-1.500 3-4a9 9 0 0 0-9-9z'/%3E%3Cpath d='M7.5 11h.01M10 7h.01M15 7.500h.01'/%3E%3C/svg%3E"); }
+.i_javascript { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 3H7a2 2 0 0 0-2 2v5l-2 2 2 2v5a2 2 0 0 0 2 2h1M16 3h1a2 2 0 0 1 2 2v5l2 2-2 2v5a2 2 0 0 1-2 2h-1'/%3E%3C/svg%3E"); }
+.i_python { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 9V5a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-4a2 2 0 0 0-2 2v5a2 2 0 0 0 2 2h3a2 2 0 0 0 2-2v-4M9 9h4M9 9H5a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2h3M16 9h3a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2h-8'/%3E%3C/svg%3E"); }
+.i_java { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 10h12v5a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5zM17 11h1a3 3 0 0 1 0 6h-1.500M8 3v3M11 3v3M14 3v3'/%3E%3C/svg%3E"); }
+.i_sql { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cellipse cx='12' cy='5' rx='8' ry='3'/%3E%3Cpath d='M4 5v14c0 1.700 3.600 3 8 3s8-1.300 8-3V5M4 12c0 1.700 3.600 3 8 3s8-1.300 8-3'/%3E%3C/svg%3E"); }
+.i_vs_code { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='16' rx='2'/%3E%3Cpath d='M7 9l3 3-3 3M13 15h4'/%3E%3C/svg%3E"); }
+.i_git_and_github { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='6' cy='5' r='2'/%3E%3Ccircle cx='6' cy='19' r='2'/%3E%3Ccircle cx='18' cy='8' r='2'/%3E%3Cpath d='M6 7v10M18 10c0 5-7 3-11 6'/%3E%3C/svg%3E"); }
+.i_power_bi { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 21v-7h4v7M10 21V9h4v12M16 21V3h4v18M3 21h18'/%3E%3C/svg%3E"); }
+.i_microsoft_access { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='16' rx='2'/%3E%3Cpath d='M3 10h18M3 15h18M9 10v10'/%3E%3C/svg%3E"); }
+.i_canva { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20l4-1L20 7a2.800 2.800 0 0 0-4-4L4 15zM14 5l5 5'/%3E%3C/svg%3E"); }
+.i_teamwork { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='9' cy='8' r='3'/%3E%3Cpath d='M3 20a6 6 0 0 1 12 0M16 5a3 3 0 0 1 0 6M18 14a6 6 0 0 1 3 6'/%3E%3C/svg%3E"); }
+.i_communication { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 12a8 8 0 0 1-12 7l-5 2 1.500-4.500A8 8 0 1 1 21 12zM8 12h.01M12 12h.01M16 12h.01'/%3E%3C/svg%3E"); }
+.i_problem_solving { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.500c1 1 1 1.500 1 2.500h6c0-1 0-1.500 1-2.500A6 6 0 0 0 12 3z'/%3E%3C/svg%3E"); }
+.i_team_leadership { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 22V3M5 4h12l-2 4 2 4H5'/%3E%3C/svg%3E"); }
+.i_presentation_skills { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 4h18M5 4v11h14V4M12 15v3M8 21l4-3 4 3M9 11l2-2 2 1 3-3'/%3E%3C/svg%3E"); }
+.i_research_and_report_writing { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h5M14 3l4 4v3M14 3v4h4M8 9h3M8 13h3'/%3E%3Ccircle cx='16' cy='16' r='3'/%3E%3Cpath d='M18.500 18.500L21 21'/%3E%3C/svg%3E"); }
 
-/* each bar starts a little later than the one above (--i) */
-.bars li:nth-child(2) { --i: 1; }
-.bars li:nth-child(3) { --i: 2; }
-.bars li:nth-child(4) { --i: 3; }
-.bars li:nth-child(5) { --i: 4; }
-.bars li:nth-child(6) { --i: 5; }
-
-.bar_head {
-    display: flex;
-    justify-content: space-between;
-    margin-bottom: 6px;
-    font-size: var(--fs_sm);
-    font-weight: 600;
-}
-
-.bar_head span:last-child {
-    color: var(--gold_text);
-}
-
-.bar {
-    height: var(--space_3);
+/* ----- Spotlight screen ----- */
+.skill_stage {
+    display: none;                /* hidden until its skill is selected */
+    grid-column: 2;
+    grid-row: 1 / span 7;
+    margin-left: var(--gap);
     overflow: hidden;
-    border-radius: var(--radius_pill);
-    background: var(--line);
+    background:
+        radial-gradient(ellipse 80% 65% at 50% 0%, color-mix(in srgb, var(--accent) 24%, transparent), transparent),
+        var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius_lg);
+    box-shadow: var(--shadow_md);
 }
 
-.bar_fill {
+.stage_film {
+    height: 24px;
+    background:
+        repeating-linear-gradient(90deg, var(--accent) 0 14px, transparent 14px 28px) center / 100% 9px no-repeat,
+        var(--film);
+}
+
+.stage_body { padding: clamp(var(--space_5), 4vw, 40px); }
+.stage_label { margin: 0; color: var(--muted); font-size: var(--fs_sm); }
+
+.skill_icon,
+.stage_icon {
+    display: grid;
+    place-items: center;
+    color: color-mix(in srgb, var(--accent) 70%, var(--text));
+    background: color-mix(in srgb, var(--accent) 12%, transparent);
+    border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+    border-radius: var(--radius_xs);
+}
+
+.skill_icon { width: 36px; height: 36px; }
+.skill_icon svg { width: 20px; height: 20px; }
+
+.stage_icon {
+    width: 84px;
+    height: 84px;
+    margin: var(--space_3) 0;
+    border-radius: var(--radius);
+}
+
+.stage_icon svg { width: 44px; height: 44px; }
+
+.stage_name {
+    margin: var(--space_1) 0 var(--space_3);
+    font-family: var(--font_display);
+    font-size: clamp(28px, 4vw, 40px);
+    line-height: 1.2;
+}
+
+.stage_desc { min-height: 3.2em; margin: 0; color: var(--muted); }
+
+.stage_score {
+    display: flex;
+    align-items: baseline;
+    margin: var(--space_5) 0 var(--space_3);
+    color: color-mix(in srgb, var(--accent) 70%, var(--text));
+    font-family: var(--font_display);
+}
+
+.stage_score b { font-size: clamp(64px, 9vw, 104px); line-height: 1; }
+.stage_score i { font-size: 32px; font-style: normal; }
+.stage_score span {
+    margin-left: auto;
+    font-family: var(--font_body);
+    font-weight: 700;
+}
+
+/* ----- Film-frame progress bar ----- */
+.stage_bar {
+    position: relative;
+    height: 26px;
+    padding: 4px;
+    background: var(--film);
+    border-radius: var(--radius_xs);
+}
+
+.stage_fill {
     display: block;
     width: calc(var(--level) * 1%);
     height: 100%;
-    border-radius: inherit;
-    background: linear-gradient(90deg, var(--rose), var(--gold));
+    border-radius: 3px;
+    background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 45%, var(--film)), var(--accent));
+    box-shadow: 0 0 18px color-mix(in srgb, var(--accent) 60%, transparent);
     transform-origin: left;
-    animation: bar_grow 1.4s var(--ease) both;
-    animation-delay: calc(var(--i, 0) * 150ms);
+    animation: bar_grow 0.9s var(--ease);   /* fills up when shown */
 }
 
-/* browsers that support it fill the bars as they scroll into view */
-@supports (animation-timeline: view()) {
-    .bar_fill {
-        animation: bar_grow linear both;
-        animation-timeline: view();
-        animation-range: entry 10% entry 80%;
-    }
+/* dividers that split the bar into 20 frames */
+.stage_bar::after {
+    content: "";
+    position: absolute;
+    inset: 4px;
+    background: repeating-linear-gradient(90deg, transparent 0 calc(5% - 3px), var(--film) calc(5% - 3px) 5%);
 }
 
-/* ----- Circular rings (conic-gradient) ----- */
-.rings {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 16px 8px;
-    width: 100%;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    text-align: center;
-}
-
-.rings li {
+.stage_scale {
     display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 10px;
-    min-width: 0;
-    font-size: 13px;
-    font-weight: 600;
+    justify-content: space-between;
+    margin-top: var(--space_2);
+    color: var(--muted);
+    font-size: var(--fs_xs);
 }
 
-.ring {
-    --p: var(--level);
-
-    display: grid;
-    place-items: center;
-
-    width: clamp(54px, 6vw, 84px);
-    max-width: 100%;
-    aspect-ratio: 1;
-
-    border-radius: 50%;
-
-    background:
-        radial-gradient(
-            closest-side,
-            var(--surface) 76%,
-            transparent 78%
-        ),
-        conic-gradient(
-            var(--gold) calc(var(--p) * 1%),
-            var(--line) 0
-        );
-
-    animation: ring_fill 1.6s var(--ease) both;
+/* ----- Smaller spotlight box ----- */
+.stage_body {
+    padding: var(--space_5) var(--space_6);
 }
 
-.ring b {
-    color: var(--gold_text);
-    font-size: clamp(12px, 1.3vw, 16px);
+.stage_name {
+    margin: 0 0 var(--space_2);
+    font-size: clamp(24px, 3vw, 32px);
 }
 
+.stage_desc {
+    min-height: 0;
+}
+
+.stage_score {
+    margin: var(--space_4) 0 var(--space_2);
+}
+
+.stage_score b {
+    font-size: 64px;
+}
+
+.stage_score i {
+    font-size: 24px;
+}
 
 /* =========================================================
    09. LANGUAGES (cinema tickets)
@@ -1260,6 +1508,68 @@ a:hover {
     animation: subtitle_in 0.45s var(--ease);
 }
 
+/* one colour and one corner word for each card */
+.lang_grid .ticket:nth-child(1) { --c: var(--gold); --tag: "母语"; --delay: 0s; }
+.lang_grid .ticket:nth-child(2) { --c: var(--teal); --tag: "EN";   --delay: -1.5s; }
+.lang_grid .ticket:nth-child(3) { --c: var(--ribbon_purple); --tag: "BM";   --delay: -3s; }
+.lang_grid .ticket:nth-child(4) { --c: var(--ribbon_red); --tag: "福建"; --delay: -4.5s; }
+
+/* light travelling around the box (same idea as the LinkedIn card) */
+.lang_grid .ticket::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    padding: 2px;                 /* thickness of the light */
+    border-radius: inherit;
+    background: conic-gradient(from var(--angle), transparent 0 55%, var(--c) 80%, transparent);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    animation: ring_spin 7s linear var(--delay) infinite;
+}
+
+/* soft colour glow at the top of each card */
+.lang_grid .ticket_main {
+    position: relative;
+    background: radial-gradient(circle at 100% 0, color-mix(in srgb, var(--c) 22%, transparent), transparent 60%);
+}
+
+/* corner word */
+.lang_grid .ticket_main::after {
+    content: var(--tag);
+    position: absolute;
+    top: 24px;
+    right: 26px;
+    color: var(--c);
+    font-family: var(--font_display);
+    font-size: 22px;
+}
+
+/* coloured text and dots */
+.lang_grid .ticket_level { color: color-mix(in srgb, var(--c) 75%, var(--text)); }
+.lang_grid .dots i { border-color: var(--c); }
+.lang_grid .dots i.on { background: var(--c); }
+
+/* dots pop in one by one */
+.js .in_view .lang_grid .dots i { animation: dot_in 0.4s var(--ease) backwards; }
+.js .in_view .lang_grid .dots i:nth-child(2) { animation-delay: 0.1s; }
+.js .in_view .lang_grid .dots i:nth-child(3) { animation-delay: 0.2s; }
+.js .in_view .lang_grid .dots i:nth-child(4) { animation-delay: 0.3s; }
+.js .in_view .lang_grid .dots i:nth-child(5) { animation-delay: 0.4s; }
+
+/* subtitle button uses the card colour */
+.lang_grid .subtitle_btn:hover { border-color: var(--c); }
+.lang_grid .subtitle_btn[aria-pressed="true"] { background: var(--c); border-color: var(--c); }
+
+/* lift and glow on hover */
+.lang_grid .ticket { transition: transform 0.3s var(--ease), box-shadow 0.3s; }
+.lang_grid .ticket:hover {
+    transform: translateY(-6px);
+    border-color: var(--c);
+    box-shadow: 0 14px 34px color-mix(in srgb, var(--c) 28%, transparent);
+}
 
 /* =========================================================
    10. COMING SOON (what I am learning next)
@@ -1316,6 +1626,39 @@ a:hover {
     animation: bar_grow 1.2s var(--ease) both;
 }
 
+/* ----- Progress ring above the title ----- */
+.soon_ring {
+    --p: var(--level);
+    position: relative;
+    display: grid;
+    place-items: center;
+    align-self: center;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background:
+        radial-gradient(closest-side, var(--surface) 80%, transparent 82%),
+        conic-gradient(var(--teal) calc(var(--p) * 1%), var(--line) 0);
+}
+
+.soon_ring::before {
+    content: "";
+    position: absolute;
+    inset: 12px;
+    border-radius: 50%;
+    background: conic-gradient(transparent 70%, color-mix(in srgb, var(--teal) 40%, transparent));
+    animation: soon_sweep 4s linear infinite;
+}
+
+.soon_ring b {
+    position: relative;
+    font-family: var(--font_display);
+    font-size: 24px;
+}
+
+.js .in_view .soon_ring { animation: ring_fill 1.6s var(--ease); }
+
+@keyframes soon_sweep { to { transform: rotate(360deg); } }
 
 /* =========================================================
    11. PROJECTS (Grid + filter chips)
@@ -1490,6 +1833,78 @@ a:hover {
     font-weight: 700;
 }
 
+/* ===== Animated project artwork ===== */
+.project_art { height: 220px; }
+
+.art_scene {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 150px;
+    translate: var(--px, 0px) var(--py, 0px);
+    transition: translate 0.6s ease-out, scale 0.8s var(--ease);
+}
+
+.art_label,
+.art_tools {
+    position: absolute;
+    left: 16px;
+    z-index: 2;
+    color: var(--white);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+.art_label { top: 12px; }
+.art_tools { bottom: 12px; }
+
+/* each moving part turns around its own centre */
+.art_scene * { transform-box: fill-box; transform-origin: center; }
+
+.art_scene .float { animation: a_float 4s ease-in-out infinite; }
+.art_scene .drift { animation: a_drift 4s ease-in-out infinite; }
+.art_scene .spin  { animation: a_spin 8s linear infinite; }
+.art_scene .pulse { animation: a_pulse 2s ease-in-out infinite; }
+.art_scene .blink { animation: a_blink 1.5s ease-in-out infinite; }
+.art_scene .beam  { animation: a_blink 4s ease-in-out infinite; }
+.art_scene .sway  { transform-origin: bottom; animation: a_sway 3s ease-in-out infinite; }
+.art_scene .grow  { transform-origin: bottom; animation: a_grow 3s ease-in-out infinite alternate; }
+.art_scene .eq    { transform-origin: bottom; animation: a_grow 0.7s ease-in-out infinite alternate; }
+.art_scene .rain  { animation: a_rain 1.6s linear infinite; }
+.art_scene .flow  { stroke-dasharray: 6 6; animation: a_flow 1s linear infinite; }
+.art_scene .draw  { stroke-dasharray: 1; animation: a_draw 4s ease-in-out infinite; }
+
+/* delays, so parts do not all move together */
+.art_scene .d1 { animation-delay: -0.5s; }
+.art_scene .d2 { animation-delay: -1s; }
+
+.project {
+    transition: transform 0.6s var(--ease), box-shadow 0.6s var(--ease), border-color 0.6s var(--ease);
+}
+
+.project:hover {
+    transform: translateY(-6px);
+}
+
+.project:hover .art_scene {
+    scale: 1.05;
+}
+
+.project_art::before,
+.project_art::after {
+    transition: transform 1s var(--ease), opacity 0.8s ease;
+}
+
+@keyframes a_float { 50% { transform: translateY(-6px); } }
+@keyframes a_drift { 50% { transform: translateX(10px); } }
+@keyframes a_spin  { to { transform: rotate(360deg); } }
+@keyframes a_pulse { 50% { transform: scale(1.18); } }
+@keyframes a_blink { 50% { opacity: 0.15; } }
+@keyframes a_sway  { 50% { transform: rotate(10deg); } }
+@keyframes a_grow  { from { transform: scaleY(0.3); } }
+@keyframes a_rain  { from { opacity: 1; } to { opacity: 0; transform: translateY(32px); } }
+@keyframes a_flow  { to { stroke-dashoffset: -12; } }
+@keyframes a_draw  { 0% { stroke-dashoffset: 1; } 60%, 100% { stroke-dashoffset: 0; } }
 
 /* =========================================================
    12. AWARDS (medal cards)
@@ -2756,13 +3171,22 @@ a:hover {
         opacity: 1;
         transform: none;
     }
+
+    .poster_stage {
+        animation: none;
+        opacity: 1;
+    }
+
+    .popcorn {
+        animation: none;
+        transform: rotate(8deg);
+    }
 }
 
 
 /* =========================================================
    20. RESPONSIVE DESIGN
    Media queries from the largest screen to the smallest.
-   Each block lists the sections it changes, top to bottom.
    ========================================================= */
 
 /* ----- Small laptops and below (1100px) ----- */
@@ -2793,6 +3217,10 @@ a:hover {
 
     .contact_card {
         position: static;
+    }
+
+    .poster_stage { 
+        order: -1; width: min(100%, 380px); 
     }
 }
 

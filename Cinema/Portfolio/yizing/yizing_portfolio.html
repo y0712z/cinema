@@ -59,11 +59,61 @@
                     </ul>
                 </div>
 
-                <div class="poster">
-                    <div class="poster_person">
-                        <img src="Images/yizing_photo.jpeg" alt="Portrait of Koo Yi Zing" width="640" height="960">
+                <div class="poster_stage">
+                    <!-- Decorations behind the photo -->
+                    <div class="deco beam" aria-hidden="true"></div>
+                    <div class="deco floor_glow" aria-hidden="true"></div>
+
+                    <svg class="deco lamp" viewBox="0 0 90 90" aria-hidden="true">
+                        <path d="M60 0V26" stroke="#3A3A46" stroke-width="7"/>
+                        <g transform="rotate(40 48 48)">
+                            <rect x="30" y="22" width="44" height="46" rx="10" fill="#24242E" stroke="#4A4A58" stroke-width="3"/>
+                            <ellipse cx="30" cy="45" rx="11" ry="21" fill="#FFE7A3" stroke="#4A4A58" stroke-width="4"/>
+                        </g>
+                    </svg>
+
+                    <svg class="deco reel" viewBox="0 0 120 120" aria-hidden="true">
+                        <circle cx="60" cy="60" r="58" fill="#D9A64E" stroke="#8A5F1E" stroke-width="3"/>
+                        <g fill="#2A1C0C"><circle cx="60" cy="30" r="15" transform="rotate(0 60 60)"/><circle cx="60" cy="30" r="15" transform="rotate(60 60 60)"/><circle cx="60" cy="30" r="15" transform="rotate(120 60 60)"/><circle cx="60" cy="30" r="15" transform="rotate(180 60 60)"/><circle cx="60" cy="30" r="15" transform="rotate(240 60 60)"/><circle cx="60" cy="30" r="15" transform="rotate(300 60 60)"/><circle cx="60" cy="60" r="6"/></g>
+                    </svg>
+
+                    <svg class="deco film" viewBox="0 0 400 160" aria-hidden="true" fill="none">
+                        <path d="M20 70C20 20 380 20 380 70S20 150 20 70Z" stroke="#6B4A1C" stroke-width="40"/>
+                        <path d="M20 70C20 20 380 20 380 70S20 150 20 70Z" stroke="#E8B66A" stroke-width="32" stroke-dasharray="6 8"/>
+                        <path d="M20 70C20 20 380 20 380 70S20 150 20 70Z" stroke="#2A1C0C" stroke-width="22"/>
+                    </svg>
+
+                    <svg class="deco spark_1" viewBox="0 0 24 24" aria-hidden="true"><path fill="#F9CB6B" d="M12 0Q13.5 10.5 24 12Q13.5 13.5 12 24Q10.5 13.5 0 12Q10.5 10.5 12 0Z"/></svg>
+                    <svg class="deco spark_2" viewBox="0 0 24 24" aria-hidden="true"><path fill="#F9CB6B" d="M12 0Q13.5 10.5 24 12Q13.5 13.5 12 24Q10.5 13.5 0 12Q10.5 10.5 12 0Z"/></svg>
+
+                    <!-- Decorations in front of the photo -->
+                    <svg class="deco clapper" viewBox="0 0 110 100" aria-hidden="true">
+                        <g transform="rotate(-16 8 34)">
+                        <rect x="6" y="14" width="98" height="16" rx="2" fill="#17171F"/>
+                        <path d="M16 14h14L18 30H6zM44 14h14L46 30H32zM72 14h14L74 30H60z" fill="#F7F4EF"/>
+                        </g>
+                        <rect x="6" y="36" width="98" height="60" rx="5" fill="#17171F" stroke="#8A5F1E" stroke-width="2"/>
+                        <path d="M16 36h14L18 50H6zM44 36h14L46 50H32zM72 36h14L74 50H60z" fill="#F7F4EF"/>
+                        <path d="M55 54l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z" fill="#F9CB6B"/>
+                        <path d="M16 88h78" stroke="#8A5F1E" stroke-width="2"/>
+                    </svg>
+
+                    <svg class="deco popcorn" viewBox="0 0 100 130" aria-hidden="true">
+                        <g fill="#FFD66B" stroke="#C98F40" stroke-width="2">
+                        <circle cx="22" cy="40" r="14"/><circle cx="40" cy="26" r="16"/><circle cx="62" cy="22" r="15"/>
+                        <circle cx="80" cy="38" r="14"/><circle cx="50" cy="40" r="17"/>
+                        </g>
+                        <path d="M10 46h80L78 126H22z" fill="#F7E9CF"/>
+                        <path d="M10 46h14l8 80H22zM39 46h22l-5 80H44zM76 46h14L78 126H68z" fill="#C8443C"/>
+                        <rect x="8" y="42" width="84" height="9" rx="4" fill="#F7E9CF"/>
+                    </svg>
+
+                    <div class="poster">
+                        <div class="poster_person">
+                            <img src="Images/yizing_photo.jpeg" alt="Portrait of Koo Yi Zing" width="640" height="960">
+                        </div>
+                        <div class="poster_credits" aria-hidden="true"><b>Koo Yi Zing</b></div>
                     </div>
-                    <div class="poster_credits" aria-hidden="true"><b>Koo Yi Zing</b></div>
                 </div>
             </div>
         </section>
@@ -90,26 +140,31 @@
             <h2 class="section_title"><span>02</span> Education</h2>
             <ol class="timeline">
                 <li class="tl_item">
+                    <span class="edu_icon" aria-hidden="true"><svg class="line_icon" viewBox="0 0 24 24"><path d="M5 5h14v11H5zM2 20h20"/></svg></span>
                     <span class="tl_date">Sep 2026 &ndash; Present</span>
+                    <span class="edu_now">Studying now</span>
                     <h3>Bachelor of Computer Science (Hons)</h3>
                     <p class="tl_place">Sunway University</p>
-                    <p>Modules: Web Fundamentals, Programming, Computer Mathematics, Computer Organisation</p>
+                    <ul class="tags edu_tags"><li>Web Fundamentals</li><li>Programming</li><li>Computer Mathematics</li><li>Computer Organisation</li></ul>
                 </li>
                 <li class="tl_item">
+                    <span class="edu_icon" aria-hidden="true"><svg class="line_icon" viewBox="0 0 24 24"><path d="M8 4h8v6a4 4 0 0 1-8 0zM8 6H4a4 4 0 0 0 4 5M16 6h4a4 4 0 0 1-4 5M12 14v6M8 20h8"/></svg></span>
                     <span class="tl_date">Aug 2025 &ndash; July 2026</span>
                     <h3>Foundation in Arts</h3>
                     <p class="tl_place">Sunway College</p>
-                    <p>CGPA 4.00 &middot; President&rsquo;s Award</p>
+                    <ul class="tags edu_tags"><li>CGPA 4.00</li><li>President&rsquo;s Award</li>
+                    <li>Jeffrey Cheah Entrance Scholarship Award</li></ul>
                 </li>
                 <li class="tl_item">
+                    <span class="edu_icon" aria-hidden="true"><svg class="line_icon" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5zM6 11v5c3 3 9 3 12 0v-5M22 9v6"/></svg></span>
                     <span class="tl_date">2024</span>
                     <h3>Malaysian Certificate of Education (SPM)</h3>
                     <p class="tl_place">Secondary school &middot; SMJK Kwang Hua</p>
-                    <p>SPM &middot; 8A+ 1A 1A-<br>
-                    Assistant Secretary &middot; St. John Ambulance Malaysia &middot; 2023<br>
-                    Head of Representative &middot; St. John Ambulance Malaysia &middot; 2024<br>
-                    Head of Notice Board Committee &middot; Athletics and Marathon Club &middot; 2024<br>
-                    Class Treasurer &middot; 2023-2024</p>
+                    <ul class="tags edu_tags"><li>SPM &middot; 8A+ 1A 1A-</li>
+                    <li>Assistant Secretary &middot; St. John Ambulance Malaysia &middot; 2023</li>
+                    <li>Head of Representative &middot; St. John Ambulance Malaysia &middot; 2024</li>
+                    <li>Head of Notice Board Committee &middot; Athletics and Marathon Club &middot; 2024</li>
+                    <li>Class Treasurer &middot; 2023-2024</li></ul>
                 </li>
             </ol>
         </section>
@@ -117,39 +172,350 @@
         <!-- Section 3: Skills -->
         <section class="section reveal" id="skills">
             <h2 class="section_title"><span>03</span> Skills</h2>
-            <p class="section_intro">Skill levels represent my self-assessed proficiency based on practical experience and project involvement.</p>
-            <div class="skills_grid">
-                <div class="skill_card">
-                    <h3>Programming &amp; Web Development</h3>
-                    <ul class="bars">
-                        <li class="pct_85"><div class="bar_head"><span>HTML</span><span>85%</span></div><div class="bar"><span class="bar_fill"></span></div></li>
-                        <li class="pct_80"><div class="bar_head"><span>CSS</span><span>80%</span></div><div class="bar"><span class="bar_fill"></span></div></li>
-                        <li class="pct_60"><div class="bar_head"><span>JavaScript</span><span>60%</span></div><div class="bar"><span class="bar_fill"></span></div></li>
-                        <li class="pct_80"><div class="bar_head"><span>Python</span><span>80%</span></div><div class="bar"><span class="bar_fill"></span></div></li>
-                        <li class="pct_85"><div class="bar_head"><span>Java</span><span>85%</span></div><div class="bar"><span class="bar_fill"></span></div></li>
-                        <li class="pct_90"><div class="bar_head"><span>SQL</span><span>90%</span></div><div class="bar"><span class="bar_fill"></span></div></li>
-                    </ul>
+            <p class="section_intro">Select a skill to put it in the spotlight. Levels are my own assessment from practice and projects.</p>
+
+            <!-- Category buttons -->
+            <input type="radio" name="skill_cat" id="cat_code" class="skill_radio" checked>
+            <input type="radio" name="skill_cat" id="cat_tools" class="skill_radio">
+            <input type="radio" name="skill_cat" id="cat_people" class="skill_radio">
+            <div class="filters">
+                <label class="chip" for="cat_code">Programming &amp; Web</label>
+                <label class="chip" for="cat_tools">Tools &amp; Technical</label>
+                <label class="chip" for="cat_people">Professional &amp; Analytical</label>
+            </div>
+
+            <!-- Programming &amp; Web -->
+            <div class="skill_group group_code">
+                <input type="radio" name="skill_code" id="s_html" class="skill_radio" checked>
+                <label class="skill_item c1" for="s_html">
+                    <span>01</span>
+                    <span class="skill_icon i_html" aria-hidden="true"></span>
+                    <span class="skill_name">HTML</span>
+                    <span class="skill_pct">85%</span>
+                </label>
+                <div class="skill_stage c1 pct_85">
+                    <div class="stage_film"></div>
+                    <div class="stage_body">
+                        <p class="stage_label">Now showing</p>
+                        <span class="stage_icon i_html" aria-hidden="true"></span>
+                        <h3 class="stage_name">HTML</h3>
+                        <p class="stage_desc">Structuring web pages with clear, meaningful markup.</p>
+                        <p class="stage_score"><b>85</b><i>%</i><span>Advanced</span></p>
+                        <div class="stage_bar" role="progressbar" aria-label="HTML skill level" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100"><span class="stage_fill"></span></div>
+                        <div class="stage_scale" aria-hidden="true"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div>
+                    </div>
                 </div>
-                <div class="skill_card">
-                    <h3>Tools &amp; Technical Skills</h3>
-                    <ul class="bars">
-                        <li class="pct_90"><div class="bar_head"><span>VS Code</span><span>90%</span></div><div class="bar"><span class="bar_fill"></span></div></li>
-                        <li class="pct_70"><div class="bar_head"><span>Git and GitHub</span><span>70%</span></div><div class="bar"><span class="bar_fill"></span></div></li>
-                        <li class="pct_85"><div class="bar_head"><span>Power BI</span><span>85%</span></div><div class="bar"><span class="bar_fill"></span></div></li>
-                        <li class="pct_80"><div class="bar_head"><span>Microsoft Access</span><span>80%</span></div><div class="bar"><span class="bar_fill"></span></div></li>
-                        <li class="pct_95"><div class="bar_head"><span>Canva</span><span>95%</span></div><div class="bar"><span class="bar_fill"></span></div></li>
-                    </ul>
+                <input type="radio" name="skill_code" id="s_css" class="skill_radio">
+                <label class="skill_item c2" for="s_css">
+                    <span>02</span>
+                    <span class="skill_icon i_css" aria-hidden="true"></span>
+                    <span class="skill_name">CSS</span>
+                    <span class="skill_pct">80%</span>
+                </label>
+                <div class="skill_stage c2 pct_80">
+                    <div class="stage_film"></div>
+                    <div class="stage_body">
+                        <p class="stage_label">Now showing</p>
+                        <span class="stage_icon i_css" aria-hidden="true"></span>
+                        <h3 class="stage_name">CSS</h3>
+                        <p class="stage_desc">Styling layouts, colours, animation and responsive design.</p>
+                        <p class="stage_score"><b>80</b><i>%</i><span>Proficient</span></p>
+                        <div class="stage_bar" role="progressbar" aria-label="CSS skill level" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100"><span class="stage_fill"></span></div>
+                        <div class="stage_scale" aria-hidden="true"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div>
+                    </div>
                 </div>
-                <div class="skill_card">
-                    <h3>Professional &amp; Analytical Skills</h3>
-                    <ul class="rings">
-                        <li class="pct_90"><div class="ring"><b>90%</b></div><span>Teamwork</span></li>
-                        <li class="pct_75"><div class="ring"><b>75%</b></div><span>Communication</span></li>
-                        <li class="pct_85"><div class="ring"><b>85%</b></div><span>Problem solving</span></li>
-                        <li class="pct_95"><div class="ring"><b>95%</b></div><span>Team Leadership</span></li>
-                        <li class="pct_85"><div class="ring"><b>85%</b></div><span>Presentation Skills</span></li>
-                        <li class="pct_85"><div class="ring"><b>85%</b></div><span>Research &amp; Report Writing</span></li>
-                    </ul>
+                <input type="radio" name="skill_code" id="s_javascript" class="skill_radio">
+                <label class="skill_item c3" for="s_javascript">
+                    <span>03</span>
+                    <span class="skill_icon i_javascript" aria-hidden="true"></span>
+                    <span class="skill_name">JavaScript</span>
+                    <span class="skill_pct">60%</span>
+                </label>
+                <div class="skill_stage c3 pct_60">
+                    <div class="stage_film"></div>
+                    <div class="stage_body">
+                        <p class="stage_label">Now showing</p>
+                        <span class="stage_icon i_javascript" aria-hidden="true"></span>
+                        <h3 class="stage_name">JavaScript</h3>
+                        <p class="stage_desc">Adding interaction such as filters, slideshows and form checks.</p>
+                        <p class="stage_score"><b>60</b><i>%</i><span>Developing</span></p>
+                        <div class="stage_bar" role="progressbar" aria-label="JavaScript skill level" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100"><span class="stage_fill"></span></div>
+                        <div class="stage_scale" aria-hidden="true"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div>
+                    </div>
+                </div>
+                <input type="radio" name="skill_code" id="s_python" class="skill_radio">
+                <label class="skill_item c4" for="s_python">
+                    <span>04</span>
+                    <span class="skill_icon i_python" aria-hidden="true"></span>
+                    <span class="skill_name">Python</span>
+                    <span class="skill_pct">80%</span>
+                </label>
+                <div class="skill_stage c4 pct_80">
+                    <div class="stage_film"></div>
+                    <div class="stage_body">
+                        <p class="stage_label">Now showing</p>
+                        <span class="stage_icon i_python" aria-hidden="true"></span>
+                        <h3 class="stage_name">Python</h3>
+                        <p class="stage_desc">Writing scripts and programs to solve problems.</p>
+                        <p class="stage_score"><b>80</b><i>%</i><span>Proficient</span></p>
+                        <div class="stage_bar" role="progressbar" aria-label="Python skill level" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100"><span class="stage_fill"></span></div>
+                        <div class="stage_scale" aria-hidden="true"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div>
+                    </div>
+                </div>
+                <input type="radio" name="skill_code" id="s_java" class="skill_radio">
+                <label class="skill_item c5" for="s_java">
+                    <span>05</span>
+                    <span class="skill_icon i_java" aria-hidden="true"></span>
+                    <span class="skill_name">Java</span>
+                    <span class="skill_pct">85%</span>
+                </label>
+                <div class="skill_stage c5 pct_85">
+                    <div class="stage_film"></div>
+                    <div class="stage_body">
+                        <p class="stage_label">Now showing</p>
+                        <span class="stage_icon i_java" aria-hidden="true"></span>
+                        <h3 class="stage_name">Java</h3>
+                        <p class="stage_desc">Building programs with object-oriented design.</p>
+                        <p class="stage_score"><b>85</b><i>%</i><span>Advanced</span></p>
+                        <div class="stage_bar" role="progressbar" aria-label="Java skill level" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100"><span class="stage_fill"></span></div>
+                        <div class="stage_scale" aria-hidden="true"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div>
+                    </div>
+                </div>
+                <input type="radio" name="skill_code" id="s_sql" class="skill_radio">
+                <label class="skill_item c6" for="s_sql">
+                    <span>06</span>
+                    <span class="skill_icon i_sql" aria-hidden="true"></span>
+                    <span class="skill_name">SQL</span>
+                    <span class="skill_pct">90%</span>
+                </label>
+                <div class="skill_stage c6 pct_90">
+                    <div class="stage_film"></div>
+                    <div class="stage_body">
+                        <p class="stage_label">Now showing</p>
+                        <span class="stage_icon i_sql" aria-hidden="true"></span>
+                        <h3 class="stage_name">SQL</h3>
+                        <p class="stage_desc">Querying and managing data in relational databases.</p>
+                        <p class="stage_score"><b>90</b><i>%</i><span>Advanced</span></p>
+                        <div class="stage_bar" role="progressbar" aria-label="SQL skill level" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100"><span class="stage_fill"></span></div>
+                        <div class="stage_scale" aria-hidden="true"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tools &amp; Technical -->
+            <div class="skill_group group_tools">
+                <input type="radio" name="skill_tools" id="s_vs_code" class="skill_radio" checked>
+                <label class="skill_item c1" for="s_vs_code">
+                    <span>01</span>
+                    <span class="skill_icon i_vs_code" aria-hidden="true"></span>
+                    <span class="skill_name">VS Code</span>
+                    <span class="skill_pct">90%</span>
+                </label>
+                <div class="skill_stage c1 pct_90">
+                    <div class="stage_film"></div>
+                    <div class="stage_body">
+                        <p class="stage_label">Now showing</p>
+                        <span class="stage_icon i_vs_code" aria-hidden="true"></span>
+                        <h3 class="stage_name">VS Code</h3>
+                        <p class="stage_desc">My editor for writing and debugging code.</p>
+                        <p class="stage_score"><b>90</b><i>%</i><span>Advanced</span></p>
+                        <div class="stage_bar" role="progressbar" aria-label="VS Code skill level" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100"><span class="stage_fill"></span></div>
+                        <div class="stage_scale" aria-hidden="true"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div>
+                    </div>
+                </div>
+                <input type="radio" name="skill_tools" id="s_git_and_github" class="skill_radio">
+                <label class="skill_item c2" for="s_git_and_github">
+                    <span>02</span>
+                    <span class="skill_icon i_git_and_github" aria-hidden="true"></span>
+                    <span class="skill_name">Git and GitHub</span>
+                    <span class="skill_pct">70%</span>
+                </label>
+                <div class="skill_stage c2 pct_70">
+                    <div class="stage_film"></div>
+                    <div class="stage_body">
+                        <p class="stage_label">Now showing</p>
+                        <span class="stage_icon i_git_and_github" aria-hidden="true"></span>
+                        <h3 class="stage_name">Git and GitHub</h3>
+                        <p class="stage_desc">Tracking changes and sharing project code.</p>
+                        <p class="stage_score"><b>70</b><i>%</i><span>Proficient</span></p>
+                        <div class="stage_bar" role="progressbar" aria-label="Git and GitHub skill level" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100"><span class="stage_fill"></span></div>
+                        <div class="stage_scale" aria-hidden="true"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div>
+                    </div>
+                </div>
+                <input type="radio" name="skill_tools" id="s_power_bi" class="skill_radio">
+                <label class="skill_item c3" for="s_power_bi">
+                    <span>03</span>
+                    <span class="skill_icon i_power_bi" aria-hidden="true"></span>
+                    <span class="skill_name">Power BI</span>
+                    <span class="skill_pct">85%</span>
+                </label>
+                <div class="skill_stage c3 pct_85">
+                    <div class="stage_film"></div>
+                    <div class="stage_body">
+                        <p class="stage_label">Now showing</p>
+                        <span class="stage_icon i_power_bi" aria-hidden="true"></span>
+                        <h3 class="stage_name">Power BI</h3>
+                        <p class="stage_desc">Turning data into dashboards and visual reports.</p>
+                        <p class="stage_score"><b>85</b><i>%</i><span>Advanced</span></p>
+                        <div class="stage_bar" role="progressbar" aria-label="Power BI skill level" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100"><span class="stage_fill"></span></div>
+                        <div class="stage_scale" aria-hidden="true"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div>
+                    </div>
+                </div>
+                <input type="radio" name="skill_tools" id="s_microsoft_access" class="skill_radio">
+                <label class="skill_item c4" for="s_microsoft_access">
+                    <span>04</span>
+                    <span class="skill_icon i_microsoft_access" aria-hidden="true"></span>
+                    <span class="skill_name">Microsoft Access</span>
+                    <span class="skill_pct">80%</span>
+                </label>
+                <div class="skill_stage c4 pct_80">
+                    <div class="stage_film"></div>
+                    <div class="stage_body">
+                        <p class="stage_label">Now showing</p>
+                        <span class="stage_icon i_microsoft_access" aria-hidden="true"></span>
+                        <h3 class="stage_name">Microsoft Access</h3>
+                        <p class="stage_desc">Designing tables, queries and simple database forms.</p>
+                        <p class="stage_score"><b>80</b><i>%</i><span>Proficient</span></p>
+                        <div class="stage_bar" role="progressbar" aria-label="Microsoft Access skill level" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100"><span class="stage_fill"></span></div>
+                        <div class="stage_scale" aria-hidden="true"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div>
+                    </div>
+                </div>
+                <input type="radio" name="skill_tools" id="s_canva" class="skill_radio">
+                <label class="skill_item c5" for="s_canva">
+                    <span>05</span>
+                    <span class="skill_icon i_canva" aria-hidden="true"></span>
+                    <span class="skill_name">Canva</span>
+                    <span class="skill_pct">95%</span>
+                </label>
+                <div class="skill_stage c5 pct_95">
+                    <div class="stage_film"></div>
+                    <div class="stage_body">
+                        <p class="stage_label">Now showing</p>
+                        <span class="stage_icon i_canva" aria-hidden="true"></span>
+                        <h3 class="stage_name">Canva</h3>
+                        <p class="stage_desc">Designing posters, slides and visual content.</p>
+                        <p class="stage_score"><b>95</b><i>%</i><span>Advanced</span></p>
+                        <div class="stage_bar" role="progressbar" aria-label="Canva skill level" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"><span class="stage_fill"></span></div>
+                        <div class="stage_scale" aria-hidden="true"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Professional &amp; Analytical -->
+            <div class="skill_group group_people">
+                <input type="radio" name="skill_people" id="s_teamwork" class="skill_radio" checked>
+                <label class="skill_item c1" for="s_teamwork">
+                    <span>01</span>
+                    <span class="skill_icon i_teamwork" aria-hidden="true"></span>
+                    <span class="skill_name">Teamwork</span>
+                    <span class="skill_pct">90%</span>
+                </label>
+                <div class="skill_stage c1 pct_90">
+                    <div class="stage_film"></div>
+                    <div class="stage_body">
+                        <p class="stage_label">Now showing</p>
+                        <span class="stage_icon i_teamwork" aria-hidden="true"></span>
+                        <h3 class="stage_name">Teamwork</h3>
+                        <p class="stage_desc">Working with others towards a shared goal.</p>
+                        <p class="stage_score"><b>90</b><i>%</i><span>Advanced</span></p>
+                        <div class="stage_bar" role="progressbar" aria-label="Teamwork skill level" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100"><span class="stage_fill"></span></div>
+                        <div class="stage_scale" aria-hidden="true"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div>
+                    </div>
+                </div>
+                <input type="radio" name="skill_people" id="s_communication" class="skill_radio">
+                <label class="skill_item c2" for="s_communication">
+                    <span>02</span>
+                    <span class="skill_icon i_communication" aria-hidden="true"></span>
+                    <span class="skill_name">Communication</span>
+                    <span class="skill_pct">75%</span>
+                </label>
+                <div class="skill_stage c2 pct_75">
+                    <div class="stage_film"></div>
+                    <div class="stage_body">
+                        <p class="stage_label">Now showing</p>
+                        <span class="stage_icon i_communication" aria-hidden="true"></span>
+                        <h3 class="stage_name">Communication</h3>
+                        <p class="stage_desc">Sharing ideas clearly and listening well.</p>
+                        <p class="stage_score"><b>75</b><i>%</i><span>Proficient</span></p>
+                        <div class="stage_bar" role="progressbar" aria-label="Communication skill level" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100"><span class="stage_fill"></span></div>
+                        <div class="stage_scale" aria-hidden="true"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div>
+                    </div>
+                </div>
+                <input type="radio" name="skill_people" id="s_problem_solving" class="skill_radio">
+                <label class="skill_item c3" for="s_problem_solving">
+                    <span>03</span>
+                    <span class="skill_icon i_problem_solving" aria-hidden="true"></span>
+                    <span class="skill_name">Problem solving</span>
+                    <span class="skill_pct">85%</span>
+                </label>
+                <div class="skill_stage c3 pct_85">
+                    <div class="stage_film"></div>
+                    <div class="stage_body">
+                        <p class="stage_label">Now showing</p>
+                        <span class="stage_icon i_problem_solving" aria-hidden="true"></span>
+                        <h3 class="stage_name">Problem solving</h3>
+                        <p class="stage_desc">Breaking problems down and testing solutions.</p>
+                        <p class="stage_score"><b>85</b><i>%</i><span>Advanced</span></p>
+                        <div class="stage_bar" role="progressbar" aria-label="Problem solving skill level" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100"><span class="stage_fill"></span></div>
+                        <div class="stage_scale" aria-hidden="true"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div>
+                    </div>
+                </div>
+                <input type="radio" name="skill_people" id="s_team_leadership" class="skill_radio">
+                <label class="skill_item c4" for="s_team_leadership">
+                    <span>04</span>
+                    <span class="skill_icon i_team_leadership" aria-hidden="true"></span>
+                    <span class="skill_name">Team Leadership</span>
+                    <span class="skill_pct">95%</span>
+                </label>
+                <div class="skill_stage c4 pct_95">
+                    <div class="stage_film"></div>
+                    <div class="stage_body">
+                        <p class="stage_label">Now showing</p>
+                        <span class="stage_icon i_team_leadership" aria-hidden="true"></span>
+                        <h3 class="stage_name">Team Leadership</h3>
+                        <p class="stage_desc">Guiding a team and keeping tasks on track.</p>
+                        <p class="stage_score"><b>95</b><i>%</i><span>Advanced</span></p>
+                        <div class="stage_bar" role="progressbar" aria-label="Team Leadership skill level" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"><span class="stage_fill"></span></div>
+                        <div class="stage_scale" aria-hidden="true"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div>
+                    </div>
+                </div>
+                <input type="radio" name="skill_people" id="s_presentation_skills" class="skill_radio">
+                <label class="skill_item c5" for="s_presentation_skills">
+                    <span>05</span>
+                    <span class="skill_icon i_presentation_skills" aria-hidden="true"></span>
+                    <span class="skill_name">Presentation Skills</span>
+                    <span class="skill_pct">85%</span>
+                </label>
+                <div class="skill_stage c5 pct_85">
+                    <div class="stage_film"></div>
+                    <div class="stage_body">
+                        <p class="stage_label">Now showing</p>
+                        <span class="stage_icon i_presentation_skills" aria-hidden="true"></span>
+                        <h3 class="stage_name">Presentation Skills</h3>
+                        <p class="stage_desc">Explaining work confidently to an audience.</p>
+                        <p class="stage_score"><b>85</b><i>%</i><span>Advanced</span></p>
+                        <div class="stage_bar" role="progressbar" aria-label="Presentation Skills skill level" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100"><span class="stage_fill"></span></div>
+                        <div class="stage_scale" aria-hidden="true"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div>
+                    </div>
+                </div>
+                <input type="radio" name="skill_people" id="s_research_and_report_writing" class="skill_radio">
+                <label class="skill_item c6" for="s_research_and_report_writing">
+                    <span>06</span>
+                    <span class="skill_icon i_research_and_report_writing" aria-hidden="true"></span>
+                    <span class="skill_name">Research &amp; Report Writing</span>
+                    <span class="skill_pct">85%</span>
+                </label>
+                <div class="skill_stage c6 pct_85">
+                    <div class="stage_film"></div>
+                    <div class="stage_body">
+                        <p class="stage_label">Now showing</p>
+                        <span class="stage_icon i_research_and_report_writing" aria-hidden="true"></span>
+                        <h3 class="stage_name">Research &amp; Report Writing</h3>
+                        <p class="stage_desc">Gathering information and writing it up clearly.</p>
+                        <p class="stage_score"><b>85</b><i>%</i><span>Advanced</span></p>
+                        <div class="stage_bar" role="progressbar" aria-label="Research &amp; Report Writing skill level" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100"><span class="stage_fill"></span></div>
+                        <div class="stage_scale" aria-hidden="true"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div>
+                    </div>
                 </div>
             </div>
         </section>
@@ -221,31 +587,35 @@
             <div class="trailer_grid">
                 <article class="trailer pct_30">
                     <p class="trailer_tag">In progress</p>
+                    <div class="soon_ring" aria-hidden="true"><b>30%</b></div>
                     <h3>Database Fundamentals</h3>
                     <p>Exploring database concepts, data organisation and database management.</p>
                     <div class="trailer_bar" role="img" aria-label="30% complete"><span></span></div>
                 </article>
                 <article class="trailer pct_35">
                     <p class="trailer_tag">In progress</p>
+                    <div class="soon_ring" aria-hidden="true"><b>35%</b></div>
                     <h3>System Analysis and Design</h3>
                     <p>Understanding system requirements, analysing processes and designing effective information systems.</p>
                     <div class="trailer_bar" role="img" aria-label="35% complete"><span></span></div>
                 </article>
                 <article class="trailer pct_0">
                     <p class="trailer_tag">Up next</p>
+                    <div class="soon_ring" aria-hidden="true"><b>Soon</b></div>
                     <h3>Object-Oriented Programming Fundamentals</h3>
                     <p>Learning object-oriented concepts such as classes, objects, inheritance and encapsulation.</p>
                     <div class="trailer_bar" role="img" aria-label="Not started"><span></span></div>
                 </article>
                 <article class="trailer pct_0">
                     <p class="trailer_tag">Up next</p>
+                    <div class="soon_ring" aria-hidden="true"><b>Soon</b></div>
                     <h3>Operating System Fundamentals</h3>
                     <p>Exploring operating system functions, process management and memory management.</p>
                     <div class="trailer_bar" role="img" aria-label="Not started"><span></span></div>
                 </article>
             </div>
         </section>
-
+         
         <!-- 6 Projects -->
         <section class="section reveal" id="projects">
             <h2 class="section_title"><span>06</span> Featured projects</h2>
@@ -324,7 +694,8 @@
                         <p>Developed a Python-based music playlist manager that allows users to organise songs, create playlists, track listening activity and earn achievements through a milestone system.</p>
                         <ul class="tags"><li>Python</li><li>Flowchart</li><li>CLI Development</li><li>File Handling</li></ul>
                         <div class="links">
-                        <a href="projects/moodify.zip" download>Source code (ZIP)</a>
+                        <a href="../yizing/projects/moodify_report.pdf" target="_blank" rel="noopener">View Report</a>
+                        <a href="../yizing/projects/moodify.zip" download>Source code (ZIP)</a>
                         </div>
                     </div>
                 </article>
@@ -335,7 +706,7 @@
                     <div class="project_body">
                         <h3>Research on the Impacts of Digital Payments on Students&rsquo; Spending Behaviours</h3>
                         <p>Co-authored an academic research paper exploring how digital payments influence students&rsquo; spending habits, financial literacy and self-control through a review of existing studies.</p>
-                        <ul class="tags"><li>Academic Research</li><li>Literature Review</li><li>Research Writing</li><li>Critical Thinking</li></ul>
+                        <ul class="tags"><li>Academic Research</li><li>Literature Review</li></ul>
                         <div class="links">
                         <a href="../yizing/projects/research_paper.pdf" target="_blank" rel="noopener">View Journal Article</a>
                         </div>
@@ -348,7 +719,7 @@
                     <div class="project_body">
                         <h3>Persuasive Speech &middot; Cyberbullying</h3>
                         <p>Delivered a persuasive speech on the impacts of cyberbullying, highlighting the responsibility of internet users to speak up, report harmful content and create a safer online environment.</p>
-                        <ul class="tags"><li>Persuasive Writing</li><li>Public Speaking</li><li>Critical Thinking</li></ul>
+                        <ul class="tags"><li>Persuasive Writing</li><li>Public Speaking</li></ul>
                         <div class="links">
                         <a href="../yizing/projects/cyberbullying_persuasive.pdf" target="_blank" rel="noopener">View Speech</a>
                         </div>
@@ -361,7 +732,7 @@
                     <div class="project_body">
                         <h3>Argumentative Essay &middot; Advanced AI and the Future Jobs: Threat or Opportunity?</h3>
                         <p>Wrote an argumentative essay examining how artificial intelligence affects future employment, critical-thinking skills and economic inequality, arguing that AI poses significant challenges to society.</p>
-                        <ul class="tags"><li>Argumentative Writing</li><li>Research &amp; Analysis</li><li>Academic Writing</li></ul>
+                        <ul class="tags"><li>Argumentative Writing</li><li>Academic Writing</li></ul>
                         <div class="links">
                         <a href="../yizing/projects/advanced_ai_argumentative.pdf" target="_blank" rel="noopener">View Essay</a>
                         </div>

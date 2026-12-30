@@ -112,6 +112,20 @@
         display: none !important;
     }
 
+    /* Remove all cinema decorations completely when printing */
+    .poster_stage .deco {
+        display: none !important;
+    }
+
+    /* Remove the decorative stage spacing */
+    .poster_stage {
+        width: auto !important;
+        max-width: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        min-height: 0 !important;
+        height: auto !important;
+    }
 
     /* =====================================================
        04. GLOBAL SECTION LAYOUT
@@ -404,8 +418,8 @@
         position: relative !important;
 
         width: 100% !important;
-        margin: 0 0 4mm !important;
-        padding: 4mm !important;
+        margin-bottom: 2mm !important;
+        padding: 2.5mm !important;
 
         background: #ffffff !important;
         color: #111111 !important;
@@ -439,311 +453,196 @@
     }
 
     /* =====================================================
-       08. SKILLS
-       Keep bars and circular indicators visible.
-       ===================================================== */
+    08. SKILLS
+    Compact layout for one-page printing.
+    ===================================================== */
 
-    .skills_grid {
-        display: grid !important;
-
-        width: 100% !important;
-        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-
-        gap: 5mm !important;
-        align-items: start !important;
+    /* Hide interactive elements */
+    .skill_radio,
+    .skill_stage,
+    .skill_icon,
+    .skill_item > span:first-child {
+        display: none !important;
     }
 
-    .skill_card {
-        display: block !important;
+    /* Display all three skill categories */
+    .skill_group {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        grid-template-rows: none !important;
+
+        column-gap: 8mm !important;
+        row-gap: 0 !important;
+
+        margin: 0 0 2mm !important;
+        padding: 0 !important;
+
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+    }
+
+    /* Category headings */
+    .skill_group::before {
+        grid-column: 1 / -1 !important;
+
+        margin: 0 0 1mm !important;
+
+        color: #111111 !important;
+        font-size: 10pt !important;
+        font-weight: 700 !important;
+    }
+
+    .group_code::before {
+        content: "Coding";
+    }
+
+    .group_tools::before {
+        content: "Tools";
+    }
+
+    .group_people::before {
+        content: "People skills";
+    }
+
+    /* Individual skill rows */
+    .skill_group .skill_item {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+
+        grid-column: auto !important;
 
         width: 100% !important;
         min-width: 0 !important;
+        min-height: 0 !important;
 
         margin: 0 !important;
-        padding: 4mm !important;
+        padding: 1.2mm 0 !important;
 
-        background: #ffffff !important;
         color: #111111 !important;
+        background: none !important;
 
+        border: none !important;
+        border-bottom: 1px solid #cccccc !important;
+        border-radius: 0 !important;
+
+        font-size: 9pt !important;
+        font-weight: 400 !important;
+    }
+
+    /* Skill percentages */
+    .skill_pct {
+        color: #111111 !important;
+        font-size: 9pt !important;
+        font-weight: 700 !important;
+    }
+    /* =====================================================
+       09. LANGUAGES
+       Two cards per row.
+       ===================================================== */
+
+    .lang_grid {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 2mm !important;
+        width: 100% !important;
+    }
+
+    .lang_grid .ticket {
+        margin: 0 !important;
+        background: #ffffff !important;
         border: 1px solid #aaaaaa !important;
         border-radius: 3mm !important;
         box-shadow: none !important;
-
         break-inside: avoid !important;
-        page-break-inside: avoid !important;
     }
 
-    .skill_card h3 {
-        margin: 0 0 4mm !important;
-        font-size: 11pt !important;
-        line-height: 1.3 !important;
+    /* remove the moving light, glow and button */
+    .lang_grid .ticket::before,
+    .lang_grid .subtitle_btn,
+    .lang_grid .ticket_stub::before,
+    .lang_grid .ticket_stub::after {
+        display: none !important;
     }
 
-    .bars {
-        display: grid !important;
-        gap: 3mm !important;
-
-        margin: 0 !important;
-        padding: 0 !important;
-
-        list-style: none !important;
+    .lang_grid .ticket_main {
+        padding: 2.5mm !important;
+        background: none !important;
     }
 
-    .bar_head {
-        display: flex !important;
-        justify-content: space-between !important;
-
-        margin-bottom: 1mm !important;
-
-        color: #111111 !important;
-        font-size: 8.5pt !important;
-    }
-
-    .bar_head span:last-child {
-        color: #111111 !important;
-    }
-
-    .bar {
-        display: block !important;
-
-        width: 100% !important;
-        height: 3mm !important;
-
-        overflow: hidden !important;
-
-        background: #dddddd !important;
-        border: 1px solid #aaaaaa !important;
-        border-radius: 10px !important;
-    }
-
-    .bar_fill {
-        display: block !important;
-
-        height: 100% !important;
-        width: calc(var(--level) * 1%) !important;
-
-        background: #333333 !important;
-        border-radius: 10px !important;
-
-        animation: none !important;
-        transform: none !important;
-    }
-
-    /* Circular skill indicators */
-    .rings {
-        display: grid !important;
-
-        width: 100% !important;
-        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-
-        gap: 4mm 2mm !important;
-
-        margin: 0 !important;
-        padding: 0 !important;
-
-        list-style: none !important;
-        text-align: center !important;
-    }
-
-    .rings li {
-        display: flex !important;
-        flex-direction: column !important;
-        align-items: center !important;
-
-        min-width: 0 !important;
-        gap: 2mm !important;
-
-        color: #111111 !important;
-        font-size: 8pt !important;
-        line-height: 1.3 !important;
-    }
-
-    .ring {
-        display: grid !important;
-        place-items: center !important;
-
-        width: 17mm !important;
-        min-width: 17mm !important;
-        max-width: 17mm !important;
-        height: 17mm !important;
-
-        aspect-ratio: 1 !important;
-
-        background:
-            radial-gradient(
-                closest-side,
-                #ffffff 76%,
-                transparent 78%
-            ),
-            conic-gradient(
-                #222222 calc(var(--level) * 1%),
-                #dddddd 0
-            ) !important;
-
-        border-radius: 50% !important;
-
-        animation: none !important;
-        transform: none !important;
-    }
-
-    .ring b {
-        color: #111111 !important;
-        font-size: 8pt !important;
-    }
-
-
-    /* =========================================================
-        09. LANGUAGES
-        Clean cinema-ticket layout for printing.
-   ========================================================= */
-
-    .lang_grid {
-        display: block !important;
-        width: 100% !important;
-    }
-
-    .ticket {
-        display: block !important;
-        position: relative !important;
-
-        width: 100% !important;
-        max-width: 100% !important;
-
-        margin: 0 0 5mm !important;
-        padding: 0 !important;
-
-        background: #ffffff !important;
-        color: #111111 !important;
-
-        border: 1px solid #aaaaaa !important;
-        border-radius: 3mm !important;
-
-        overflow: hidden !important;
-
-        break-inside: avoid !important;
-        page-break-inside: avoid !important;
-    }
-
-    /* Main language information */
-    .ticket_main {
-        display: block !important;
-        padding: 4mm !important;
+    .lang_grid .ticket_main::after {
+        top: 2.5mm !important;
+        right: 2.5mm !important;
+        color: #444444;
+        font-size: 12pt;
     }
 
     .ticket_label {
-        margin: 0 0 1mm !important;
+        margin: 0 !important;
         color: #555555 !important;
-        font-size: 8.5pt !important;
+        font-size: 8pt !important;
     }
 
     .ticket_main h3 {
-        margin: 0 !important;
-        color: #111111 !important;
-        font-size: 17pt !important;
+        margin: 1mm 0 0 !important;
+        font-size: 12pt !important;
     }
 
-    .ticket_level {
-        margin: 1mm 0 2mm !important;
+    .lang_grid .ticket_level {
+        margin: 1mm !important;
         color: #222222 !important;
+        font-size: 8pt !important;
     }
 
     .dots {
         display: flex !important;
-        gap: 2mm !important;
-        margin: 2mm 0 !important;
+        gap: 1.5mm !important;
+        margin: 0 0 1mm !important;
     }
 
-    .dots i {
-        width: 3mm !important;
-        height: 3mm !important;
-        border: 1px solid #555555 !important;
+    .lang_grid .dots i {
+        width: 2.5mm !important;
+        height: 2.5mm !important;
+        border: 1px solid #333333 !important;
         background: #ffffff !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
     }
 
-    .dots i.on {
+    .lang_grid .dots i.on {
         background: #333333 !important;
     }
 
     .ticket_use {
-        margin: 2mm 0 0 !important;
-        color: #333333 !important;
-        font-size: 9pt !important;
-    }
-
-    /* Subtitle area */
-    .ticket_stub {
-        position: relative !important;
-
-        display: flex !important;
-        flex-wrap: wrap !important;
-        align-items: center !important;
-
-        width: 100% !important;
-        min-height: 0 !important;
-
-        gap: 3mm !important;
         margin: 0 !important;
-        padding: 4mm !important;
-
-        background: #f5f5f5 !important;
-        border-top: 1px dashed #999999 !important;
-
-        overflow-wrap: anywhere !important;
+        color: #333333 !important;
+        font-size: 8pt !important;
+        line-height: 1.3 !important;
     }
 
-    /* Remove decorative ticket notches */
-    .ticket_stub::before,
-    .ticket_stub::after {
-        display: none !important;
-        content: none !important;
-    }
-
-    .subtitle_btn {
-        display: inline-block !important;
-        flex: none !important;
-
+    .ticket_stub {
+        display: block !important;
         min-height: 0 !important;
         padding: 2mm 4mm !important;
-
-        color: #111111 !important;
         background: #ffffff !important;
-
-        border: 1px solid #777777 !important;
-        border-radius: 20px !important;
-
-        font-size: 8pt !important;
+        border-top: 1px dashed #999999 !important;
     }
 
-    .subtitle {
-        display: inline-block !important;
-
-        max-width: 100% !important;
-        margin: 0 !important;
-        padding: 1mm 2mm !important;
-
+    .lang_grid .subtitle {
+        padding: 1.5mm 2.5mm !important;
         color: #222222 !important;
-        background: transparent !important;
-
-        font-size: 9pt !important;
-        line-height: 1.5 !important;
-
-        opacity: 1 !important;
-        visibility: visible !important;
-        overflow-wrap: anywhere !important;
+        background: none !important;
+        font-size: 8.5pt !important;
     }
-
 
     /* =====================================================
        10. COMING SOON / LEARNING
        ===================================================== */
-
     .trailer_grid {
         display: grid !important;
-
         width: 100% !important;
         grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-
-        gap: 4mm !important;
+        gap: 2.5mm !important;
         align-items: stretch !important;
     }
 
@@ -753,15 +652,17 @@
 
         width: 100% !important;
         min-width: 0 !important;
+        min-height: 0 !important;
+        height: auto !important;
 
         margin: 0 !important;
-        padding: 4mm !important;
+        padding: 2.5mm !important;
 
         background: #ffffff !important;
         color: #111111 !important;
 
         border: 1px solid #aaaaaa !important;
-        border-radius: 3mm !important;
+        border-radius: 2mm !important;
         box-shadow: none !important;
 
         overflow: visible !important;
@@ -771,30 +672,33 @@
     }
 
     .trailer_tag {
+        margin: 0 !important;
         color: #444444 !important;
-        font-size: 8pt !important;
+        font-size: 7.5pt !important;
     }
 
     .trailer h3 {
-        margin: 2mm 0 !important;
-        font-size: 11pt !important;
-        line-height: 1.3 !important;
+        margin: 1mm 0 !important;
+        font-size: 10pt !important;
+        line-height: 1.25 !important;
     }
 
     .trailer p {
+        margin: 1mm 0 !important;
         color: #333333 !important;
-        font-size: 9pt !important;
+        font-size: 8pt !important;
+        line-height: 1.3 !important;
     }
 
     .trailer_bar {
         display: block !important;
+        margin: 1.5mm 0 !important;
         background: #dddddd !important;
     }
 
     .trailer_bar span {
         background: #555555 !important;
     }
-
 
     /* =====================================================
        11. FEATURED PROJECTS
@@ -973,10 +877,6 @@
 
         break-inside: avoid !important;
         page-break-inside: avoid !important;
-    }
-
-    .award_icon {
-        display: none !important;
     }
 
     .award h3 {

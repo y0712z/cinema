@@ -275,6 +275,7 @@
 }
 
 .progress-fill {
+    width: 25%;
     height: 100%;
     background: var(--gold);
     border-radius: 10px;

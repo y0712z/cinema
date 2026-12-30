@@ -65,6 +65,7 @@ section p{ font-size:13px; color: #777; line-height:1.5;}
     display: grid;
     font-size: 40px;
     background: #eee8dc;
+    background-image: url("../Images/Logo and Icon/Banklock.png");
     background-size: 130%;
     background-position: center;
     background-repeat: no-repeat;

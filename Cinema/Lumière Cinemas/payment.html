@@ -129,6 +129,7 @@
                 inputmode="numeric"
                 autocomplete="off"
                 placeholder="0000 0000 0000 0000">
+                <p id="card-number-error" class="field-error"></p>
             </label>
 
             <div class="two">
@@ -136,12 +137,14 @@
                     maxlength="5"
                     inputmode="numeric"
                     placeholder="MM/YY">
+                    <p id="card-expiry-error" class="field-error"></p>
             </label>
 
             <label class="field">CVV<input type="text" id="card-CVV"
                     maxlength="3"
                     inputmode="numeric"
                     placeholder="000">
+                    <p id="card-CVV-error" class="field-error"></p>
             </label>
             </div>
         </div>       

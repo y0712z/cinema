@@ -1,0 +1,226 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+             viewBox="0 0 280 150"
+             aria-hidden="true">
+<style>
+svg { color: #E6B66C; overflow: visible; }
+.ticket-art {
+    transform-origin: center;
+    animation: ticketFloat 4s ease-in-out infinite;
+}
+
+.artwork-sparkle {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: sparkleGlow 2.5s ease-in-out infinite;
+}
+
+.music-wave rect {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: musicBeat 1.2s ease-in-out infinite alternate;
+}
+
+.music-wave rect:nth-child(2n) {
+    animation-delay: 0.3s;
+}
+
+.music-wave rect:nth-child(3n) {
+    animation-delay: 0.6s;
+}
+
+.food-art,
+.research-art,
+.booking-art {
+    transform-origin: center;
+    animation: foodFloat 4s ease-in-out infinite;
+}
+
+@keyframes ticketFloat {
+    0%, 100% {
+        transform: translateY(0) rotate(-8deg);
+    }
+
+    50% {
+        transform: translateY(-7px) rotate(-4deg);
+    }
+}
+
+@keyframes sparkleGlow {
+    0%, 100% {
+        opacity: 0.4;
+        transform: scale(0.8);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.1);
+    }
+}
+
+@keyframes musicBeat {
+    from {
+        transform: scaleY(0.45);
+    }
+
+    to {
+        transform: scaleY(1.2);
+    }
+}
+
+@keyframes foodFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-6px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ticket-art,
+    .artwork-sparkle,
+    .music-wave rect,
+    .food-art,
+    .research-art,
+    .booking-art {
+        animation: none;
+    }
+}
+
+
+@media print { * { animation: none !important; } }
+</style>
+            <g class="booking-art"
+               stroke="currentColor"
+               stroke-width="1.6">
+                <!-- Cinema Layout -->
+                <rect x="55" y="10"
+                      width="170" height="130"
+                      rx="9"
+                      fill="#24212e"/>
+                <!-- Cinema Screen -->
+                <path d="M81 32 Q140 19 199 32"
+                      stroke-width="3"
+                      stroke-linecap="round"
+                      fill="none"/>
+                <!-- Cinema Seats -->
+                <g fill="#393342" opacity=".65">
+                    
+                        <rect
+                            x="82"
+                            y="51"
+                            width="17"
+                            height="16"
+                            rx="4"/>
+                        <rect
+                            x="107"
+                            y="51"
+                            width="17"
+                            height="16"
+                            rx="4"/>
+                        <rect
+                            x="132"
+                            y="51"
+                            width="17"
+                            height="16"
+                            rx="4"/>
+                        <rect
+                            x="157"
+                            y="51"
+                            width="17"
+                            height="16"
+                            rx="4"/>
+                        <rect
+                            x="182"
+                            y="51"
+                            width="17"
+                            height="16"
+                            rx="4"/>
+                        <rect
+                            x="82"
+                            y="75"
+                            width="17"
+                            height="16"
+                            rx="4"/>
+                        <rect
+                            x="107"
+                            y="75"
+                            width="17"
+                            height="16"
+                            rx="4"/>
+                        <rect
+                            x="132"
+                            y="75"
+                            width="17"
+                            height="16"
+                            rx="4"/>
+                        <rect
+                            x="157"
+                            y="75"
+                            width="17"
+                            height="16"
+                            rx="4"/>
+                        <rect
+                            x="182"
+                            y="75"
+                            width="17"
+                            height="16"
+                            rx="4"/>
+                        <rect
+                            x="82"
+                            y="99"
+                            width="17"
+                            height="16"
+                            rx="4"/>
+                        <rect
+                            x="107"
+                            y="99"
+                            width="17"
+                            height="16"
+                            rx="4"/>
+                        <rect
+                            x="132"
+                            y="99"
+                            width="17"
+                            height="16"
+                            rx="4"/>
+                        <rect
+                            x="157"
+                            y="99"
+                            width="17"
+                            height="16"
+                            rx="4"/>
+                        <rect
+                            x="182"
+                            y="99"
+                            width="17"
+                            height="16"
+                            rx="4"/>
+
+                </g>
+                <!-- Selected Seats -->
+                <g class="selected-seats"
+                   fill="currentColor">
+                    <rect x="132" y="75"
+                          width="17" height="16" rx="4"/>
+                    <rect x="157" y="75"
+                          width="17" height="16" rx="4"/>
+                </g>
+                <!-- Confirmed Ticket -->
+                <g transform="translate(203 114) rotate(-12)">
+                    <rect width="66" height="36"
+                          rx="5"
+                          fill="currentColor"/>
+                    <path d="M18 0 V36"
+                          stroke="#282330"
+                          stroke-dasharray="3 3"/>
+                    <path d="M31 18 L38 25 L52 10"
+                          stroke="#282330"
+                          stroke-width="3"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          fill="none"/>
+                </g>
+            </g>
+        </svg>

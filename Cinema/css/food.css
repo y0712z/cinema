@@ -71,7 +71,7 @@ main h1 {
     top: var(--header-h);
     z-index: 9998;
     background-color: var(--bg);
-    padding: 10px 0;
+    padding: 12px 0 0 0;
 }
 
 .tab {
@@ -378,6 +378,17 @@ main h1 {
     overflow-y: auto;
 }
 
+.empty-box {
+    border: 1px dashed var(--line);
+    border-radius: 10px;
+    padding: 20px 10px;
+    margin-bottom: 15px;
+    text-align: center;
+    font-size: 14px;
+    color: var(--muted);
+    background-color: var(--bg);
+}
+
 .subtotal .price { padding:0; margin:0; color:var(--gold);}
 
 #ticket-items .order-row,
@@ -592,7 +603,7 @@ footer {
     }
 
     .order {
-        position: fixed;
+        position: sticky;
         bottom: 0;
         left: 0;
         right: 0;
@@ -697,8 +708,8 @@ footer {
     /* order/payment summary */
     .order {
         position: sticky;
-        top: 20px;
-        width: 109%;
+        top: 190px;
+        width: 110%;
         max-height: none;
         overflow: visible;
         background-color: var(--surface);

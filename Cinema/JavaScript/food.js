@@ -155,7 +155,7 @@ function showSummary() {
     let ticketHtml = "";
 
     if (tickets.length === 0){
-        ticketHtml = "<p>No ticket selected</p>";
+        ticketHtml = '<p class="empty-box">No ticket selected</p>';
     }
     else {
         for (let i = 0; i < tickets.length; i++) {
@@ -194,7 +194,7 @@ document.getElementById("ticket-items").innerHTML = ticketHtml;
     
     // Show food order
     if(cart.length === 0){
-        orderItems.innerHTML = "<p>No food ordered</p>";
+        orderItems.innerHTML = '<p class="empty-box">No food ordered</p>';
     } else {
         orderItems.innerHTML = foodHtml;
     }

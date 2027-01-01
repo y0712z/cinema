@@ -105,6 +105,11 @@ main .field:has(+ .field-error:not(:empty)) .phonenumber input {
     outline: none;
 }
 
+main .field:has(.field-error:not(:empty)) input{
+    outline: 1px solid var(--red);
+    border-color: var(--red);
+}
+
 /* payment method choices (e.g. tng, online banking, credit card) */
 .payment-methods {
     display:grid;

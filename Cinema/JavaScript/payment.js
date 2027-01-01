@@ -262,6 +262,7 @@ cardNumber.addEventListener("input", function(){
     if (number.length === 16){
         document.getElementById("card-expiry").focus();
     }
+
 });
 // Card expiry formatting
 var expiry = document.getElementById("card-expiry");
@@ -363,20 +364,51 @@ function handlePay() {
         return;
     }
 
-    // Check card number
+    // Check card details
     if (method === "card") {
 
-        const cardNumber =
-            document.getElementById("card-number").value.replace(/\s/g, "");
+        const cardInput = document.getElementById("card-number");
+        const expiryInput = document.getElementById("card-expiry");
+        const cvvInput = document.getElementById("card-CVV");
 
+        const cardNumber = cardInput.value.replace(/\s+/g, "");
+        const expiry = expiryInput.value.trim();
+        const cvv = cvvInput.value.trim();
+
+        const cardNumberError = document.getElementById("card-number-error");
+        const expiryError = document.getElementById("card-expiry-error");
+        const cvvError = document.getElementById("card-CVV-error");
+
+        // Clear previous error messages
+        cardNumberError.textContent = "";
+        expiryError.textContent = "";
+        cvvError.textContent = "";
+
+        // Check card number
         if (!/^\d{16}$/.test(cardNumber)) {
+            cardNumberError.textContent = "Please enter a valid 16-digit card number.";
+            valid = false;
+        }
 
-            error.textContent = "Please enter a valid 16-digit card number.";
+        // Check expiry date
+        if (!/^(0[1-9]|1[0-2])\/\d{2}$/.test(expiry)) {
+            expiryError.textContent = "Please enter a valid expiry date (MM/YY).";
+            valid = false;
+        }
 
+        // Check CVV
+        if (!/^\d{3}$/.test(cvv)) {
+            cvvError.textContent = "Please enter a valid 3-digit CVV."; 
+            valid = false;
+        }
+
+        // If any detaild are incorrect, stop the payment
+        if (!valid) {
             return;
         }
 
     }
+
 
     // Prepare gateway information
     if (method === "tng") {
@@ -430,6 +462,20 @@ function handlePay() {
     showStep("step-gateway");
 
 }
+
+document.getElementById("name").addEventListener("keydown", function(event) {
+    if (event.key === "Enter" && !event.isComposing) {
+        event.preventDefault();
+        document.getElementById("phone").focus();
+    }
+});
+
+document.getElementById("phone").addEventListener("keydown", function(event) {
+    if (event.key === "Enter" && !event.isComposing) {
+        event.preventDefault();
+        document.getElementById("email").focus();
+    }
+});
 
 document.getElementById("pay-button").addEventListener("click", handlePay);
 document.getElementById("pay-button-summary").addEventListener("click", handlePay);

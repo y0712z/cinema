@@ -486,67 +486,108 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     // ==========================================
-    // COUNTER ANIMATION
-    // ==========================================
+// COUNTER ANIMATION — AUTOMATIC STATISTICS
+// ==========================================
 
-    const counters = document.querySelectorAll(".counter");
+const counters = document.querySelectorAll(".counter");
 
-    if ("IntersectionObserver" in window) {
+counters.forEach(function (counter) {
 
-        const counterObserver = new IntersectionObserver(
-            function (entries, observer) {
+    let target = 0;
 
-                entries.forEach(function (entry) {
+    // Count featured projects
+    if (counter.dataset.count === "projects") {
 
-                    if (entry.isIntersecting) {
-
-                        const counter = entry.target;
-                        const target = Number(counter.dataset.target);
-
-                        let current = 0;
-
-                        const step = Math.max(1, Math.ceil(target / 35));
-
-                        const timer = setInterval(function () {
-
-                            current += step;
-
-                            if (current >= target) {
-
-                                current = target;
-
-                                clearInterval(timer);
-
-                            }
-
-                            counter.textContent = current;
-
-                        }, 35);
-
-                        observer.unobserve(counter);
-
-                    }
-
-                });
-
-            },
-            {
-                threshold: 0.5
-            }
-        );
-
-        counters.forEach(function (counter) {
-            counterObserver.observe(counter);
-        });
-
-    } else {
-
-        counters.forEach(function (counter) {
-            counter.textContent = counter.dataset.target;
-        });
+        target = document.querySelectorAll(".project-card").length;
 
     }
 
+    // Count programming languages
+    else if (counter.dataset.count === "programming") {
+
+        const programmingGroup = document.querySelector(
+            '[data-count-group="programming"]'
+        );
+
+        if (programmingGroup) {
+            target = programmingGroup.querySelectorAll(":scope > span").length;
+        }
+
+    }
+
+    // Count spoken languages
+    else if (counter.dataset.count === "languages") {
+
+        target = document.querySelectorAll("#languages .language-card").length;
+
+    }
+
+    // Store the calculated number
+    counter.dataset.target = target;
+
+    // Animate the counter when it becomes visible
+    function startCounter() {
+
+        let current = 0;
+
+        const duration = 2000; // Total animation time (2 seconds)
+        const startTime = performance.now();
+
+        function updateCounter(currentTime) {
+
+            const elapsed = currentTime - startTime;
+
+            let progress = elapsed / duration;
+
+            if (progress > 1) {
+                progress = 1;
+            }
+
+            // Ease-out effect: fast at the beginning, slower at the end
+            const easedProgress = 1 - Math.pow(1 - progress, 3);
+
+            current = Math.round(target * easedProgress);
+
+            counter.textContent = current;
+
+            if (progress < 1) {
+                requestAnimationFrame(updateCounter);
+            } else {
+                counter.textContent = target;
+            }
+
+        }
+
+        requestAnimationFrame(updateCounter);
+
+    }
+
+    // Start counting when the statistic enters the screen
+    const observer = new IntersectionObserver(function (entries) {
+
+        entries.forEach(function (entry) {
+
+            if (entry.isIntersecting) {
+
+                if (target > 0) {
+                    startCounter();
+                } else {
+                    counter.textContent = 0;
+                }
+
+                observer.unobserve(counter);
+
+            }
+
+        });
+
+    }, {
+        threshold: 0.5
+    });
+
+    observer.observe(counter);
+
+});
 
     // ==========================================
     // SCROLL PROGRESS, ACTIVE NAV AND BACK TO TOP

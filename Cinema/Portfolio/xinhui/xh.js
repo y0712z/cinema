@@ -724,10 +724,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
             const item = document.createElement(isPdf ? "iframe" : "img");
 
-            item.src = isPdf
-                ? path + "#toolbar=0&navpanes=0&view=FitH"
-                : path;
-
+            item.src = isPdf ? path + "#toolbar=0&navpanes=0&view=Fit" : path;
             item.title = name;
 
             if (!isPdf) {
@@ -743,6 +740,24 @@ document.addEventListener("DOMContentLoaded", function () {
             viewerBody.appendChild(item);
 
         });
+
+        let download = viewer.querySelector(".download-btn");
+        if (!download) {
+            download = document.createElement("button");
+            download.type = "button";
+            download.className = "view-btn download-btn";
+            download.textContent = "Download ⬇";
+                viewer.insertBefore(download, viewerBody);
+        }
+
+        download.onclick = function () {
+            list.split(",").forEach(function (name) {
+                const link = document.createElement("a");
+                link.href = "files/" + name.trim();
+                link.download = name.trim().split("/").pop();
+                link.click();
+            });
+        };
 
         if (typeof viewer.showModal === "function") {
             viewer.showModal();

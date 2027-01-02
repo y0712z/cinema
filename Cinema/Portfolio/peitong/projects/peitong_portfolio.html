@@ -209,12 +209,6 @@
                                 Building an academic foundation and
                                 preparing for university studies.
                             </p>
-                            <a href="../pdf/Result.pdf"
-                               class="btn"
-                               target="_blank"
-                               rel="noopener">
-                                View transcript ↗
-                            </a>
                         </div>
                     </details>
                     <details class="education-item">
@@ -229,12 +223,6 @@
                         </summary>
                         <div class="education-content">
                             <p>Completed secondary education and SPM.</p>
-                            <a href="../pdf/Spm.pdf"
-                               class="btn"
-                               target="_blank"
-                               rel="noopener">
-                                View results ↗
-                            </a>
                         </div>
                     </details>
                 </div>
@@ -986,7 +974,8 @@
                         </button>
                         <div class="carousel-dots gallery-dots"></div>
                         <button class="btn gallery-next"
-                                type="button"
+                   
+                        type="button"
                                 aria-label="Next photo">
                             →
                         </button>
@@ -1131,9 +1120,18 @@
                     <h2>On the <em>record.</em></h2>
                     <p>Academic documents, certificates and supporting records.</p>
                 </div>
+
+                <!-- Document Filter -->
+                 <div class="document-filter">
+                    <button class="btn active" data-filter="all">All</button>
+                    <button class="btn" data-filter="academic">Academic</button>
+                    <button class="btn" data-filter="certificate">Certificate</button>
+                 </div>
+
+                <!-- Document List -->
                 <div class="document-list" id="documentList">
 
-            <div class="document-row">
+            <div class="document-row" data-category="academic">
                 <span class="document-number">
                     01
                 </span>
@@ -1152,7 +1150,7 @@
                 </a>
             </div>
         
-            <div class="document-row">
+            <div class="document-row" data-category="academic">
                 <span class="document-number">
                     02
                 </span>
@@ -1171,7 +1169,7 @@
                 </a>
             </div>
         
-            <div class="document-row">
+            <div class="document-row" data-category="academic">
                 <span class="document-number">
                     03
                 </span>
@@ -1190,7 +1188,7 @@
                 </a>
             </div>
         
-            <div class="document-row">
+            <div class="document-row" data-category="certificate">
                 <span class="document-number">
                     04
                 </span>
@@ -1209,7 +1207,7 @@
                 </a>
             </div>
             
-            <div class="document-row">
+            <div class="document-row" data-category="certificate">
                 <span class="document-number">
                     05
                 </span>

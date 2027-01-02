@@ -1135,6 +1135,22 @@ body.portfolio-page {
 
 /* 13. DOCUMENTS */
 
+.document-filter {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.document-filter .active {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: var(--gold-ink);
+}
+
+.document-row[hidden] {
+    display: none;
+}
+
 .document-list {
     border-top: 1px solid var(--line);
 }

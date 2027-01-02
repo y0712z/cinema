@@ -551,7 +551,29 @@ document.addEventListener("DOMContentLoaded", () => {
         restartTimer();
     });
 
-    
+    // Document filter
+    const documentFilterButtons = document.querySelectorAll(".document-filter button");
+    const documentRows = document.querySelectorAll(".document-row");
+
+    documentFilterButtons.forEach(button => {
+        button.addEventListener("click", () => {
+            const category = button.dataset.filter;
+
+            // Update active button
+            documentFilterButtons.forEach(btn => btn.classList.remove("active"));
+            button.classList.add("active");
+
+            // Filter documents
+            documentRows.forEach(row => {
+                if (category === "all" || row.dataset.category === category) {
+                    row.hidden = false;
+                } else {
+                    row.hidden = true;
+                }
+            });
+        });
+    });
+
     const copyEmailButton = $("#copyEmail");
     let copyResetTimer;
     copyEmailButton.addEventListener(

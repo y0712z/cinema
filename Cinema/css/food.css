@@ -708,7 +708,7 @@ footer {
     /* order/payment summary */
     .order {
         position: sticky;
-        top: 190px;
+        top: 100px;
         width: 110%;
         max-height: none;
         overflow: visible;

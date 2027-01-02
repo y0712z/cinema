@@ -1,0 +1,239 @@
+/* =========================================
+   PRINT (Ctrl + P) — paste at the very BOTTOM of xh.css
+========================================= */
+@media print {
+  @page { size: A4; margin: 14mm; }
+
+  :root, :root[data-theme] {
+    --bg:#fff; --surface:#fff; --surface2:#fff; --text:#1c1a22; --muted:#444;
+    --gold:#7a5320; --gold-soft:transparent; --accent:#444; --line:#ccc;
+  }
+
+  /* flatten all motion and effects */
+  *, *::before, *::after {
+    animation:none !important; transition:none !important;
+    box-shadow:none !important; text-shadow:none !important;
+  }
+  html, body { background:#fff !important; color:#1c1a22; font-size:10pt; line-height:1.4; overflow:visible; }
+
+  /* hide screen-only things */
+  body::before, .site-header, .scroll-progress, .back-to-top, .marquee, .footer, .viewer,
+  .hero-visual, .hero-actions, .hero-facts, .typing-cursor, .stats-row, .about-side, .text-link,
+  .section-intro, .eyebrow:not(.xp-text .eyebrow), .skills-left-heading, .skills-side-note, .skill-display,
+  .project-art, .project-toolbar, .project-more, .resources, .view-btn, .timeline-marker,
+  .timeline-toggle b, .now-badge, .achievement-intro, .achievement-symbol, .xp-photos,
+  .language-meter, .language-note, .language-top, .language-bottom, .explore-section,
+  #documents, .contact-form, .talk-links button, .sticker { display:none !important; }
+  #education .timeline::before, #education .timeline-content::before,
+  .writing .more-card::before, .writing .more-card::after,
+  .xp::before, .xp::after { display:none !important; }
+
+  .reveal { opacity:1 !important; transform:none !important; }
+
+  /* one simple column, same spacing everywhere */
+  main .section, main #home.hero, #languages, .section.explore-section {
+    display:block; max-width:none; min-height:0; margin:0; padding:0 0 12pt; background:none; text-align:left;
+  }
+  main .section > * { max-width:none; margin-left:0; margin-right:0; }
+
+  h1, h2, h3 { break-after:avoid; }
+  .section-heading, .skills-section .section-heading, .talk-head,
+  #contact .talk-head { margin:0 0 7pt !important; text-align:left !important; break-after:avoid; }
+  .section-heading h2, #contact .talk-head h2 {
+    max-width:none; font-size:14pt; line-height:1.3; letter-spacing:0;
+    border-bottom:1.5px solid var(--gold); padding-bottom:2pt;
+  }
+  h2 br { display:none; }
+  .serif-accent { font-style:normal; color:inherit; }
+
+  /* header */
+  .hero-kicker { letter-spacing:1px; font-size:9pt; }
+  #home h1 { font-size:28pt; margin:0; letter-spacing:0; }
+  .name-highlight { background:none; color:inherit; }
+  #home .hero-copy { text-align:left; padding:0; max-width:none; }
+  .hero-subtitle { font-size:11pt; margin:2pt 0; }
+  #typingText { font-size:0; }
+  #typingText::after { content:"creativity and computers"; font-size:11pt; }
+  .hero-description { font-size:10pt; max-width:none; margin:0; }
+  .hero-social { display:none !important; }
+
+  .about-layout, .skills-layout, .project-grid, .activity-grid, .xp-list,
+  #education .timeline { display:block; margin:0; max-width:none; }
+  .about-main p, .about-main .about-lead { font-size:10pt; margin:0 0 4pt; line-height:1.45; }
+
+  /* education: date on the left, details on the right */
+  #education .timeline-item, #education .timeline-item:nth-child(even) {
+    display:grid; grid-template-columns:90pt 1fr; grid-template-areas:"date info";
+    align-items:start; gap:10pt; padding:0 0 7pt; break-inside:avoid;
+  }
+  #education .timeline-date, #education .timeline-item:nth-child(even) .timeline-date {
+    text-align:left; font:600 9pt Figtree, sans-serif;
+  }
+  #education .timeline-content, #education .current .timeline-content {
+    padding:0; border:0; background:none;
+  }
+  .timeline-toggle { padding:0; }
+  .timeline-toggle strong { font-size:11pt; margin:0; }
+  .timeline-detail { display:block !important; padding:0; font-size:9.5pt; max-width:none; }
+
+  /* skills as a single line of headings */
+  .skill-list { display:flex; flex-wrap:wrap; gap:4pt 16pt; }
+  .skill-button, .skill-button.selected {
+    display:block; width:auto; min-height:0; padding:0 !important; border:0; background:none;
+  }
+  .skill-button > span, .skill-button i, .skill-button::before { display:none; }
+  .skill-button b, .skill-button.selected b { display:inline; font:600 10pt Figtree, sans-serif; color:var(--text); }
+  .skill-button b::before { content:"• "; }
+
+  /* projects and writing */
+  .project-card, .project-card[hidden] {
+    display:block !important; margin:0 0 8pt; border:0; border-radius:0; background:none; break-inside:avoid;
+  }
+  .project-info { padding:0; }
+  .project-meta { display:none; }
+  .project-info h3 { font-size:11pt; margin:0; }
+  .project-info h3 small { display:inline; margin-left:6pt; }
+  .project-info > p, .project-extra { display:block !important; min-height:0; margin:0; padding:0; font-size:9.5pt; line-height:1.45; }
+  .tag-list { margin:2pt 0 0; gap:0 8pt; }
+  .tag-list span { border:0; padding:0; font-size:8.5pt !important; }
+
+  .writing { margin-top:6pt !important; }
+  .writing .more-grid { display:block; }
+  .writing .more-card { display:block; min-height:0; margin:0 0 6pt; padding:0; border:0; background:none; break-inside:avoid; }
+  .writing .more-card h3 { font-size:11pt; margin:0; line-height:1.35; }
+  .writing .more-card p { font-size:9.5pt; margin:0; line-height:1.45; }
+
+  /* achievements */
+  .achievement-item { grid-template-columns:40pt 1fr auto; gap:10pt; padding:3pt 0; border:0; break-inside:avoid; }
+  .achievement-item h3 { font-size:11pt; }
+
+  /* experience */
+  .xp { display:block; margin:0 0 8pt; padding:0; border:0; background:none; overflow:visible; break-inside:avoid; }
+  .xp-text { padding:0; }
+  .xp-text .eyebrow { margin:0; font-size:8pt !important; }
+  .xp-text .eyebrow::after { display:none; }
+  .xp h3 { font-size:11pt; margin:0; }
+  .xp small { margin:0; }
+  .xp-text p:not(.eyebrow) { font-size:9.5pt; margin:0; max-width:none; line-height:1.45; }
+
+  /* languages: four across */
+  #languages .language-grid { display:grid; grid-template-columns:repeat(4,1fr); border:0; }
+  #languages .language-card { display:block; padding:0; border:0; break-inside:avoid; }
+  #languages .language-card h3 { font-size:11pt; margin:0; }
+
+  /* contact */
+  .talk-head p { display:none; }
+  #contact .talk-links { display:grid; grid-template-columns:1fr 1fr; gap:4pt 12pt; margin:0; border:0; }
+  .talk-links div, .talk-links div + div { align-items:flex-start; text-align:left; padding:0; border:0; gap:0; }
+  .talk-links a { font-size:10pt; }
+
+  #contact { break-inside:avoid; }
+
+  /* photo in the top right corner */
+  main #home.hero { position:relative; min-height:125pt; }
+  #home .hero-kicker, #home h1, #home .hero-copy { padding-right:115pt; }
+  #home .hero-visual {
+    display:block !important; position:absolute; top:0; right:0;
+    width:95pt; height:120pt; min-height:0; margin:0;
+  }
+  #home .profile-frame { width:95pt; height:120pt; padding:0; border:0; transform:none !important; }
+  #home .profile-frame::before, #home .profile-frame::after,
+  #home .orbit, #home .floating-note, #home .floating-tag,
+  #home .spin-badge, .profile-overlay { display:none !important; }
+  #home .profile-inner { width:100%; height:100%; border-radius:8pt; overflow:hidden; }
+  #home .profile-picture { display:block !important; width:100%; height:100%; object-fit:cover; transform:none !important; }
+
+  /* achievements: year | details */
+  .achievement-item { grid-template-columns:50pt 1fr; align-items:start; }
+  .achievement-type { display:none; }
+
+  /* hide the unfilled job card */
+  .xp:has([data-files^="work1"]) { display:none !important; }
+
+  /* every skill, one category per line */
+  .skill-list { display:block; }
+  .skill-button, .skill-button.selected { display:block; margin:0 0 3pt; color:var(--text); }
+  .skill-button b::after { content:": "; }
+  .skill-button::after { font:400 9.5pt Figtree, sans-serif; }
+  .skill-button[data-skill="programming"]::after { content:"Python, Java, JavaScript, HTML, CSS, PHP"; }
+  .skill-button[data-skill="tools"]::after { content:"Visual Studio Code, Git, GitHub, MySQL"; }
+  .skill-button[data-skill="creative"]::after { content:"Blender, Clip Studio Paint, Adobe Creative Cloud, UI / UX Design, 3D Modelling, Digital Illustration"; }
+  .skill-button[data-skill="communication"]::after { content:"Communication, Teamwork, Presentation, Collaboration, Adaptability"; }
+  .skill-button[data-skill="strengths"]::after { content:"Creative Thinking, Problem Solving, Time Management, Attention to Detail"; }
+}
+
+/* ===== PRINT BOXES ===== */
+@media print {
+  /* one box style for everything */
+  main .about-main,
+  main #education .timeline-item,
+  main .skill-list .skill-button,
+  main .project-grid .project-card,
+  main .writing .more-card,
+  main .achievement-list .achievement-item,
+  main .xp-list .xp,
+  main #languages .language-card,
+  main #contact .talk-links {
+    border: 1px solid #b5b5b5 !important;
+    border-radius: 6pt !important;
+    padding: 7pt 10pt !important;
+    margin: 0 0 6pt !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  /* highlight the current course */
+  main #education .timeline-item.current { border: 1.5px solid var(--gold) !important; }
+
+  /* skills */
+  main .skill-list .skill-button { margin-bottom: 4pt !important; }
+
+  /* languages: four small boxes in a row */
+  main #languages .language-grid { gap: 6pt !important; }
+  main #languages .language-card { margin: 0 !important; text-align: center; }
+
+  /* the last line inside a box needs no extra space */
+  main .about-main p:last-of-type { margin-bottom: 0 !important; }
+}
+
+/* ===== PRINT TEXT LAYOUT ===== */
+@media print {
+  /* Education: level, course, place on separate lines */
+  main .timeline-toggle small, main .timeline-toggle strong, main .timeline-toggle em { display:block !important; }
+  main .timeline-toggle small { font-size:7.5pt !important; letter-spacing:1px; color:var(--gold) !important; }
+  main .timeline-toggle strong { margin:1pt 0 !important; line-height:1.3 !important; }
+  main .timeline-toggle em { font-size:9pt !important; font-weight:700; }
+  main .timeline-detail { margin-top:3pt !important; padding-top:3pt !important; border-top:1px solid #ddd; }
+
+  /* Projects: title, description, details, then keywords at the bottom */
+  main .project-info { display:flex !important; flex-direction:column; gap:3pt; }
+  main .project-info h3 { margin:0 !important; }
+  main .project-info h3 small { display:block !important; margin:0 !important; font-size:9pt !important; }
+  main .project-info > p, main .project-extra, main .project-extra p { margin:0 !important; }
+  main .project-info .tag-list { order:2; display:flex !important; flex-wrap:wrap; gap:4pt !important; margin:3pt 0 0 !important; }
+  main .project-info .tag-list span {
+    border:1px solid #999 !important; border-radius:10pt !important;
+    padding:1pt 7pt !important; font-size:8pt !important; color:#222 !important;
+  }
+
+  /* Skills: heading with bullet points in three columns */
+  main .skill-list .skill-button b { display:block !important; margin-bottom:3pt; }
+  main .skill-list .skill-button b::before, main .skill-list .skill-button b::after { content:none !important; }
+  main .skill-list .skill-button::after {
+    display:block; white-space:pre-line; column-count:3; column-gap:12pt;
+    font-size:9pt !important; line-height:1.6; text-align:left;
+  }
+  main .skill-button[data-skill="programming"]::after { content:"• Python\A • Java\A • JavaScript\A • HTML\A • CSS\A • PHP"; }
+  main .skill-button[data-skill="tools"]::after { content:"• Visual Studio Code\A • Git\A • GitHub\A • MySQL"; }
+  main .skill-button[data-skill="creative"]::after { content:"• Blender\A • Clip Studio Paint\A • Adobe Creative Cloud\A • UI / UX Design\A • 3D Modelling\A • Digital Illustration"; }
+  main .skill-button[data-skill="communication"]::after { content:"• Communication\A • Teamwork\A • Presentation\A • Collaboration\A • Adaptability"; }
+  main .skill-button[data-skill="strengths"]::after { content:"• Creative Thinking\A • Problem Solving\A • Time Management\A • Attention to Detail"; }
+
+  /* Small labels sit on their own line above titles */
+  main .writing .more-card small, main .xp small { display:block !important; font-size:8pt !important; margin-bottom:2pt !important; }
+
+  /* Awards: title, then where it was from */
+  main .achievement-item h3 { margin:0 0 1pt !important; }
+  main .achievement-item p { margin:0 !important; font-size:9pt !important; }
+}
+

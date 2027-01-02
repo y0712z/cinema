@@ -6,6 +6,7 @@
     <meta content="Portfolio of Tau Xin Hui — a student exploring creativity, technology and computer science." name="description" />
     <title>Tau Xin Hui | Personal Portfolio</title>
     <link href="xh.css" rel="stylesheet" />
+    <link href="printxh.css" rel="stylesheet" media="print" />
     <script defer src="xh.js"></script>
 </head>
 <body>
@@ -25,6 +26,7 @@
                 <a class="nav-link" href="#achievements">Achievements</a>
                 <a class="nav-link" href="#activities">Activities</a>
                 <a class="nav-link" href="#languages">Languages</a>
+                <a class="nav-link" href="#documents">Documents</a>
                 <a class="nav-link" href="#contact">Contact</a>
             </div>
             <button class="extra-btn" type="button" onclick="window.location.href='cv/cv.html?print=true'">View CV</button>
@@ -34,36 +36,40 @@
 
     <main>
         <!-- HERO -->
-        <section class="hero section" id="home">
-            <div class="hero-copy">
-                <p class="eyebrow"><span class="eyebrow-line"></span>COMPUTER SCIENCE DEGREE STUDENT · SUNWAY UNIVERSITY</p>
-                <h1>Hello, I'm <br /> <span class="name-highlight">Tau Xin Hui.</span></h1>
-                <h2 class="hero-subtitle">A curious mind with a love for
-                    <span id="typingText">creativity and computers</span><span class="typing-cursor">|</span>
-                </h2>
-                <p class="hero-description">I enjoy exploring how technology and creativity come together to solve problems, build experiences and turn ideas into something meaningful.</p>
-                <div class="hero-actions">
-                    <a class="button button-primary" href="#projects">Explore my work <span>↗</span></a>
-                    <a class="button button-outline" href="#contact">Get in touch</a>
-                </div>
-                <div class="hero-social">
-                    <span>BASED IN MALAYSIA</span><span class="social-dot"></span><span>OPEN TO LEARNING</span>
-                </div>
-            </div>
-            <div class="hero-visual">
-                <div class="orbit orbit-one"></div>
-                <div class="orbit orbit-two"></div>
-                <div class="profile-frame">
-                    <div class="profile-inner">
-                        <img alt="Portrait of Tau Xin Hui" class="profile-picture" src="../xinhui/xinhui_photo.jpeg" />
-                        <div class="profile-overlay"><span>TAU XIN HUI</span><small>CREATIVE MIND · CURIOUS THINKER</small></div>
+            <section class="hero section" id="home">
+                <p class="hero-kicker">Computer Science Student · Sunway University</p>
+                <h1>Tau <span class="name-highlight">Xin Hui</span></h1>
+
+                <div class="hero-copy">
+                    <h2 class="hero-subtitle">A curious mind with a love for
+                        <span id="typingText">creativity and computers</span><span class="typing-cursor">|</span>
+                    </h2>
+                    <p class="hero-description">I enjoy exploring how technology and creativity come together to solve problems and turn ideas into something meaningful.</p>
+                    <div class="hero-actions">
+                        <a class="button button-primary" href="#projects">Explore my work <span>↗</span></a>
+                        <a class="button button-outline" href="#documents">My documents</a>
                     </div>
                 </div>
-                <div class="floating-note note-a">✳</div>
-                <div class="floating-note note-b">✦</div>
-                <div class="floating-tag">learning<br />by creating <span>↗</span></div>
-            </div>
-        </section>
+
+                <div class="hero-visual">
+                    <div class="profile-frame">
+                        <div class="profile-inner">
+                            <img alt="Portrait of Tau Xin Hui" class="profile-picture" src="../xinhui/xinhui_photo.jpeg">
+                        </div>
+                    </div>
+                    <svg class="spin-badge" viewBox="0 0 120 120" aria-hidden="true">
+                        <path id="ring" fill="none" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/>
+                        <text><textPath href="#ring" textLength="286">CURIOUS MIND ✦ CREATIVE THINKER ✦</textPath></text>
+                        <text class="spin-mark" x="60" y="69">XH</text>
+                    </svg>
+                </div>
+
+                <dl class="hero-facts">
+                    <div><dt>Studying</dt><dd>BSc (Hons) Computer Science</dd></div>
+                    <div><dt>Interested in</dt><dd>AI, web and design</dd></div>
+                    <div><dt>Based in</dt><dd>Malaysia</dd></div>
+                </dl>
+            </section>
 
         <div aria-hidden="true" class="marquee">
             <div class="marquee-track">
@@ -92,9 +98,20 @@
                 </div>
             </div>
             <div class="stats-row reveal">
-                <div class="stat"><strong class="counter" data-target="4">0</strong><span>Featured projects</span></div>
-                <div class="stat"><strong class="counter" data-target="4">0</strong><span>Programming languages explored</span></div>
-                <div class="stat"><strong class="counter" data-target="4">0</strong><span>Languages spoken</span></div>
+                <div class="stat">
+                    <strong class="counter" data-count="projects">0</strong>
+                    <span>Featured projects</span>
+                </div>
+
+                <div class="stat">
+                    <strong class="counter" data-count="programming">0</strong>
+                    <span>Programming languages explored</span>
+                </div>
+
+                <div class="stat">
+                    <strong class="counter" data-count="languages">0</strong>
+                    <span>Languages spoken</span>
+                </div>
             </div>
         </section>
 
@@ -178,7 +195,7 @@
                         <h3 id="skillTitle">Programming &amp; Web Development</h3>
                         <p class="skill-description" id="skillDescription">Building digital experiences through programming, web technologies and problem-solving.</p>
                         <div class="skill-tags-heading"><span>TOOLS &amp; ABILITIES</span><span>01 — 06</span></div>
-                        <div class="skill-tags" id="skillTags"><span>Python</span><span>Java</span><span>JavaScript</span><span>HTML</span><span>CSS</span><span>PHP</span></div>
+                        <div class="skill-tags" id="skillTags" data-count-group="programming"><span>Python</span><span>Java</span><span>JavaScript</span><span>HTML</span><span>CSS</span></div>
                         <div class="skill-display-footer"><span class="skill-footer-line"></span><p id="skillNote">Applied through personal and academic projects.</p></div>
                     </div>
                 </div>
@@ -199,7 +216,7 @@
                     <button class="filter-button" data-filter="web">Web</button>
                     <button class="filter-button" data-filter="python">Python</button>
                     <button class="filter-button" data-filter="java">Java</button>
-                    <button class="filter-button" data-filter="database">Database</button>
+                    <button class="filter-button" data-filter="database">Mathematical Modelling</button>
                 </div>
             </div>
             <div class="project-grid">
@@ -235,7 +252,7 @@
                     </div>
                     <div class="project-info">
                         <div class="project-meta"><span>PROGRAMMING PROJECT</span><span>02</span></div>
-                        <h3>MOODIFY <small>Music Playlist Manager</small></h3>
+                        <h3>MOODIFY</h3>
                         <p>A Python-based music playlist manager for organising songs, managing playlists and exploring listening activity.</p>
                         <div class="tag-list"><span>Python</span><span>File Handling</span><span>CLI</span></div>
                         <button aria-expanded="false" class="project-more">Explore project <span>＋</span></button>
@@ -277,7 +294,7 @@
 
                     <div class="project-info">
                         <div class="project-meta"><span>GROUP PROJECT</span><span>04</span></div>
-                        <h3>OceanEye <small>Smart seabin concept</small></h3>
+                        <h3>OceanEye</h3>
                         <p>A seabin created by our group that sucks in ocean trash and filters the water so it becomes cleaner.</p>
                         <div class="tag-list"><span>Sustainability</span><span>3D Modelling</span><span>Teamwork</span></div>
                         <button aria-expanded="false" class="project-more">Explore project <span>＋</span></button>
@@ -287,20 +304,18 @@
 
                 <article class="project-card project-wide reveal" data-category="database">
                     <div class="project-art art-db">
-                        <div class="art-topline"><span>05 / DATABASE DESIGN</span><span>SQL</span></div>
+                        <div class="art-topline"><span>05 / MATHEMATICAL MODELLING</span><span>2026</span></div>
                         <div class="db-diagram"><span>MOVIE</span><i></i><span>BOOKING</span><i></i><span>SEAT</span></div>
                         <div class="art-bottomline"><span>CINEMA TICKET BOOKING</span><span>↗</span></div>
                     </div>
                     <div class="project-info">
-                        <div class="project-meta"><span>DATABASE DESIGN · ACADEMIC PROJECT</span><span>05</span></div>
-                        <h3>Cinema Ticket Booking System <small>Database</small></h3>
-                        <p>A database designed to support a cinema ticket booking system.</p>
-                        <div class="tag-list"><span>Database Design</span><span>Academic Project</span></div>
+                        <div class="project-meta"><span>ACADEMIC PROJECT</span><span>05</span></div>
+                        <h3>Cinema Ticket Booking System</h3>
+                        <p> An exploration of how Set Theory and Boolean Logic can be applied to a cinema booking database</p>
+                        <div class="tag-list"><span>Mathematical Modelling</span><span>Academic Project</span></div>
                         <button aria-expanded="false" class="project-more">Explore project <span>＋</span></button>
                         <div class="project-extra"><div class="resources">
-                            <button class="view-btn" type="button" data-files="database-erd.jpg">View ER diagram</button>
-                            <button class="view-btn" type="button" data-files="database-report.pdf">View report</button>
-                            <a class="view-btn" href="files/database.zip" download>Download SQL (.zip)</a>
+                            <button class="view-btn" type="button" data-files="math.pdf">View report</button>
                         </div></div>
                     </div>
                 </article>
@@ -319,9 +334,16 @@
 
                     <article class="more-card">
                         <small>Writing · Foundation</small>
-                        <h3>Is cancel culture a necessary tool for social justice or a form of censorship?</h3><p>An argumentative essay on how cancel culture, despite its good intentions, has come to work like a form of censorship.</p>
+                        <h3>Is Cancel Culture a Necessary Tool for Social Justice or a Form of Censorship?</h3><p>An argumentative essay on how cancel culture, despite its good intentions, has come to work like a form of censorship.</p>
                         <button class="view-btn" type="button" data-files="Is cancel culture a necessary tool for social justice or a form of censorship.pdf">Read it</button>
                     </article>
+
+                    <article class="more-card">
+                        <small>Journal Article Review (pair)· Foundation</small>
+                        <h3>Social Media Addiction: Associations with Attachment Style, Mental Distress, and Personality</h3><p>An analysis of the relationship between social media addiction and various psychological factors.</p>
+                        <button class="view-btn" type="button" data-files="social media addiction.pdf">Read it</button>
+                    </article>
+                
                 </div>
             </div>
         </section>
@@ -367,47 +389,56 @@
                 <p class="section-intro">Learning also happens through teamwork, service and getting involved.</p>
             </div>
 
-            <div class="xp-list">
-                <article class="xp reveal">
-                    <div class="xp-text">
-                        <p class="eyebrow">PART-TIME WORK</p>
-                        <h3>Your job title</h3>
-                        <small>Company name · Month Year to Month Year</small>
-                        <p>Say what you did and what you learnt.</p>
-                        <button class="view-btn" type="button" data-files="work1.jpg,work2.jpg">View all photos</button>
-                    </div>
-                    <div class="xp-photos">
-                        <figure data-label="Add files/work1.jpg"><img src="files/work1.jpg" alt="Your job title photo" data-files="work1.jpg,work2.jpg" onerror="this.remove()"></figure>
-                        <figure data-label="Add files/work2.jpg"><img src="files/work2.jpg" alt="Your job title photo" data-files="work1.jpg,work2.jpg" onerror="this.remove()"></figure>
-                    </div>
-                </article>
-                <article class="xp reveal">
-                    <div class="xp-text">
-                        <p class="eyebrow">COMMUNITY SERVICE</p>
-                        <h3>Old Folks' Home Visit</h3>
-                        <p>Participated in a visit to an old folks' home and contributed a donation as part of a community service initiative.</p>
-                        <p>Worked on a documentary proposal connected to SDG 1: No Poverty, highlighting poverty and challenges faced by the elderly.</p>
-                        <button class="view-btn" type="button" data-files="visit1.jpg,visit2.jpg">View all photos</button>
-                    </div>
-                    <div class="xp-photos">
-                        <figure data-label="Add files/visit1.jpg"><img src="files/visit1.jpg" alt="Old Folks' Home Visit photo" data-files="visit1.jpg,visit2.jpg" onerror="this.remove()"></figure>
-                        <figure data-label="Add files/visit2.jpg"><img src="files/visit2.jpg" alt="Old Folks' Home Visit photo" data-files="visit1.jpg,visit2.jpg" onerror="this.remove()"></figure>
-                    </div>
-                </article>
-                <article class="xp reveal">
-                    <div class="xp-text">
-                        <p class="eyebrow">LEADERSHIP &amp; TEAMWORK</p>
-                        <h3>Kem Kepimpinan BSMM</h3>
-                        <p>Took part in a BSMM leadership camp focused on teamwork, communication and personal development.</p>
-                        <p>Interested in contributing through IT and social media support, as well as photography and documenting activities.</p>
-                        <button class="view-btn" type="button" data-files="camp1.jpg,camp2.jpg">View all photos</button>
-                    </div>
-                    <div class="xp-photos">
-                        <figure data-label="Add files/camp1.jpg"><img src="files/camp1.jpg" alt="Kem Kepimpinan BSMM photo" data-files="camp1.jpg,camp2.jpg" onerror="this.remove()"></figure>
-                        <figure data-label="Add files/camp2.jpg"><img src="files/camp2.jpg" alt="Kem Kepimpinan BSMM photo" data-files="camp1.jpg,camp2.jpg" onerror="this.remove()"></figure>
-                    </div>
-                </article>
-            </div>
+         <div class="xp-list">
+            <article class="xp reveal">
+                <div class="xp-text">
+                    <p class="eyebrow">PART-TIME WORK</p>
+                    <h3>Barista</h3>
+                    <small>Kenko Cafe · March to July 2025</small>
+                    <p>Worked as a barista preparing drinks, taking orders and serving customers while helping to keep the counter clean and organised.</p>
+                    <p>Working alongside the team, taught me to manage my time, stay calm under pressure and communicate clearly while paying attention to each customer's order.</p></p>
+                    <ul class="xp-skills" aria-label="Skills">
+                        <li>Customer service</li><li>Teamwork</li><li>Time management</li><li>Inventory management</li>
+                    </ul>
+                </div>
+                <div class="xp-photos">
+                    <figure data-label="Add pics/work1.jpg"><img src="pics/work1.jpeg" alt="Barista photo" data-files="../pics/work1.jpeg,../pics/work2.jpeg" onerror="this.remove()"></figure>
+                    <figure data-label="Add pics/work2.jpg"><img src="pics/work2.jpeg" alt="Barista photo" data-files="../pics/work1.jpeg,../pics/work2.jpeg" onerror="this.remove()"></figure>
+                </div>
+            </article>
+
+            <article class="xp reveal">
+                <div class="xp-text">
+                    <p class="eyebrow">COMMUNITY SERVICE</p>
+                    <h3>Old Folks' Home Visit</h3>
+                    <p>Participated in a visit to an old folks' home and contributed a donation as part of a community service initiative.</p>
+                    <p>Worked on a documentary proposal connected to SDG 1: No Poverty, highlighting poverty and challenges faced by the elderly.</p>
+                    <ul class="xp-skills" aria-label="Skills">
+                        <li>Communication</li><li>Community service</li><li>Research</li><li>Proposal writing</li>
+                    </ul>
+                </div>
+                <div class="xp-photos">
+                    <figure data-label="Add pics/visit1.jpg"><img src="pics/visit1.jpeg" alt="Old Folks' Home Visit photo" data-files="../pics/visit1.jpeg,../pics/visit2.jpeg" onerror="this.remove()"></figure>
+                    <figure data-label="Add pics/visit2.jpg"><img src="pics/visit2.jpeg" alt="Old Folks' Home Visit photo" data-files="../pics/visit1.jpeg,../pics/visit2.jpeg" onerror="this.remove()"></figure>
+                </div>
+            </article>
+
+            <article class="xp reveal">
+                <div class="xp-text">
+                    <p class="eyebrow">LEADERSHIP &amp; TEAMWORK</p>
+                    <h3>Kem Kepimpinan BSMM</h3>
+                    <p>Took part in a BSMM leadership camp focused on teamwork, communication and personal development.</p>
+                    <p>Contributed through IT and social media support, as well as photography and documenting activities.</p>
+                    <ul class="xp-skills" aria-label="Skills">
+                        <li>Leadership</li><li>Teamwork</li><li>Communication</li><li>Adaptability</li>
+                    </ul>
+                </div>
+                <div class="xp-photos">
+                    <figure data-label="Add pics/camp1.jpg"><img src="pics/camp1.JPG" alt="Kem Kepimpinan BSMM photo" data-files="../pics/camp1.JPG,../pics/camp2.JPG" onerror="this.remove()"></figure>
+                    <figure data-label="Add pics/camp2.jpg"><img src="pics/camp2.JPG" alt="Kem Kepimpinan BSMM photo" data-files="../pics/camp1.JPG,../pics/camp2.JPG" onerror="this.remove()"></figure>
+                </div>
+            </article>
+        </div>
         </section>
 
         <!-- LANGUAGES -->
@@ -446,22 +477,72 @@
             <p class="language-note">The proficiency indicators are self-assessments.</p>
         </section>
 
-        <!-- CURRENTLY EXPLORING -->
-        <section class="section section-padding explore-section">
-            <div class="explore-card reveal">
-                <div>
-                    <p class="eyebrow">ALWAYS IN PROGRESS</p>
-                    <h2>Currently exploring <span class="serif-accent">...</span></h2>
-                    <ul class="explore-list">
-                        <li>Computer Science</li>
-                        <li>Artificial Intelligence</li>
-                        <li>Web Development</li>
-                        <li>UI/UX Design</li>
-                    </ul>
+        <section class="section section-padding" id="documents">
+            <div class="section-heading reveal">
+                <p class="eyebrow">THE ARCHIVE</p>
+                <h2>My <span class="serif-accent">documents.</span></h2>
+                <p class="section-intro">Select a document to view or download it.</p>
+            </div>
+
+            <div class="doc-row reveal">
+                <h3>Academic<small>Results and transcripts</small></h3>
+                <div class="sheets">
+                    <button type="button" class="sheet" data-files="../docs/fia_result.pdf">
+                        <span class="paper"></span><strong>Foundation results</strong><em>Sunway College · 2026</em>
+                    </button>
+                    <button type="button" class="sheet" data-files="../docs/spm.pdf">
+                        <span class="paper"></span><strong>SPM results</strong><em>SMJK Kwang Hua · 2024</em>
+                    </button>
                 </div>
-                <div class="explore-spark">✳</div>
+            </div>
+
+            <div class="doc-row reveal">
+                <h3>Certificates<small>Awards and scholarships</small></h3>
+                <div class="sheets">
+                    <button type="button" class="sheet" data-files="../docs/degree.pdf">
+                        <span class="paper award"></span><strong>Sunway ACE Scholarship</strong><em>2026</em>
+                    </button>
+                    <button type="button" class="sheet" data-files="../docs/excellence.pdf">
+                        <span class="paper award"></span><strong>Academic Achievement</strong><em>2025</em>
+                    </button>
+                    <button type="button" class="sheet" data-files="../docs/fia.pdf">
+                        <span class="paper award"></span><strong>Jeffrey Cheah Scholarship</strong><em>2025</em>
+                    </button>
+                </div>
             </div>
         </section>
+
+        
+        <!-- CURRENTLY EXPLORING -->
+        <section class="section explore-section">
+            <div class="next-head reveal">
+                <h2>What's <span class="serif-accent">next?</span></h2>
+                <p class="eyebrow">ALWAYS IN PROGRESS</p>
+            </div>
+            <div class="next-panels reveal">
+                <article tabindex="0">
+                    <span>01</span><i>{ }</i>
+                    <h3>Computer Science</h3>
+                    <p>Strengthening my foundations in programming and problem-solving.</p>
+                </article>
+                <article tabindex="0">
+                    <span>02</span><i>◎</i>
+                    <h3>Artificial Intelligence</h3>
+                    <p>Exploring how machines learn and where AI can be useful.</p>
+                </article>
+                <article tabindex="0">
+                    <span>03</span><i>&lt;/&gt;</i>
+                    <h3>Web Development</h3>
+                    <p>Building websites that are interactive and easy to use.</p>
+                </article>
+                <article tabindex="0">
+                    <span>04</span><i>✦</i>
+                    <h3>UI / UX Design</h3>
+                    <p>Designing experiences that feel clear and thoughtful.</p>
+                </article>
+            </div>
+        </section>
+        
 
         <!-- CONTACT -->
         <section class="section section-padding section-soft" id="contact">
@@ -474,12 +555,12 @@
             <div class="talk-links reveal">
                 <div>
                     <small>EMAIL</small>
-                    <a href="mailto:your.email@example.com" id="emailAddress">your.email@example.com</a>
+                    <a href="mailto:tauxinhui@gmail.com" id="emailAddress">tauxinhui@gmail.com</a>
                     <button id="copyEmail" type="button">Copy ↗</button>
                 </div>
-                <div><small>PHONE</small><a href="tel:+60123456789">+60 12-345 6789</a></div>
+                <div><small>PHONE</small><a href="tel:+60162791127">+60 16-279 1127</a></div>
                 <div><small>LINKEDIN</small><a href="https://www.linkedin.com/in/xin-hui-tau-041839411" target="_blank" rel="noopener">Xin Hui Tau ↗</a></div>
-                <div><small>GITHUB</small><a href="https://github.com/your-username" target="_blank" rel="noopener">your-username ↗</a></div>
+                <div><small>GITHUB</small><a href="https://github.com/dumplinglvr" target="_blank" rel="noopener">dumplinglvr ↗</a></div>
             </div>
 
             <form class="contact-form reveal" id="contactForm">

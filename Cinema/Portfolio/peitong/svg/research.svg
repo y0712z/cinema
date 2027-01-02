@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+             viewBox="0 0 280 150"
+             aria-hidden="true">
+<style>
+svg { color: #E6B66C; overflow: visible; }
+.ticket-art {
+    transform-origin: center;
+    animation: ticketFloat 4s ease-in-out infinite;
+}
+
+.artwork-sparkle {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: sparkleGlow 2.5s ease-in-out infinite;
+}
+
+.music-wave rect {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: musicBeat 1.2s ease-in-out infinite alternate;
+}
+
+.music-wave rect:nth-child(2n) {
+    animation-delay: 0.3s;
+}
+
+.music-wave rect:nth-child(3n) {
+    animation-delay: 0.6s;
+}
+
+.food-art,
+.research-art,
+.booking-art {
+    transform-origin: center;
+    animation: foodFloat 4s ease-in-out infinite;
+}
+
+@keyframes ticketFloat {
+    0%, 100% {
+        transform: translateY(0) rotate(-8deg);
+    }
+
+    50% {
+        transform: translateY(-7px) rotate(-4deg);
+    }
+}
+
+@keyframes sparkleGlow {
+    0%, 100% {
+        opacity: 0.4;
+        transform: scale(0.8);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.1);
+    }
+}
+
+@keyframes musicBeat {
+    from {
+        transform: scaleY(0.45);
+    }
+
+    to {
+        transform: scaleY(1.2);
+    }
+}
+
+@keyframes foodFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-6px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ticket-art,
+    .artwork-sparkle,
+    .music-wave rect,
+    .food-art,
+    .research-art,
+    .booking-art {
+        animation: none;
+    }
+}
+
+
+@media print { * { animation: none !important; } }
+</style>
+            <g class="research-art"
+               stroke="currentColor"
+               stroke-width="2"
+               stroke-linejoin="round"
+               fill="none">
+                <!-- Research Paper -->
+                <path d="M90 15
+                         H148
+                         L172 39
+                         V125
+                         H90 Z"
+                      fill="#252a36"/>
+                <!-- Folded Corner -->
+                <path d="M148 15 V39 H172"/>
+                <!-- Text Lines -->
+                <g opacity=".8"
+                   stroke-linecap="round">
+                    <path d="M105 48 H145"/>
+                    <path d="M105 61 H151"/>
+                    <path d="M105 74 H139"/>
+                    <path d="M105 87 H130"/>
+                    <path d="M105 100 H125"/>
+                </g>
+                <!-- Magnifying Glass -->
+                <circle cx="170" cy="90"
+                        r="28"
+                        fill="#303a49"
+                        stroke-width="3"/>
+                <path d="M190 110 L213 133"
+                      stroke-width="8"
+                      stroke-linecap="round"/>
+                <path d="M154 86
+                         Q157 73 170 73"
+                      stroke-linecap="round"
+                      opacity=".7"/>
+            </g>
+            <!-- Decorative Sparkle -->
+            <path class="artwork-sparkle"
+                  d="M65 24
+                     L69 35
+                     L80 39
+                     L69 43
+                     L65 54
+                     L61 43
+                     L50 39
+                     L61 35 Z"
+                  fill="currentColor"/>
+            <circle cx="220" cy="45"
+                    r="3"
+                    fill="currentColor"/>
+        </svg>

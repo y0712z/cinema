@@ -1,5 +1,23 @@
 /* =========================================================
-   01. INITIALISATION AND SHARED SETTINGS
+   KOO YI ZING | INDIVIDUAL PORTFOLIO | SCRIPT
+
+   01. Shared settings and helpers
+   02. Theme (dark and light mode)
+   03. Navigation and scrolling
+   04. Card effects
+   05. Hero
+   06. Languages
+   07. Currently exploring
+   08. Featured projects
+   09. Experience and leadership
+   10. Documents
+   11. Contact
+   12. Start the page
+   ========================================================= */
+
+/* =========================================================
+   01. SHARED SETTINGS AND HELPERS
+   Page elements and small functions used by other sections.
    ========================================================= */
 
 // Main page elements
@@ -35,9 +53,24 @@ function getFromStorage(key) {
     }
 }
 
+/* Create an HTML element and optionally add a class and text */
+function createElement(tag_name, class_name, text) {
+    var element = document.createElement(tag_name);
+
+    if (class_name) {
+        element.className = class_name;
+    }
+
+    if (text !== undefined && text !== null) {
+        element.textContent = text;
+    }
+
+    return element;
+}
+
 /* =========================================================
-   02. THEME MANAGEMENT
-   Controls dark mode, light mode and theme persistence.
+   02. THEME
+   Dark mode, light mode and remembering the choice.
    ========================================================= */
 
 var theme_button = getElement("theme_toggle");
@@ -102,13 +135,9 @@ window.addEventListener("storage", function (event) {
     }
 });
 
-initialiseTheme();
-setupThemeToggle();
-
 /* =========================================================
-   03. NAVIGATION AND SCROLL EFFECTS
-   Controls section reveal, active navigation and scroll
-   progress at the top of the page.
+   03. NAVIGATION AND SCROLLING
+   Section reveal, active link, progress bar and back-to-top.
    ========================================================= */
 
 /* Reveal sections when they enter the viewport */
@@ -201,6 +230,76 @@ function setupScrollProgress() {
     update_reel();
 }
 
+function setupBackToTopButton() {
+    // Avoid creating a duplicate button
+    if (document.querySelector(".to_top")) {
+        return;
+    }
+
+    var to_top_button = document.createElement("button");
+
+    to_top_button.className = "to_top";
+    to_top_button.type = "button";
+    to_top_button.setAttribute("aria-label", "Back to top");
+
+    to_top_button.innerHTML =
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
+        'stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" ' +
+        'aria-hidden="true">' +
+        '<path d="M12 19V5M5 12l7-7 7 7"/>' +
+        '</svg>';
+
+    document.body.appendChild(to_top_button);
+
+    var update_waiting = false;
+
+    function updateBackToTop() {
+        update_waiting = false;
+
+        var maximum_scroll =
+            document.documentElement.scrollHeight - window.innerHeight;
+
+        var progress = maximum_scroll > 0
+            ? Math.min(window.scrollY / maximum_scroll, 1)
+            : 0;
+
+        to_top_button.style.setProperty("--p", progress);
+
+        to_top_button.classList.toggle(
+            "is_visible",
+            window.scrollY > 500
+        );
+    }
+
+    // Use requestAnimationFrame to avoid excessive scroll updates
+    window.addEventListener(
+        "scroll",
+        function () {
+            if (!update_waiting) {
+                update_waiting = true;
+                window.requestAnimationFrame(updateBackToTop);
+            }
+        },
+        { passive: true }
+    );
+
+    window.addEventListener("resize", updateBackToTop);
+
+    updateBackToTop();
+
+    to_top_button.addEventListener("click", function () {
+        window.scrollTo({
+            top: 0,
+            behavior: reduce_motion ? "auto" : "smooth"
+        });
+    });
+}
+
+/* =========================================================
+   04. CARD EFFECTS
+   Staggered entrance, mouse spotlight and gentle tilt.
+   ========================================================= */
+
 /* Add staggered animation order to cards */
 function setupStaggeredAnimations() {
     var stagger_groups = [
@@ -271,16 +370,60 @@ function setupCardSpotlight() {
     );
 }
 
-setupScrollReveal();
-setupActiveNavigation();
-setupScrollProgress();
-setupStaggeredAnimations();
-setupCardSpotlight();
+/* Add a gentle 3D tilt effect to selected cards */
+function setupCardTilt(selector, rotation_amount) {
+    if (reduce_motion) {
+        return;
+    }
+
+    document.querySelectorAll(selector).forEach(function (card) {
+        card.addEventListener("pointermove", function (event) {
+            // Only apply the tilt effect when using a mouse
+            if (event.pointerType !== "mouse") {
+                return;
+            }
+
+            var card_position = card.getBoundingClientRect();
+
+            if (!card_position.width || !card_position.height) {
+                return;
+            }
+
+            var x =
+                (event.clientX - card_position.left) /
+                card_position.width - 0.5;
+
+            var y =
+                (event.clientY - card_position.top) /
+                card_position.height - 0.5;
+
+            card.style.setProperty(
+                "--ry",
+                (x * rotation_amount).toFixed(2) + "deg"
+            );
+
+            card.style.setProperty(
+                "--rx",
+                (-y * rotation_amount).toFixed(2) + "deg"
+            );
+        });
+
+        card.addEventListener("pointerleave", function () {
+            card.style.setProperty("--rx", "0deg");
+            card.style.setProperty("--ry", "0deg");
+        });
+    });
+}
+
+/* Apply tilt to document cards and achievement cards */
+function setupDocumentAndAchievementEffects() {
+    setupCardTilt(".file_card, .doc", 8);
+    setupCardTilt(".award", 6);
+}
 
 /* =========================================================
-   04. HERO SECTION
-   Controls animated statistics, projector light, poster tilt,
-   skills ticker and the scroll hint.
+   05. HERO
+   Counters, projector light, poster tilt, ticker and scroll hint.
    ========================================================= */
 
 /* Animate the statistics in the hero section */
@@ -441,71 +584,9 @@ function setupScrollHint() {
     hero.appendChild(cue);
 }
 
-setupAnimatedCounters();
-setupHeroProjectorLight();
-setupPosterTilt();
-setupSkillsTicker();
-setupScrollHint();
-
 /* =========================================================
-   05. SKILLS AND PROJECT INTERACTIONS
-   Controls the category filters for project cards.
-   ========================================================= */
-
-function setupProjectFilters() {
-    document.querySelectorAll(".filters").forEach(function (group) {
-        var section = group.closest("section");
-
-        if (!section) {
-            return;
-        }
-
-        var filter_buttons = group.querySelectorAll(".chip");
-        var project_cards = section.querySelectorAll("[data-cat]");
-
-        filter_buttons.forEach(function (button) {
-            button.addEventListener("click", function () {
-                var selected_filter =
-                    button.getAttribute("data-filter");
-
-                // Update the selected filter button
-                filter_buttons.forEach(function (filter_button) {
-                    var is_selected = filter_button === button;
-
-                    filter_button.classList.toggle(
-                        "is_active",
-                        is_selected
-                    );
-
-                    filter_button.setAttribute(
-                        "aria-pressed",
-                        is_selected ? "true" : "false"
-                    );
-                });
-
-                // Show only cards matching the selected category
-                project_cards.forEach(function (card) {
-                    var categories = card
-                        .getAttribute("data-cat")
-                        .split(" ");
-
-                    var should_show =
-                        selected_filter === "all" ||
-                        categories.indexOf(selected_filter) !== -1;
-
-                    card.hidden = !should_show;
-                });
-            });
-        });
-    });
-}
-
-setupProjectFilters();
-
-/* =========================================================
-   06. LANGUAGE SECTION
-   Allows visitors to switch between the original language
-   and the translated subtitle.
+   06. LANGUAGES
+   Subtitle buttons on the language tickets.
    ========================================================= */
 
 function setupLanguageSubtitles() {
@@ -553,12 +634,471 @@ function setupLanguageSubtitles() {
     });
 }
 
-setupLanguageSubtitles();
+/* =========================================================
+   07. CURRENTLY EXPLORING
+   Frame selection.
+   ========================================================= */
+
+/* Keep one frame selected at a time */
+function setupExploreFrames() {
+    document.querySelectorAll(".explore_reel .frame").forEach(function (frame) {
+        frame.addEventListener("click", function () {
+            document.querySelectorAll(".explore_reel .frame").forEach(function (card) {
+                card.setAttribute(
+                    "aria-pressed",
+                    card === frame ? "true" : "false"
+                );
+            });
+        });
+    });
+}
 
 /* =========================================================
-   07. EXPERIENCE AND LEADERSHIP
-   Stores experience information and creates the experience
-   cards and photo slideshows dynamically.
+   08. FEATURED PROJECTS
+   Edit project details in project_data.
+   ========================================================= */
+
+// Project text, tags and links (same order as the tabs in the HTML)
+var project_data = [
+    {
+        category: "Web Development",
+        title: "Lumière Cinema",
+        description: "Built a responsive cinema website with movie browsing, showtimes, seat booking, food orders, accounts and reviews.",
+        tags: ["HTML", "CSS", "JavaScript"],
+        links: [
+            { text: "Live demo", href: "../../Lumière Cinemas/home.html", className: "document-link" },
+            { text: "Source code (ZIP)", href: "YOUR_LUMIERE_SOURCE_URL", className: "document-link" },
+            { text: "View Report", href: "YOUR_LUMIERE_DOCUMENTATION_URL", className: "document-link" }
+        ]
+    },
+    {
+        category: "Database Management",
+        title: "Cinema Database",
+        description: "Designed a cinema database for movie, customer, booking, payment and food order records, including an ERD and SQL queries.",
+        tags: ["SQL", "Database Design", "ERD", "Microsoft Access"],
+        links: [
+            { text: "View Report", href: "projects/database.pdf", className: "document-link" },
+            { text: "Database (.accdb)", href: "projects/database.accdb", className: "document-link" }
+        ]
+    },
+    {
+        category: "Data Analytics",
+        title: "Business Analytics Dashboard",
+        description: "Built a Power BI dashboard to visualise business data, identify trends and present insights.",
+        tags: ["Power BI", "Data Visualisation"],
+        links: [
+            { text: "View Report", href: "projects/business_analytics.pdf", className: "document-link" },
+            { text: "Power BI File (.pbix)", href: "projects/business_analytics.pbix", className: "document-link" }
+        ]
+    },
+    {
+        category: "Application & UI Design",
+        title: "SmartWeather App UI Design",
+        description: "Designed a Java weather app UI with forecasts, city switching, alerts and AI suggestions.",
+        tags: ["Java", "Canva"],
+        links: [
+            { text: "View Report", href: "projects/smartweather.pdf", className: "document-link" }
+        ]
+    },
+    {
+        category: "Python Programming",
+        title: "Moodify",
+        description: "Created a Python playlist manager for organising songs, tracking listening activity and earning achievements.",
+        tags: ["Python", "Flowchart", "CLI Development", "File Handling"],
+        links: [
+            { text: "View Report", href: "projects/moodify_report.pdf", className: "document-link" },
+            { text: "Source code (ZIP)", href: "projects/moodify.zip", className: "document-link" }
+        ]
+    }
+];
+
+/* Build the project artwork and handle the project tabs */
+function setupProjectShowcase() {
+    // Small helper: an SVG <text> element
+    function t(x, y, text, size, color, extra) {
+        return '<text x="' + x + '" y="' + y + '" font-size="' + size + '" fill="' + color +
+            '" text-anchor="middle" ' + (extra || "") + '>' + text + '</text>';
+    }
+
+    // Small helper: a rounded rectangle
+    function box(x, y, w, h, color, extra) {
+        return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h +
+            '" rx="5" fill="' + color + '" ' + (extra || "") + '/>';
+    }
+
+    var gold = "#F2C77E", cream = "#F5ECDD", dark = "#232033", rose = "#E0776F", mint = "#7FD6C2";
+    var serif = 'font-family="Georgia, serif"';
+
+    var art = [
+        // 1. Lumière Cinema – online cinema website
+        { label: "Web project", art:
+
+            '<g class="float">' +
+
+            // Website browser window
+            box(30, 15, 180, 108, "#211D2D",
+                'stroke="' + gold + '" stroke-width="2"') +
+
+            // Browser navigation bar
+            '<path d="M30 36H210" stroke="' + gold + '" opacity=".6"/>' +
+            '<circle cx="42" cy="25" r="3" fill="#E0776F"/>' +
+            '<circle cx="53" cy="25" r="3" fill="' + gold + '"/>' +
+            '<circle cx="64" cy="25" r="3" fill="' + mint + '"/>' +
+
+            // Cinema website logo
+            t(130, 30, "LUMIÈRE CINEMA", 8, cream, 'font-weight="bold"') +
+
+            // Movie poster 1
+            box(43, 45, 38, 47, "#9D5368") +
+            '<circle cx="62" cy="59" r="9" fill="#F2C77E" opacity=".8"/>' +
+            '<path d="M43 85L55 70L64 79L72 67L81 85Z" fill="#35263E"/>' +
+
+            // Movie poster 2
+            box(89, 45, 38, 47, "#426B8B") +
+            '<circle cx="108" cy="60" r="10" fill="#A9C9DF"/>' +
+            '<path d="M89 85L101 72L111 78L119 68L127 85Z" fill="#25334D"/>' +
+
+            // Movie poster 3
+            box(135, 45, 38, 47, "#82613D") +
+            '<circle cx="154" cy="60" r="10" fill="#F0BD5A"/>' +
+            '<path d="M135 85L146 72L157 79L165 68L173 85Z" fill="#382A35"/>' +
+
+            // Movie titles / poster details
+            '<path d="M44 98H75M90 98H121M136 98H167" stroke="' + cream + '" stroke-width="2" stroke-linecap="round"/>' +
+
+            // Booking button
+            box(175, 45, 25, 47, "#40334D") +
+            '<circle class="pulse" cx="187.5" cy="62" r="9" fill="' + gold + '"/>' +
+            '<path d="M185 57L193 62L185 67Z" fill="#211D2D"/>' +
+            t(187, 83, "BOOK", 6, cream, 'font-weight="bold"') +
+
+            // Showtimes section
+            '<path d="M43 109H197" stroke="' + gold + '" stroke-width="1" opacity=".6"/>' +
+            t(120, 118, "NOW SHOWING  ·  BOOK TICKETS", 7, gold) +
+
+            '</g>' +
+            t(222, 32, "✦", 17, gold, 'class="pulse"') },
+
+        // 2. Cinema Database – movie records flowing into database
+        { label: "Database project", art:
+
+            // Movie data entering the database
+            '<g class="flow" fill="none" stroke="' + gold + '" stroke-width="2">' +
+            '<path d="M25 35H75M25 68H75M25 101H75"/>' +
+            '</g>' +
+
+            // Movie record cards
+            [25, 58, 91].map(function (y, i) {
+                return '<g class="float d' + i + '">' +
+                    '<rect x="8" y="' + y + '" width="24" height="19" rx="3" fill="#F5ECDD"/>' +
+                    '<rect x="12" y="' + (y + 4) + '" width="7" height="11" rx="1" fill="' + rose + '"/>' +
+                    '<path d="M22 ' + (y + 6) + 'h6M22 ' + (y + 11) + 'h6" stroke="#3D3B4D" stroke-width="1.5"/>' +
+                    '</g>';
+            }).join("") +
+
+            // Stacked database cylinders
+            [78, 56, 34].map(function (y, i) {
+                return '<g class="float d' + i + '">' +
+                    '<path d="M80 ' + y + 'v18c0 14 80 14 80 0V' + y + '" fill="#3D5A99" stroke="#8FB0F0" stroke-width="1.5"/>' +
+                    '<ellipse cx="120" cy="' + y + '" rx="40" ry="10" fill="#8FB0F0" stroke="#DCE7FF" stroke-width="1.5"/>' +
+                    '<circle class="blink d' + i + '" cx="148" cy="' + (y + 14) + '" r="3" fill="' + mint + '"/>' +
+                    '</g>';
+            }).join("") +
+
+            // Connected movie data
+            '<path class="flow" d="M160 68H195V42M160 90H195V105" stroke="' + gold + '" stroke-width="2" fill="none"/>' +
+            '<circle class="pulse" cx="195" cy="42" r="5" fill="' + mint + '"/>' +
+            '<circle class="pulse d2" cx="195" cy="105" r="5" fill="' + mint + '"/>' +
+
+            // SQL label
+            t(210, 80, "SQL", 10, cream, 'font-weight="bold" class="art_sql"') },
+
+        // 3. Business Analytics – growing bars and trend line
+        { label: "Analytics project", art:
+            box(38, 15, 164, 105, cream) +
+            [32, 48, 40, 68, 84].map(function (h, i) {
+                return box(55 + i * 28, 105 - h, 17, h,
+                    i === 4 ? "#E0A33E" : "#2A7F78",
+                    'class="grow d' + (i % 3) + '"');
+            }).join("") +
+            '<polyline class="draw" pathLength="1" points="62,70 90,56 118,62 148,38 178,25" fill="none" stroke="' + rose + '" stroke-width="3"/>' +
+            '<circle class="pulse" cx="178" cy="25" r="5" fill="' + rose + '"/>' },
+
+        // 4. SmartWeather – phone with sun and moving cloud
+        { label: "UI design", art:
+            '<g class="float">' +
+            box(78, 8, 84, 120, dark, 'stroke="' + cream + '" stroke-width="2"') +
+            '<circle class="spin" cx="135" cy="42" r="20" fill="none" stroke="' + gold + '" stroke-width="4" stroke-dasharray="4 6"/>' +
+            '<circle cx="135" cy="42" r="12" fill="' + gold + '"/>' +
+            '<path class="drift" d="M88 76a13 13 0 0 1 13-15 18 18 0 0 1 32 8 9 9 0 0 1-2 17H99a12 12 0 0 1-11-10Z" fill="' + cream + '"/>' +
+            '<path class="rain d1" d="M105 92l-4 9M125 92l-4 9" stroke="#6EA8DC" stroke-width="3"/>' +
+            t(120, 116, "29°", 17, gold, serif) +
+            '</g>' },
+
+        // 5. Moodify – floating music player with spinning vinyl and equaliser
+        { label: "Python project", art:
+            '<g class="float">' +
+
+            // Main music player body
+            box(48, 35, 144, 85, "#A47AC5", 'stroke="#E9C9FF" stroke-width="2"') +
+            box(55, 42, 130, 71, "#29213D") +
+
+            // Vinyl record
+            '<g class="spin">' +
+            '<circle cx="87" cy="77" r="24" fill="#171322" stroke="#9D8FE0" stroke-width="3"/>' +
+            '<circle cx="87" cy="77" r="17" fill="none" stroke="#6D5A8C" stroke-width="2"/>' +
+            '<circle cx="87" cy="77" r="10" fill="#B49AD8"/>' +
+            '<circle cx="87" cy="77" r="3" fill="#29213D"/>' +
+            '</g>' +
+
+            // Song information
+            t(143, 64, "moodify", 13, cream, 'font-weight="bold"') +
+            t(143, 79, "Music player", 8, "#C9B6DD") +
+
+            // Progress bar
+            '<rect x="119" y="89" width="49" height="4" rx="2" fill="#655477"/>' +
+            '<rect x="119" y="89" width="30" height="4" rx="2" fill="' + gold + '"/>' +
+            '<circle class="pulse" cx="149" cy="91" r="3" fill="' + cream + '"/>' +
+
+            // Playback controls
+            '<path d="M125 102l7-5v10Z M158 102l-7-5v10Z" fill="' + cream + '"/>' +
+            '<rect x="138" y="97" width="3" height="10" rx="1" fill="' + gold + '"/>' +
+            '<rect x="144" y="97" width="3" height="10" rx="1" fill="' + gold + '"/>' +
+
+            '</g>' +
+
+            // Animated equaliser bars on the left
+            [16, 27, 38, 25].map(function (h, i) {
+                return '<rect class="eq d' + (i % 3) + '" x="' +
+                    (12 + i * 11) + '" y="' + (116 - h) +
+                    '" width="6" height="' + h +
+                    '" rx="3" fill="' + gold + '"/>';
+            }).join("") +
+
+            // Animated equaliser bars on the right
+            [24, 37, 19, 31].map(function (h, i) {
+                return '<rect class="eq d' + (i % 3) + '" x="' +
+                    (178 + i * 11) + '" y="' + (116 - h) +
+                    '" width="6" height="' + h +
+                    '" rx="3" fill="' + gold + '"/>';
+            }).join("") +
+
+            // Floating music notes
+            t(25, 42, "♪", 20, gold, 'class="pulse"') +
+            t(215, 52, "♫", 22, cream, 'class="float d2"') },
+
+        // 6. Digital Payments Research – payment card and contactless signal
+        { label: "Research paper", art:
+            '<g class="float">' +
+            box(45, 38, 125, 78, gold, 'stroke="' + cream + '" stroke-width="2"') +
+            '<path d="M45 57H170" stroke="' + dark + '" stroke-width="10"/>' +
+            box(60, 75, 23, 17, dark) +
+            t(130, 101, "2026", 12, dark) +
+            '</g>' +
+            '<path class="blink" d="M180 57a18 18 0 0 1 0 36" fill="none" stroke="' + cream + '" stroke-width="3"/>' +
+            '<path class="blink d2" d="M190 45a30 30 0 0 1 0 60" fill="none" stroke="' + cream + '" stroke-width="3"/>' +
+            '<circle class="pulse" cx="190" cy="76" r="4" fill="' + gold + '"/>' },
+
+        // 7. Cyberbullying speech: speech bubbles and a heart
+        { label: "Persuasive speech", art:
+            '<g class="float">' + box(38, 24, 108, 50, cream) + '<path d="M62 72v18l20-18Z" fill="' + cream + '"/>' +
+            t(92, 55, "Speak up.", 17, dark, serif) + '</g>' +
+            '<g class="float d2">' + box(128, 62, 76, 44, rose) + '<path d="M180 104v16l-18-16Z" fill="' + rose + '"/>' +
+            t(166, 93, "♥", 26, cream, 'class="pulse"') + '</g>' },
+
+        // 8. AI essay: chip with signals running into it
+        { label: "Argumentative essay", art:
+            '<path class="flow" d="M10 45H90M10 90H90M150 45H230M150 90H230M120 0V35M120 100V135" stroke="' + mint + '" stroke-width="2" fill="none"/>' +
+            box(88, 34, 64, 66, dark, 'stroke="' + gold + '" stroke-width="2"') +
+            t(120, 77, "AI", 28, gold, serif + ' class="pulse"') +
+            t(48, 30, "Threat?", 13, cream, 'class="blink"') + t(195, 122, "Chance?", 13, cream, 'class="blink d2"') },
+
+        // 9. EcoFlow: sun, solar roof, rain and growing plants
+        { label: "Sustainable design", art:
+            '<circle class="pulse" cx="200" cy="26" r="14" fill="' + gold + '"/>' +
+            '<path d="M55 46L75 28H180L165 46Z" fill="#6EA8DC" stroke="' + cream + '"/>' +
+            '<path d="M68 46V112M155 46V112M80 92H142M20 112H220" stroke="' + cream + '" stroke-width="4" fill="none"/>' +
+            [30, 46, 185].map(function (x, i) {
+                return t(x, 110, "🌿", 20, mint, 'class="sway d' + i + '"');
+            }).join("") +
+            [90, 115, 140].map(function (x, i) {
+                return '<circle class="rain d' + i + '" cx="' + x + '" cy="55" r="2.5" fill="#BFE3FF"/>';
+            }).join("") }
+    ];
+
+    var artwork_panel = document.getElementById("projectArtwork");
+    var project_tabs = document.querySelectorAll(".project_tab");
+
+    var project_category = document.querySelector(".project_category");
+    var project_title = document.querySelector(".project_info h3");
+    var project_description = document.querySelector(".project_info > p:not(.project_category)");
+    var project_tags = document.querySelector(".project_info .tags");
+    var project_actions = document.querySelector(".project_actions");
+
+    /* Display selected project */
+    function showProject(index) {
+        var project = project_data[index];
+        var artwork = art[index];
+
+        if (!project || !artwork) return;
+
+        /* Update artwork */
+        artwork_panel.innerHTML =
+            '<span class="art_label">' +
+            String(index + 1).padStart(2, "0") +
+            " / " + artwork.label +
+            '</span>' +
+            '<svg class="art_scene" viewBox="0 0 240 135">' +
+            artwork.art +
+            '</svg>';
+
+        /* Update project information */
+        project_category.textContent = project.category;
+        project_title.textContent = project.title;
+        project_description.textContent = project.description;
+
+        /* Update technology tags */
+        project_tags.innerHTML = project.tags.map(function (tag) {
+            return "<li>" + tag + "</li>";
+        }).join("");
+
+        /* Update project links */
+        project_actions.innerHTML = project.links.map(function (link) {
+            return '<a class="' + (link.className || "") +
+                '" href="' + link.href +
+                '" target="_blank" rel="noopener noreferrer">' +
+                link.text + '</a>';
+        }).join("");
+
+        /* Update active tab */
+        project_tabs.forEach(function (tab, tab_index) {
+            var selected = tab_index === index;
+
+            tab.classList.toggle("is_active", selected);
+            tab.setAttribute("aria-selected", selected);
+        });
+
+        artwork_panel.parentElement.classList.remove(
+            "project_colour_1",
+            "project_colour_2",
+            "project_colour_3",
+            "project_colour_4",
+            "project_colour_5"
+        );
+
+        artwork_panel.parentElement.classList.add(
+            "project_colour_" + (index + 1)
+        );
+
+    }
+
+    /* Tab click events */
+    project_tabs.forEach(function (tab, index) {
+        tab.addEventListener("click", function () {
+            showProject(index);
+        });
+    });
+
+    /* Horizontal glass slider inside the artwork box */
+    var slider = createElement("div", "glass_slider");
+    var drag_start = null, dragged = false;
+    var slides = project_data.map(function (project, index) {
+        var card = createElement("button", "glass_card project_colour_" + (index + 1));
+        card.type = "button";
+        card.setAttribute("aria-label", "Show " + project.title);
+        card.innerHTML = '<svg class="art_scene" viewBox="0 0 240 135" aria-hidden="true">' + art[index].art + '</svg>';
+        card.appendChild(createElement("span", "", project.title));
+        card.addEventListener("click", function () { if (!dragged) project_tabs[index].click(); });
+        slider.appendChild(card);
+        return card;
+    });
+
+    var position = null, target = 0, frame = 0;
+    var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function drawSlides() {
+        slides.forEach(function (card, index) {
+            var d = index - position, far = Math.min(Math.abs(d), 3);
+            card.style.setProperty("--d", d.toFixed(4));
+            card.style.setProperty("--far", far.toFixed(4));
+            card.style.zIndex = 20 - Math.round(far * 2);
+        });
+    }
+
+    function glide() {
+        position += (target - position) * 0.09;
+        if (Math.abs(target - position) < 0.002) position = target;
+        drawSlides();
+        frame = position === target ? 0 : requestAnimationFrame(glide);
+    }
+
+    function moveSlides() {
+        var active = Math.max(0, Array.prototype.findIndex.call(project_tabs, function (tab) { return tab.classList.contains("is_active"); }));
+        slides.forEach(function (card, index) { card.tabIndex = Math.abs(index - active) > 1 ? -1 : 0; });
+        var changed = position !== null && active !== target;
+        target = active;
+        if (position === null || calm) { position = active; drawSlides(); return; }
+        if (!frame) frame = requestAnimationFrame(glide);
+        if (changed) {
+            var info = document.getElementById("projectInfo");
+            info.classList.remove("info_swap");
+            void info.offsetWidth; /* restarts the fade */
+            info.classList.add("info_swap");
+        }
+    }
+
+    artwork_panel.parentElement.appendChild(slider);
+    artwork_panel.parentElement.classList.add("has_slider");
+    project_tabs.forEach(function (tab) { tab.addEventListener("click", moveSlides); });
+    slider.addEventListener("pointerdown", function (event) { drag_start = event.clientX; dragged = false; });
+    window.addEventListener("pointerup", function (event) {
+        if (drag_start === null) return;
+        var move = event.clientX - drag_start;
+        drag_start = null;
+        if (Math.abs(move) < 40) return;
+        dragged = true;
+        var active = Array.prototype.findIndex.call(project_tabs, function (tab) { return tab.classList.contains("is_active"); });
+        var next = Math.max(0, Math.min(project_tabs.length - 1, active + (move < 0 ? 1 : -1)));
+        project_tabs[next].click();
+    });
+    /* Mouse wheel over the icon box moves sideways; at either end the page scrolls as usual */
+    var wheel_ready = 0;
+    slider.addEventListener("wheel", function (event) {
+        var delta = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY;
+        if (!delta || event.ctrlKey) return;
+        var active = Array.prototype.findIndex.call(project_tabs, function (tab) { return tab.classList.contains("is_active"); });
+        var next = active + (delta > 0 ? 1 : -1);
+        if (next < 0 || next >= project_tabs.length) return;
+        event.preventDefault();
+        if (Date.now() < wheel_ready) return;
+        wheel_ready = Date.now() + 450;
+        project_tabs[next].click();
+    }, { passive: false });
+    moveSlides();
+
+    // A list of every project, shown only when the page is printed
+    var print_list = createElement("div", "print_projects");
+    print_list.hidden = true;
+
+    project_data.forEach(function (project) {
+        var card = createElement("article", "print_project");
+
+        card.appendChild(createElement("h3", "", project.title));
+        card.appendChild(createElement("small", "",
+            project.category + " | " + project.tags.join(", ")));
+        card.appendChild(createElement("p", "", project.description));
+        print_list.appendChild(card);
+    });
+
+    document.querySelector(".project_layout").after(print_list);
+
+    // Show the first project when the page loads
+    showProject(0);
+}
+
+/* =========================================================
+   09. EXPERIENCE AND LEADERSHIP
+   Edit entries in experience_items.
    ========================================================= */
 
 // Add or edit experience entries in this array.
@@ -631,21 +1171,6 @@ var experience_items = [
         ]
     }
 ];
-
-/* Create an HTML element and optionally add a class and text */
-function createElement(tag_name, class_name, text) {
-    var element = document.createElement(tag_name);
-
-    if (class_name) {
-        element.className = class_name;
-    }
-
-    if (text !== undefined && text !== null) {
-        element.textContent = text;
-    }
-
-    return element;
-}
 
 /* Create the photo slideshow for an experience card */
 function createExperienceSlideshow(item) {
@@ -947,70 +1472,62 @@ function displayExperience() {
     wrapper.hidden = false;
 }
 
-displayExperience();
-
 /* =========================================================
-   08. ACHIEVEMENTS AND DOCUMENT INTERACTIONS
-   Adds gentle pointer tilt to achievement and document cards.
+   10. DOCUMENTS
+   Filter buttons for the document cards.
    ========================================================= */
 
-/* Add a gentle 3D tilt effect to selected cards */
-function setupCardTilt(selector, rotation_amount) {
-    if (reduce_motion) {
-        return;
-    }
+function setupDocumentFilters() {
+    document.querySelectorAll(".filters").forEach(function (group) {
+        var section = group.closest("section");
 
-    document.querySelectorAll(selector).forEach(function (card) {
-        card.addEventListener("pointermove", function (event) {
-            // Only apply the tilt effect when using a mouse
-            if (event.pointerType !== "mouse") {
-                return;
-            }
+        if (!section) {
+            return;
+        }
 
-            var card_position = card.getBoundingClientRect();
+        var filter_buttons = group.querySelectorAll(".chip");
+        var document_cards = section.querySelectorAll("[data-cat]");
 
-            if (!card_position.width || !card_position.height) {
-                return;
-            }
+        filter_buttons.forEach(function (button) {
+            button.addEventListener("click", function () {
+                var selected_filter =
+                    button.getAttribute("data-filter");
 
-            var x =
-                (event.clientX - card_position.left) /
-                card_position.width - 0.5;
+                // Update the selected filter button
+                filter_buttons.forEach(function (filter_button) {
+                    var is_selected = filter_button === button;
 
-            var y =
-                (event.clientY - card_position.top) /
-                card_position.height - 0.5;
+                    filter_button.classList.toggle(
+                        "is_active",
+                        is_selected
+                    );
 
-            card.style.setProperty(
-                "--ry",
-                (x * rotation_amount).toFixed(2) + "deg"
-            );
+                    filter_button.setAttribute(
+                        "aria-pressed",
+                        is_selected ? "true" : "false"
+                    );
+                });
 
-            card.style.setProperty(
-                "--rx",
-                (-y * rotation_amount).toFixed(2) + "deg"
-            );
-        });
+                // Show only cards matching the selected category
+                document_cards.forEach(function (card) {
+                    var categories = card
+                        .getAttribute("data-cat")
+                        .split(" ");
 
-        card.addEventListener("pointerleave", function () {
-            card.style.setProperty("--rx", "0deg");
-            card.style.setProperty("--ry", "0deg");
+                    var should_show =
+                        selected_filter === "all" ||
+                        categories.indexOf(selected_filter) !== -1;
+
+                    card.hidden = !should_show;
+                });
+            });
         });
     });
 }
 
-/* Apply tilt to document cards and achievement cards */
-function setupDocumentAndAchievementEffects() {
-    setupCardTilt(".file_card, .doc", 8);
-    setupCardTilt(".award", 6);
-}
-
-setupDocumentAndAchievementEffects();
-
 /* =========================================================
-   09. CONTACT SECTION
-   Controls copying the email address and validating the
-   contact form before opening the visitor's email application.
+   11. CONTACT
+   Copy email address and check the contact form.
    ========================================================= */
 
 /* Copy the portfolio email address */
@@ -1130,239 +1647,32 @@ function setupContactForm() {
     });
 }
 
-setupEmailCopy();
-setupContactForm();
-
 /* =========================================================
-   10. BACK-TO-TOP BUTTON
-   Creates a floating button with a circular scroll indicator.
+   12. START THE PAGE
+   Every setup function is called here, in order.
    ========================================================= */
 
-function setupBackToTopButton() {
-    // Avoid creating a duplicate button
-    if (document.querySelector(".to_top")) {
-        return;
-    }
+initialiseTheme();
+setupThemeToggle();
 
-    var to_top_button = document.createElement("button");
+setupScrollReveal();
+setupActiveNavigation();
+setupScrollProgress();
+setupStaggeredAnimations();
+setupCardSpotlight();
 
-    to_top_button.className = "to_top";
-    to_top_button.type = "button";
-    to_top_button.setAttribute("aria-label", "Back to top");
+setupAnimatedCounters();
+setupHeroProjectorLight();
+setupPosterTilt();
+setupSkillsTicker();
+setupScrollHint();
 
-    to_top_button.innerHTML =
-        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
-        'stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" ' +
-        'aria-hidden="true">' +
-        '<path d="M12 19V5M5 12l7-7 7 7"/>' +
-        '</svg>';
-
-    document.body.appendChild(to_top_button);
-
-    var update_waiting = false;
-
-    function updateBackToTop() {
-        update_waiting = false;
-
-        var maximum_scroll =
-            document.documentElement.scrollHeight - window.innerHeight;
-
-        var progress = maximum_scroll > 0
-            ? Math.min(window.scrollY / maximum_scroll, 1)
-            : 0;
-
-        to_top_button.style.setProperty("--p", progress);
-
-        to_top_button.classList.toggle(
-            "is_visible",
-            window.scrollY > 500
-        );
-    }
-
-    // Use requestAnimationFrame to avoid excessive scroll updates
-    window.addEventListener(
-        "scroll",
-        function () {
-            if (!update_waiting) {
-                update_waiting = true;
-                window.requestAnimationFrame(updateBackToTop);
-            }
-        },
-        { passive: true }
-    );
-
-    window.addEventListener("resize", updateBackToTop);
-
-    updateBackToTop();
-
-    to_top_button.addEventListener("click", function () {
-        window.scrollTo({
-            top: 0,
-            behavior: reduce_motion ? "auto" : "smooth"
-        });
-    });
-}
-
+setupDocumentFilters();
+setupLanguageSubtitles();
+displayExperience();
+setupDocumentAndAchievementEffects();
+setupEmailCopy();
+setupContactForm();
 setupBackToTopButton();
-
-/* Animated artwork for the project cards (same order as the cards in your HTML) */
-(function () {
-    // Small helper: an SVG <text> element
-    function t(x, y, text, size, color, extra) {
-        return '<text x="' + x + '" y="' + y + '" font-size="' + size + '" fill="' + color +
-            '" text-anchor="middle" ' + (extra || "") + '>' + text + '</text>';
-    }
-
-    // Small helper: a rounded rectangle
-    function box(x, y, w, h, color, extra) {
-        return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h +
-            '" rx="5" fill="' + color + '" ' + (extra || "") + '/>';
-    }
-
-    var gold = "#F2C77E", cream = "#F5ECDD", dark = "#232033", rose = "#E0776F", mint = "#7FD6C2";
-    var serif = 'font-family="Georgia, serif"';
-
-    var art = [
-        // 1. Cinema: projector beam, marquee sign with blinking bulbs
-        { label: "Web project", art:
-            '<path class="beam" d="M0 0L175 30V105Z" fill="' + gold + '" opacity=".18"/>' +
-            '<g class="float">' + box(75, 18, 90, 94, dark, 'stroke="' + gold + '"') +
-            t(120, 86, "L", 62, gold, serif) +
-            [88, 104, 120, 136, 152].map(function (x, i) {
-                return '<circle class="blink d' + i % 3 + '" cx="' + x + '" cy="27" r="2.5" fill="' + cream + '"/>' +
-                       '<circle class="blink d' + (i + 1) % 3 + '" cx="' + x + '" cy="103" r="2.5" fill="' + cream + '"/>';
-            }).join("") + '</g>' + t(183, 26, "✦", 22, gold, 'class="pulse"') },
-
-        // 2. Database: stacked discs with records flowing into them
-        { label: "Database project", art:
-            [78, 56, 34].map(function (y, i) {
-                return '<g class="float d' + i + '"><path d="M80 ' + y + 'v18c0 14 80 14 80 0v-18" fill="#3D5A99"/>' +
-                    '<ellipse cx="120" cy="' + y + '" rx="40" ry="10" fill="#8FB0F0"/>' +
-                    '<circle class="blink d' + i + '" cx="148" cy="' + (y + 15) + '" r="3" fill="' + mint + '"/></g>';
-            }).join("") +
-            '<path class="flow" d="M20 30H75M165 75H220M30 100H75" stroke="' + gold + '" stroke-width="2" fill="none"/>' +
-            box(12, 20, 26, 20, cream) + box(204, 65, 26, 20, cream) },
-
-        // 3. Analytics: dashboard with growing bars and a drawn trend line
-        { label: "Analytics project", art:
-            box(40, 14, 160, 104, cream) +
-            [30, 46, 38, 62, 76].map(function (h, i) {
-                return box(56 + i * 28, 106 - h, 16, h, i === 4 ? "#E0A33E" : "#2A7F78", 'class="grow d' + i % 3 + '"');
-            }).join("") +
-            '<polyline class="draw" pathLength="1" points="64,68 92,52 120,60 148,36 176,24" fill="none" stroke="' + rose + '" stroke-width="3"/>' +
-            '<circle class="pulse" cx="176" cy="24" r="5" fill="' + rose + '"/>' },
-
-        // 4. Weather app: phone, spinning sun, drifting cloud
-        { label: "UI design", art:
-            box(82, 8, 76, 116, dark, 'stroke="' + cream + '" stroke-width="2"') +
-            '<g class="spin"><circle cx="134" cy="42" r="19" fill="none" stroke="' + gold + '" stroke-width="5" stroke-dasharray="4 6"/></g>' +
-            '<circle cx="134" cy="42" r="12" fill="' + gold + '"/>' +
-            '<g class="drift"><path d="M95 68a12 12 0 0 1 8-20 17 17 0 0 1 31 6 8 8 0 0 1-1 14Z" fill="' + cream + '"/></g>' +
-            t(120, 96, "29°", 20, cream, serif) +
-            box(94, 104, 52, 8, "#6EA8DC", 'class="pulse"') },
-
-        // 5. Moodify: mood tilted cassette with turning reels and a tape melody
-        { label: "Python project", art:
-            '<g class="float"><g transform="rotate(-7 120 78)">' + box(52, 34, 136, 88, "#9D8FE0") + box(62, 42, 116, 46, cream) +
-            box(62, 42, 116, 7, gold) + t(120, 60, "moodify ♥", 13, dark, serif) +
-            [88, 152].map(function (x) {
-                return '<g class="spin"><circle cx="' + x + '" cy="73" r="12" fill="' + dark + '"/>' +
-                    '<circle cx="' + x + '" cy="73" r="7" fill="none" stroke="' + cream + '" stroke-width="4" stroke-dasharray="3 4.33"/></g>';
-            }).join("") +
-            box(106, 66, 28, 14, rose) +
-            '<path d="M82 122l9-22h58l9 22Z" fill="' + dark + '"/></g></g>' +
-            '<path class="flow" d="M8 122q18-26 36 0t36 0M165 122q18-26 36 0t36 0" fill="none" stroke="' + gold + '" stroke-width="2"/>' +
-            ["😊", "😌", "🔥"].map(function (face, i) {
-                return t(75 + i * 45, 24, face, 22, cream, 'class="pulse d' + i + '"');
-            }).join("") +
-            t(28, 75, "♪", 26, gold, 'class="float d1"') + t(212, 95, "♫", 24, gold, 'class="float d2"') },
-
-        // 6. Digital payments: tapping card with signal waves and coins
-        { label: "Research paper", art:
-            '<g class="float">' + box(48, 40, 104, 66, gold) + box(60, 54, 20, 15, dark) +
-            t(100, 93, "•••• 2026", 12, dark) + '</g>' +
-            [14, 25, 36].map(function (r, i) {
-                return '<path class="blink d' + i + '" d="M165 ' + (65 - r) + 'a' + r + ' ' + r + ' 0 0 1 0 ' + 2 * r +
-                    '" fill="none" stroke="' + cream + '" stroke-width="3"/>';
-            }).join("") +
-            t(38, 34, "◉", 22, gold, 'class="float d1"') + t(206, 115, "◉", 18, gold, 'class="float d2"') },
-
-        // 7. Cyberbullying speech: speech bubbles and a heart
-        { label: "Persuasive speech", art:
-            '<g class="float">' + box(38, 24, 108, 50, cream) + '<path d="M62 72v18l20-18Z" fill="' + cream + '"/>' +
-            t(92, 55, "Speak up.", 17, dark, serif) + '</g>' +
-            '<g class="float d2">' + box(128, 62, 76, 44, rose) + '<path d="M180 104v16l-18-16Z" fill="' + rose + '"/>' +
-            t(166, 93, "♥", 26, cream, 'class="pulse"') + '</g>' },
-
-        // 8. AI essay: chip with signals running into it
-        { label: "Argumentative essay", art:
-            '<path class="flow" d="M10 45H90M10 90H90M150 45H230M150 90H230M120 0V35M120 100V135" stroke="' + mint + '" stroke-width="2" fill="none"/>' +
-            box(88, 34, 64, 66, dark, 'stroke="' + gold + '" stroke-width="2"') +
-            t(120, 77, "AI", 28, gold, serif + ' class="pulse"') +
-            t(48, 30, "Threat?", 13, cream, 'class="blink"') + t(195, 122, "Chance?", 13, cream, 'class="blink d2"') },
-
-        // 9. EcoFlow: sun, solar roof, rain and growing plants
-        { label: "Sustainable design", art:
-            '<circle class="pulse" cx="200" cy="26" r="14" fill="' + gold + '"/>' +
-            '<path d="M55 46L75 28H180L165 46Z" fill="#6EA8DC" stroke="' + cream + '"/>' +
-            '<path d="M68 46V112M155 46V112M80 92H142M20 112H220" stroke="' + cream + '" stroke-width="4" fill="none"/>' +
-            [30, 46, 185].map(function (x, i) {
-                return t(x, 110, "🌿", 20, mint, 'class="sway d' + i + '"');
-            }).join("") +
-            [90, 115, 140].map(function (x, i) {
-                return '<circle class="rain d' + i + '" cx="' + x + '" cy="55" r="2.5" fill="#BFE3FF"/>';
-            }).join("") }
-    ];
-
-    document.querySelectorAll(".project").forEach(function (card, i) {
-        var panel = card.querySelector(".project_art");
-        var item = art[i];
-
-        if (!panel || !item) {
-            return;
-        }
-
-        var tools = Array.prototype.slice.call(
-            card.querySelectorAll(".tags li"),
-            0,
-            3
-        )
-            .map(function (li) {
-                return li.textContent;
-            })
-            .join(" · ");
-
-        panel.innerHTML =
-            '<span class="art_label">' +
-            String(i + 1).padStart(2, "0") +
-            " / " +
-            item.label +
-            '</span>' +
-            '<svg class="art_scene" viewBox="0 0 240 135">' +
-            item.art +
-            '</svg>' +
-            '<span class="art_tools">' +
-            tools +
-            '</span>';
-
-        // The scene follows the mouse a little
-        panel.addEventListener("pointermove", function (e) {
-            var r = panel.getBoundingClientRect();
-
-            panel.style.setProperty(
-                "--px",
-                ((e.clientX - r.left) / r.width - 0.5) * 12 + "px"
-            );
-
-            panel.style.setProperty(
-                "--py",
-                ((e.clientY - r.top) / r.height - 0.5) * 8 + "px"
-            );
-        });
-
-        panel.addEventListener("pointerleave", function () {
-            panel.style.setProperty("--px", "0px");
-            panel.style.setProperty("--py", "0px");
-        });
-    });
-})();
+setupProjectShowcase();
+setupExploreFrames();

@@ -1,6 +1,4 @@
-/* ========================================
-   01. CINEMA THEME
-======================================== */
+/* 01. CINEMA THEME */
 
 :root {
     --bg: #101018;
@@ -13,11 +11,9 @@
     --muted: #B7B1BD;
     --line: #fdfcfc40;
     --green: green;
-
     --head: "Fraunces", Georgia, serif;
     --body: "DM Sans", Arial, sans-serif;
     --header-h: 120px;
-
     color-scheme: dark;
 }
 
@@ -32,14 +28,10 @@
     --muted: #5E5547;
     --line: #1f1a1440;
     --green: green;
-
     color-scheme: light;
 }
 
-
-/* ========================================
-   02. GLOBAL
-======================================== */
+/* 02. GLOBAL */
 
 * {
     box-sizing: border-box;
@@ -172,10 +164,7 @@ body.portfolio-page {
     margin-top: 28px;
 }
 
-
-/* ========================================
-   03. HEADER
-======================================== */
+/* 03. HEADER */
 
 .portfolio-header {
     position: sticky;
@@ -285,10 +274,7 @@ body.portfolio-page {
     background: var(--gold);
 }
 
-
-/* ========================================
-   04. HOME & CINEMA BACKGROUND
-======================================== */
+/* 04. HOME & CINEMA BACKGROUND */
 
 .hero {
     position: relative;
@@ -487,10 +473,7 @@ body.portfolio-page {
     animation: hintFloat 2.5s infinite;
 }
 
-
-/* ========================================
-   05. SECTION BACKGROUND
-======================================== */
+/* 05. SECTION BACKGROUND */
 
 .portfolio-section {
     position: relative;
@@ -554,32 +537,6 @@ body.portfolio-page {
     transform: translateY(0);
 }
 
-
-/* ========================================
-   06. ABOUT
-======================================== */
-
-.about-grid {
-    display: grid;
-    grid-template-columns: .9fr 1.1fr;
-    gap: 65px;
-    align-items: start;
-}
-
-.about-quote {
-    font-family: var(--head);
-    font-size: clamp(27px, 4vw, 40px);
-    line-height: 1.35;
-}
-
-.about-description {
-    color: var(--muted);
-}
-
-.about-description p + p {
-    margin-top: 15px;
-}
-
 .statistics {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -603,10 +560,49 @@ body.portfolio-page {
     font-size: 13px;
 }
 
+/* 06. ABOUT */
 
-/* ========================================
-   07. EDUCATION
-======================================== */
+.about-grid {
+    display: grid;
+    grid-template-columns: .9fr 1.1fr;
+    gap: 65px;
+    align-items: start;
+}
+
+.about-quote {
+    font-family: var(--head);
+    font-size: clamp(27px, 4vw, 40px);
+    line-height: 1.35;
+}
+
+.about-description {
+    color: var(--muted);
+}
+
+.about-description p + p {
+    margin-top: 15px;
+}
+
+.personal-information{
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 25px;
+    margin-top: 35px;
+}
+
+.info-item {
+    border-top: 1px solid var(--gold);
+    padding-top: 15px;
+}
+
+.info-item h4 {
+    color: var(--gold-text);
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-bottom: 5px;
+}
+
+/* 07. EDUCATION */
 
 .education-list {
     border-top: 1px solid var(--line);
@@ -669,10 +665,7 @@ body.portfolio-page {
     margin-top: 15px;
 }
 
-
-/* ========================================
-   08. SKILLS — ORIGINAL ICON BOX DESIGN
-======================================== */
+/* 08. SKILLS — ORIGINAL ICON BOX DESIGN */
 
 .skill-tabs {
     display: grid;
@@ -758,10 +751,7 @@ body.portfolio-page {
     font-size: 13px;
 }
 
-
-/* ========================================
-   09. LANGUAGES — SOUND WAVES
-======================================== */
+/* 09. LANGUAGES — SOUND WAVES */
 
 .language-grid {
     display: grid;
@@ -846,10 +836,18 @@ body.portfolio-page {
 
 .sound-wave span {
     width: 3px;
-    height: var(--wave-height);
+    height: 20px;
     background: var(--gold);
     border-radius: 4px;
     opacity: .8;
+}
+
+.sound-wave span:nth-child(2n) {
+    height: 35px;
+}
+
+.sound-wave span:nth-child(3n) {
+    height: 12px;
 }
 
 .language-card.playing {
@@ -857,9 +855,11 @@ body.portfolio-page {
 }
 
 .language-card.playing .sound-wave span {
-    animation: soundWave var(--wave-speed)
-               ease-in-out infinite alternate;
-    animation-delay: var(--wave-delay);
+    animation: soundWave 0.6s ease-in-out infinite alternate;
+}
+
+.language-card.playing .sound-wave span:nth-child(2n) {
+    animation-delay: 0.3s;
 }
 
 .language-bottom {
@@ -913,10 +913,7 @@ body.portfolio-page {
     color: var(--muted);
 }
 
-
-/* ========================================
-   10. PROJECT SHOWCASE
-======================================== */
+/* 10. PROJECT SHOWCASE */
 
 .image-placeholder {
     position: absolute;
@@ -1016,10 +1013,7 @@ body.portfolio-page {
     border-color: var(--gold);
 }
 
-
-/* ========================================
-   11. ACHIEVEMENTS — ORIGINAL ROW DESIGN
-======================================== */
+/* 11. ACHIEVEMENTS — ORIGINAL ROW DESIGN */
 
 .achievement {
     display: flex;
@@ -1068,10 +1062,7 @@ body.portfolio-page {
     color: var(--muted);
 }
 
-
-/* ========================================
-   12. EXPERIENCES
-======================================== */
+/* 12. EXPERIENCES */
 
 .experience-list {
     display: grid;
@@ -1142,10 +1133,7 @@ body.portfolio-page {
     color: var(--muted);
 }
 
-
-/* ========================================
-   13. DOCUMENTS
-======================================== */
+/* 13. DOCUMENTS */
 
 .document-list {
     border-top: 1px solid var(--line);
@@ -1190,10 +1178,7 @@ body.portfolio-page {
     padding: 8px 14px;
 }
 
-
-/* ========================================
-   14. CONTACT — ALIGNED TWO COLUMNS
-======================================== */
+/* 14. CONTACT — ALIGNED TWO COLUMNS */
 
 .contact-grid {
     display: grid;
@@ -1383,10 +1368,7 @@ body.portfolio-page {
     color: var(--gold-text);
 }
 
-
-/* ========================================
-   15. MESSAGE FORM
-======================================== */
+/* 15. MESSAGE FORM */
 
 .message-box {
     display: flex;
@@ -1492,10 +1474,7 @@ body.portfolio-page {
     color: var(--muted);
 }
 
-
-/* ========================================
-   16. FOOTER
-======================================== */
+/* 16. FOOTER */
 
 .portfolio-footer {
     padding: 35px 20px;
@@ -1524,10 +1503,7 @@ body.portfolio-page {
     transform: translateY(-4px);
 }
 
-
-/* ========================================
-   17. VIDEO DIALOG & TOAST
-======================================== */
+/* 17. VIDEO DIALOG & TOAST */
 
 .toast {
     position: fixed;
@@ -1545,10 +1521,7 @@ body.portfolio-page {
     animation: fadeUp .3s both;
 }
 
-
-/* ========================================
-   18. ANIMATIONS
-======================================== */
+/* 18. ANIMATIONS */
 
 .fade-in {
     animation: fadeUp .45s both;
@@ -1622,10 +1595,7 @@ body.portfolio-page {
     }
 }
 
-
-/* ========================================
-   19. RESPONSIVE DESIGN
-======================================== */
+/* 19. RESPONSIVE DESIGN */
 
 @media (max-width: 1050px) {
 
@@ -1851,7 +1821,6 @@ body.portfolio-page {
     }
 }
 
-
 /* Accessibility: reduced motion */
 
 @media (prefers-reduced-motion: reduce) {
@@ -1925,9 +1894,7 @@ body.portfolio-page {
         );
 }
 
-/* ========================================
-   FINAL PROJECT LAYOUT
-======================================== */
+/* FINAL PROJECT LAYOUT */
 
 .project-layout {
     display: grid;
@@ -1960,14 +1927,11 @@ body.portfolio-page {
     width: 100%;
     min-height: 100px;
     padding: 18px 32px 18px 18px;
-
     text-align: left;
     color: var(--text);
     background: transparent;
-
     border: 1px solid var(--line);
     border-radius: 10px;
-
     cursor: pointer;
     transition: 0.3s ease;
 }
@@ -2032,12 +1996,10 @@ body.portfolio-page {
 .project-artwork {
     position: relative;
     aspect-ratio: 16 / 6;
-
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-
     border: none;
     gap: 18px;
     overflow: hidden;
@@ -2100,7 +2062,6 @@ body.portfolio-page {
 .artwork-title {
     margin: 0;
     padding: 0 16px;
-
     font-family: Georgia, serif;
     font-size: clamp(18px, 3vw, 30px);
     font-weight: 400;
@@ -2116,87 +2077,12 @@ body.portfolio-page {
     min-width: 0;
     padding: 28px;
     box-sizing: border-box;
-
     border:none;
     background: var(--surface);
     border-radius: 0;
 }
 
 /* ANIMATIONS */
-
-.ticket-art {
-    transform-origin: center;
-    animation: ticketFloat 4s ease-in-out infinite;
-}
-
-.artwork-sparkle {
-    transform-box: fill-box;
-    transform-origin: center;
-    animation: sparkleGlow 2.5s ease-in-out infinite;
-}
-
-.music-wave rect {
-    transform-box: fill-box;
-    transform-origin: center;
-    animation: musicBeat 1.2s ease-in-out infinite alternate;
-}
-
-.music-wave rect:nth-child(2n) {
-    animation-delay: 0.3s;
-}
-
-.music-wave rect:nth-child(3n) {
-    animation-delay: 0.6s;
-}
-
-.food-art,
-.research-art,
-.booking-art {
-    transform-origin: center;
-    animation: foodFloat 4s ease-in-out infinite;
-}
-
-@keyframes ticketFloat {
-    0%, 100% {
-        transform: translateY(0) rotate(-8deg);
-    }
-
-    50% {
-        transform: translateY(-7px) rotate(-4deg);
-    }
-}
-
-@keyframes sparkleGlow {
-    0%, 100% {
-        opacity: 0.4;
-        transform: scale(0.8);
-    }
-
-    50% {
-        opacity: 1;
-        transform: scale(1.1);
-    }
-}
-
-@keyframes musicBeat {
-    from {
-        transform: scaleY(0.45);
-    }
-
-    to {
-        transform: scaleY(1.2);
-    }
-}
-
-@keyframes foodFloat {
-    0%, 100% {
-        transform: translateY(0);
-    }
-
-    50% {
-        transform: translateY(-6px);
-    }
-}
 
 @media (max-width: 768px) {
     .project-layout .project-screen {
@@ -2209,15 +2095,6 @@ body.portfolio-page {
 
     .project-artwork {
         gap: 8px;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .ticket-art,
-    .artwork-sparkle,
-    .music-wave rect,
-    .food-art {
-        animation: none;
     }
 }
 
@@ -2238,7 +2115,6 @@ body.portfolio-page {
         grid-template-columns: 190px minmax(0, 1fr);
         gap: 16px;
     }
-
 }
 
 @media (max-width: 768px) {
@@ -2270,5 +2146,44 @@ body.portfolio-page {
     .project-layout .project-info {
         padding: 20px;
     }
+}
 
+/* Print the complete portfolio */
+@page { size: A4; margin: 12mm; }
+@media print {
+    :root, :root[data-theme="light"] { --bg: white; --surface: white; --text: #171717; --muted: #333; --gold-text: #806125; --line: #ccc; color-scheme: light; }
+    body.portfolio-page { background: white; font-size: 10pt; }
+    *, *::before, *::after { animation: none !important; transition: none !important; opacity: 1 !important; transform: none !important; box-shadow: none !important; }
+    .portfolio-header, .button-group, .scroll-hint, .gold-ring, .message-box, button, audio, video, dialog, .project-sidebar, .skill-tabs, .sound-wave, .gallery-controls, .gallery-image, .expand-icon, .ticket-actions, .barcode, .hero::before, .portfolio-section::before, .portfolio-section::after, .portrait-inner::after { display: none !important; }
+    .hero, .portfolio-section, .container, .project-layout, .contact-grid, .about-grid { display: block; width: 100%; max-width: none; height: auto; min-height: 0; overflow: visible; padding: 0; margin: 0; }
+    .hero, .portfolio-section { padding: 4mm 0; background: none; }
+    .hero-grid { display: grid; grid-template-columns: 1fr 32mm; gap: 5mm; }
+    .hero h1 { font-size: 32pt; margin: 2mm 0; }
+    .team { font-size: 16pt; }
+    .portrait-wrapper { width: 32mm; }
+    .portfolio-page h2 { font-size: 20pt; }
+    .section-heading { margin-bottom: 3mm; break-after: avoid; }
+    .statistics { margin-top: 3mm; }
+    .stat strong { font-size: 0; }
+    .stat strong::after { content: attr(data-count); font-size: 24pt; }
+    .skill-panel[hidden], .project-showcase[hidden], .gallery-photos[hidden] { display: block !important; }
+    .skill-panel { min-height: 0; padding: 3mm; margin-bottom: 2mm; border: 1px solid var(--line); break-inside: avoid; }
+    .skill-panel h3 { font-size: 14pt; margin: 1mm 0; }
+    .skill-meter { margin: 2mm 0; print-color-adjust: exact; }
+    .project-layout .project-showcase { display: block; margin-bottom: 4mm; break-inside: avoid; }
+    .project-layout .project-screen { min-height: 0; height: auto; padding: 0; }
+    .project-artwork { aspect-ratio: auto; min-height: 0 !important; height: auto !important; padding: 3mm !important; print-color-adjust: exact; }
+    .artwork-icon { max-height: 25mm; }
+    .portfolio-page .artwork-title { color: #F7F4EF; }
+    .project-layout .project-info { padding: 3mm; }
+    .project-layout .project-info h3 { font-size: 15pt; }
+    .education-item, .achievement, .language-card, .document-row, .experience-item { break-inside: avoid; }
+    .education-item summary { padding: 2mm 0; }
+    .education-content { padding: 0 0 2mm 8mm; }
+    .experience-item { display: block; }
+    .gallery-photos[hidden] { display: grid !important; grid-template-columns: repeat(3, 1fr); gap: 2mm; }
+    .gallery-photos img { width: 100%; height: 24mm; object-fit: contain; }
+    .experience-gallery { min-height: 0; height: auto; }
+    .contact-ticket { break-inside: avoid; }
+    .portfolio-footer { padding: 3mm 0; }
 }

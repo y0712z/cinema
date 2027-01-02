@@ -1,11 +1,19 @@
 /* =========================================================
-   PRINT STYLESHEET
-   Creates a clean, professional and A4-friendly portfolio.
-   ========================================================= */
+   KOO YI ZING | PRINT STYLESHEET (A4 portrait)
 
-
-/* =========================================================
-   01. PAGE SETTINGS
+   01. Page and colours
+   02. Screen-only elements
+   03. Shared layout and headings
+   04. Hero and synopsis
+   05. Education
+   06. Skills
+   07. Languages
+   08. Currently exploring
+   09. Projects
+   10. Awards
+   11. Experience
+   12. Documents
+   13. Contact
    ========================================================= */
 
 @page {
@@ -13,1640 +21,494 @@
     margin: 13mm 14mm;
 }
 
-
-/* =========================================================
-   02. GLOBAL PRINT SETTINGS
-   ========================================================= */
-
 @media print {
 
+    /* ===== 01. PAGE AND COLOURS ===== */
     :root,
     [data-theme="light"] {
-        --bg: #ffffff;
-        --surface: #ffffff;
-        --surface_2: #f5f5f5;
-        --line: #cccccc;
-        --text: #111111;
-        --muted: #444444;
-        --gold: #999999;
-        --gold_text: #111111;
-        --rose: #777777;
-        --teal: #555555;
-        --ink: #111111;
-        --film: #ffffff;
+        --bg: #fff;
+        --surface: #fff;
+        --surface_2: #f2f2f2;
+        --line: #bbb;
+        --text: #111;
+        --muted: #444;
+        --gold: #888;
+        --gold_text: #111;
     }
 
-    html {
-        width: 100% !important;
-        font-size: 10pt;
-        color-scheme: light;
-        background: #ffffff !important;
-        scroll-behavior: auto !important;
-    }
+    html { font-size: 10pt; color-scheme: light; scroll-behavior: auto !important; }
 
     *,
     *::before,
     *::after {
-        box-sizing: border-box !important;
         animation: none !important;
         transition: none !important;
         transform: none !important;
+        translate: none !important;
+        box-shadow: none !important;
         text-shadow: none !important;
         filter: none !important;
     }
 
     body {
-        width: 100% !important;
-        margin: 0 !important;
-        padding: 0 !important;
-
-        background: #ffffff !important;
-        color: #111111 !important;
-
-        font-family: Arial, sans-serif !important;
+        margin: 0;
+        background: #fff !important;
+        color: #000 !important;
+        font-family: Arial, sans-serif;
         font-size: 10pt;
-        line-height: 1.45;
-
-        overflow: visible !important;
+        line-height: 1.4;
     }
 
-    main {
-        display: block !important;
-        width: 100% !important;
-        max-width: none !important;
-        margin: 0 !important;
-        padding: 0 !important;
-        overflow: visible !important;
-    }
-
-    p {
-        orphans: 3;
-        widows: 3;
-    }
-
-    img {
-        max-width: 100% !important;
-    }
-
-
-    /* =====================================================
-       03. REMOVE SCREEN-ONLY ELEMENTS
-       ===================================================== */
-
-    .skip_link,
-    .topbar,
-    .reel_progress,
-    .filmstrip,
-    .hero_buttons,
-    .filters,
-    .contact_row,
-    .copy_note,
-    .credits,
-    .award_icon,
-    .to_top,
-    .scroll_cue,
-    .marquee,
-    .exp_photo_arrow,
-    .exp_photo_dots,
-    .exp_photo_counter {
+    /* ===== 02. SCREEN-ONLY ELEMENTS ===== */
+    .skip_link, .topbar, .reel_progress, .filmstrip, .marquee, .scroll_cue,
+    .to_top, .credits, .hero_buttons, .filters, .deco, .poster_credits,
+    .section_icon, .exp_heading_icon, .edu_icon, .explore_icon,
+    .award_icon, .file_tile, .exp_photo, .li_badge, .li_btn,
+    .project_layout, .contact_clapper, .contact_form, .copy_note, #copy_email {
         display: none !important;
     }
 
-    /* Remove all cinema decorations completely when printing */
-    .poster_stage .deco {
+    /* no decorative overlays or spotlight effects */
+    .hero::before, .hero::after, .section_title::after, .poster::before,
+    .poster_person::after, .tl_item::after, .ticket::before, .ticket::after,
+    .award::after, .linkedin_card::before, .linkedin_card::after,
+    .exp_item::before, .exp_item::after, .file_card::after, .facts::after {
         display: none !important;
     }
 
-    /* Remove the decorative stage spacing */
-    .poster_stage {
-        width: auto !important;
-        max-width: none !important;
-        padding: 0 !important;
-        margin: 0 !important;
-        min-height: 0 !important;
-        height: auto !important;
-    }
-
-    /* =====================================================
-       04. GLOBAL SECTION LAYOUT
-       ===================================================== */
-
+    /* ===== 03. SHARED LAYOUT AND HEADINGS ===== */
     .section {
-        display: block !important;
-
-        width: 100% !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
         max-width: none !important;
-
         margin: 0 !important;
-        padding: 0 0 8mm !important;
-
-        overflow: visible !important;
-
-        break-inside: auto !important;
-        page-break-inside: auto !important;
+        padding: 0 0 6mm !important;
     }
 
-    /* Do not force every section onto a new page */
-    .section + .section {
-        margin-top: 0 !important;
-    }
+    .js .reveal { opacity: 1 !important; }
 
-    /* Section headings */
     .section_title {
-        position: relative !important;
-
-        display: block !important;
-        width: 100% !important;
-
-        margin: 0 0 5mm !important;
-        padding: 0 0 2mm !important;
-
-        color: #111111 !important;
-        border-bottom: 1.5px solid #111111 !important;
-
-        font-family: Georgia, "Times New Roman", serif !important;
-        font-size: 16pt !important;
-        line-height: 1.3 !important;
-
-        break-after: avoid !important;
-        page-break-after: avoid !important;
+        display: flex !important;
+        align-items: baseline !important;
+        gap: 3mm !important;
+        margin: 0 0 4mm !important;
+        padding-bottom: 1.5mm !important;
+        border-bottom: 1.5px solid #000;
+        font-size: 15pt !important;
+        break-after: avoid;
     }
 
-    .section_title span {
-        color: #555555 !important;
-        font-size: 10pt !important;
+    .section_title > .section_number { font-size: 10pt !important; }
+    .section_intro { margin: 0 0 3mm !important; font-size: 9pt; break-after: avoid; }
+
+    /* instructions such as "tap" or "press" do not make sense on paper */
+    #skills .section_intro,
+    #languages .section_intro,
+    #learning .section_intro { display: none !important; }
+
+    h1, h2, h3, h4 { break-after: avoid; }
+
+    /* keep each card on one page */
+    .facts, .tl_item, .skill_group, .ticket, .explore_reel li, .print_project,
+    .award, .linkedin_card, .exp_item, .file_card, .contact_card {
+        break-inside: avoid;
     }
 
-    .section_title::after {
-        display: none !important;
-        content: none !important;
-    }
+    a { color: #000 !important; }
 
-    .section_intro {
-        display: block !important;
+    /* ===== 04. HERO AND SYNOPSIS ===== */
+    .hero { background: none !important; overflow: visible !important; }
 
-        max-width: 100% !important;
-        margin: 0 0 5mm !important;
-        padding: 0 !important;
-
-        color: #333333 !important;
-        font-size: 9.5pt !important;
-        line-height: 1.5 !important;
-
-        break-after: avoid !important;
-    }
-
-    h1,
-    h2,
-    h3,
-    h4 {
-        color: #111111 !important;
-        break-after: avoid !important;
-        page-break-after: avoid !important;
-    }
-
-    /* Make scroll-reveal content visible */
-    .js .reveal,
-    .js .reveal.in_view {
-        opacity: 1 !important;
-        visibility: visible !important;
-        transform: none !important;
-    }
-
-
-    /* =====================================================
-       05. HERO SECTION AND PROFILE PHOTO
-       ===================================================== */
-
-    .hero {
-        display: block !important;
-
-        width: 100% !important;
-        margin: 0 !important;
-        padding: 0 !important;
-
-        background: #ffffff !important;
-        color: #111111 !important;
-
-        overflow: visible !important;
-        isolation: auto !important;
-
-        break-inside: avoid !important;
-        page-break-inside: avoid !important;
-    }
-
-    .hero::before,
-    .hero::after {
-        display: none !important;
-        content: none !important;
-    }
-
+    /* photo in the middle, under the name and quick facts */
     .hero_grid {
         display: block !important;
-
-        width: 100% !important;
+        max-width: none !important;
         margin: 0 !important;
-        padding: 0 0 5mm !important;
+        padding: 0 0 6mm !important;
     }
 
-    .hero_text {
-        display: block !important;
-        width: 100% !important;
-        text-align: left !important;
-    }
-
-    .now_showing {
-        color: #555555 !important;
-        font-size: 9pt !important;
-    }
-
-    .hero h1 {
-        margin: 2mm 0 !important;
-        color: #000000 !important;
-        font-size: 27pt !important;
-        line-height: 1.2 !important;
-    }
-
-    .role,
-    .tagline {
-        color: #222222 !important;
-    }
+    .hero_text { text-align: left !important; }
+    .hero h1 { margin: 1mm 0 !important; font-size: 26pt !important; color: #000 !important; }
+    .now_showing, .role, .tagline { margin: 0 0 2mm !important; color: #222 !important; }
 
     .stats {
         display: flex !important;
-        flex-wrap: wrap !important;
+        justify-content: flex-start !important;
         gap: 8mm !important;
-
-        margin: 4mm 0 !important;
+        margin: 3mm 0 0 !important;
         padding: 0 !important;
-
-        list-style: none !important;
     }
 
-    .stats li {
-        display: flex !important;
-        flex-direction: column !important;
+    .poster_stage {
+        width: auto !important;
+        max-width: none !important;
+        min-height: 0 !important;
+        height: auto !important;
+        margin: 4mm 0 0 !important;
+        padding: 0 !important;
+        opacity: 1 !important;
     }
 
-    .stats b,
-    .stats span {
-        color: #111111 !important;
-    }
-
-    /* Keep profile photograph */
     .poster {
-        display: block !important;
-
-        position: relative !important;
-
-        width: 35mm !important;
-        min-width: 35mm !important;
-        max-width: 35mm !important;
-
-        height: 48mm !important;
-        min-height: 48mm !important;
-
-        margin: 4mm 0 !important;
+        width: 40mm !important;
+        height: 54mm !important;
+        min-height: 0 !important;
+        margin: 0 auto !important;
         padding: 0 !important;
-
-        overflow: hidden !important;
-        aspect-ratio: auto !important;
-
-        background: #eeeeee !important;
-        border: 1px solid #cccccc !important;
+        overflow: hidden;
+        border: 1px solid #bbb !important;
         border-radius: 3mm !important;
-        box-shadow: none !important;
-
-        break-inside: avoid !important;
-        page-break-inside: avoid !important;
+        background: #eee !important;
     }
 
-    .poster_person {
-        display: block !important;
-        position: absolute !important;
-        inset: 0 !important;
-    }
+    .poster_person { position: static !important; width: 100% !important; height: 100% !important; }
+    .poster_person img { display: block; width: 100% !important; height: 100% !important; object-fit: cover; object-position: center top; }
 
-    .poster_person img {
-        display: block !important;
-
-        width: 100% !important;
-        height: 100% !important;
-
-        object-fit: cover !important;
-        object-position: center top !important;
-    }
-
-    .poster::before,
-    .poster_person::after,
-    .poster_credits {
-        display: none !important;
-        content: none !important;
-    }
-
-
-    /* =====================================================
-       06. SYNOPSIS AND PERSONAL INFORMATION
-       ===================================================== */
-
-    .about_grid {
-        display: block !important;
-        width: 100% !important;
-        padding: 0 !important;
-    }
-
-    .bio {
-        display: block !important;
-        width: 100% !important;
-    }
-
-    .bio p {
-        margin: 0 0 3mm !important;
-        color: #222222 !important;
-    }
+    .about_grid { display: block !important; }
+    .bio p { margin: 0 0 2.5mm !important; }
 
     .facts {
-        display: block !important;
-
-        width: 100% !important;
-        margin: 4mm 0 0 !important;
-        padding: 4mm !important;
-
-        background: #ffffff !important;
-        border: 1px solid #aaaaaa !important;
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 2mm 6mm !important;
+        margin: 3mm 0 0 !important;
+        padding: 3mm !important;
+        border: 1px solid #bbb !important;
         border-radius: 3mm !important;
-        box-shadow: none !important;
-
-        break-inside: avoid !important;
-        page-break-inside: avoid !important;
     }
 
-    .facts > div {
-        display: block !important;
-        margin-bottom: 2mm !important;
-    }
+    .facts dd { margin: 0 !important; overflow-wrap: anywhere; }
 
-    .facts dt {
-        color: #555555 !important;
-        font-weight: 700 !important;
-    }
-
-    .facts dd {
-        margin: 0 !important;
-        color: #111111 !important;
-        overflow-wrap: anywhere;
-    }
-
-
-    /* =====================================================
-       07. EDUCATION AND TIMELINE
-       ===================================================== */
-
-    .timeline {
-        display: block !important;
-
-        width: 100% !important;
-        margin: 0 !important;
-        padding: 0 0 0 7mm !important;
-
-        border-left: 1.5px solid #555555 !important;
-        list-style: none !important;
-    }
+    /* ===== 05. EDUCATION ===== */
+    .timeline { margin: 0 !important; padding: 0 !important; border: 0 !important; }
+    .timeline::before, .tl_item::before { display: none !important; }
 
     .tl_item {
-        display: block !important;
-        position: relative !important;
-
-        width: 100% !important;
-        margin-bottom: 2mm !important;
-        padding: 2.5mm !important;
-
-        background: #ffffff !important;
-        color: #111111 !important;
-
-        border: 1px solid #aaaaaa !important;
+        margin: 0 0 2.5mm !important;
+        padding: 3mm !important;
+        border: 1px solid #bbb !important;
         border-radius: 3mm !important;
-        box-shadow: none !important;
-
-        break-inside: avoid !important;
-        page-break-inside: avoid !important;
     }
 
-    .tl_item::before {
-        background: #111111 !important;
-        border: 2px solid #ffffff !important;
-    }
+    .tl_item h3 { margin: 0.5mm 0 !important; font-size: 11.5pt !important; }
+    .tl_place { margin: 0 !important; }
+    .edu_now { display: inline !important; margin-left: 2mm !important; padding: 0 2mm !important; }
 
-    .tl_date {
-        color: #333333 !important;
-    }
+    /* tags become one line of text separated by bars */
+    .edu_tags { display: block !important; margin-top: 1.5mm !important; font-size: 8.5pt; }
+    .edu_tags li { display: inline !important; padding: 0 !important; background: none !important; }
+    .edu_tags li:not(:last-child)::after { content: "  |  "; white-space: pre-wrap; color: #000; }
 
-    .tl_item h3 {
-        margin: 1mm 0 !important;
-        font-size: 12pt !important;
-    }
-
-    .tl_item p {
-        margin: 1mm 0 !important;
-        color: #333333 !important;
-        overflow-wrap: anywhere;
-    }
-
-    /* =====================================================
-    08. SKILLS
-    Compact layout for one-page printing.
-    ===================================================== */
-
-    /* Hide interactive elements */
-    .skill_radio,
-    .skill_stage,
-    .skill_icon,
-    .skill_item > span:first-child {
+    /* ===== 06. SKILLS ===== */
+    .skill_radio, .skill_stage, .skill_icon, .skill_item > span:first-child {
         display: none !important;
     }
 
-    /* Display all three skill categories */
+    /* show all three categories, three skills per row */
     .skill_group {
         display: grid !important;
-        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
         grid-template-rows: none !important;
-
-        column-gap: 8mm !important;
-        row-gap: 0 !important;
-
-        margin: 0 0 2mm !important;
-        padding: 0 !important;
-
-        break-inside: avoid !important;
-        page-break-inside: avoid !important;
+        gap: 0 7mm !important;
+        margin: 0 0 3mm !important;
     }
 
-    /* Category headings */
-    .skill_group::before {
-        grid-column: 1 / -1 !important;
+    .skill_group::before { grid-column: 1 / -1; font-weight: 700; }
+    .group_code::before { content: "Programming and web"; }
+    .group_tools::before { content: "Tools and technical"; }
+    .group_people::before { content: "Professional and analytical"; }
 
-        margin: 0 0 1mm !important;
-
-        color: #111111 !important;
-        font-size: 10pt !important;
-        font-weight: 700 !important;
-    }
-
-    .group_code::before {
-        content: "Coding";
-    }
-
-    .group_tools::before {
-        content: "Tools";
-    }
-
-    .group_people::before {
-        content: "People skills";
-    }
-
-    /* Individual skill rows */
     .skill_group .skill_item {
         display: flex !important;
-        align-items: center !important;
         justify-content: space-between !important;
-
+        align-items: center !important;
         grid-column: auto !important;
-
-        width: 100% !important;
-        min-width: 0 !important;
+        grid-row: auto !important;
+        gap: 2mm !important;
         min-height: 0 !important;
-
         margin: 0 !important;
         padding: 1.2mm 0 !important;
-
-        color: #111111 !important;
         background: none !important;
-
-        border: none !important;
-        border-bottom: 1px solid #cccccc !important;
+        border: 0 !important;
+        border-bottom: 1px solid #ccc !important;
         border-radius: 0 !important;
-
+        color: #000 !important;
         font-size: 9pt !important;
         font-weight: 400 !important;
     }
 
-    /* Skill percentages */
-    .skill_pct {
-        color: #111111 !important;
-        font-size: 9pt !important;
-        font-weight: 700 !important;
-    }
-    /* =====================================================
-       09. LANGUAGES
-       Two cards per row.
-       ===================================================== */
+    .skill_pct { color: #000 !important; font-weight: 700; }
 
+    /* ===== 07. LANGUAGES ===== */
     .lang_grid {
         display: grid !important;
         grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-        gap: 2mm !important;
-        width: 100% !important;
+        gap: 3mm !important;
+        overflow: visible !important;
+        padding: 0 !important;
     }
 
     .lang_grid .ticket {
-        margin: 0 !important;
-        background: #ffffff !important;
-        border: 1px solid #aaaaaa !important;
+        display: block !important;
+        border: 1px solid #bbb !important;
         border-radius: 3mm !important;
-        box-shadow: none !important;
-        break-inside: avoid !important;
+        background: #fff !important;
     }
 
-    /* remove the moving light, glow and button */
-    .lang_grid .ticket::before,
-    .lang_grid .subtitle_btn,
-    .lang_grid .ticket_stub::before,
-    .lang_grid .ticket_stub::after {
-        display: none !important;
-    }
-
-    .lang_grid .ticket_main {
-        padding: 2.5mm !important;
-        background: none !important;
-    }
-
-    .lang_grid .ticket_main::after {
-        top: 2.5mm !important;
-        right: 2.5mm !important;
-        color: #444444;
-        font-size: 12pt;
-    }
-
-    .ticket_label {
-        margin: 0 !important;
-        color: #555555 !important;
-        font-size: 8pt !important;
-    }
-
-    .ticket_main h3 {
-        margin: 1mm 0 0 !important;
-        font-size: 12pt !important;
-    }
-
-    .lang_grid .ticket_level {
-        margin: 1mm !important;
-        color: #222222 !important;
-        font-size: 8pt !important;
-    }
-
-    .dots {
-        display: flex !important;
-        gap: 1.5mm !important;
-        margin: 0 0 1mm !important;
-    }
-
-    .lang_grid .dots i {
-        width: 2.5mm !important;
-        height: 2.5mm !important;
-        border: 1px solid #333333 !important;
-        background: #ffffff !important;
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
-    }
-
-    .lang_grid .dots i.on {
-        background: #333333 !important;
-    }
-
-    .ticket_use {
-        margin: 0 !important;
-        color: #333333 !important;
-        font-size: 8pt !important;
-        line-height: 1.3 !important;
-    }
-
+    .lang_grid .ticket_main { padding: 3mm !important; background: none !important; }
+    .ticket_main h3 { margin: 0.5mm 0 !important; font-size: 11.5pt !important; }
+    .ticket_label, .ticket_level, .ticket_use { margin: 0 0 1mm !important; font-size: 8.5pt !important; }
+    .dots { display: flex !important; gap: 1.5mm !important; margin: 0 0 1mm !important; }
+    .dots i { width: 2.5mm !important; height: 2.5mm !important; border: 1px solid #bbb !important; background: #fff !important; }
+    .dots i.on { background: #000 !important; }
+    .dots i { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     .ticket_stub {
         display: block !important;
-        min-height: 0 !important;
-        padding: 2mm 4mm !important;
-        background: #ffffff !important;
-        border-top: 1px dashed #999999 !important;
-    }
-
-    .lang_grid .subtitle {
-        padding: 1.5mm 2.5mm !important;
-        color: #222222 !important;
+        padding: 3mm !important;
         background: none !important;
-        font-size: 8.5pt !important;
+        border-top: 1px dashed #999 !important;
     }
 
-    /* =====================================================
-       10. COMING SOON / LEARNING
-       ===================================================== */
-    .trailer_grid {
+    .subtitle_btn, .ticket_stub::before, .ticket_stub::after { display: none !important; }
+    .lang_grid .subtitle { margin: 0 !important; padding: 0 !important; background: none !important; color: #111 !important; font-size: 10pt !important; }
+
+    /* ===== 08. CURRENTLY EXPLORING ===== */
+    .explore_reel {
         display: grid !important;
-        width: 100% !important;
-        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-        gap: 2.5mm !important;
-        align-items: stretch !important;
-    }
-
-    .trailer {
-        display: block !important;
-        position: relative !important;
-
-        width: 100% !important;
-        min-width: 0 !important;
-        min-height: 0 !important;
-        height: auto !important;
-
-        margin: 0 !important;
-        padding: 2.5mm !important;
-
-        background: #ffffff !important;
-        color: #111111 !important;
-
-        border: 1px solid #aaaaaa !important;
-        border-radius: 2mm !important;
-        box-shadow: none !important;
-
-        overflow: visible !important;
-
-        break-inside: avoid !important;
-        page-break-inside: avoid !important;
-    }
-
-    .trailer_tag {
-        margin: 0 !important;
-        color: #444444 !important;
-        font-size: 7.5pt !important;
-    }
-
-    .trailer h3 {
-        margin: 1mm 0 !important;
-        font-size: 10pt !important;
-        line-height: 1.25 !important;
-    }
-
-    .trailer p {
-        margin: 1mm 0 !important;
-        color: #333333 !important;
-        font-size: 8pt !important;
-        line-height: 1.3 !important;
-    }
-
-    .trailer_bar {
-        display: block !important;
-        margin: 1.5mm 0 !important;
-        background: #dddddd !important;
-    }
-
-    .trailer_bar span {
-        background: #555555 !important;
-    }
-
-    /* =====================================================
-       11. FEATURED PROJECTS
-       Two-column layout with protected cards.
-       ===================================================== */
-
-    .project_grid {
-        display: block !important;
-        width: 100% !important;
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 4mm !important;
         margin: 0 !important;
         padding: 0 !important;
+        background: none !important;
     }
 
-    /* Individual project card */
-    .project {
-        display: block !important;
-        position: relative !important;
-
-        width: 100% !important;
-        min-width: 0 !important;
-        height: auto !important;
-
-        margin: 0 0 5mm !important;
-        padding: 0 !important;
-
-        background: #ffffff !important;
-        background-image: none !important;
-        color: #111111 !important;
-
-        border: 1px solid #aaaaaa !important;
-        border-radius: 3mm !important;
-
-        box-shadow: none !important;
-        overflow: hidden !important;
-
-        animation: none !important;
-
-        break-inside: avoid !important;
-        page-break-inside: avoid !important;
-    }
-
-    /* Remove artwork and decorative effects */
-    .project_art {
-        display: none !important;
-    }
-
-    .project::before,
-    .project::after,
-    .project_art::before,
-    .project_art::after {
-        display: none !important;
-        content: none !important;
-    }
-
-    /* Project text */
-    .project_body {
-        display: block !important;
-        position: static !important;
-
-        width: 100% !important;
-        min-width: 0 !important;
-
+    .explore_reel .frame {
+        display: grid !important;
+        grid-template-columns: 30mm minmax(0, 1fr);
+        gap: 1mm 4mm !important;
+        align-content: center;
+        align-items: center;
+        width: 100%;
+        min-height: 22mm !important;
         padding: 4mm !important;
-        margin: 0 !important;
-
-        color: #111111 !important;
-        background: #ffffff !important;
-
-        overflow: visible !important;
+        background: #fff !important;
+        border: 1px solid #bbb !important;
+        border-radius: 3mm !important;
+        color: #111 !important;
+        text-align: left;
     }
 
-    .project_body h3 {
-        margin: 0 0 2mm !important;
+    .explore_status { display: block !important; grid-column: 1; grid-row: 1 / span 2; margin: 0 !important; }
+    .explore_reel small { color: #555 !important; font-size: 9pt; font-weight: 700; }
+    .explore_reel strong { grid-column: 2; font-size: 12pt !important; }
+    .explore_reel .frame > span { grid-column: 2; font-size: 9.5pt; }
 
-        color: #111111 !important;
-        font-size: 12pt !important;
-        line-height: 1.35 !important;
+    /* ===== 09. PROJECTS ===== */
+    /* list of all five projects, created by yizing_portfolio.js */
+    .print_projects[hidden] { display: block !important; }
+
+    .print_project {
+        margin: 0 0 2.5mm;
+        padding: 3mm;
+        border: 1px solid #bbb;
+        border-radius: 3mm;
     }
 
-    .project_body p {
-        margin: 0 0 3mm !important;
+    .print_project h3 { margin: 0; font-size: 11.5pt; }
+    .print_project p { margin: 1mm 0 0; font-size: 9pt; }
+    .print_project small { color: #555; }
 
-        color: #333333 !important;
-        font-size: 9pt !important;
-        line-height: 1.5 !important;
-
-        overflow-wrap: anywhere !important;
-    }
-
-    /* Technology and skill tags */
-    .project_body .tags {
-        display: flex !important;
-        flex-wrap: wrap !important;
-
-        gap: 2mm !important;
-
-        margin: 2mm 0 !important;
-        padding: 0 !important;
-
-        list-style: none !important;
-    }
-
-    .project_body .tags li {
-        display: inline-block !important;
-
-        padding: 1mm 2mm !important;
-
-        color: #111111 !important;
-        background: #eeeeee !important;
-
-        border: 1px solid #cccccc !important;
-        border-radius: 10px !important;
-
-        font-size: 8pt !important;
-    }
-
-    /* Project links */
-    .project_body .links {
-        display: flex !important;
-        flex-wrap: wrap !important;
-
-        gap: 2mm 5mm !important;
-
-        margin: 3mm 0 0 !important;
-        padding: 0 !important;
-    }
-
-    .project_body .links a {
-        display: inline-block !important;
-
-        color: #111111 !important;
-        font-size: 9pt !important;
-        font-weight: 700 !important;
-
-        overflow-wrap: anywhere !important;
-    }
-
-    /* Keep filtered-out projects hidden */
-    .project[hidden] {
-        display: none !important;
-    }
-
-
-    /* =====================================================
-       12. AWARDS AND ACHIEVEMENTS
-       ===================================================== */
-
+    /* ===== 10. AWARDS ===== */
     .award_grid {
         display: grid !important;
-
-        width: 100% !important;
         grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-
-        gap: 4mm !important;
-        align-items: stretch !important;
+        gap: 3mm !important;
     }
 
     .award {
         display: block !important;
-        position: relative !important;
-
-        width: 100% !important;
-        min-width: 0 !important;
-
-        margin: 0 !important;
-        padding: 4mm !important;
-
-        background: #ffffff !important;
-        color: #111111 !important;
-
-        border: 1px solid #aaaaaa !important;
+        padding: 3mm !important;
+        border: 1px solid #bbb !important;
         border-radius: 3mm !important;
-        box-shadow: none !important;
-
-        text-align: center !important;
-
-        break-inside: avoid !important;
-        page-break-inside: avoid !important;
+        background: #fff !important;
     }
 
-    .award h3 {
-        margin: 0 0 2mm !important;
-        color: #111111 !important;
-        font-size: 10.5pt !important;
-        line-height: 1.3 !important;
-    }
+    .award h3 { margin: 0 0 1mm !important; font-size: 10.5pt !important; }
+    .award p { margin: 0 !important; font-size: 8.5pt; }
+    .award a { display: none !important; }
 
-    .award p {
-        margin: 1mm 0 2mm !important;
-        color: #444444 !important;
-        font-size: 8.5pt !important;
-    }
-
-    .award a {
-        color: #111111 !important;
-        font-size: 8.5pt !important;
-        font-weight: 700 !important;
-    }
-
-    /* Start Awards and Achievements on a new A4 page */
-    #achievements {
-        break-before: page !important;
-        page-break-before: always !important;
-    }
-
-    /* =====================================================
-       13. EXPERIENCE AND LEADERSHIP
-       Reset the original two-column experience grid.
-       ===================================================== */
-
+    /* ===== 11. EXPERIENCE ===== */
     .linkedin_card {
-        display: grid !important;
-
-        width: 100% !important;
-        grid-template-columns: 15mm minmax(0, 1fr) !important;
-
-        gap: 3mm !important;
-
-        margin: 0 0 6mm !important;
-        padding: 4mm !important;
-
-        background: #ffffff !important;
-        background-image: none !important;
-
-        color: #111111 !important;
-
-        border: 1px solid #aaaaaa !important;
-        border-radius: 3mm !important;
-        box-shadow: none !important;
-
-        overflow: visible !important;
-
-        break-inside: avoid !important;
-        page-break-inside: avoid !important;
-    }
-
-    .linkedin_card::before,
-    .linkedin_card::after {
-        display: none !important;
-        content: none !important;
-    }
-
-    .li_badge {
-        display: grid !important;
-        place-items: center !important;
-
-        width: 13mm !important;
-        height: 13mm !important;
-
-        background: #eeeeee !important;
-        color: #111111 !important;
-
-        border: 1px solid #aaaaaa !important;
-        border-radius: 2mm !important;
-
-        box-shadow: none !important;
-    }
-
-    .li_badge::before,
-    .li_badge::after {
-        display: none !important;
-        content: none !important;
-    }
-
-    .li_text {
         display: block !important;
-        min-width: 0 !important;
-    }
-
-    .li_text h3 {
-        margin: 0 0 1mm !important;
-        color: #111111 !important;
-        font-size: 12pt !important;
-    }
-
-    .li_desc {
-        margin: 0 !important;
-        color: #333333 !important;
-        font-size: 9pt !important;
-    }
-
-    .li_btn {
-        display: none !important;
-    }
-
-    /* Show generated experience groups */
-    .exp_groups:not([hidden]) {
-        display: block !important;
-
-        width: 100% !important;
-        margin: 5mm 0 0 !important;
-        padding: 0 !important;
-
-        overflow: visible !important;
-    }
-
-    .exp_groups[hidden] {
-        display: none !important;
-    }
-
-    .exp_col {
-        display: block !important;
-
-        width: 100% !important;
-        margin: 0 0 6mm !important;
-        padding: 0 !important;
-
-        overflow: visible !important;
-    }
-
-    .exp_heading {
-        display: flex !important;
-        align-items: center !important;
-
-        width: 100% !important;
         margin: 0 0 4mm !important;
-
-        color: #111111 !important;
-        font-size: 14pt !important;
-
-        break-after: avoid !important;
-        page-break-after: avoid !important;
-    }
-
-    .exp_heading::after {
-        background: #999999 !important;
-        transform: none !important;
-    }
-
-    .exp_heading_icon {
-        width: 9mm !important;
-        height: 9mm !important;
-        color: #111111 !important;
-        background: #eeeeee !important;
-        border: 1px solid #aaaaaa !important;
-    }
-
-    /* MAIN EXPERIENCE CARD RESET */
-    .exp_item,
-    .exp_col > .exp_item:nth-child(odd) {
-        display: block !important;
-        position: relative !important;
-
-        width: 100% !important;
-        min-width: 0 !important;
-        max-width: 100% !important;
-
-        height: auto !important;
-        min-height: 0 !important;
-
-        margin: 0 0 5mm !important;
-        padding: 5mm !important;
-
-        background: #ffffff !important;
-        background-image: none !important;
-
-        color: #111111 !important;
-
-        border: 1px solid #aaaaaa !important;
+        padding: 3mm !important;
+        background: #fff !important;
+        border: 1px solid #bbb !important;
         border-radius: 3mm !important;
-
-        box-shadow: none !important;
-
-        overflow: visible !important;
-
-        grid-template-columns: none !important;
-        grid-template-rows: none !important;
-
-        column-gap: 0 !important;
-        row-gap: 0 !important;
-
-        break-inside: avoid !important;
-        page-break-inside: avoid !important;
     }
 
-    /* Remove the filmstrip edge */
-    .exp_item::before,
-    .exp_item::after {
-        display: none !important;
-        content: none !important;
-    }
+    .li_text h3 { margin: 0 !important; font-size: 11.5pt !important; }
+    .li_desc { margin: 0 !important; font-size: 9pt; }
+    .li_desc::after { content: " linkedin.com/in/yi-zing-koo-89873840b"; font-weight: 700; }
 
-    /* Reset grid placement from the screen layout */
-    .exp_item > *,
-    .exp_col > .exp_item:nth-child(odd) > * {
+    .exp_groups:not([hidden]), .exp_col { display: block !important; margin: 0 !important; }
+    .exp_heading { margin: 0 0 2.5mm !important; font-size: 12.5pt !important; break-after: avoid; }
+
+    .exp_item {
         display: block !important;
-
-        position: static !important;
-
-        grid-column: auto !important;
-        grid-row: auto !important;
-
-        width: auto !important;
-        height: auto !important;
+        margin: 0 0 3mm !important;
+        padding: 3mm !important;
         min-height: 0 !important;
-
-        margin-left: 0 !important;
-        margin-right: 0 !important;
-
-        transform: none !important;
-        opacity: 1 !important;
-        visibility: visible !important;
+        background: #fff !important;
+        border: 1px solid #bbb !important;
+        border-radius: 3mm !important;
     }
 
-    /* Hide slideshow because it has no useful static print layout */
-    .exp_photo {
-        display: none !important;
-    }
+    .exp_date { display: inline-block !important; margin: 0 !important; padding: 0 !important; background: none !important; border: 0 !important; font-size: 8.5pt; }
+    .exp_date::before { display: none !important; }
+    .exp_role { margin: 0.5mm 0 !important; font-size: 11.5pt !important; }
+    .exp_org { margin: 0 0 1.5mm !important; font-size: 9pt; }
+    .exp_points { display: block !important; margin: 0 !important; padding-left: 5mm !important; list-style: disc !important; font-size: 9pt; }
+    .exp_points li { display: list-item !important; margin: 0 0 0.5mm !important; padding: 0 !important; }
+    .exp_points li::before { display: none !important; }
+    .exp_item .tags { display: flex !important; gap: 1.5mm !important; margin: 1.5mm 0 0 !important; }
+    .exp_item .tags li { padding: 0.5mm 2mm !important; border: 1px solid #bbb; font-size: 8pt; }
 
-    .exp_date {
-        display: inline-block !important;
-
-        margin: 0 0 2mm !important;
-        padding: 1mm 3mm !important;
-
-        color: #333333 !important;
-        background: #eeeeee !important;
-
-        border: 1px solid #cccccc !important;
-        border-radius: 10px !important;
-    }
-
-    .exp_date::before {
-        display: none !important;
-        content: none !important;
-    }
-
-    .exp_role {
-        margin: 1mm 0 !important;
-        color: #111111 !important;
-        font-size: 13pt !important;
-        line-height: 1.3 !important;
-    }
-
-    .exp_org {
-        margin: 1mm 0 3mm !important;
-        color: #444444 !important;
-        font-size: 9pt !important;
-    }
-
-    .exp_points {
-        display: block !important;
-
-        margin: 3mm 0 !important;
-        padding: 0 0 0 5mm !important;
-
-        color: #222222 !important;
-        list-style: disc !important;
-    }
-
-    .exp_points li {
-        display: list-item !important;
-        position: static !important;
-
-        margin: 0 0 2mm !important;
-        padding: 0 !important;
-
-        color: #222222 !important;
-
-        break-inside: avoid !important;
-    }
-
-    .exp_points li::before {
-        display: none !important;
-        content: none !important;
-    }
-
-    .exp_item .tags {
-        display: flex !important;
-        flex-wrap: wrap !important;
-
-        gap: 2mm !important;
-        margin: 3mm 0 0 !important;
-        padding: 0 !important;
-    }
-
-    .exp_item .tags li {
-        display: inline-block !important;
-
-        padding: 1mm 2mm !important;
-
-        color: #111111 !important;
-        background: #eeeeee !important;
-
-        border: 1px solid #cccccc !important;
-        border-radius: 10px !important;
-
-        font-size: 8pt !important;
-    }
-
-    /* Remove the unwanted horizontal line in the volunteer card */
-    .exp_col:last-child .exp_item:last-child > .exp_photo,
-    .exp_col:last-child .exp_item:last-child > .exp_photo::before,
-    .exp_col:last-child .exp_item:last-child > .exp_photo::after,
-    .exp_col:last-child .exp_item:last-child > .exp_photo_track {
-        display: none !important;
-        border: none !important;
-        background: none !important;
-        content: none !important;
-    }
-
-    /* Start Experience on a new A4 page */
-    #experience {
-        break-before: page !important;
-        page-break-before: always !important;
-    }
-
-    /* =====================================================
-       14. DOCUMENTS
-       ===================================================== */
-
+    /* ===== 12. DOCUMENTS ===== */
     .file_list {
         display: grid !important;
-
-        width: 100% !important;
-
         grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 3mm !important;
+    }
 
-        gap: 4mm !important;
-        align-items: stretch !important;
-    }   
-
-    /* Document card */
     .file_card {
-        display: grid !important;
-
-        position: relative !important;
-
-        width: 100% !important;
-        min-width: 0 !important;
-
-        grid-template-columns: 19mm minmax(0, 1fr) !important;
-
-        margin: 0 !important;
-        padding: 0 !important;
-
-        color: #111111 !important;
-        background: #ffffff !important;
-        background-image: none !important;
-
-        border: 1px solid #aaaaaa !important;
+        display: block !important;
+        border: 1px solid #bbb !important;
         border-radius: 3mm !important;
-
-        box-shadow: none !important;
+        background: #fff !important;
         text-decoration: none !important;
-
-        overflow: hidden !important;
-        animation: none !important;
-
-        break-inside: avoid !important;
-        page-break-inside: avoid !important;
     }
 
-    .file_card[hidden] {
-        display: none !important;
-    }
+    .file_card[hidden] { display: block !important; }   /* print every document */
+    .file_info { padding: 3mm !important; border: 0 !important; }
+    .file_info h3 { margin: 0.5mm 0 !important; font-size: 10.5pt !important; }
+    .file_info p { margin: 0 !important; font-size: 8.5pt; }
+    .file_info::before, .file_info::after, .file_foot { display: none !important; }
 
-    /* Remove all decorative card effects */
-    .file_card::before,
-    .file_card::after {
-        display: none !important;
-        content: none !important;
-    }
-
-    /* Left icon panel */
-    .file_tile {
-        display: grid !important;
-        position: relative !important;
-
-        place-items: center !important;
-
-        width: 100% !important;
-        min-width: 0 !important;
-
-        background: #eeeeee !important;
-        background-image: none !important;
-
-        border: none !important;
-        border-right: 1px solid #cccccc !important;
-
-        overflow: hidden !important;
-    }
-
-    .file_tile::before,
-    .file_tile::after {
-        display: none !important;
-        content: none !important;
-    }
-
-    /* Document icon */
-    .file_icon {
-        display: grid !important;
-        position: relative !important;
-
-        place-items: center !important;
-
-        width: 11mm !important;
-        height: 11mm !important;
-
-        color: #111111 !important;
-        background: #ffffff !important;
-
-        border: 1px solid #aaaaaa !important;
-        border-radius: 2mm !important;
-
-        box-shadow: none !important;
-        animation: none !important;
-        backdrop-filter: none !important;
-    }
-
-    .file_icon::after {
-        display: none !important;
-        content: none !important;
-    }
-
-    .file_icon svg {
-        width: 7mm !important;
-        height: 7mm !important;
-
-        stroke: #111111 !important;
-        fill: none !important;
-    }
-
-    /* Right text panel */
-    .file_info {
-        display: flex !important;
-        position: relative !important;
-
-        flex-direction: column !important;
-        gap: 2mm !important;
-
-        width: 100% !important;
-        min-width: 0 !important;
-
-        padding: 3mm !important;
-
-        color: #111111 !important;
-        background: #ffffff !important;
-
-        border: none !important;
-        overflow-wrap: anywhere !important;
-    }
-
-    /* Remove dashed tear-off line and circular notches */
-    .file_info::before,
-    .file_info::after {
-        display: none !important;
-        content: none !important;
-    }
-
-    /* Document category */
-    .file_kind {
-        display: block !important;
-
-        color: #555555 !important;
-        font-size: 7pt !important;
-        font-weight: 700 !important;
-
-        letter-spacing: 0.08em !important;
-        text-transform: uppercase !important;
-    }
-
-    /* Document title */
-    .file_info h3 {
-        margin: 0 !important;
-
-        color: #111111 !important;
-        font-size: 9.5pt !important;
-        line-height: 1.3 !important;
-
-        overflow-wrap: anywhere !important;
-    }
-
-    /* Document description */
-    .file_info p {
-        margin: 0 !important;
-
-        color: #444444 !important;
-        font-size: 8pt !important;
-        line-height: 1.4 !important;
-
-        overflow-wrap: anywhere !important;
-    }
-
-    /* Bottom information */
-    .file_foot {
-        display: flex !important;
-        flex-wrap: wrap !important;
-
-        align-items: center !important;
-        justify-content: space-between !important;
-
-        gap: 2mm !important;
-
-        margin-top: 2mm !important;
-        padding-top: 2mm !important;
-    }
-
-    .file_meta {
-        display: flex !important;
-        flex-wrap: wrap !important;
-
-        gap: 1mm !important;
-
-        margin: 0 !important;
-        padding: 0 !important;
-
-        list-style: none !important;
-    }
-
-    .file_meta li {
-        padding: 1mm 2mm !important;
-
-        color: #333333 !important;
-        background: #eeeeee !important;
-
-        border: 1px solid #cccccc !important;
-        border-radius: 10px !important;
-
-        font-size: 7pt !important;
-    }   
-
-    .file_go {
-        display: inline-flex !important;
-        align-items: center !important;
-
-        gap: 1mm !important;
-
-        color: #111111 !important;
-        font-size: 8pt !important;
-        font-weight: 700 !important;
-    }
-
-    .file_go svg {
-        width: 4mm !important;
-        height: 4mm !important;
-
-        stroke: #111111 !important;
-        fill: none !important;
-    }
-
-    /* =====================================================
-       15. CONTACT SECTION
-       ===================================================== */
-
-    .contact_layout {
-        display: block !important;
-        width: 100% !important;
-    }
+    /* ===== 13. CONTACT ===== */
+    #contact { padding-bottom: 0 !important; }
+    .contact_layout { display: block !important; }
 
     .contact_card {
-        display: block !important;
-
-        width: 100% !important;
-        margin: 0 0 5mm !important;
-        padding: 4mm !important;
-
-        color: #111111 !important;
-        background: #ffffff !important;
-
-        border: 1px solid #aaaaaa !important;
+        position: static !important;
+        padding: 3mm !important;
+        background: #fff !important;
+        border: 1px solid #bbb !important;
         border-radius: 3mm !important;
-        box-shadow: none !important;
-
-        break-inside: avoid !important;
-        page-break-inside: avoid !important;
     }
 
-    .contact_card p {
-        color: #222222 !important;
-    }
+    .contact_card_content { padding: 0 !important; }
+    .contact_card p { margin: 0 0 2mm !important; }
 
-    .contact_form {
+    /* the buttons become a plain list of contact details */
+    .contact_row { display: block !important; }
+
+    .contact_row .btn {
         display: block !important;
-
-        width: 100% !important;
-        margin: 0 !important;
-        padding: 5mm !important;
-
-        color: #111111 !important;
-        background: #ffffff !important;
-
-        border: 1px solid #aaaaaa !important;
-        border-radius: 3mm !important;
-        box-shadow: none !important;
-
-        overflow: visible !important;
+        width: auto !important;
+        min-height: 0 !important;
+        margin: 0 0 1mm !important;
+        padding: 0 !important;
+        background: none !important;
+        border: 0 !important;
+        text-align: left;
+        font-weight: 700;
+        text-decoration: none !important;
     }
 
-    .contact_form h3 {
-        margin: 0 0 4mm !important;
-        color: #111111 !important;
-        font-size: 14pt !important;
+    .contact_row .btn::after { display: none !important; }
+    .contact_row svg, .contact_linkedin_icon { display: none !important; }
+    .contact_row a[href^="mailto"] { font-size: 0; }
+    .contact_row a[href^="mailto"]::before { content: "Email: kyzing.0712@gmail.com"; font-size: 10pt; }
+    .contact_row a[href*="linkedin"] { font-size: 0; }
+    .contact_row a[href*="linkedin"]::before { content: "LinkedIn: linkedin.com/in/yi-zing-koo-89873840b"; font-size: 10pt; }
+    .contact_row a[href^="tel"] { font-size: 0; }
+    .contact_row a[href^="tel"]::before { content: "Phone: +60 10-241 9686"; font-size: 10pt; }
+
+    /* ===== 14. FILL EACH PAGE =====
+       Extra size and spacing so the sections fill the A4 sheet. */
+
+    /* page 1: synopsis */
+    .poster { width: 52mm !important; height: 70mm !important; }
+    .bio p { font-size: 11.5pt; line-height: 1.6; margin-bottom: 3.5mm !important; }
+    .facts { margin-top: 13mm !important; padding: 7mm !important; gap: 5mm 6mm !important; }
+
+    /* page 2: education and skills */
+    .tl_item { padding: 5mm !important; margin-bottom: 4mm !important; }
+    .edu_tags { margin-top: 2.5mm !important; font-size: 9.5pt; line-height: 1.6; }
+    .skill_group { margin-bottom: 5mm !important; }
+    .skill_group .skill_item { padding: 2.4mm 0 !important; font-size: 10pt !important; }
+
+    /* page 4: projects and awards */
+    .print_project { padding: 4.5mm; margin-bottom: 4mm; }
+    .award { padding: 4.5mm !important; }
+
+    /* page 5: experience */
+    .linkedin_card { padding: 5mm !important; margin-bottom: 5mm !important; }
+    .exp_heading { margin-bottom: 4mm !important; }
+    .exp_item { padding: 5mm !important; margin-bottom: 5mm !important; }
+    .exp_points { font-size: 10pt; line-height: 1.55; }
+    .exp_points li { margin-bottom: 1.5mm !important; }
+    .exp_item .tags { margin-top: 2.5mm !important; }
+
+    /* page 6: documents and contact */
+    #documents { padding-bottom: 14mm !important; }
+    .file_list { gap: 5mm !important; }
+    .file_card { min-height: 66mm; }
+    .file_info { padding: 6mm !important; }
+    .file_info h3 { margin: 3mm 0 !important; font-size: 13pt !important; }
+    .file_info p { font-size: 10pt; line-height: 1.55; }
+    .contact_card { min-height: 78mm; padding: 9mm !important; }
+    .contact_card p { margin-bottom: 8mm !important; font-size: 12pt; }
+    .contact_row .btn { margin-bottom: 5mm !important; font-size: 12pt; }
+    .contact_row a.btn[href^="mailto"], .contact_row a.btn[href*="linkedin"], .contact_row a.btn[href^="tel"] { font-size: 0; }
+    .contact_row a.btn::before { font-size: 12pt !important; }
+
+
+    /* ===== 15. MONOCHROME PRINT, EXCEPT THE PORTRAIT ===== */
+    /* Keep any other photographs or image assets black and white. */
+    img {
+        filter: grayscale(100%) !important;
+        -webkit-filter: grayscale(100%) !important;
     }
 
-    .form_row {
-        display: grid !important;
-
-        width: 100% !important;
-        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-
-        gap: 4mm !important;
-        margin-bottom: 3mm !important;
-    }
-
-    .field {
-        display: block !important;
-        min-width: 0 !important;
-        width: 100% !important;
-    }
-
-    .field label {
-        display: block !important;
-        margin-bottom: 1mm !important;
-        color: #111111 !important;
-        font-weight: 700 !important;
-    }
-
-    .field input,
-    .field select,
-    .field textarea {
-        display: block !important;
-
-        width: 100% !important;
-        max-width: 100% !important;
-        min-width: 0 !important;
-
-        padding: 2.5mm !important;
-
-        color: #111111 !important;
-        background: #ffffff !important;
-
-        border: 1px solid #aaaaaa !important;
-        border-radius: 2mm !important;
-
-        font: inherit !important;
-        font-size: 9pt !important;
-    }
-
-    .phone_row {
-        display: grid !important;
-        grid-template-columns: 25mm minmax(0, 1fr) !important;
-        gap: 2mm !important;
-    }
-
-    .contact_form button {
-        display: none !important;
-    }
-
-    /* Start Contact on a new A4 page */
-    #contact {
-        break-before: page !important;
-        page-break-before: always !important;
-    }
-
-    /* =====================================================
-       16. LINKS AND URLS
-       ===================================================== */
-
-    a {
-        color: #111111 !important;
-        text-decoration: underline !important;
-        overflow-wrap: anywhere !important;
-    }
-
-    a[href^="http"]::after,
-    a[href^="mailto"]::after {
-        content: " (" attr(href) ")";
-
-        color: #444444 !important;
-        font-size: 7.5pt !important;
-        font-weight: normal !important;
-
-        overflow-wrap: anywhere !important;
-    }
-
-    .nav a::after {
-        content: none !important;
+    /* The profile portrait is the only image that stays in full colour. */
+    .poster_person img {
+        filter: none !important;
+        -webkit-filter: none !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
     }
 
 
-    /* =====================================================
-       17. FINAL OVERFLOW AND PAGE-BREAK PROTECTION
-       ===================================================== */
-
-    /* Do not allow containers to create horizontal overflow */
-    .hero,
-    .section,
-    .hero_grid,
-    .about_grid,
-    .skills_grid,
+    /* ===== 16. KEEP LANGUAGE AND CURRENTLY EXPLORING SECTIONS MONOCHROME ===== */
+    /* Removes coloured language labels/symbols and accents from study cards. */
     .lang_grid,
-    .trailer_grid,
-    .project_grid,
-    .award_grid,
-    .file_list,
-    .exp_groups,
-    .exp_col,
-    .contact_layout {
-        max-width: 100% !important;
-        overflow: visible !important;
+    .explore_reel {
+        filter: grayscale(100%) !important;
+        -webkit-filter: grayscale(100%) !important;
     }
 
-    /* Keep individual cards intact when they fit on a page */
-    .facts,
-    .tl_item,
-    .skill_card,
-    .ticket,
-    .trailer,
-    .project,
-    .award,
-    .linkedin_card,
-    .exp_item,
-    .file_card,
-    .contact_card,
-    .contact_form {
-        break-inside: avoid !important;
-        page-break-inside: avoid !important;
-    }
 
-    /* Keep headings with the next content */
-    .section_title,
-    .section_intro,
-    .exp_heading {
-        break-after: avoid !important;
-        page-break-after: avoid !important;
-    }
-
-    /* Images should never exceed their containers */
-    img,
-    svg {
-        max-width: 100% !important;
-    }
-
-    /* Remove decorative spotlight effects from all cards */
-    .facts::after,
-    .tl_item::after,
-    .skill_card::after,
-    .ticket::after,
-    .trailer::after,
-    .project::after,
-    .award::after,
-    .linkedin_card::after,
-    .exp_item::after,
-    .file_card::after,
-    .contact_form::after {
-        display: none !important;
-        content: none !important;
+    /* Make the "Studying now" label strictly black and white in print. */
+    .edu_now {
+        color: #111 !important;
+        background: #f2f2f2 !important;
+        border: 1px solid #777 !important;
+        box-shadow: none !important;
+        text-shadow: none !important;
+        filter: grayscale(100%) !important;
+        -webkit-filter: grayscale(100%) !important;
     }
 
 }

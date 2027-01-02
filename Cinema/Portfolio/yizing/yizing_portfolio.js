@@ -811,7 +811,7 @@ function setupProjectShowcase() {
             '<circle class="pulse d2" cx="195" cy="105" r="5" fill="' + mint + '"/>' +
 
             // SQL label
-            t(210, 80, "SQL", 10, cream, 'font-weight="bold"') },
+            t(210, 80, "SQL", 10, cream, 'font-weight="bold" class="art_sql"') },
 
         // 3. Business Analytics – growing bars and trend line
         { label: "Analytics project", art:
@@ -998,6 +998,83 @@ function setupProjectShowcase() {
             showProject(index);
         });
     });
+
+    /* Horizontal glass slider inside the artwork box */
+    var slider = createElement("div", "glass_slider");
+    var drag_start = null, dragged = false;
+    var slides = project_data.map(function (project, index) {
+        var card = createElement("button", "glass_card project_colour_" + (index + 1));
+        card.type = "button";
+        card.setAttribute("aria-label", "Show " + project.title);
+        card.innerHTML = '<svg class="art_scene" viewBox="0 0 240 135" aria-hidden="true">' + art[index].art + '</svg>';
+        card.appendChild(createElement("span", "", project.title));
+        card.addEventListener("click", function () { if (!dragged) project_tabs[index].click(); });
+        slider.appendChild(card);
+        return card;
+    });
+
+    var position = null, target = 0, frame = 0;
+    var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function drawSlides() {
+        slides.forEach(function (card, index) {
+            var d = index - position, far = Math.min(Math.abs(d), 3);
+            card.style.setProperty("--d", d.toFixed(4));
+            card.style.setProperty("--far", far.toFixed(4));
+            card.style.zIndex = 20 - Math.round(far * 2);
+        });
+    }
+
+    function glide() {
+        position += (target - position) * 0.09;
+        if (Math.abs(target - position) < 0.002) position = target;
+        drawSlides();
+        frame = position === target ? 0 : requestAnimationFrame(glide);
+    }
+
+    function moveSlides() {
+        var active = Math.max(0, Array.prototype.findIndex.call(project_tabs, function (tab) { return tab.classList.contains("is_active"); }));
+        slides.forEach(function (card, index) { card.tabIndex = Math.abs(index - active) > 1 ? -1 : 0; });
+        var changed = position !== null && active !== target;
+        target = active;
+        if (position === null || calm) { position = active; drawSlides(); return; }
+        if (!frame) frame = requestAnimationFrame(glide);
+        if (changed) {
+            var info = document.getElementById("projectInfo");
+            info.classList.remove("info_swap");
+            void info.offsetWidth; /* restarts the fade */
+            info.classList.add("info_swap");
+        }
+    }
+
+    artwork_panel.parentElement.appendChild(slider);
+    artwork_panel.parentElement.classList.add("has_slider");
+    project_tabs.forEach(function (tab) { tab.addEventListener("click", moveSlides); });
+    slider.addEventListener("pointerdown", function (event) { drag_start = event.clientX; dragged = false; });
+    window.addEventListener("pointerup", function (event) {
+        if (drag_start === null) return;
+        var move = event.clientX - drag_start;
+        drag_start = null;
+        if (Math.abs(move) < 40) return;
+        dragged = true;
+        var active = Array.prototype.findIndex.call(project_tabs, function (tab) { return tab.classList.contains("is_active"); });
+        var next = Math.max(0, Math.min(project_tabs.length - 1, active + (move < 0 ? 1 : -1)));
+        project_tabs[next].click();
+    });
+    /* Mouse wheel over the icon box moves sideways; at either end the page scrolls as usual */
+    var wheel_ready = 0;
+    slider.addEventListener("wheel", function (event) {
+        var delta = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY;
+        if (!delta || event.ctrlKey) return;
+        var active = Array.prototype.findIndex.call(project_tabs, function (tab) { return tab.classList.contains("is_active"); });
+        var next = active + (delta > 0 ? 1 : -1);
+        if (next < 0 || next >= project_tabs.length) return;
+        event.preventDefault();
+        if (Date.now() < wheel_ready) return;
+        wheel_ready = Date.now() + 450;
+        project_tabs[next].click();
+    }, { passive: false });
+    moveSlides();
 
     // A list of every project, shown only when the page is printed
     var print_list = createElement("div", "print_projects");

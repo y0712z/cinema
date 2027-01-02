@@ -1388,13 +1388,6 @@ a:hover {
     padding: var(--space_6) 26px 22px;
 }
 
-.ticket_label {
-    margin: 0 0 var(--space_1);
-    color: var(--muted);
-    font-size: 13px;
-    font-weight: 600;
-}
-
 .ticket_main h3 {
     margin: 0;
     font-family: var(--font_display);
@@ -3881,3 +3874,56 @@ a:hover {
     .theme_toggle { margin-left: auto; }
     .nav a { padding: 7px 10px; }
 }
+
+/* Glass slider: replaces only the project artwork box. Theme colours handle light mode. */
+@media screen {
+    .project_screen.has_slider { height: clamp(220px, 34vw, 320px); padding: 0; background: color-mix(in srgb, var(--text) 5%, transparent); }
+    .has_slider .project_artwork { display: none; }
+    .glass_slider { position: absolute; inset: 0; z-index: 1; overflow: hidden; perspective: 900px; touch-action: pan-y; user-select: none; }
+    .glass_card {
+        position: absolute; top: 8%; left: 50%; width: min(64%, 390px); height: 84%;
+        display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 14px;
+        color: var(--text); font: inherit; cursor: pointer;
+        border: 1px solid color-mix(in srgb, var(--text) 22%, transparent); border-radius: 22px;
+        background: linear-gradient(135deg, color-mix(in srgb, var(--tint) 55%, transparent), color-mix(in srgb, var(--tint) 18%, transparent));
+        backdrop-filter: blur(12px); box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+        transform: translateX(calc(-50% + var(--d) * 124%)) rotateY(calc(var(--d) * -22deg)) scale(calc(1 - var(--far) * 0.12));
+        opacity: calc(1 - var(--far) * 0.4); transition: transform .6s cubic-bezier(.2,.7,.2,1), opacity .6s;
+    }
+    .glass_card.project_colour_1 { --tint: var(--tint_berry); }
+    .glass_card.project_colour_2 { --tint: var(--tint_navy); }
+    .glass_card.project_colour_3 { --tint: var(--tint_teal); }
+    .glass_card.project_colour_4 { --tint: var(--tint_sky); }
+    .glass_card.project_colour_5 { --tint: var(--tint_plum); }
+    .glass_card svg { flex: 1; width: 100%; min-height: 0; }
+    .glass_card span { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+}
+@media (prefers-reduced-motion: reduce) { .glass_card { transition: none; } }
+
+/* Glossier glass cards; the box behind keeps its colour */
+@media screen {
+    .glass_slider .glass_card {
+        border-width: 1px; border-color: color-mix(in srgb, var(--text) 32%, transparent);
+        background: linear-gradient(115deg, transparent 28%, color-mix(in srgb, var(--text) 16%, transparent) 45%, transparent 62%),
+                    color-mix(in srgb, var(--text) 7%, transparent);
+        box-shadow: 8px 8px 0 color-mix(in srgb, var(--tint) 22%, transparent), 0 12px 28px rgba(0, 0, 0, 0.22),
+                    inset 0 0 0 6px color-mix(in srgb, var(--text) 5%, transparent);
+    }
+    .glass_slider .glass_card span { font-size: 1.05rem; text-transform: none; letter-spacing: 0; }
+}
+[data-theme="light"] .glass_card .art_sql { fill: var(--text); }
+
+/* Gliding transition: JavaScript eases --d and --far, so no CSS transition on movement */
+@media screen {
+    .glass_slider .glass_card {
+        transition: border-color .3s;
+        transform: translateX(calc(-50% + var(--d) * 124%)) translateZ(calc(var(--far) * -110px)) rotateY(calc(var(--d) * -28deg));
+        opacity: calc(1 - var(--far) * 0.32);
+        background: linear-gradient(115deg, transparent 30%, color-mix(in srgb, var(--text) 17%, transparent) 50%, transparent 70%) calc(50% + var(--d) * 60%) 0 / 260% 100% no-repeat,
+                    color-mix(in srgb, var(--text) 7%, transparent);
+    }
+    .glass_slider .glass_card:hover { border-color: var(--gold); }
+    .project_info.info_swap { animation: info_swap .6s var(--ease); }
+}
+@keyframes info_swap { from { opacity: 0; transform: translateY(14px); } }
+@media (prefers-reduced-motion: reduce) { .project_info.info_swap { animation: none; } }

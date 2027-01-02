@@ -7,18 +7,15 @@
     <!-- Load cinema theme before displaying the page -->
     <script>
         try {
-            const theme = localStorage.getItem("theme");
+            const theme = localStorage.getItem("theme"); // When website is light then portfolio also become light
             document.documentElement.dataset.theme =
                 theme === "light" ? "light" : "dark";
         } catch {
             document.documentElement.dataset.theme = "dark";
         }
     </script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="pt.css">
-    <script src="pt.js" defer></script>
+    <link rel="stylesheet" href="pt.css">   <!-- Connect to css file -->
+    <script src="pt.js" defer></script>     <!-- Connect to js file -->
 </head>
 <body class="portfolio-page">
     <!-- HEADER -->
@@ -26,16 +23,16 @@
         <div class="film-strip"></div>
         <div class="header-main">
             <a class="back-link"
-               href="../../../Lumi%C3%A8re%20Cinemas/team.html">
+               href="../../../Lumi%C3%A8re%20Cinemas/team.html"> <!-- Link back to team page -->
                 ← Back to Team
             </a>
             <a href="#home" class="brand">EPT.</a>
-            <button id="themeToggle" class="theme-toggle"
-                    type="button" aria-label="Switch theme">
+            <button id="themeToggle" class="theme-toggle"    
+                    type="button" aria-label="Switch theme"> <!-- Button to switch between light and dark theme --> 
                 ☀ Light
             </button>
         </div>
-        <nav class="portfolio-nav" aria-label="Portfolio navigation">
+        <nav class="portfolio-nav" aria-label="Portfolio navigation"> <!-- Navigation bar -->
             <a href="#home" class="active">Home</a>
             <a href="#about">About</a>
             <a href="#education">Education</a>
@@ -70,7 +67,7 @@
                         Creating, learning and turning ideas
                         into meaningful digital experiences.
                     </p>
-                    <div class="button-group">
+                    <div class="button-group"> <!-- Buttons to view CV, download CV and explore work -->
                         <a class="btn btn-primary"
                            href="cv.html"
                            target="_blank"
@@ -86,8 +83,22 @@
                             Explore work →
                         </a>
                     </div>
+                    <div class="statistics"> <!-- Statistics -->
+                    <div class="stat">
+                        <strong data-count="5">05</strong>
+                        <span>Projects</span>
+                    </div>
+                    <div class="stat">
+                        <strong data-count="4">04</strong>
+                        <span>Languages</span>
+                    </div>
+                    <div class="stat">
+                        <strong data-count="3">03</strong>
+                        <span>Achievements</span>
+                    </div>
                 </div>
-                <div class="portrait-wrapper">
+                </div>
+                <div class="portrait-wrapper"> <!-- Portrait -->
                     <div class="portrait-frame">
                         <div class="portrait-inner">
                             <img src="../peitong_photo.jpeg"
@@ -108,7 +119,7 @@
                 SCROLL TO EXPLORE ↓
             </a>
         </section>
-        <!-- ABOUT -->
+        <!-- ABOUT ME-->
         <section id="about" class="portfolio-section" data-chapter="01">
             <div class="container reveal">
                 <div class="section-heading">
@@ -120,7 +131,7 @@
                         Curiosity is where every
                         <em>great story</em> begins.
                     </p>
-                    <div class="about-description">
+                    <div class="about-description"> <!-- Introduction -->
                         <p>
                             I'm a Software Engineering student with an
                             interest in web development, programming
@@ -128,30 +139,36 @@
                         </p>
                         <p>
                             I enjoy learning new technologies and
-                            transforming ideas into practical and visualize projects.
+                            transforming ideas into practical and visually appealing projects.
                             Through teamwork and continuous learning,
                             I hope to grow as a developer and create
                             meaningful solutions.
                         </p>
                     </div>
                 </div>
-                <div class="statistics">
-                    <div class="stat">
-                        <strong data-count="5">05</strong>
-                        <span>Projects</span>
+                <div class="personal-information">
+                    <div class="info-item">
+                        <h4>COURSE</h4>
+                        <p>Bachelor of Software Engineering (Hons)</p>
                     </div>
-                    <div class="stat">
-                        <strong data-count="4">04</strong>
-                        <span>Languages</span>
+
+                    <div class="info-item">
+                        <h4>LANGUAGES</h4>
+                        <p>Mandarin | English | Malay | Hokkien</p>
                     </div>
-                    <div class="stat">
-                        <strong data-count="6">06</strong>
-                        <span>Achievements</span>
+
+                    <div class="info-item">
+                        <h4>EMAIL</h4>
+                        <p>sofiaee0420@gmail.com</p>
                     </div>
+
+                    <div class="info-item">
+                        <h4>LOCATION</h4>
+                        <p>Selangor, Malaysia</p>
                 </div>
             </div>
         </section>
-        <!-- EDUCATION -->
+        <!-- EDUCATION BACKGROUND-->
         <section id="education" class="portfolio-section" data-chapter="02">
             <div class="container reveal">
                 <div class="section-heading">
@@ -168,7 +185,7 @@
                                 <h3>Bachelor of Software Engineering (Hons)</h3>
                                 <p>Sunway University</p>
                             </div>
-                            <span class="expand-icon">+</span>
+                            <span class="expand-icon">+</span> <!-- Icon to expand/collapse education details-->
                         </summary>
                         <div class="education-content">
                             <p>
@@ -238,7 +255,7 @@
                     data-skill="0"
                     aria-pressed="true">
                 <span class="skill-icon">
-                    &lt;/&gt;
+                    &lt;/&gt; <!-- Icon </>-->
                 </span>
                 <span class="skill-name">
                     HTML / CSS
@@ -297,7 +314,7 @@
                 <div id="skillPanel" aria-live="polite"><div class="skill-panel">
             <div class="fade-in">
                 <span class="eyebrow">
-                    TOOL 01 / 05
+                    TOOL 01 
                 </span>
                 <h3>HTML & CSS</h3>
                 <p>Building responsive and visually engaging websites.</p>
@@ -317,7 +334,7 @@
 <div class="skill-panel" hidden>
             <div class="fade-in">
                 <span class="eyebrow">
-                    TOOL 02 / 05
+                    TOOL 02 
                 </span>
                 <h3>JavaScript</h3>
                 <p>Creating interactive and dynamic web experiences.</p>
@@ -337,7 +354,7 @@
 <div class="skill-panel" hidden>
             <div class="fade-in">
                 <span class="eyebrow">
-                    TOOL 03 / 05
+                    TOOL 03
                 </span>
                 <h3>Python</h3>
                 <p>Developing programming logic and practical applications.</p>
@@ -357,7 +374,7 @@
 <div class="skill-panel" hidden>
             <div class="fade-in">
                 <span class="eyebrow">
-                    TOOL 04 / 05
+                    TOOL 04
                 </span>
                 <h3>Java</h3>
                 <p>Building object-oriented applications and graphical interfaces.</p>
@@ -377,7 +394,7 @@
 <div class="skill-panel" hidden>
             <div class="fade-in">
                 <span class="eyebrow">
-                    TOOL 05 / 05
+                    TOOL 05
                 </span>
                 <h3>UI / UX Design</h3>
                 <p>Exploring creative layouts and user-friendly interfaces.</p>
@@ -421,7 +438,7 @@
                             </span>
                         </p>
                     </div>
-                    <div class="sound-wave" aria-hidden="true">
+                    <div class="sound-wave" aria-hidden="true"> <!-- Sound wave animation -->
                         <span></span>
                         <span></span>
                         <span></span>
@@ -480,7 +497,7 @@
                             </span>
                         </p>
                     </div>
-                    <div class="sound-wave" aria-hidden="true">
+                    <div class="sound-wave" aria-hidden="true"> <!-- Sound wave animation -->
                         <span></span>
                         <span></span>
                         <span></span>
@@ -539,7 +556,7 @@
                             </span>
                         </p>
                     </div>
-                    <div class="sound-wave" aria-hidden="true">
+                    <div class="sound-wave" aria-hidden="true"> <!-- Sound wave animation -->
                         <span></span>
                         <span></span>
                         <span></span>
@@ -598,7 +615,7 @@
                             </span>
                         </p>
                     </div>
-                    <div class="sound-wave" aria-hidden="true">
+                    <div class="sound-wave" aria-hidden="true"> <!-- Sound wave animation -->
                         <span></span>
                         <span></span>
                         <span></span>
@@ -898,31 +915,17 @@
                             <h3>Sunway ACE Scholarship Award</h3>
                             <p>Bachelor of Software Engineering (Hons)</p>
                         </div>
+                        <span class="pdf-label" style="margin-left: auto;">
+                            PDF
+                        </span>
+                        <a href="../pdf/ace.pdf"
+                            class="btn"
+                            target="_blank"
+                            rel="noopener">
+                              View ↗
+                        </a>
                     </article>
-                    <article class="achievement">
-                        <div class="medal">✧</div>
-                        <div>
-                            <span class="award-year">2026</span>
-                            <h3>Leadership Recognition</h3>
-                            <p>Sunway University Chinese Culture Society Comittee</p>
-                        </div>
-                    </article>
-                    <article class="achievement">
-                        <div class="medal">✧</div>
-                        <div>
-                            <span class="award-year">2025</span>
-                            <h3>Excellent Academic Achievement</h3>
-                            <p>Foundation in Arts</p>
-                        </div>
-                    </article>
-                    <article class="achievement">
-                        <div class="medal">✧</div>
-                        <div>
-                            <span class="award-year">2025</span>
-                            <h3>Community Service</h3>
-                            <p>Food Distribution for OKU/Elder</p>
-                        </div>
-                    </article>
+                    
                     <article class="achievement">
                         <div class="medal">✧</div>
                         <div>
@@ -930,7 +933,17 @@
                             <h3>Jeffrey Cheah Entrance Scholarship</h3>
                             <p>Sunway College</p>
                         </div>
+                        <span class="pdf-label" style="margin-left: auto;">
+                            PDF
+                        </span>
+                        <a href="../pdf/Entrance.pdf"
+                            class="btn"
+                            target="_blank"
+                            rel="noopener">
+                            View ↗
+                        </a>
                     </article>
+
                     <article class="achievement">
                         <div class="medal">✧</div>
                         <div>
@@ -938,6 +951,15 @@
                             <h3>SPM Academic Excellence</h3>
                             <p>SMK Bandar Puchong Jaya (B)</p>
                         </div>
+                        <span class="pdf-label" style="margin-left: auto;">
+                            PDF
+                        </span>
+                        <a href="../pdf/Sijil.pdf"
+                            class="btn"
+                            target="_blank"
+                            rel="noopener">
+                            View ↗
+                        </a>
                     </article>
                 </div>
             </div>
@@ -946,7 +968,7 @@
         <section id="experiences" class="portfolio-section" data-chapter="07">
             <div class="container reveal">
                 <div class="section-heading">
-                    <span class="eyebrow">07 — FIELD NOTES</span>
+                    <span class="eyebrow">07 — EXPERIENCES</span>
                     <h2>More than <em>academics.</em></h2>
                     <p>Experiences beyond the classroom.</p>
                 </div>
@@ -1154,7 +1176,7 @@
                     03
                 </span>
                 <div class="document-info">
-                    <h3>Secondary School Finished</h3>
+                    <h3>Secondary School Report</h3>
                     <p>Academic Record</p>
                 </div>
                 <span class="pdf-label">
@@ -1173,44 +1195,6 @@
                     04
                 </span>
                 <div class="document-info">
-                    <h3>ACE Scholarship 2026</h3>
-                    <p>Scholarship</p>
-                </div>
-                <span class="pdf-label">
-                    PDF
-                </span>
-                <a href="../pdf/ace.pdf"
-                   class="btn"
-                   target="_blank"
-                   rel="noopener">
-                    View ↗
-                </a>
-            </div>
-        
-            <div class="document-row">
-                <span class="document-number">
-                    05
-                </span>
-                <div class="document-info">
-                    <h3>Jeffrey Cheah Entrance Scholarship 2025</h3>
-                    <p>Scholarship</p>
-                </div>
-                <span class="pdf-label">
-                    PDF
-                </span>
-                <a href="../pdf/Entrance.pdf"
-                   class="btn"
-                   target="_blank"
-                   rel="noopener">
-                    View ↗
-                </a>
-            </div>
-        
-            <div class="document-row">
-                <span class="document-number">
-                    06
-                </span>
-                <div class="document-info">
                     <h3>Club (SUCCS) Comittee 2026</h3>
                     <p>Certificate</p>
                 </div>
@@ -1224,25 +1208,24 @@
                     View ↗
                 </a>
             </div>
-        
+            
             <div class="document-row">
                 <span class="document-number">
-                    07
+                    05
                 </span>
                 <div class="document-info">
-                    <h3>Academic Excellence 2024</h3>
+                    <h3>Student Ambassador 2026</h3>
                     <p>Certificate</p>
                 </div>
                 <span class="pdf-label">
                     PDF
                 </span>
-                <a href="../pdf/Sijil.pdf"
+                <a href="../pdf/Openday.pdf"
                    class="btn"
                    target="_blank"
                    rel="noopener">
                     View ↗
                 </a>
-            </div>
         
 </div>
             </div>

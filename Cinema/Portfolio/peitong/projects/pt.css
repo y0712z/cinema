@@ -537,6 +537,29 @@ body.portfolio-page {
     transform: translateY(0);
 }
 
+.statistics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    margin-top: 45px;
+}
+
+.stat {
+    border-top: 1px solid var(--gold);
+    padding-top: 20px;
+}
+
+.stat strong {
+    display: block;
+    font: 48px var(--head);
+    color: var(--gold-text);
+}
+
+.stat span {
+    color: var(--muted);
+    font-size: 13px;
+}
+
 /* 06. ABOUT */
 
 .about-grid {
@@ -560,27 +583,23 @@ body.portfolio-page {
     margin-top: 15px;
 }
 
-.statistics {
+.personal-information{
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 30px;
-    margin-top: 45px;
+    grid-template-columns: repeat(4,1fr);
+    gap: 25px;
+    margin-top: 35px;
 }
 
-.stat {
+.info-item {
     border-top: 1px solid var(--gold);
-    padding-top: 20px;
+    padding-top: 15px;
 }
 
-.stat strong {
-    display: block;
-    font: 48px var(--head);
+.info-item h4 {
     color: var(--gold-text);
-}
-
-.stat span {
-    color: var(--muted);
-    font-size: 13px;
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-bottom: 5px;
 }
 
 /* 07. EDUCATION */
